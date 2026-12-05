@@ -1,0 +1,499 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 71.55s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+    --> contracts/TandaPay.sol:2260:13:
+     |
+2260 |             TandaPay.MonthConfig[] memory records = new TandaPay.MonthConfig[](count);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+    --> contracts/TandaPay.sol:2274:9:
+     |
+2274 |         uint256[] memory records = new uint256[](count);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+    --> contracts/TandaPay.sol:2265:13:
+     |
+2265 |             TandaPay.SubgroupConfig[] memory records = new TandaPay.SubgroupConfig[](count);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+    --> contracts/TandaPay.sol:2274:9:
+     |
+2274 |         uint256[] memory records = new uint256[](count);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+    --> contracts/TandaPay.sol:2270:13:
+     |
+2270 |             TandaPay.MemberConfig[] memory records = new TandaPay.MemberConfig[](count);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+    --> contracts/TandaPay.sol:2274:9:
+     |
+2274 |         uint256[] memory records = new uint256[](count);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/TandaPay.sol:690:25:
+    |
+690 |     function initialize(TandaPay.Data storage ds, TandaPay.InitializeConfig calldata cfg) external {
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/TandaPay.sol:690:51:
+    |
+690 |     function initialize(TandaPay.Data storage ds, TandaPay.InitializeConfig calldata cfg) external {
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> contracts/TandaPay.sol:958:13:
+    |
+958 |             TandaPay.Period storage cur = ds._periods[ds.currentPeriodId];
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+    --> contracts/TandaPay.sol:1083:54:
+     |
+1083 |         TandaPay.Member storage m = ds._members[id]; TandaPay.Period storage p = ds._periods[periodId_];
+     |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+    --> contracts/TandaPay.sol:1153:42:
+     |
+1153 |  ... nction _emitAssignmentApprovedImpl(TandaPay.Data storage ds, uint256 assignmentId, TandaPay.As ...
+     |                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+    --> contracts/TandaPay.sol:1431:29:
+     |
+1431 |         c.finalized = true; TandaPay.Period storage p = ds._periods[periodId_];
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+    --> contracts/TandaPay.sol:1513:9:
+     |
+1513 |         TandaPay.Period storage p = ds._periods[periodId_]; TandaPay.Contribution storage c = ds._contributions[periodId_][id];
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+    --> contracts/TandaPay.sol:2078:35:
+     |
+2078 |     function _domainSeparatorImpl(TandaPay.Data storage ds) internal view returns (bytes32) {
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+    --> contracts/TandaPay.sol:2131:21:
+     |
+2131 |     function _to256(TandaPay.Data storage ds, uint32[] storage a) public view r ...
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> contracts/TandaPay.sol:690:5:
+    |
+690 |     function initialize(TandaPay.Data storage ds, TandaPay.InitializeConfig calldata cfg) external {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/contract/Bootstrap.t.sol:10:5:
+   |
+10 |     function _config(uint256 founders) internal returns (TandaPay.InitializeConfig memory cfg, TandaPay.BootstrapPage[] memory pages) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  snapshot(): replaced by `snapshotState`
+  revertTo(uint256): replaced by `revertToState`
+Ran 11 tests for test/contract/Bootstrap.t.sol:BootstrapTest
+[PASS] test71FoundersRejectedAtCommitment() (gas: 7205308)
+[PASS] testActivationCannotMoveOutsideCommittedWindow() (gas: 12408455)
+[PASS] testDuplicateFounderCannotBeLoaded() (gas: 10138920)
+[PASS] testEveryOrdinaryMutatorRejectsBeforeActivation() (gas: 8980394)
+[PASS] testFounderBatchSizeGasMeasurements() (gas: 86392460)
+Logs:
+  founders per transaction: 4
+  max batch gas: 866815
+  founders per transaction: 8
+  max batch gas: 1680329
+  founders per transaction: 12
+  max batch gas: 2494074
+  founders per transaction: 16
+  max batch gas: 3302919
+
+[PASS] testFull70FounderBootstrapFitsBaseTransactionCap() (gas: 29649141)
+Logs:
+  beginBootstrap gas: 2111680
+  max applyBootstrapPages batch gas: 3302690
+  activateBootstrap gas: 815194
+
+[PASS] testInviteAt70RevertsCommunityFull() (gas: 28875995)
+[PASS] testKeyReplacementAt70DoesNotCreateMember71() (gas: 29164725)
+[PASS] testMixedFourAndSixMemberSubgroupsAt70() (gas: 29546434)
+[PASS] testStagedStateReplayAndPermissionlessCompletion() (gas: 13593728)
+[PASS] testWrongBytesFuturePagesAndDuplicateFoundersReject() (gas: 7909264)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 82.08ms (81.14ms CPU time)
+
+Ran 3 tests for test/contract/Calendar.t.sol:CalendarTest
+[PASS] testChicagoDSTMonthBoundaryAndHalfOpenStage3() (gas: 22988819)
+[PASS] testLeapFebruaryAndCalendarAppend() (gas: 15193904)
+[PASS] testWhitelistWindowClosesAtDay16() (gas: 24213467)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 28.47ms (27.84ms CPU time)
+
+Ran 4 tests for test/contract/FullCommunity.t.sol:FullCommunityTest
+[PASS] test70MemberEmergencySecretarySuccession() (gas: 144600264)
+[PASS] test70MemberFractureAndRecovery() (gas: 627810598)
+[PASS] test70MemberSmoothAndAutomaticSecretarySuccession() (gas: 53220549)
+[PASS] test70MemberTerminationWithWhitelistedClaimOpen() (gas: 174087906)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.52s (1.52s CPU time)
+
+Ran 1 test for test/contract/Gas.t.sol:GasTest
+[PASS] testFullyActive70CommunityLongHistoryWritesStayBounded() (gas: 3743226016)
+Logs:
+  bootstrap total gas across setup calls: 19808231
+  max initialization premium gas: 330283
+  max initialization premium gas target: 330283
+  max ordinary premium gas: 13414093
+  max ordinary premium gas target: 13414093
+  max monthly sync gas: 1759556
+  max monthly sync gas target: 1759556
+  co-claim filing gas: 405085
+  co-claim filing gas target: 407546
+  whitelist gas: 328788
+  whitelist gas target: 331355
+  Stage3 catch-up gas: 5253110
+  Stage3 catch-up gas target: 5255788
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.31s (8.31s CPU time)
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  snapshot(): replaced by `snapshotState`
+  revertTo(uint256): replaced by `revertToState`
+Ran 5 tests for test/contract/IndependentAudit.t.sol:IndependentAudit
+[PASS] test_Catchup_should_close_all_elapsed_stage3_windows() (gas: 31592184)
+[PASS] test_Control_next_period_payment_succeeds() (gas: 15463870)
+[PASS] test_Late_and_timely_processing_converge() (gas: 96414341)
+[PASS] test_Late_processing_must_not_extend_premium_cure() (gas: 83371941)
+Logs:
+  actual premium cure deadline: 0
+  expected premium cure deadline: 1809475200
+  processing time: 1809907200
+  claim halt deadline: 0
+  base state: 4
+
+[PASS] test_UI_obligation_targets_next_period_payment() (gas: 15469130)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 267.85ms (267.21ms CPU time)
+
+Ran 5 tests for test/contract/Roles.t.sol:RolesTest
+[PASS] testCRChangeCancelledOnlyByFractureAtEffect() (gas: 34087665)
+[PASS] testCreateSubgroupDuringDefaultAndFracture() (gas: 22539701)
+[PASS] testEmergencyHandoffMismatchFallsBackToTopSuccessor() (gas: 22941169)
+[PASS] testEmergencyHandoffWindowRejectsDay27() (gas: 22455014)
+[PASS] testInviteLeaderApprovalAcceptanceAndPledge() (gas: 16019124)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 101.39ms (100.43ms CPU time)
+
+Ran 7 tests for test/contract/Settlement.t.sol:SettlementTest
+[PASS] testCRChangeNoClaimAndClaimDelay() (gas: 32681162)
+[PASS] testDefectionOrderIndependence() (gas: 43460845)
+[PASS] testDefectionReverseOrder() (gas: 43440797)
+[PASS] testFractureAtTwelvePercentAndSecretarySuccession() (gas: 42860016)
+[PASS] testHandoverTimeoutAndSmoothAcceptance() (gas: 15772750)
+[PASS] testQuitAndRemovalEventsAreDistinct() (gas: 15268764)
+[PASS] testStrandedTokensNeverCountAndSurviveTermination() (gas: 23090741)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 188.55ms (187.99ms CPU time)
+
+Ran 10 tests for test/contract/TandaPay.t.sol:TandaPayTest
+[PASS] testClaimPayoutAndSilentFinalization() (gas: 31407084)
+[PASS] testExplicitFinalizeBlocksLaterDefect() (gas: 31726585)
+[PASS] testFalseReturnAndFeeOnTransferRevertWithoutCredit() (gas: 15790354)
+[PASS] testInitializationAndRoleSharing() (gas: 15193599)
+[PASS] testJoiningPledgeEventAndImmutability() (gas: 11344656)
+[PASS] testMultipleClaimantsSplitCRWithLowestIDResidue() (gas: 31209485)
+[PASS] testNativeAndUnknownCallsRejected() (gas: 15085678)
+[PASS] testReentrantPayoutCallbackRejected() (gas: 31203649)
+[PASS] testSecondInitAndCeilPremium() (gas: 22662946)
+[PASS] testUnderpayRefundCreditAndOverpayRefund() (gas: 16750437)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 127.60ms (126.47ms CPU time)
+
+Ran 5 tests for test/contract/Invariants.t.sol:InvariantsTest
+[PASS] testBoundedCatchUpLeavesRemainingTransitionsPending() (gas: 103029236)
+[PASS] testFuzz_ClaimAwardDivisionConservesCR(uint96) (runs: 256, μ: 31467127, ~: 31475950)
+[PASS] testFuzz_PremiumQuoteRoundsUp(uint96) (runs: 256, μ: 16379792, ~: 16379688)
+[PASS] testFuzz_ShortfallAllocationKeepsLedgerWhole(uint8,uint8) (runs: 256, μ: 40278723, ~: 40710298)
+[PASS] testHandlerInvariantAfterAuthorizedActions() (gas: 33140315)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 15.92s (15.92s CPU time)
+
+Ran 1 test for test/contract/Invariants.t.sol:RandomizedInvariantTest
+[PASS] invariant_randomizedLedgerConservation() (runs: 256, calls: 128000, reverts: 0)
+
+╭------------------------+----------------+-------+---------+----------╮
+| Contract               | Selector       | Calls | Reverts | Discards |
++======================================================================+
+| LedgerInvariantHandler | randomizedStep | 64000 | 0       | 0        |
+|------------------------+----------------+-------+---------+----------|
+| LedgerInvariantHandler | step           | 64000 | 0       | 0        |
+╰------------------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 31.36s (31.35s CPU time)
+
+╭------------------------------------------+-----------------+---------+---------+----------+---------╮
+| contracts/TandaPay.sol:TandaPay Contract |                 |         |         |          |         |
++=====================================================================================================+
+| Deployment Cost                          | Deployment Size |         |         |          |         |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+|                                  4875349 |           22174 |         |         |          |         |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+|                                          |                 |         |         |          |         |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| Function Name                            | Min             | Avg     | Median  | Max      | # Calls |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| acceptSecretaryRole                      |           24007 |  126622 |  177930 |   177930 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| accounting                               |           35832 |   35832 |   35832 |    35890 |     799 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| activateBootstrap                        |           47417 |  637946 |  637796 |   813798 |     815 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| advocate                                 |            4874 |    4874 |    4874 |     4874 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| appendCalendarMonths                     |           25671 |   98410 |   55869 |   213690 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| appendNextCalendarMonths                 |           25586 |  209189 |  209076 |   991583 |    6188 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| applyBootstrapPages                      |           42899 | 1684347 | 1517595 |  3295278 |    1792 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| approveAssignment                        |           25515 |  122745 |  122745 |   219976 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| auditLedger                              |          144586 |  228920 |  231684 |  7341899 |     802 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| basePremiumFor                           |           76292 |   76338 |   76342 |    76342 |     257 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| baseState                                |            2995 |    2995 |    2995 |     2995 |     272 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| beginBootstrap                           |          181698 |  609737 |  582721 |  2072486 |     820 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| bootstrapStatus                          |           15090 |   15090 |   15090 |    15090 |       7 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| calendarMonthsRemaining                  |           21033 |   21065 |   21036 |    21158 |       4 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| claimHaltDeadline                        |            4146 |    4146 |    4146 |     4146 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| claimInfo                                |           36768 |   39194 |   39194 |    41998 |     517 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| claimPayout                              |           24838 |   24838 |   24838 |    24838 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| closeStage3                              |           25850 |   25850 |   25850 |    25850 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| computeBootstrapDigest                   |           30654 |   36580 |   34854 |    94596 |     820 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| confirmEmergencySecretary                |           24688 |  156212 |  221975 |   221975 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| contribution                             |           15210 |   15210 |   15210 |    15210 |   10815 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| coverageRequirement                      |            3245 |    3245 |    3245 |     3245 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| createSubgroup                           |           25497 |  147676 |  147676 |   269855 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| currentPeriodId                          |            3751 |    3751 |    3751 |     3751 |    9311 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| declareGracefulExit                      |           24508 |   24508 |   24508 |    24508 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| defect                                   |           24335 |  660883 |  693668 |   728255 |      29 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| fallback                                 |           23678 |   23678 |   23678 |    23678 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| fileClaimCommitment                      |           26975 |  160979 |  149399 |   485350 |    9806 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| finalizeClaim                            |           25875 |  153484 |  153484 |   281094 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| firstInitPayment                         |            3971 |    3971 |    3971 |     3971 |   11005 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| initialize                               |           39036 |   39036 |   39036 |    39036 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| injectShortfall                          |           26350 | 4212311 | 4297710 |  5477610 |      36 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| inviteMember                             |           26527 |  219114 |  175548 |   455268 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| isCovered                                |            9526 |    9526 |    9526 |     9526 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| keyRotationDigest                        |           11120 |   11120 |   11120 |    11120 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| memberCount                              |            2597 |    2597 |    2597 |     2597 |      10 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| memberIdByKey                            |            5255 |    5255 |    5255 |     5255 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| memberInfo                               |            4816 |   31838 |   31840 |    31840 |   20068 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| membershipAtCRSet                        |            3223 |    3223 |    3223 |     3223 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| monthConfig                              |           10138 |   10138 |   10138 |    10138 |       4 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| monthCount                               |            7798 |    7798 |    7798 |     7798 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| nextClaimId                              |            3861 |    3861 |    3861 |     3861 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| nextPeriodId                             |            2299 |    2299 |    2299 |     2299 |   10499 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| nextRefundId                             |            2607 |    2607 |    2607 |     2607 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| nextShortfallId                          |            2695 |    2695 |    2695 |     2695 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| nominateEmergencySecretary               |           24050 |  201112 |  183894 |   318613 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| originalPremium                          |            4411 |    4411 |    4411 |     4411 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| overlay                                  |            3897 |    3897 |    3897 |     3897 |      78 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| payPremium                               |           24638 |  357289 |  275206 | 13409659 |   39329 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| pendingTime                              |            7763 |   12965 |    7763 |    23371 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| periodInfo                               |           25462 |   25462 |   25462 |    25462 |      16 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| premiumFreezeDeadline                    |            4454 |    4454 |    4454 |     4454 |       4 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| premiumQuote                             |           83200 |  115290 |   83270 |   363450 |   31216 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| quit                                     |           24816 |  111517 |  111517 |   198219 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| receive                                  |           21095 |   21095 |   21095 |    21095 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| recordJoiningPledge                      |           24434 |  139943 |  166658 |   202025 |       4 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| recoverFracture                          |           23559 |   23559 |   23559 |    23559 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| refundCount                              |            5862 |    5862 |    5862 |     5862 |    7869 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| refundInfo                               |           19092 |   19092 |   19092 |    19092 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| removeMember                             |           24974 |  120195 |  120195 |   215417 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| replaceMemberKey                         |           25079 |  120151 |  120151 |   215224 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| requestSecretaryHandover                 |           24381 |  210634 |  255947 |   258448 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| respondToAssignment                      |           25871 |  137231 |  137231 |   248591 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| savingsTarget                            |            3597 |    3597 |    3597 |     3597 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| scheduleCRChange                         |           26185 |  218606 |  262629 |   355470 |       5 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| secretary                                |            5314 |    5314 |    5314 |     5314 |       9 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| setAdvocate                              |           26127 |   26127 |   26127 |    26127 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| setSecretarySuccessors                   |           25127 |   25127 |   25127 |    25127 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| setSubgroupLeader                        |           25949 |   25949 |   25949 |    25949 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| shortfallCount                           |            6278 |    6278 |    6278 |     6278 |     890 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| shortfallInfo                            |           20131 |   20131 |   20131 |    20131 |     632 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| stablePeriodCount                        |            3619 |    3619 |    3619 |     3619 |       8 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| subgroupCount                            |            2487 |    2487 |    2487 |     2487 |       4 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| subgroupInfo                             |           15593 |   15593 |   15593 |    15593 |       2 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| successorAt                              |           11466 |   11466 |   11466 |    11466 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| successorCount                           |            9425 |    9425 |    9425 |     9425 |       3 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| syncThrough                              |           24464 |   36694 |   33027 |   138606 |    7912 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| syncTime()                               |           24145 | 1566708 | 1514990 | 19561650 |    1092 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| syncTime(uint256)                        |           25436 |  140383 |  139331 | 11076034 |   88114 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| terminate                                |           24706 |   24706 |   24706 |    24706 |       1 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| whitelistClaim                           |           24359 |  304820 |  323693 |   327244 |     532 |
+|------------------------------------------+-----------------+---------+---------+----------+---------|
+| withdrawRefund                           |           24929 |  142195 |  102043 |   299613 |       3 |
+╰------------------------------------------+-----------------+---------+---------+----------+---------╯
+
+╭------------------------------------------------------+-----------------+------+--------+------+---------╮
+| contracts/TandaPay.sol:TandaPayLifecycleLib Contract |                 |      |        |      |         |
++=========================================================================================================+
+| Deployment Cost                                      | Deployment Size |      |        |      |         |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+|                                              4093312 |           20477 |      |        |      |         |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+|                                                      |                 |      |        |      |         |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+| Function Name                                        | Min             | Avg  | Median | Max  | # Calls |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+| _ceilDiv                                             |             691 |  706 |    691 |  741 |   66998 |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+| _monthIndexOfImpl                                    |            1897 | 1898 |   1898 | 1900 |       4 |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+| _short                                               |             783 |  793 |    803 |  803 |   68831 |
+|------------------------------------------------------+-----------------+------+--------+------+---------|
+| _trim                                                |            2914 | 2914 |   2914 | 2914 |     257 |
+╰------------------------------------------------------+-----------------+------+--------+------+---------╯
+
+╭-------------------------------------------------+-----------------+------+--------+------+---------╮
+| contracts/TandaPay.sol:TandaPayViewLib Contract |                 |      |        |      |         |
++====================================================================================================+
+| Deployment Cost                                 | Deployment Size |      |        |      |         |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+|                                         1549241 |            7772 |      |        |      |         |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+|                                                 |                 |      |        |      |         |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+| Function Name                                   | Min             | Avg  | Median | Max  | # Calls |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+| _noClaims                                       |             355 |  355 |    355 |  355 |     323 |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+| _sort                                           |             784 |  786 |    784 | 1338 |     531 |
+|-------------------------------------------------+-----------------+------+--------+------+---------|
+| _to32                                           |            1625 | 1626 |   1625 | 2004 |     531 |
+╰-------------------------------------------------+-----------------+------+--------+------+---------╯
+
+╭-------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| contracts/test/TestToken.sol:TestToken Contract |                 |       |        |       |         |
++======================================================================================================+
+| Deployment Cost                                 | Deployment Size |       |        |       |         |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                          533467 |            2250 |       |        |       |         |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                 |                 |       |        |       |         |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                   | Min             | Avg   | Median | Max   | # Calls |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| approve                                         |           25987 | 40591 |  45887 | 45923 |   39361 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| balanceOf                                       |             648 |  1404 |    648 |  2648 |  467519 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| decimals                                        |             325 |   325 |    325 |   325 |     820 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| mint                                            |           33813 | 45839 |  50925 | 68013 |   18294 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| reentrySucceeded                                |            2493 |  2493 |   2493 |  2493 |       1 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| setMode                                         |           26706 | 38106 |  43806 | 43806 |       3 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| setReentryTarget                                |           44050 | 44050 |  44050 | 44050 |       1 |
+|-------------------------------------------------+-----------------+-------+--------+-------+---------|
+| transfer                                        |           36879 | 36879 |  36879 | 36879 |       1 |
+╰-------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭----------------------------------------------------------------+-----------------+--------+--------+---------+---------╮
+| test/contract/Invariants.t.sol:LedgerInvariantHandler Contract |                 |        |        |         |         |
++========================================================================================================================+
+| Deployment Cost                                                | Deployment Size |        |        |         |         |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+|                                                         834486 |            3887 |        |        |         |         |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+|                                                                |                 |        |        |         |         |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+| Function Name                                                  | Min             | Avg    | Median | Max     | # Calls |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+| audit                                                          |          147751 | 171641 | 147751 |  227886 |       7 |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+| randomizedStep                                                 |            6704 | 157704 | 142584 |  341738 |   64751 |
+|----------------------------------------------------------------+-----------------+--------+--------+---------+---------|
+| step                                                           |          139976 | 142481 | 142476 | 2225052 |   64787 |
+╰----------------------------------------------------------------+-----------------+--------+--------+---------+---------╯
+
+
+Ran 10 test suites in 42.94s (57.90s CPU time): 52 tests passed, 0 failed, 0 skipped (52 total tests)

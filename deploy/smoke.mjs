@@ -1,0 +1,14 @@
+const base = process.env.SITE_URL;
+const expected = Number(process.env.EXPECTED_CHAIN_ID);
+if (!base || !expected) throw new Error('SITE_URL and EXPECTED_CHAIN_ID are required');
+const health = await fetch(`${base}/healthz`);
+if (health.status !== 200) throw new Error(`/healthz returned ${health.status}`);
+const page = await fetch(`${base}/`);
+if (!page.ok || !(await page.text()).includes('<div id="root">')) throw new Error('SPA index did not load');
+const runtimeResponse = await fetch(`${base}/runtime-config.json`, { cache: 'no-store' });
+const runtime = await runtimeResponse.json();
+if (runtime.mode !== 'viem' || Number(runtime.chainId) !== expected) throw new Error('runtime-config.json is not the expected viem chain');
+const rpc = await fetch(`${base}/rpc`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }) });
+const result = await rpc.json();
+if (!rpc.ok || Number(BigInt(result.result)) !== expected) throw new Error('RPC proxy chain ID mismatch');
+console.log(JSON.stringify({ status: 'PASS', site: base, chainId: expected, runtimeMode: runtime.mode, health: 'PASS', rpc: 'PASS' }, null, 2));

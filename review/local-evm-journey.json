@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "environment": "local Anvil, chainId 31337",
+  "communityAddress": "0x60E316aB1285058453f344d7e21A3154590638EB",
+  "tokenAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "deploymentRecord": "deployments/31337/Local-Acceptance.json",
+  "deploymentVerification": "PASS",
+  "calendarMonths": 24,
+  "initialization": {
+    "memberId": 1,
+    "periodId": 24324,
+    "amountMinorUnits": "110000000",
+    "savingsAfterMinorUnits": "110000000",
+    "transactionHash": "0x5eb6325768f0b068c45c8f3b221ddbb020abf0db525f1753e52c2704e5295f30",
+    "block": 29
+  },
+  "ordinaryNextPeriodPremium": {
+    "memberId": 1,
+    "periodId": 24325,
+    "amountMinorUnits": "110000000",
+    "paid": true,
+    "transactionHash": "0xa728c6b9bb9030fe378cd059cfd714374b96f36c233899172628a326c0185fc0",
+    "block": 37
+  },
+  "boundary": "Direct local-EVM contract integration only. This is not browser-wallet, public-testnet, HTTPS, explorer, or end-to-end acceptance evidence."
+}

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: Compile, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - run: npm ci --ignore-scripts
+      # ABI parity tests require the freshly compiled contract artifact.
+      - run: forge build
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: forge test
+
+  containers:
+    name: Build images and validate configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f deploy/Dockerfile -t tandapay-web:ci .
+      - run: docker build -f deploy/rpc-proxy.Dockerfile -t tandapay-rpc:ci .
+      - name: Validate Caddy configuration
+        run: >-
+          docker run --rm --entrypoint caddy
+          -e SITE_DOMAIN=localhost
+          -e RPC_ORIGIN=https://sepolia.base.org
+          tandapay-web:ci validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Validate Compose configuration
+        env:
+          SITE_DOMAIN: localhost
+          RPC_UPSTREAM: https://sepolia.base.org
+          RUNTIME_CONFIG_PATH: /tmp/tandapay-runtime-config.json
+        run: docker compose -f deploy/docker-compose.yml config --quiet

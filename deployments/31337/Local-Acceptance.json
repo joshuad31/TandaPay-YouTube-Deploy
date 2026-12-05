@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "chainId": 31337,
+  "communityName": "Local Acceptance",
+  "communityAddress": "0x60E316aB1285058453f344d7e21A3154590638EB",
+  "factory": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "tokenAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "libraries": {
+    "TandaPayLifecycleLib": "0x763e69d24a03c0c8B256e470D9fE9e0753504D07",
+    "TandaPayMemberLib": "0x46682cA783d96a4A65390211934D5714CDb788E4",
+    "TandaPayClaimLib": "0x0A41804810f008e5EE565aa4B95a6a7c50a09082",
+    "TandaPaySettlementLib": "0x46Ce97D6a4e26b143769c199e13E754B45b3e8E6",
+    "TandaPayRoleLib": "0x700A1a868CA4CD1530f877B7B9f0745be63f30b5",
+    "TandaPayViewLib": "0x9083ADFE1674f031c5d9F243ea779CFA82E47d2a"
+  },
+  "bytecodeHashes": {
+    "community": "0xa8483f2a3bf44f16b934b8cd550df1ec3466272f309c22c9033b5da1d742e2fd",
+    "TandaPayLifecycleLib": "0xaf29e897b1c69b6f4948884eb48223e3693e73e714a194c3f3f61806e1a5d592",
+    "TandaPayMemberLib": "0x7584884e6fd9708da3c38f445ab589e6b98dc29d2580388f4369162c619ed42a",
+    "TandaPayClaimLib": "0x179bb681083deb7c115e467291819919aa791e84b9e7638f5025f8d2b966859c",
+    "TandaPaySettlementLib": "0x14d91fee7160d6cb65245aa4a00735b3cca8110780cbd04e9bd55d8e12f67c9b",
+    "TandaPayRoleLib": "0x07bf891b1891787a010b3d09d0892996c483f622b6a7bb8ded448b7a0cda458b",
+    "TandaPayViewLib": "0x3fba24f8fecbd276fea28b2ef3b3eb284a181d6845bc1cff8834cd764c742eaf"
+  },
+  "transactions": [
+    {
+      "hash": "0x614e7c25537e0ddde290def785d49dbe0fa680d0b25a10a1416efea4454c46d5",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 25
+    },
+    {
+      "hash": "0x330dfd73d7ff8740a94bb10f002664aa02233e4a3ccfaf9835813b67502d4f2c",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 26
+    },
+    {
+      "hash": "0x7fde670963ab0e7d4000040a4f04f46d1e3f257b7a90293e47b81e487a2b7c4b",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0xd8aa9d6ad73dc5b53520f2ce01040f2ee78eaf5a2eafbbc722f28a8f2089d264",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0x4472414d9840d81023fdc9337f624370e6b56fc37f475aae7e5b5c8f940a6603",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0x7ee66e2b9db1e57e060ab87d2b4f1e8a901c06d8050cfe504b8d13dfa2b1e5c7",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0x6da3bc278bd6cf0d4be35364b2336665b9e78b8c68cf204bd78921344ca95fea",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0x988e69c82ef6afb71c750b4f765d40565d0b4bed75afc52727eed5635d030e5e",
+      "contractName": "DeployerFactory",
+      "contractAddress": "0xa85233c63b9ee964add6f2cffe00fd84eb32338f",
+      "block": 27
+    },
+    {
+      "hash": "0x70dd2a15873a7be143ed783c6b05849c71f07096cc7d4b3b6b0c5005ff540139",
+      "contractName": null,
+      "contractAddress": "0x60e316ab1285058453f344d7e21a3154590638eb",
+      "block": 27
+    }
+  ],
+  "deploymentBlock": 25,
+  "explorer": "NOT_APPLICABLE",
+  "calendarMonths": 24,
+  "confirmations": 1,
+  "config": {
+    "communityName": "Local Acceptance",
+    "chain": "local",
+    "chainId": 31337,
+    "rpcUrl": "http://127.0.0.1:8545",
+    "explorerUrl": "http://localhost",
+    "tokenAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "tokenDecimals": 6,
+    "tokenSymbol": "tUSD",
+    "timeZone": "UTC",
+    "communityId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "charterHash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "initialCR": "1200000000",
+    "advocate": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "successorMemberIds": [
+      2,
+      3
+    ],
+    "initialMembers": [
+      {
+        "key": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "subgroupId": 1,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000064"
+      },
+      {
+        "key": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "subgroupId": 1,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000065"
+      },
+      {
+        "key": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "subgroupId": 1,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000066"
+      },
+      {
+        "key": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "subgroupId": 1,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000067"
+      },
+      {
+        "key": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "subgroupId": 2,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000068"
+      },
+      {
+        "key": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "subgroupId": 2,
+        "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000069"
+      },
+      {
+        "key": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+        "subgroupId": 2,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006a"
+      },
+      {
+        "key": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+        "subgroupId": 2,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006b"
+      },
+      {
+        "key": "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f",
+        "subgroupId": 3,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006c"
+      },
+      {
+        "key": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
+        "subgroupId": 3,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006d"
+      },
+      {
+        "key": "0x0000000000000000000000000000000000000a10",
+        "subgroupId": 3,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006e"
+      },
+      {
+        "key": "0x0000000000000000000000000000000000000a11",
+        "subgroupId": 3,
+        "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000006f"
+      }
+    ],
+    "initialSubgroups": [
+      {
+        "leaderMemberId": 1,
+        "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000000c8"
+      },
+      {
+        "leaderMemberId": 5,
+        "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000000c9"
+      },
+      {
+        "leaderMemberId": 9,
+        "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000000ca"
+      }
+    ],
+    "evidenceAdapter": "local-export-community-url",
+    "evidenceUrl": "",
+    "corpusUrl": "https://notebooklm.google.com/",
+    "confirmations": 1,
+    "logChunkSize": 10000
+  },
+  "calendarAuthorityRisk": "D-8 unresolved: only the current deployer can append months; document accepted risk or obtain owner decision before changing authority."
+}

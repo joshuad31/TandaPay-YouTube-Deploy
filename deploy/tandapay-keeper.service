@@ -1,0 +1,22 @@
+[Unit]
+Description=TandaPay Base Sepolia test-only deterministic maintenance
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tandapay
+Group=tandapay
+WorkingDirectory=/opt/tandapay
+Environment=NODE_ENV=production
+ExecStart=/opt/tandapay/node_modules/.bin/vite-node tools/maintain.ts -- --record /opt/tandapay/deployments/84532/TandaPay-Base-Sepolia-Test.json --private-key-file /etc/tandapay/base-sepolia-test.key --rpc-url https://sepolia.base.org --interval 300 --min-months 12 --append-months 24
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/tandapay /etc/tandapay/base-sepolia-test.key
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+{
+  "mode": "viem",
+  "chainId": 8453,
+  "rpcUrl": "https://your-provider.example/rpc",
+  "communityAddress": "0x0000000000000000000000000000000000000000",
+  "tokenAddress": "0x0000000000000000000000000000000000000000",
+  "tokenSymbol": "USDC",
+  "communityName": "Your community",
+  "explorerUrl": "https://basescan.org",
+  "evidenceBaseUrl": "https://evidence.example.org",
+  "corpusUrl": "https://notebooklm.google.com/notebook/your-corpus",
+  "deploymentBlock": 1,
+  "logChunkSize": 10000,
+  "confirmations": 12
+}

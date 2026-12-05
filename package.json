@@ -1,0 +1,41 @@
+{
+  "name": "tandapay-core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:p03": "vitest run test/p03",
+    "simulator": "vite --config simulator/vite.config.ts",
+    "simulator:build": "vite build --config simulator/vite.config.ts",
+    "dev": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit && tsc -p simulator/tsconfig.json --noEmit",
+    "build": "npm run build:web && npm run simulator:build",
+    "test:contracts": "forge test",
+    "deploy:local": "vite-node tools/deploy.ts --",
+    "deploy:testnet": "vite-node tools/deploy.ts --",
+    "deploy:l2": "vite-node tools/deploy.ts --",
+    "verify:deployment": "vite-node tools/verify-deployment.ts --",
+    "testnet:roster": "vite-node tools/testnet-roster.ts --",
+    "maintain:testnet": "vite-node tools/maintain.ts --",
+    "resume:bootstrap": "vite-node tools/resume-bootstrap.ts --"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.1.0",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

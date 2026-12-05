@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-04T23:15:56.383Z",
+  "rpc": "https://sepolia.base.org",
+  "chainId": 84532,
+  "expectedChainId": 84532,
+  "currency": "ETH",
+  "explorer": "https://sepolia.basescan.org",
+  "blockNumber": 67521438,
+  "blockGasLimit": 120000000,
+  "baseTransactionGasCap": 16777216,
+  "transactionCapSource": "https://docs.base.org/specifications/transactions/throughput-and-limits",
+  "monolithic256InitializationGas": 60232553,
+  "monolithic256InitializationFits": false,
+  "baseFeePerGas": 5000000,
+  "timestamp": 1796426156,
+  "note": "Base Sepolia is separate from Ethereum Sepolia. No account balance was checked because no TandaPay-dedicated key/address was supplied."
+}

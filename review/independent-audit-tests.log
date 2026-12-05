@@ -1,0 +1,47 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 31.79s
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/TandaPay.sol:890:42:
+    |
+890 |  ... nction _emitAssignmentApprovedImpl(TandaPay.Data storage ds, uint256 assignmentId, TandaPay.As ...
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+    --> contracts/TandaPay.sol:1704:35:
+     |
+1704 |     function _domainSeparatorImpl(TandaPay.Data storage ds) internal view returns (bytes32) {
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+    --> contracts/TandaPay.sol:1751:21:
+     |
+1751 |     function _to256(TandaPay.Data storage ds, uint32[] storage a) external view ...
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 4 tests for test/contract/IndependentAudit.t.sol:IndependentAudit
+[PASS] test_Catchup_should_close_all_elapsed_stage3_windows() (gas: 34622849)
+[PASS] test_Control_next_period_payment_succeeds() (gas: 15493950)
+[FAIL: May 4 shortfall must not get a new May 10 cure window] test_Late_processing_must_not_extend_premium_cure() (gas: 130192828)
+Logs:
+  actual premium cure deadline: 1809993600
+  expected premium cure deadline: 1809475200
+  processing time: 1809907200
+  claim halt deadline: 0
+  base state: 3
+
+[FAIL: WindowClosed()] test_UI_current_period_payment_should_work() (gas: 15631522)
+Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 94.45ms (130.10ms CPU time)
+
+Ran 1 test suite in 96.97ms (94.45ms CPU time): 2 tests passed, 2 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/contract/IndependentAudit.t.sol:IndependentAudit
+[FAIL: May 4 shortfall must not get a new May 10 cure window] test_Late_processing_must_not_extend_premium_cure() (gas: 130192828)
+[FAIL: WindowClosed()] test_UI_current_period_payment_should_work() (gas: 15631522)
+
+Encountered a total of 2 failing tests, 2 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

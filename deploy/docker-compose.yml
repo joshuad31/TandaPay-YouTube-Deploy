@@ -1,0 +1,33 @@
+services:
+  caddy:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN}
+      RPC_ORIGIN: ${RPC_ORIGIN:-}
+      EVIDENCE_ORIGIN: ${EVIDENCE_ORIGIN:-}
+      CORPUS_ORIGIN: ${CORPUS_ORIGIN:-}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+      - ${RUNTIME_CONFIG_PATH:-../web/public/runtime-config.json}:/srv/runtime-config.json:ro
+    depends_on:
+      - rpc-proxy
+    restart: unless-stopped
+
+  rpc-proxy:
+    build:
+      context: ..
+      dockerfile: deploy/rpc-proxy.Dockerfile
+    environment:
+      RPC_UPSTREAM: ${RPC_UPSTREAM:?set RPC_UPSTREAM}
+      RPC_RATE_LIMIT: ${RPC_RATE_LIMIT:-60}
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

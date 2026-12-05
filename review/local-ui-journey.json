@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_INJECTED_PROVIDER_UI_NOT_RABBY_OR_METAMASK",
+  "chainId": 31337,
+  "deploymentRecord": "deployments/31337/Local-Calendar-Acceptance.json",
+  "communityAddress": "0x8f46f37Ec07D3f52A3D93720793D48E5456C246B",
+  "tokenAddress": "0x998abeb3e57409262ae5b751f60747921b33613e",
+  "member": {
+    "id": 1,
+    "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "savingsAfterInitialization": "110000000",
+    "firstPaid": 1796425798,
+    "nonceAfterInitialization": 1
+  },
+  "transactions": [
+    {
+      "action": "exact token approval",
+      "hash": "0x07954c593f9ea31970e23a5d7352aa0300c95e474e8aeeef6e77260dcdece385",
+      "block": 43,
+      "gasUsed": 45923,
+      "status": "success"
+    },
+    {
+      "action": "initialization savings-only premium",
+      "hash": "0xd58f46ab744e1810f60b5eb19101031ae9d9f88c1c630f63c12f44e19d289569",
+      "block": 44,
+      "gasUsed": 300979,
+      "status": "success"
+    },
+    {
+      "action": "UI appendNextCalendarMonths(24)",
+      "hash": "0xccfb80d3715076753740ca6418d483550d21c66be88d80617c01f53a286db59e",
+      "block": 46,
+      "gasUsed": 1572688,
+      "status": "success"
+    },
+    {
+      "action": "UI appendNextCalendarMonths(24) repeat",
+      "hash": "0xfa00d9a04162aa907f5d4d338b7f2bc7d2b14c665b3cf3e3dc77585b679a50f5",
+      "block": 48,
+      "gasUsed": 1572765,
+      "status": "success"
+    }
+  ],
+  "calendar": {
+    "initialMonths": 24,
+    "monthsAfterTwoUIAppends": 72,
+    "lastUiAppendRemainingBefore": 48,
+    "lastUiAppendRemainingAfter": 72
+  },
+  "screenshots": [
+    "review/local-ui-dashboard.png",
+    "review/local-ui-premium-paid.png",
+    "review/local-ui-calendar-appended.png"
+  ],
+  "limitations": [
+    "The browser used an injected EIP-1193 provider backed by unlocked Anvil accounts.",
+    "This is real UI transaction-path evidence, but it is not Rabby or MetaMask evidence.",
+    "No public-testnet wallet transaction was performed because the dedicated TandaPay test key was not available."
+  ]
+}

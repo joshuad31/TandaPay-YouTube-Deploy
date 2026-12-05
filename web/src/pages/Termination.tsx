@@ -1,0 +1,21 @@
+import { useApp } from '../store/AppContext';
+import { Badge, Button, Card, InlineNote, PageHeader, Stat } from '../components/common';
+import { money } from '../lib/format';
+import { defaultPlan, refundPlan, simplePlan } from '../lib/plans';
+
+export function Termination() {
+  const app = useApp(); const s = app.snapshot!;
+  const terminated = s.baseState === 'TERMINATED';
+  const available = s.refunds.filter(r => r.memberId === s.currentMemberId && r.status === 'AVAILABLE');
+  const total = available.reduce((sum, r) => sum + BigInt(r.amount), 0n);
+  const unpaidClaims = s.claims.filter(c => c.status !== 'PAID' && c.claimantIds.includes(s.currentMemberId));
+  return <>
+    <PageHeader eyebrow="Permanent settlement" title="Termination" description="Termination is permanent, but funds are not trapped. Reserved claimant entitlement is protected before member refunds." actions={<Badge tone={terminated ? 'red' : 'neutral'}>{s.baseState}</Badge>} />
+    {terminated ? <InlineNote tone="danger" title="Community terminated">{s.terminationReason || 'A governing trigger terminated this community.'} No new premiums, claims, membership, role or CR actions are accepted.</InlineNote> : <InlineNote tone="info" title="No manual collapse">Only an uncured shortfall after its emergency deadline or fewer than three valid subgroups at premium-window close can terminate the community.</InlineNote>}
+    <div className="stats-grid three"><Stat label="Your available refunds" value={money(total.toString(), s.tokenSymbol)} tone="green" /><Stat label="Your unpaid claim awards" value={money(unpaidClaims.reduce((sum, c) => sum + BigInt(c.award), 0n).toString(), s.tokenSymbol)} /><Stat label="Stranded token bucket X" value={money('0', s.tokenSymbol)} detail="Never counts toward any liability" /></div>
+    <Card title="Settlement order" subtitle="A ledger snapshot, not an automatic bulk transfer."><ol className="ordered-list"><li>Defectors already received all own funds and have no remaining balance.</li><li>Preserve underfunded claim-escrow assets as reserved claim entitlement. Unattributed amounts remain potential claim entitlement.</li><li>Escrow surplus above reserved awards becomes contributor refunds pro rata by base contribution.</li><li>Individual savings return in full. Unused injections remain community-owned and pay obligations before member refunds.</li><li>A19 withdraws refunds; A20 pays exact reserved claimant entitlement, including after termination.</li></ol></Card>
+    <div className="two-column"><Card title="Refund settlement" subtitle="All termination refunds are AVAILABLE.">{available.length ? <><p>{available.length} credits totalling {money(total.toString(), s.tokenSymbol)}.</p><Button disabled={total === 0n} onClick={() => app.openTransaction(refundPlan(available.map(r => r.id), total.toString()))}>Withdraw available refunds</Button></> : <p className="muted">No available refund credits for this member.</p>}</Card><Card title="Reserved claim settlement" subtitle="Only exact reserved entitlement is payable after termination.">{unpaidClaims.length ? unpaidClaims.map(claim => <div className="settlement-row" key={claim.id}><div><strong>Claim #{claim.id}</strong><small>{claim.status} · funded {money(claim.funded, s.tokenSymbol)}</small></div><Button variant="secondary" onClick={() => app.openTransaction(simplePlan('A20', `Pay reserved claim #${claim.id}`, 'claimPayout', [claim.incidentPeriodId], ['Permissionless payout of exact reserved entitlement only.'], ['A successful payout is final.'], { buckets: [{ label: 'Reserved entitlement → claimant', amount: claim.award }] }))}>Pay reserved award</Button></div>) : <p className="muted">No unpaid claim entitlement for this member.</p>}</Card></div>
+    {!terminated && <Card title="Materializer" subtitle="Shown only when a governing deadline has expired."><Button variant="danger" onClick={() => app.openTransaction(defaultPlan(s, 'terminate'))}>Review termination trigger</Button></Card>}
+    <InlineNote tone="warning" title="Stranded configured tokens">A plain ERC-20 transfer never executes TandaPay code. Those tokens remain in bucket X forever, count toward nothing, and cannot be withdrawn—even after termination.</InlineNote>
+  </>;
+}

@@ -1,0 +1,29 @@
+node_modules/
+dist/
+web/dist/
+simulator/dist/
+out/
+cache/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+broadcast/
+testnet-rosters/
+web/public/runtime-config.local.json
+*.key
+
+# Preserve review evidence; ordinary application logs stay ignored.
+!/review/*.log
+
+# Signing material and local exports are not source.
+*.pem
+*.p12
+*.pfx
+keystores/
+/TandaPay-before-*.zip
+/*.tar.gz
+.DS_Store
+Thumbs.db
+desktop.ini

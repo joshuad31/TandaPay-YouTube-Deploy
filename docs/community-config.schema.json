@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TandaPay community deployment config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["communityName", "chain", "chainId", "rpcUrl", "explorerUrl", "tokenAddress", "tokenDecimals", "tokenSymbol", "timeZone", "communityId", "charterHash", "initialCR", "secretary", "advocate", "successorMemberIds", "initialMembers", "initialSubgroups", "confirmations"],
+  "properties": {
+    "communityName": { "type": "string", "minLength": 1 },
+    "chain": { "enum": ["local", "testnet", "base", "polygon"] },
+    "chainId": { "type": "integer", "minimum": 1 },
+    "rpcUrl": { "type": "string", "pattern": "^https?://" },
+    "explorerUrl": { "type": "string", "pattern": "^https?://" },
+    "tokenAddress": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "tokenDecimals": { "const": 6 },
+    "tokenSymbol": { "type": "string", "minLength": 1 },
+    "timeZone": { "type": "string", "minLength": 1 },
+    "communityId": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "charterHash": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "initialCR": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+    "secretary": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "advocate": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "successorMemberIds": { "type": "array", "minItems": 2, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 } },
+    "initialMembers": {
+      "type": "array", "minItems": 12, "maxItems": 70, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["key", "subgroupId", "joiningPledgeHash"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+          "subgroupId": { "type": "integer", "minimum": 1 },
+          "joiningPledgeHash": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+        }
+      }
+    },
+    "initialSubgroups": {
+      "type": "array", "minItems": 3, "maxItems": 17,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["leaderMemberId", "metadataHash"],
+        "properties": {
+          "leaderMemberId": { "type": "integer", "minimum": 1 },
+          "metadataHash": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+        }
+      }
+    },
+    "evidenceAdapter": { "type": "string", "minLength": 1 },
+    "evidenceUrl": { "type": "string" },
+    "corpusUrl": { "type": "string" },
+    "confirmations": { "type": "integer", "minimum": 1 },
+    "logChunkSize": { "type": "integer", "minimum": 1, "maximum": 50000 },
+    "deployTestToken": { "type": "boolean" },
+    "testOnly": { "type": "boolean" }
+  }
+}

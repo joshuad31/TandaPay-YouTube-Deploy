@@ -1,0 +1,66 @@
+{
+  "transferredAtUTC": "2026-12-04T19:50:45.205943+00:00",
+  "sourceArchiveSHA256": "ee687364114488ce250cd4ab68f645e2d7b6f0d44883002f429a2365d8ad0ddd",
+  "files": [
+    {
+      "requestedPath": "review/INDEPENDENT-IMPLEMENTATION-REVIEW.md",
+      "savedPath": "review/INDEPENDENT-IMPLEMENTATION-REVIEW.md",
+      "status": "uploaded",
+      "sha256": "9dd4a5e5f350cc78b9363fbbc460f9c6d0c3ce5a1aa992aebfee612c263bb3f1"
+    },
+    {
+      "requestedPath": "review/IndependentAudit.t.sol",
+      "savedPath": "review/IndependentAudit.t.sol",
+      "status": "uploaded",
+      "sha256": "0ab4d38f1075b09b597c6d56720f750e0c12a82bd1a0ae5c6f36aa60b9fa12b2"
+    },
+    {
+      "requestedPath": "review/independent-audit-tests.log",
+      "savedPath": "review/independent-audit-tests.log",
+      "status": "uploaded",
+      "sha256": "55f6a2fd587feb349e8a3b1e6b11ece18a38b06b1da81a15ef2651cda3e7cb01"
+    },
+    {
+      "requestedPath": "review/audit-ui.ts",
+      "savedPath": "review/audit-ui.ts",
+      "status": "uploaded",
+      "sha256": "c7a63b1e4abb9d8c9bf02fdb291c7d0fc183d378168aeb92f3e4261d9e54ad4d"
+    },
+    {
+      "requestedPath": "docs/Updates/Reply-to-StepFun-Build-Inputs.md",
+      "savedPath": "docs/Updates/Reply-to-StepFun-Build-Inputs.md",
+      "status": "already-identical",
+      "sha256": "fe04d99d9034691d71536cd3b7e26fbee74b7de5ac5a8858f68d3076029817a4"
+    },
+    {
+      "requestedPath": "docs/Updates/TandaPay-Architecture-Answers-StepFun.md",
+      "savedPath": "docs/Updates/TandaPay-Architecture-Answers-StepFun.md",
+      "status": "already-identical",
+      "sha256": "af7bb7664e42eff05ff61cef31f841a5798abade7a604be5f6978a6934298bcb"
+    },
+    {
+      "requestedPath": "docs/Updates/TandaPay-Decision-Log.md",
+      "savedPath": "docs/Updates/TandaPay-Decision-Log.md",
+      "status": "already-identical",
+      "sha256": "088d8ba718b1991d9d772ab5e6f82a8129f91960a6da6b4d2977e4c4119d0cc6"
+    },
+    {
+      "requestedPath": "docs/Updates/TandaPay-Governing-Principles.md",
+      "savedPath": "docs/Updates/TandaPay-Governing-Principles.md",
+      "status": "already-identical",
+      "sha256": "591cb84c3946917822d9c30255e4b24d38b48bb2d41f665061d17711c8efa6e7"
+    },
+    {
+      "requestedPath": "docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md",
+      "savedPath": "docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md",
+      "status": "already-identical",
+      "sha256": "61e5fe12ee2c1d2507a923acd7eaeb5f75732d52c2390b9dd5b90923f34b2234"
+    },
+    {
+      "requestedPath": "review/REVIEW-HANDOFF.md",
+      "savedPath": "review/REVIEW-HANDOFF.md",
+      "status": "uploaded",
+      "sha256": "52d1d3327e26b43b7c0313b0922504e1cdbfe970ac18671dfaaaa604b8cc6514"
+    }
+  ]
+}

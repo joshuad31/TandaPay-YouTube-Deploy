@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_SERVER_COMPONENTS_NOT_DOCKER_OR_HTTPS",
+  "checks": {
+    "nodeSyntax": "PASS",
+    "spaIndex": "PASS",
+    "runtimeConfigModeAndChain": "PASS",
+    "healthz": "PASS",
+    "readOnlyRpcProxyChainId": "PASS",
+    "forbiddenWriteMethod": "PASS (HTTP 403)"
+  },
+  "siteUrl": "http://127.0.0.1:8080",
+  "expectedChainId": 84532,
+  "forbiddenMethod": "eth_sendRawTransaction",
+  "dockerImageBuild": "NOT_PERFORMED",
+  "dockerUnavailable": true,
+  "httpsDeployment": "NOT_PERFORMED",
+  "limitation": "The smoke used a temporary Node static server plus the repository RPC proxy. Caddy, Compose, certificates and the Docker image were not run because no container runtime is installed."
+}

@@ -1,0 +1,22 @@
+
+> tandapay-core@0.2.0 verify:deployment
+> vite-node tools/verify-deployment.ts -- --record deployments/31337/Local-Bootstrap-70.json --rpc-only
+
+{
+  "status": "PASS",
+  "scope": "RPC_ONLY",
+  "record": "deployments/31337/Local-Bootstrap-70.json",
+  "chainId": 31337,
+  "communityAddress": "0x482aC222ea5724ea8eF757A9ba0742EA708724d5",
+  "bytecode": "PASS",
+  "identity": "PASS",
+  "token": "PASS",
+  "calendarMonths": 24,
+  "bootstrap": {
+    "digest": "0xa56acee32e5a2be643e63faf9228ffc7fdeecc5f5c5565e24576f001de25e4f6",
+    "phase": 3,
+    "nextPage": 37,
+    "totalPages": 37
+  },
+  "explorer": "NOT_APPLICABLE"
+}

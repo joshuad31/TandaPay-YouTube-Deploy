@@ -1,0 +1,40 @@
+name: test-build-deploy
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: 1.10.1
+      - run: forge test
+      - run: docker build -f deploy/Dockerfile -t tandapay-web:${{ github.sha }} .
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd /opt/tandapay
+            git fetch --tags
+            git checkout "${{ github.ref_name }}"
+            docker compose --env-file .env -f deploy/docker-compose.yml up -d --build
+            SITE_URL="${{ secrets.SITE_URL }}" EXPECTED_CHAIN_ID="${{ secrets.EXPECTED_CHAIN_ID }}" node deploy/smoke.mjs

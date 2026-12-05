@@ -1,0 +1,17 @@
+[profile.default]
+src = "contracts"
+out = "out"
+libs = ["lib"]
+test = "test/contract"
+script = "contracts/script"
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+evm_version = "paris"
+bytecode_hash = "none"
+gas_limit = 8_000_000_000
+fs_permissions = [{ access = "read", path = "./" }, { access = "read", path = "/tmp" }]
+
+[profile.default.fuzz]
+runs = 256

@@ -1,0 +1,159 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/contract/Gas.t.sol:GasTest
+[PASS] testMatureCommunityWritesStayBounded() (gas: 3812696764)
+Logs:
+  initialize gas: 60232553
+  Base per-transaction gas cap: 16777216
+  month: 1
+  base state: 2
+  overlay: 0
+  month: 2
+  base state: 2
+  overlay: 0
+  month: 3
+  base state: 2
+  overlay: 0
+  month: 4
+  base state: 2
+  overlay: 0
+  month: 5
+  base state: 2
+  overlay: 0
+  month: 6
+  base state: 2
+  overlay: 0
+  month: 7
+  base state: 2
+  overlay: 0
+  month: 8
+  base state: 2
+  overlay: 0
+  month: 9
+  base state: 2
+  overlay: 0
+  month: 10
+  base state: 2
+  overlay: 0
+  month: 11
+  base state: 2
+  overlay: 0
+  month: 12
+  base state: 2
+  overlay: 0
+  month: 13
+  base state: 2
+  overlay: 0
+  month: 14
+  base state: 2
+  overlay: 0
+  month: 15
+  base state: 2
+  overlay: 0
+  month: 16
+  base state: 2
+  overlay: 0
+  month: 17
+  base state: 2
+  overlay: 0
+  month: 18
+  base state: 2
+  overlay: 0
+  month: 19
+  base state: 2
+  overlay: 0
+  month: 20
+  base state: 2
+  overlay: 0
+  month: 21
+  base state: 2
+  overlay: 0
+  month: 22
+  base state: 2
+  overlay: 0
+  month: 23
+  base state: 2
+  overlay: 0
+  month: 24
+  base state: 2
+  overlay: 0
+  month: 25
+  base state: 2
+  overlay: 0
+  month: 26
+  base state: 2
+  overlay: 0
+  month: 27
+  base state: 2
+  overlay: 0
+  month: 28
+  base state: 2
+  overlay: 0
+  month: 29
+  base state: 2
+  overlay: 0
+  month: 30
+  base state: 2
+  overlay: 0
+  month: 31
+  base state: 2
+  overlay: 0
+  month: 32
+  base state: 2
+  overlay: 0
+  month: 33
+  base state: 2
+  overlay: 0
+  month: 34
+  base state: 2
+  overlay: 0
+  month: 35
+  base state: 2
+  overlay: 0
+  month: 36
+  base state: 2
+  overlay: 0
+  month: 37
+  base state: 2
+  overlay: 0
+  month: 38
+  base state: 2
+  overlay: 0
+  month: 39
+  base state: 2
+  overlay: 0
+  month: 40
+  base state: 2
+  overlay: 0
+  month: 41
+  base state: 2
+  overlay: 0
+  month: 42
+  base state: 2
+  overlay: 0
+  month: 43
+  base state: 2
+  overlay: 0
+  month: 44
+  base state: 2
+  overlay: 0
+  month: 45
+  base state: 2
+  overlay: 0
+  month: 46
+  base state: 2
+  overlay: 0
+  mature payPremium gas: 1993796
+  month: 47
+  base state: 2
+  overlay: 0
+  mature syncTime(64) gas: 4254364
+  fileClaimCommitment gas: 368510
+  whitelistClaim gas: 326396
+  bounded Stage3 catch-up gas: 257692
+  bounded Stage3 catch-up gas: 4525770
+  bounded Stage3 catch-up gas: 2902879
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.91s (3.90s CPU time)
+
+Ran 1 test suite in 3.91s (3.91s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
