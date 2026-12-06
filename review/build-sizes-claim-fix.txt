@@ -1,0 +1,3766 @@
+No files changed, compilation skipped
+
+╭------------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract               | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++==========================================================================================================+
+| Deploy                 | 22,114           | 22,142            | 2,462              | 27,010              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| DeployerFactory        | 526              | 573               | 24,050             | 48,579              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| LedgerInvariantHandler | 3,614            | 3,823             | 20,962             | 45,329              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| TandaPay               | 22,422           | 23,505            | 2,154              | 25,647              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| TandaPayLifecycleLib   | 20,536           | 20,570            | 4,040              | 28,582              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| TandaPayViewLib        | 8,667            | 8,701             | 15,909             | 40,451              |
+|------------------------+------------------+-------------------+--------------------+---------------------|
+| TestToken              | 2,222            | 2,250             | 22,354             | 46,902              |
+╰------------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/test/TestToken.sol:19:35
+   │
+19 │     function setMode(uint8 mode_, address rejected) external { mode = mode_; rejectedRecipient = rejected; }
+   │                                   ━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/test/TestToken.sol:20:31
+   │
+20 │     function setReentryTarget(address target) external { reentryTarget = target; }
+   │                               ━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ contracts/test/TestToken.sol:38:36
+   │
+38 │         balanceOf[to] += received; emit Transfer(from, to, received);
+   │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:382:92
+    │
+382 │     function appendCalendarMonths(MonthConfig[] calldata additions) external whenActivated nonReentrant {
+    │                                                                                            ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:638:9
+    │
+638 │         emit TandaPay.CalendarMonthAppended(_monthIndexImpl(c.year, c.month), c.stage1Start, c.start, c.end, c.stage3End);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1269:9
+     │
+1269 │         emit TandaPay.RefundCredited(id, memberId_, periodId_, uint8(class_), amount, status, reason, eligibleAt);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:779:9
+    │
+779 │         emit TandaPay.MemberStatusChanged(id, ds.currentPeriodId, prev, next, reason);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1279:9
+     │
+1279 │         emit TandaPay.RefundStatusChanged(id, prev, next, reason);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1946:9
+     │
+1946 │         emit TandaPay.CommunityTerminated(reason, shortfallId, unmetEscrowId, unmetAmount, at);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2071:9
+     │
+2071 │         emit TandaPay.SecretarySucceeded(old, next, trigger, effectiveAt);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:976:13
+    │
+976 │             emit TandaPay.HandoverExpired(h.id, nominee, next);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:981:112
+    │
+981 │ …State == TandaPay.BaseState.TERMINATED) emit TandaPay.CRChangeCancelled(id, c.effectiveAt);
+    │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:987:17
+    │
+987 │ …     emit TandaPay.CRChangeEffective(id, old, c.newCR, ds.membershipAtCRSet, ds.originalPremium, ds.savingsTarget, c.effectiveAt);
+    │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1370:132
+     │
+1370 │ …CEFUL_EXITED, "GRACEFUL_EXIT"); emit TandaPay.GracefulExitEffective(id, periodId_ - 1, "GRACEFUL"); }
+     │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1044:9
+     │
+1044 │         emit TandaPay.PeriodAdvanced(completed, newId, completed, oldNext, newId);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1571:17
+     │
+1571 │                 emit TandaPay.SubgroupInvalidated(sg, periodId_, count, TandaPayLifecycleLib._trim(invalid, invalidN));
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1636:9
+     │
+1636 │         emit TandaPay.ShortfallCreated(id, cause, escrowId, amount, deadline);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1650:42
+     │
+1650 │             _closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, amount);
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1713:21
+     │
+1713 │                     emit TandaPay.SavingsDebited(shortfallId, v.id, v.take, ds._members[v.id].savings, tier);
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1674:73
+     │
+1674 │                     if (s.residual == 0) { _closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+     │                                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1687:132
+     │
+1687 │ …scrowId].cr) { _closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1611:21
+     │
+1611 │         if (n != 0) emit TandaPay.CoverageActivated(periodId_, ids, periodId_);
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1583:9
+     │
+1583 │ …     emit TandaPay.PremiumWindowClosed(periodId_, validSubgroups, n, paidCount, ds.premiumFreezeDeadline, ds.baseState == TandaPay.BaseState.TERMINATED);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1812:13
+     │
+1812 │             emit TandaPay.Stage3Closed(periodId_, 0, 0, 0, uint32(ds.stablePeriodCount), 0, false);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1508:9
+     │
+1508 │         emit TandaPay.ClaimFinalized(periodId_, claimIds, memberId_, explicit, c.base);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1855:17
+     │
+1855 │                 emit TandaPay.ClaimPaid(periodId_, id, award, periodId_, false);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1858:32
+     │
+1858 │         p.claimSettled = true; emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_));
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1838:9
+     │
+1838 │ …     emit TandaPay.Stage3Closed(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_), ds.claimHaltDeadline, ds.premiumFreezeDeadline, uint32(ds.stablePeriodCount), p.validSubgroups, ds.baseState == TandaPay.BaseState.TERMINATED);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2047:9
+     │
+2047 │         emit TandaPay.FractureRecovered(_threeEndingImpl(ds.lastMonthPeriodId), 3); ds.stablePeriodCount = 0;
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/TandaPay.sol:941:9
+    │
+941 │         emit TandaPay.TimeSynchronized(uint64(ds.lastSyncedAt), _stateNameImpl(ds), _overlayNameImpl(ds), _trimImpl(due, n));
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:387:77
+    │
+387 │     function appendNextCalendarMonths(uint256 count) external whenActivated nonReentrant {
+    │                                                                             ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:393:78
+    │
+393 │     function initialize(InitializeConfig calldata cfg) external onlyDeployer nonReentrant {
+    │                                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:399:106
+    │
+399 │     function beginBootstrap(InitializeConfig calldata cfg, bytes32 expectedDigest) external onlyDeployer nonReentrant {
+    │                                                                                                          ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2435:9
+     │
+2435 │ …     emit TandaPay.BootstrapCommitted(digest, uint32(cfg.members.length), uint32(cfg.subgroups.length), uint32(cfg.successors.length), uint32(cfg.calendar.length), uint32(totalPages));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2459:17
+     │
+2459 │                 emit TandaPay.JoiningPledgeRecorded(memberId, member.joiningPledgeHash, memberId);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2486:13
+     │
+2486 │             emit TandaPay.BootstrapPageApplied(digest, page.globalPageIndex, section, first, count);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2513:9
+     │
+2513 │         emit TandaPay.BootstrapActivated(digest);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:420:48
+    │
+420 │     function syncTime() external whenActivated nonReentrant {
+    │                                                ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ contracts/TandaPay.sol:421:9
+    │
+421 │         TandaPayLifecycleLib.syncTimeBounded(_storage(), 32);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:423:64
+    │
+423 │     function syncTime(uint256 maxSteps) external whenActivated nonReentrant returns (bool complete) {
+    │                                                                ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:426:75
+    │
+426 │     function syncThrough(uint256 throughTimestamp) external whenActivated nonReentrant {
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:435:154
+    │
+435 │ …applyRefundIds, bool appSentAutopay) external whenActivated nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1121:13
+     │
+1121 │ …     emit TandaPay.RefundStatusChanged(rid, TandaPay.RefundStatus.AVAILABLE, TandaPay.RefundStatus.PAID, "APPLIED_TO_PREMIUM");
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1128:13
+     │
+1128 │             emit TandaPay.PaymentRejected(id, periodId_, amount, rid, 1);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1131:13
+     │
+1131 │             emit TandaPay.SavingsCredited(id, periodId_, ds.firstInitPayment);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1134:13
+     │
+1134 │             emit TandaPay.PremiumPaid(id, periodId_, 0, ds.firstInitPayment, externalAmount, credit, rid, true, appSentAutopay);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1141:37
+     │
+1141 │             if (replenishment != 0) emit TandaPay.SavingsCredited(id, periodId_, replenishment);
+     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1144:13
+     │
+1144 │             emit TandaPay.PremiumPaid(id, periodId_, base, replenishment, externalAmount, credit, rid, false, appSentAutopay);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:438:156
+    │
+438 │ …odId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1153:9
+     │
+1153 │         emit TandaPay.SubgroupCreated(ds.subgroupCount, leaderMemberId, metadataHash, effectivePeriodId);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:441:172
+    │
+441 │ …nce, uint256 expiry) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1169:9
+     │
+1169 │         emit TandaPay.MemberInvited(id, candidate, proposedSubgroupId, nonce, uint64(expiry), charterConsentHash);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:444:241
+    │
+444 │ …ata leaderSignature) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1196:9
+     │
+1196 │ …     emit TandaPay.AssignmentApprovedByLeader(assignmentId, a.memberId, a.fromSubgroupId, a.toSubgroupId, leaderId, a.approvalHash, deadline, a.effectivePeriodId);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1192:13
+     │
+1192 │             emit TandaPay.AssignmentRejected(assignmentId, memberId_, "LEADER_REJECTED");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:447:125
+    │
+447 │ …pted, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1209:13
+     │
+1209 │             emit TandaPay.AssignmentAccepted(assignmentId, id, a.fromSubgroupId, a.toSubgroupId, a.effectivePeriodId);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1212:13
+     │
+1212 │             emit TandaPay.AssignmentRejected(assignmentId, id, "MEMBER_REJECTED");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:450:129
+    │
+450 │ …Hash, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1222:9
+     │
+1222 │         emit TandaPay.JoiningPledgeRecorded(id, pledgeHash, admissionId);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:453:105
+    │
+453 │     function withdrawRefund(uint256[] calldata refundIds, uint256 expectedTotal) external whenActivated nonReentrant {
+    │                                                                                                         ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1327:9
+     │
+1327 │         emit TandaPay.RefundWithdrawn(id, refundIds, total, msg.sender);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:456:100
+    │
+456 │     function fileClaimCommitment(FileClaimInput calldata q) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                    ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1449:9
+     │
+1449 │         emit TandaPay.ClaimFiled(claimId, q.incidentPeriodId, q.incidentAt, ids, q.evidenceHash, q.evidenceVersion, q.filingHash);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1450:9
+     │
+1450 │         emit TandaPay.ClaimFundingPeriodAssigned(claimId, fundingPeriodId, uint64(block.timestamp));
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:459:257
+    │
+459 │ …Hash, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1480:9
+     │
+1480 │         emit TandaPay.ClaimVersionFrozen(claimId, expectedEvidenceVersion, expectedEvidenceHash, expectedFilingHash);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1484:9
+     │
+1484 │ …     emit TandaPay.ClaimWhitelisted(claimId, c.in…d, ds._claimPeriod[claimId], c.claimants)));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━…━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:462:196
+    │
+462 │ …Hash, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1462:9
+     │
+1462 │         emit TandaPay.ClaimAmended(claimId, uint32(expectedVersion), newEvidenceVersion, newEvidenceHash, newFilingHash, msg.sender);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:465:129
+    │
+465 │ …mIds, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:468:122
+    │
+468 │ …mIds, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1541:78
+     │
+1541 │ …FRACTURED; v.fractured = true; emit TandaPay.FractureEntered(periodId, p.defectorCount, p.coveredN);
+     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1543:9
+     │
+1543 │ …     emit TandaPay.MemberDefected(id, periodId, claimIds, v.escrowRefund + v.nextRefund, v.savingsRefund, v.other, v.total, v.subgroupId, v.fractured);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:471:105
+    │
+471 │     function injectShortfall(uint256 shortfallId, uint256 amount, uint256 nonce) external whenActivated nonReentrant {
+    │                                                                                                         ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1741:9
+     │
+1741 │         emit TandaPay.ShortfallCured(shortfallId, s.amount);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1742:9
+     │
+1742 │         emit TandaPay.SecretaryInjected(shortfallId, s.escrowId, msg.sender, amount, 0, true);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:474:67
+    │
+474 │     function closeStage3(uint256 periodId) external whenActivated nonReentrant {
+    │                                                                   ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:477:67
+    │
+477 │     function claimPayout(uint256 periodId) external whenActivated nonReentrant {
+    │                                                                   ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2005:17
+     │
+2005 │                 emit TandaPay.ClaimPaid(periodId_, c.claimants[j], award, periodId_, true);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2013:17
+     │
+2013 │                 emit TandaPay.ClaimPaid(periodId_, c.claimants[j], award, periodId_, true);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2017:32
+     │
+2017 │         p.claimSettled = true; emit TandaPay.ClaimSettlementCompleted(periodId_, total);
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:480:95
+    │
+480 │     function declareGracefulExit(uint256 finalPeriodId, uint256 nonce) external whenActivated nonReentrant {
+    │                                                                                               ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1338:9
+     │
+1338 │ …     emit TandaPay.GracefulExitDeclared(id, finalPeriodId, uint64(block.timestamp), uint64(ds._monthById[ds._periods[ds.nextPeriodId].monthIndex].start));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:483:75
+    │
+483 │     function quit(uint256 periodId, uint256 nonce) external whenActivated nonReentrant {
+    │                                                                           ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1357:22
+     │
+1357 │         if (removed) emit TandaPay.MemberRemoved(id, ds.advocate, evidence, ds.nextPeriodId);
+     │                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:1358:14
+     │
+1358 │         else emit TandaPay.MemberQuit(id, ds.currentPeriodId, reason, ds.nextPeriodId);
+     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:486:106
+    │
+486 │     function removeMember(uint256 memberId_, bytes32 evidenceHash, uint256 nonce) external whenActivated nonReentrant {
+    │                                                                                                          ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:489:77
+    │
+489 │     function recoverFracture(uint256 stablePeriodId) external whenActivated nonReentrant {
+    │                                                                             ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:492:115
+    │
+492 │     function setSecretarySuccessors(uint256[] calldata ids, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                                   ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2060:9
+     │
+2060 │         emit TandaPay.SecretarySuccessorsSet(ids, ds.successorsVersion);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:495:118
+    │
+495 │     function requestSecretaryHandover(uint256 nomineeMemberId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                                      ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2081:36
+     │
+2081 │ …overId = id; emit TandaPay.SecretaryHandoverRequested(id, nomineeMemberId, uint64(block.timestamp + HANDOVER_DELAY));
+     │               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:498:107
+    │
+498 │     function acceptSecretaryRole(uint256 requestId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                           ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2088:53
+     │
+2088 │         h.exists = false; ds.pendingHandoverId = 0; emit TandaPay.SecretaryRoleAccepted(requestId, old, ds.secretary);
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:501:138
+    │
+501 │ …erId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2099:9
+     │
+2099 │         emit TandaPay.EmergencySecretaryHandoffNominated(id, nomineeMemberId, signer, uint64(block.timestamp + HANDOVER_DELAY));
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:504:138
+    │
+504 │ …erId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2111:40
+     │
+2111 │ … next, "A26"); emit TandaPay.EmergencySecretaryHandoffCompleted(requestId, nomineeMemberId, signers, ds.secretary);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:507:119
+    │
+507 │     function setAdvocate(address newAdvocate, uint256 nonce, uint256 deadline) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                                       ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2124:9
+     │
+2124 │         emit TandaPay.AdvocateChanged(old, newAdvocate);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:510:151
+    │
+510 │ …e, uint256 deadline) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2135:9
+     │
+2135 │ …     emit TandaPay.SubgroupLeaderChanged(subgroupId, sg.leaderId, newLeaderMemberId, outgoing ? bytes32("OUTGOING_LEADER") : bytes32("SECRETARY_INACTIVE_FALLBACK"));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:513:100
+    │
+513 │     function scheduleCRChange(uint256 newCR, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
+    │                                                                                                    ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2149:9
+     │
+2149 │ …     emit TandaPay.CRChangeScheduled(id, ds.coverageRequirement, newCR, uint64(block.timestamp), uint64(ds._monthById[effectiveMonth].stage1Start), hasClaim);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:519:202
+    │
+519 │ …ata newKeySignature) external whenActivated activeNoOverlay nonReentrant {
+    │                                                              ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+     ╭▸ contracts/TandaPay.sol:2176:9
+     │
+2176 │         emit TandaPay.MemberKeyReplaced(memberId_, oldKey, newKey, nonce);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/TandaPay.sol:522:66
+    │
+522 │     function terminate(uint256 triggerId) external whenActivated nonReentrant {
+    │                                                                  ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:608:62
+    │
+608 │             if (c.month == 0 || c.month > 12 || c.year == 0) revert TandaPay.BadCalendar();
+    │                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:609:117
+    │
+609 │ …Impl(ds._months[ds._months.length - 1].start) + 1) revert TandaPay.BadCalendar();
+    │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:659:52
+    │
+659 │         if (year == 0 || month == 0 || month > 12) revert TandaPay.BadCalendar();
+    │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:676:9
+    │
+676 │         revert TandaPay.BadCalendar();
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:611:47
+    │
+611 │             if (!_sameMonthImpl(c, expected)) revert TandaPay.BadCalendar();
+    │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:622:57
+    │
+622 │             _appendMonthImpl(ds, _calendarMonthImpl(ds, uint16(index / 12), uint8(index % 12 + 1)));
+    │                                                         ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint16' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:622:77
+    │
+622 │             _appendMonthImpl(ds, _calendarMonthImpl(ds, uint16(index / 12), uint8(index % 12 + 1)));
+    │                                                                             ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:661:19
+    │
+661 │         c.start = uint64(_localMidnightImpl(ds, year, month, 1));
+    │                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:663:17
+    │
+663 │         c.end = uint64(_localMidnightImpl(ds, ny, nm, 1));
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:665:25
+    │
+665 │         c.stage1Start = uint64(_localMidnightImpl(ds, py, pm, _daysInMonthImpl(py, pm) - 2));
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:666:23
+    │
+666 │         c.stage3End = uint64(_localMidnightImpl(ds, ny, nm, 4));
+    │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:687:30
+    │
+687 │         uint8 firstWeekday = uint8((_daysFromCivilImpl(year, month, 1) + 4) % 7);
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:688:21
+    │
+688 │         uint8 day = uint8(1 + (uint256(weekday) + 7 - firstWeekday) % 7 + (uint256(week) - 1) * 7);
+    │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:694:38
+    │
+694 │         return offset >= 0 ? civil - uint256(int256(offset)) : civil + uint256(-int256(offset));
+    │                                      ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:694:72
+    │
+694 │         return offset >= 0 ? civil - uint256(int256(offset)) : civil + uint256(-int256(offset));
+    │                                                                        ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint256' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/TandaPay.sol:712:27
+    │
+712 │         uint256 yoe = y - era * 400;
+    │                           ━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/TandaPay.sol:716:16
+    │
+716 │         return era * 146097 + doe - 719468;
+    │                ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/TandaPay.sol:724:27
+    │
+724 │         uint256 doe = z - era * 146097;
+    │                           ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/TandaPay.sol:726:27
+    │
+726 │         uint256 y = yoe + era * 400;
+    │                           ━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ contracts/TandaPay.sol:727:30
+    │
+727 │         uint256 doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    │                              ━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:730:16
+    │
+730 │         year = uint16(y + (m <= 2 ? 1 : 0)); month = uint8(m);
+    │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint16' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:730:54
+    │
+730 │         year = uint16(y + (m <= 2 ? 1 : 0)); month = uint8(m);
+    │                                                      ━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint8' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ contracts/TandaPay.sol:889:55
+    │
+889 │ …     if (_balanceImpl(ds) - beforeBal != amount || beforeFrom - ds.token.balanceOf(from) != amount) revert TandaPay.TransferFailed();
+    │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ contracts/TandaPay.sol:896:55
+    │
+896 │         if (beforeBal - _balanceImpl(ds) != amount || ds.token.balanceOf(to) - beforeTo != amount) revert TandaPay.TransferFailed();
+    │                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/TandaPay.sol:906:13
+    │
+906 │         if (throughTimestamp > block.timestamp) revert TandaPay.BadCalendar();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ contracts/TandaPay.sol:922:16
+    │
+922 │         while (steps < maxSteps) {
+    │                ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ contracts/TandaPay.sol:926:31
+    │
+926 │             through = at; due[n++] = kind; ++steps;
+    │                               ━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1050:13
+     │
+1050 │ …     TandaPaySettlementLib._terminate(ds, 1, _firstOpenShortfallImpl(ds, ds.lastMonthPeriodId), ds.lastMonthPeriodId, _shortImpl(ds._periods[ds.lastMonthPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(ts));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1930:17
+     │
+1930 │             if (TandaPayClaimLib._hasClaims(ds, pid)) _reserveTerminatedClaimsImpl(ds, pid);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1955:9
+     │
+1955 │         TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, ds._periodClaimLiabilities[periodId_]);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1956:9
+     │
+1956 │         TandaPayLifecycleLib._clearPeriodClaimAwardsImpl(ds, periodId_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1958:57
+     │
+1958 │         TandaPay.TerminalVars memory v; v.totalAwards = TandaPayClaimLib._periodAwards(ds, periodId_);
+     │                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1975:36
+     │
+1975 │                 if (proposal != 0) TandaPayLifecycleLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], proposal);
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1982:13
+     │
+1982 │             TandaPayLifecycleLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], 1); --v.remaining;
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1985:9
+     │
+1985 │         TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, v.reserved);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1880:45
+     │
+1880 │         if (p.settled || p.balance == 0 || (TandaPayClaimLib._hasClaims(ds, periodId_) && !p.claimSettled)) return;
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1883:9
+     │
+1883 │         TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, total);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1909:9
+     │
+1909 │ …     TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.UNPAID_INVALID, ds.baseState == TandaPay.BaseState.FRACTURED ? TandaPay.RefundStatus.QUEUED : TandaPay.RefundStatus.AVAILABLE, "ESCROW_RETURN", _maturesAtImpl(ds, periodId_));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1939:45
+     │
+1939 │                 uint256 amount = m.savings; TandaPayLifecycleLib._subSavingsImpl(ds, id, amount);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1940:17
+     │
+1940 │ …     TandaPayMemberLib._creditRefund(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "TERMINATION_SAVINGS", 0);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1942:61
+     │
+1942 │ …y.MemberStatus.DEFECTOR) TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "TERMINATED");
+     │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1943:13
+     │
+1943 │             TandaPayMemberLib._flushMemberStatusRefunds(ds, id, TandaPay.RefundStatus.HELD, "TERMINATION");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1944:13
+     │
+1944 │             TandaPayMemberLib._flushMemberStatusRefunds(ds, id, TandaPay.RefundStatus.QUEUED, "TERMINATION");
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1947:9
+     │
+1947 │         TandaPayLifecycleLib._assertLedger(ds);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ contracts/lib/SafeERC20.sol:21:40
+   │
+21 │         (bool ok, bytes memory data) = token.staticcall(abi.encodeWithSignature("balanceOf(address)", owner));
+   │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1055:13
+     │
+1055 │ …     TandaPaySettlementLib._terminate(ds, 2, _firstOpenShortfallImpl(ds, ds.currentPeriodId), ds.currentPeriodId, _shortImpl(ds._periods[ds.currentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(ts));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/TandaPay.sol:975:13
+    │
+975 │             TandaPayRoleLib._succeedAt(ds, next, "A30", at);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2066:14
+     │
+2066 │         if (!TandaPayLifecycleLib._isActive(ds, ds.memberIdByKey[next])) {
+     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2067:64
+     │
+2067 │ …     for (uint256 i; i < ds.successors.length; ++i) if (TandaPayLifecycleLib._isActive(ds, ds.successors[i])) { next = ds._members[…
+     │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2069:60
+     │
+2069 │         if (next == address(0) || next == ds.secretary || !TandaPayLifecycleLib._isActive(ds, ds.memberIdByKey[next])) return;
+     │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/TandaPay.sol:983:112
+    │
+983 │ …ageRequirement = c.newCR; ds.membershipAtCRSet = TandaPayViewLib._eligibleCount(ds);
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2206:139
+     │
+2206 │ …= 1; i <= ds.memberCount; ++i) if (TandaPayMemberLib._eligibleForPeriod(ds, i, ds.nextPeriodId)) ++n; }
+     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1233:16
+     │
+1233 │ …     return TandaPayLifecycleLib._isActive(ds, memberId_) && m.status != TandaPay.MemberStatus.EXITING && m.status != TandaPay.Memb…
+     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1043:37
+     │
+1043 │         if (ds.hasExitingMembers) { TandaPayMemberLib._processExitEffectiveness(ds, oldNext); ds.hasExitingMembers = false; }
+     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1370:35
+     │
+1370 │ …     if (remaining >= 4) { TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.GRACEFUL_EXITED, "GRACEFUL_EXIT"); emit Ta…
+     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1371:20
+     │
+1371 │ …     else { TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "SUBGROUP_TOO_SMALL"); _resetRecoveryImpl(ds, perio…
+     │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1372:40
+     │
+1372 │             if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A17/A18");
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/TandaPay.sol:996:13
+    │
+996 │             TandaPayClaimLib._closePremiumWindow(ds, ds.currentPeriodId, month.start);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1556:89
+     │
+1556 │ …     if (m.subgroupId != sg || m.status == TandaPay.MemberStatus.EXITING || !TandaPayLifecycleLib._isActive(ds, id)) continue;
+     │                                                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1560:46
+     │
+1560 │ …     m.missedPeriods = 0; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "UNPAID_Q"); TandaPayMemberLib._reset…
+     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1560:127
+     │
+1560 │ … TandaPay.MemberStatus.QUIT, "UNPAID_Q"); TandaPayMemberLib._resetRecovery(ds, periodId_);
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1561:52
+     │
+1561 │                         if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A14");
+     │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1562:51
+     │
+1562 │ …issedPeriods = 1; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.UNPAID_INVALID, "UNPAID_INVALID"); TandaPayMemberLi…
+     │                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1562:148
+     │
+1562 │ …Status.UNPAID_INVALID, "UNPAID_INVALID"); TandaPayMemberLib._resetRecovery(ds, periodId_); }
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1588:9
+     │
+1588 │         TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.PAID_INVALID, "SUBGROUP_INVALID");
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1590:38
+     │
+1590 │             uint256 amount = c.base; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, amount); c.base = 0;
+     │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1591:13
+     │
+1591 │ …     TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.PAID_INVALID, TandaPay.RefundStatus.HELD, "SUBGROUP_INVALID", 0);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1571:73
+     │
+1571 │                 emit TandaPay.SubgroupInvalidated(sg, periodId_, count, TandaPayLifecycleLib._trim(invalid, invalidN));
+     │                                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1575:89
+     │
+1575 │ …tlementLib._terminate(ds, 3, 0, periodId_, TandaPayLifecycleLib._short(p.cr, p.balance), effectiveAt); return; }
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1575:35
+     │
+1575 │ …s < 3) { TandaPaySettlementLib._terminate(ds, 3, 0, periodId_, TandaPayLifecycleLib._short(p.cr, p.balance), effectiveAt); return; }
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1597:74
+     │
+1597 │ …     if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLifecycleLib._isActive(ds, id) && m.status != TandaPay.Me…
+     │                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1577:23
+     │
+1577 │         if (n == 0) { TandaPaySettlementLib._terminate(ds, 3, 0, periodId_, p.cr, effectiveAt); return; }
+     │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1639:76
+     │
+1639 │ …nce + (_hasClaims(ds, escrowId) ? TandaPaySettlementLib._claimLiabilitiesForPeriod(ds, escrowId) : 0);
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1643:27
+     │
+1643 │         uint256 missing = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, _escrowAssetsImpl(ds, escrowId));
+     │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1666:36
+     │
+1666 │                     uint256 need = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, _escrowAssetsImpl(ds, escrowId));
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1709:21
+     │
+1709 │                     TandaPayLifecycleLib._subSavingsImpl(ds, v.id, v.take);
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1710:21
+     │
+1710 │                     TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, v.take);
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1685:32
+     │
+1685 │                 uint256 need = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, _escrowAssetsImpl(ds, escrowId));
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1606:74
+     │
+1606 │ …     if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLifecycleLib._isActive(ds, id) && m.status != TandaPay.Me…
+     │                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1001:13
+     │
+1001 │             TandaPayViewLib._freezeAwards(ds, ds.currentPeriodId);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1007:13
+     │
+1007 │             TandaPaySettlementLib._closeStage3(ds, ds.lastMonthPeriodId, month.stage3End);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1815:9
+     │
+1815 │         TandaPayViewLib._freezeAwards(ds, periodId_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1816:26
+     │
+1816 │         bool hasClaims = TandaPayClaimLib._hasClaims(ds, periodId_);
+     │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1821:154
+     │
+1821 │ …yClaimLib._finalizeMember(ds, periodId_, id, false, TandaPayViewLib._noClaims());
+     │                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1821:95
+     │
+1821 │ …iodId_][id].defected) TandaPayClaimLib._finalizeMember(ds, periodId_, id, false, TandaPayViewLib._noClaims());
+     │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1505:9
+     │
+1505 │         TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, c.base);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1507:9
+     │
+1507 │         TandaPayLifecycleLib._addClaimAwardImpl(ds, periodId_, memberId_, c.base);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1824:9
+     │
+1824 │         TandaPayClaimLib._cascadePaidInvalid(ds, periodId_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1825:31
+     │
+1825 │ …     if (!p.savingsOnly && TandaPayClaimLib._validSubgroupsAfter(ds, ds.currentPeriodId) < 3) { _terminateImpl(ds, 3, 0, periodId_,…
+     │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1825:136
+     │
+1825 │ …< 3) { _terminateImpl(ds, 3, 0, periodId_, TandaPayLifecycleLib._short(p.cr, p.balance), effectiveAt); return; }
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1826:9
+     │
+1826 │         TandaPayClaimLib._cureEscrow(ds, periodId_, effectiveAt);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1833:13
+     │
+1833 │ …     TandaPayClaimLib._createMissingShortfall(ds, ds.currentPeriodId, TandaPay.Cause.DEFECTOR, effectiveAt); TandaPayClaimLib._cure…
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1833:117
+     │
+1833 │ …ay.Cause.DEFECTOR, effectiveAt); TandaPayClaimLib._cureEscrow(ds, ds.currentPeriodId, effectiveAt); TandaPayClaimLib._setPremiumDea…
+     │                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1833:184
+     │
+1833 │ …rrentPeriodId, effectiveAt); TandaPayClaimLib._setPremiumDeadline(ds, ds.currentPeriodId, effectiveAt);
+     │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1835:9
+     │
+1835 │ …     TandaPayMemberLib._releaseHeld(ds, periodId_); if (!p.savingsOnly) TandaPayMemberLib._releaseHeld(ds, ds.currentPeriodId); _se…
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1835:76
+     │
+1835 │ …     TandaPayMemberLib._releaseHeld(ds, periodId_); if (!p.savingsOnly) TandaPayMemberLib._releaseHeld(ds, ds.currentPeriodId); _se…
+     │                                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1843:32
+     │
+1843 │         if (p.claimSettled || !TandaPayClaimLib._hasClaims(ds, periodId_)) return;
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1846:9
+     │
+1846 │         TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, reserved);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1847:9
+     │
+1847 │         TandaPayLifecycleLib._clearPeriodClaimAwardsImpl(ds, periodId_);
+     │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1854:34
+     │
+1854 │ …     c.paid += award; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); TandaPayLifecycleLib._push(ds, ds._members[…
+     │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1854:100
+     │
+1854 │ …dBalanceImpl(ds, periodId_, award); TandaPayLifecycleLib._push(ds, ds._members[id].key, award);
+     │                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ contracts/lib/SafeERC20.sol:35:42
+   │
+35 │         (bool ok, bytes memory result) = token.call(data);
+   │                                          ━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1858:82
+     │
+1858 │         p.claimSettled = true; emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_));
+     │                                                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2022:42
+     │
+2022 │ …     if (ds.claimHaltDeadline != 0 && TandaPayClaimLib._escrowResidual(ds, ds.lastMonthPeriodId) == 0) { ds.claimHaltDeadline = 0; …
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2023:46
+     │
+2023 │ …     if (ds.premiumFreezeDeadline != 0 && TandaPayClaimLib._escrowResidual(ds, ds.currentPeriodId) == 0) ds.premiumFreezeDeadline =…
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1838:47
+     │
+1838 │ …     emit TandaPay.Stage3Closed(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_), ds.claimHaltDeadline, ds.premiumFreezeDea…
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1913:25
+     │
+1913 │         if (start == 0) revert TandaPay.BadCalendar();
+     │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ contracts/lib/SafeERC20.sol:22:39
+   │
+22 │         if (!ok || data.length != 32) revert TokenCallFailed();
+   │                                       ━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:845:30
+    │
+845 │         if (b < liabilities) revert TandaPay.LedgerInvariant();
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:867:247
+    │
+867 │ …ABLE] + ds.totalClaimLiabilities + ds.strandedX) revert TandaPay.LedgerInvariant();
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:868:54
+    │
+868 │         if (ds.totalInflows != ds.totalOutflows + b) revert TandaPay.LedgerInvariant();
+    │                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:984:48
+    │
+984 │                 if (ds.membershipAtCRSet == 0) revert TandaPay.BadAmount();
+    │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1038:76
+     │
+1038 │         if (ds._monthById[ds._periods[oldNext].monthIndex + 1].start == 0) revert TandaPay.BadCalendar();
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ contracts/lib/SafeERC20.sol:36:18
+   │
+36 │         if (!ok) revert TokenCallFailed();
+   │                  ━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ contracts/lib/SafeERC20.sol:37:64
+   │
+37 │         if (result.length != 0 && !abi.decode(result, (bool))) revert TokenReturnedFalse();
+   │                                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/TandaPay.sol:896:100
+    │
+896 │         if (beforeBal - _balanceImpl(ds) != amount || ds.token.balanceOf(to) - beforeTo != amount) revert TandaPay.TransferFailed();
+    │                                                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:938:27
+    │
+938 │         ds.lastSyncedAt = uint64(complete ? ts : through);
+    │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ contracts/TandaPay.sol:941:40
+    │
+941 │         emit TandaPay.TimeSynchronized(uint64(ds.lastSyncedAt), _stateNameImpl(ds), _overlayNameImpl(ds), _trimImpl(due, n));
+    │                                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1050:219
+     │
+1050 │ …thPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(ts));
+     │                                                              ━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1055:211
+     │
+1055 │ …rentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(ts));
+     │                                                              ━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1101:17
+     │
+1101 │ …     if (block.timestamp >= ds._monthById[ds._periods[ds.nextPeriodId].monthIndex].stage1Start) revert TandaPay.WindowClosed();
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1104:43
+     │
+1104 │ …     if (month.stage1Start == 0 || block.timestamp < month.stage1Start || block.timestamp >= month.start) revert TandaPay.WindowClo…
+     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1104:82
+     │
+1104 │ …     if (month.stage1Start == 0 || block.timestamp < month.stage1Start || block.timestamp >= month.start) revert TandaPay.WindowClo…
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1117:55
+     │
+1117 │             if (rid == 0 || rid > ds._refunds.length) revert TandaPay.BadAmount();
+     │                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1119:112
+     │
+1119 │ …undStatus.AVAILABLE || credit + r.amount > amount) revert TandaPay.BadAmount();
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1134:102
+     │
+1134 │             emit TandaPay.PremiumPaid(id, periodId_, 0, ds.firstInitPayment, externalAmount, credit, rid, true, appSentAutopay);
+     │                                                                                                      ━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1144:99
+     │
+1144 │             emit TandaPay.PremiumPaid(id, periodId_, base, replenishment, externalAmount, credit, rid, false, appSentAutopay);
+     │                                                                                                   ━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1152:61
+     │
+1152 │         ds._subgroups[ds.subgroupCount] = TandaPay.Subgroup(uint32(leaderMemberId), 0, metadataHash, true);
+     │                                                             ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1161:13
+     │
+1161 │         if (expiry < block.timestamp) revert TandaPay.ExpiredAuthorization();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1165:88
+     │
+1165 │ …     ds._members[id] = TandaPay.Member(candidate, 0, TandaPay.MemberStatus.INVITED, uint32(proposedSubgroupId), ds.nextPeriodId, 0,…
+     │                                                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1165:145
+     │
+1165 │ …D, uint32(proposedSubgroupId), ds.nextPeriodId, 0, 0, 0, 0, uint32(id), bytes32(0), false, 0, 1);
+     │                                                              ━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1167:94
+     │
+1167 │ …     ds._assignments.push(TandaPay.Assignment(id, 0, proposedSubgroupId, ds.nextPeriodId, uint64(expiry), TandaPay.AssignmentStatus…
+     │                                                                                            ━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1169:79
+     │
+1169 │         emit TandaPay.MemberInvited(id, candidate, proposedSubgroupId, nonce, uint64(expiry), charterConsentHash);
+     │                                                                               ━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1174:13
+     │
+1174 │         if (deadline < block.timestamp) revert TandaPay.ExpiredAuthorization();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1182:13
+     │
+1182 │         if (block.timestamp > a.expiry) revert TandaPay.ExpiredAuthorization();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1189:100
+     │
+1189 │             _emitAssignmentApprovedImpl(ds, assignmentId, a, ds._subgroups[toSubgroupId].leaderId, uint64(deadline));
+     │                                                                                                    ━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1203:13
+     │
+1203 │         if (block.timestamp > a.expiry) revert TandaPay.ExpiredAuthorization();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1207:80
+     │
+1207 │ …     TandaPay.Member storage m = ds._members[id]; m.pendingSubgroupId = uint32(a.toSubgroupId); m.pendingPeriodId = a.effectivePeri…
+     │                                                                          ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1208:77
+     │
+1208 │ …     if (m.status == TandaPay.MemberStatus.INVITED) { m.subgroupId = uint32(a.toSubgroupId); m.status = TandaPay.MemberStatus.ACTIV…
+     │                                                                       ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1208:163
+     │
+1208 │ … = TandaPay.MemberStatus.ACTIVE; ds._admittedAt[id] = uint64(block.timestamp); TandaPayLifecycleLib._indexMemberSubgroupImpl(ds, id…
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1322:13
+     │
+1322 │             total += r.amount;
+     │             ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1317:73
+     │
+1317 │             if (refundIds[i] == 0 || refundIds[i] > ds._refunds.length) revert TandaPay.BadAmount();
+     │                                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1319:35
+     │
+1319 │             if (r.memberId != id) revert TandaPay.Unauthorized();
+     │                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1320:57
+     │
+1320 │             if (r.status == TandaPay.RefundStatus.PAID) revert TandaPay.AlreadyWithdrawn();
+     │                                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1321:62
+     │
+1321 │             if (r.status != TandaPay.RefundStatus.AVAILABLE) revert TandaPay.StateForbidden();
+     │                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1336:69
+     │
+1336 │ …     if (!TandaPayClaimLib._hasClaims(ds, ds.currentPeriodId) && block.timestamp >= month.stage1Start) revert TandaPay.WindowClosed…
+     │                                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1338:63
+     │
+1338 │ …     emit TandaPay.GracefulExitDeclared(id, finalPeriodId, uint64(block.timestamp), uint64(ds._monthById[ds._periods[ds.nextPeriodI…
+     │                                                             ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1363:16
+     │
+1363 │         return block.timestamp >= m.end && block.timestamp < m.stage3End && !p.s3Closed;
+     │                ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1363:44
+     │
+1363 │         return block.timestamp >= m.end && block.timestamp < m.stage3End && !p.s3Closed;
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:1397:45
+     │
+1397 │                 uint256 amount = m.savings; TandaPayLifecycleLib._subSavingsImpl(ds, id, amount);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1419:83
+     │
+1419 │ …     if (q.evidenceHash == 0 || q.filingHash == 0 || q.evidenceVersion != 1 || q.incidentAt > block.timestamp) revert TandaPay.Clai…
+     │                                                                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1426:13
+     │
+1426 │         if (block.timestamp < fundingMonth.start || block.timestamp >= fundingMonth.end) revert TandaPay.WindowClosed();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1426:53
+     │
+1426 │         if (block.timestamp < fundingMonth.start || block.timestamp >= fundingMonth.end) revert TandaPay.WindowClosed();
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1434:79
+     │
+1434 │             if (cid == 0 || coAdmittedAt == 0 || q.incidentAt < coAdmittedAt) revert TandaPay.NotAdmittedAtIncident();
+     │                                                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1435:28
+     │
+1435 │             if (cid == id) revert TandaPay.BadAmount();
+     │                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1436:112
+     │
+1436 │ …eClaim[fundingPeriodId][q.coClaimants[i]] != 0) revert TandaPay.ClaimNotEligible();
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1437:61
+     │
+1437 │             for (uint256 j; j <= i; ++j) if (ids[j] == cid) revert TandaPay.BadAmount();
+     │                                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1445:111
+     │
+1445 │ …claimFiler[claimId] = id; ds._claimFiledAt[claimId] = uint64(block.timestamp);
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1447:126
+     │
+1447 │ …nceVersion, q.evidenceHash, q.filingHash, msg.sender, uint64(block.timestamp)));
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1450:76
+     │
+1450 │         emit TandaPay.ClaimFundingPeriodAssigned(claimId, fundingPeriodId, uint64(block.timestamp));
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1461:129
+     │
+1461 │ …eVersion, newEvidenceHash, newFilingHash, msg.sender, uint64(block.timestamp)));
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1462:45
+     │
+1462 │         emit TandaPay.ClaimAmended(claimId, uint32(expectedVersion), newEvidenceVersion, newEvidenceHash, newFilingHash, msg.sender);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1472:54
+     │
+1472 │ …     if (fundingPeriodId != ds.currentPeriodId || block.timestamp < month.start || block.timestamp >= uint256(month.start) + 15 day…
+     │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1472:87
+     │
+1472 │ …odId || block.timestamp < month.start || block.timestamp >= uint256(month.start) + 15 days) revert TandaPay.WindowClosed();
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1473:105
+     │
+1473 │ …(!ds._covered[fundingPeriodId][c.claimants[i]]) revert TandaPay.ClaimNotEligible();
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1476:43
+     │
+1476 │         ds._claimWhitelistedAt[claimId] = uint64(block.timestamp);
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1490:49
+     │
+1490 │ …     if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.Win…
+     │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1490:80
+     │
+1490 │ …     if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.Win…
+     │                                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1497:111
+     │
+1497 │ … || ds._claimPeriod[claimIds[i]] != periodId) revert TandaPay.ClaimNotWhitelisted();
+     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1514:49
+     │
+1514 │ …     if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.Win…
+     │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1514:80
+     │
+1514 │ …     if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.Win…
+     │                                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:1521:111
+     │
+1521 │ … || ds._claimPeriod[claimIds[i]] != periodId) revert TandaPay.ClaimNotWhitelisted();
+     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1569:110
+     │
+1569 │ …     if (ds._members[id].subgroupId == sg && ds._contributions[periodId_][id].paid) { invalid[invalidN++] = id; _markPaidInvalidImp…
+     │                                                                                                ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1557:64
+     │
+1557 │                 if (ds._contributions[periodId_][id].paid) { ++count; ++paidCount; }
+     │                                                                ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1565:45
+     │
+1565 │             if (count >= 4 && count <= 7) ++validSubgroups;
+     │                                             ━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1557:73
+     │
+1557 │                 if (ds._contributions[periodId_][id].paid) { ++count; ++paidCount; }
+     │                                                                         ━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1576:82
+     │
+1576 │         uint256 n = _countCoveredImpl(ds, periodId_); p.validN = n; p.coveredN = uint32(n);
+     │                                                                                  ━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/TandaPay.sol:1591:13
+     │
+1591 │ …     TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.PAID_INVALID, TandaPay.RefundStatus.HELD, "SUBGROUP_INVALID", 0);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1607:141
+     │
+1607 │ …riod[periodId_].push(id); m.lastCoveredPeriodId = periodId_; ids[n++] = id;
+     │                                                                   ━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1610:22
+     │
+1610 │         p.coveredN = uint32(n);
+     │                      ━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1722:40
+     │
+1722 │             ds.premiumFreezeDeadline = uint64(uint256(at) + PREMIUM_CURE);
+     │                                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1767:141
+     │
+1767 │ …tId][id].paid && !ds._contributions[periodId_][id].defected) ++count;
+     │                                                                 ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1781:144
+     │
+1781 │ …Id_][id].paid && !ds._contributions[periodId_][id].defected) ++count;
+     │                                                                 ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1803:13
+     │
+1803 │         if (block.timestamp < m.stage3End) revert TandaPay.WindowNotOpen();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1812:60
+     │
+1812 │             emit TandaPay.Stage3Closed(periodId_, 0, 0, 0, uint32(ds.stablePeriodCount), 0, false);
+     │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1828:36
+     │
+1828 │             ds.claimHaltDeadline = uint64(uint256(effectiveAt) + CLAIM_CURE);
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1838:142
+     │
+1838 │ …), ds.claimHaltDeadline, ds.premiumFreezeDeadline, uint32(ds.stablePeriodCount), p.validSubgroups, ds.baseState == TandaPay.BaseSta…
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1882:58
+     │
+1882 │         for (uint256 id = 1; id <= ds.memberCount; ++id) weight += ds._contributions[periodId_][id].base;
+     │                                                          ━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1891:25
+     │
+1891 │             c.base = 0; assigned += amount;
+     │                         ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/TandaPay.sol:1909:9
+     │
+1909 │ …     TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.UNPAID_INVALID, ds.baseState == TandaPay.BaseState.FRACTURED ? TandaPay.RefundStatus.QUEUED : TandaPay.RefundStatus.AVAILABLE, "ESCROW_RETURN", _maturesAtImpl(ds, periodId_));
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1914:16
+     │
+1914 │         return uint64(start);
+     │                ━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1919:60
+     │
+1919 │ …     if (triggerId == 1 && ds.claimHaltDeadline != 0 && block.timestamp >= ds.claimHaltDeadline) _terminateImpl(ds, 1, TandaPayLife…
+     │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:1920:98
+     │
+1920 │ …adline != 0 && ds.claimHaltDeadline == 0 && block.timestamp >= ds.premiumFreezeDeadline) _terminateImpl(ds, 2, TandaPayLifecycleLib…
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1919:323
+     │
+1919 │ …odId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(block.timestamp));
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:1920:357
+     │
+1920 │ …riodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(block.timestamp));
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1928:16
+     │
+1928 │         while (i < ds._activePeriodIds.length) {
+     │                ━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unused-return]: return value of an external call is not used
+     ╭▸ contracts/TandaPay.sol:1940:17
+     │
+1940 │ …     TandaPayMemberLib._creditRefund(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "TERMINATION_SAVINGS", 0);
+     │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1954:106
+     │
+1954 │ …     for (uint256 id = 1; id <= ds.memberCount; ++id) if (ds._contributions[periodId_][id].finalized) finalizedWeight += ds._contri…
+     │                                                                                                        ━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1981:25
+     │
+1981 │ …     for (uint256 i; i < v.count && v.remaining != 0; ++i) if (v.weights[i] != 0 && ds._terminalReserves[periodId_][v.ids[i]] < v.c…
+     │                       ━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1963:68
+     │
+1963 │             uint256 cap; for (uint256 j; j < c.awards.length; ++j) cap += c.awards[j];
+     │                                                                    ━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1979:18
+     │
+1979 │             if (!capped) break;
+     │                  ━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2003:17
+     │
+2003 │                 assigned += award; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award;
+     │                 ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2008:29
+     │
+2008 │             for (uint256 j; j < c.claimants.length && residue != 0; ++j) {
+     │                             ━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:1998:68
+     │
+1998 │             uint256 cap; for (uint256 j; j < c.awards.length; ++j) cap += c.awards[j];
+     │                                                                    ━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2003:36
+     │
+2003 │                 assigned += award; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award;
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2004:17
+     │
+2004 │                 TandaPayLifecycleLib._push(ds, ds._members[c.claimants[j]].key, award);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2009:33
+     │
+2009 │                 uint256 award = TandaPayLifecycleLib._short(c.awards[j], c.paid); if (award == 0) continue;
+     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2011:17
+     │
+2011 │                 TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award; residue -= award;
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2012:17
+     │
+2012 │                 TandaPayLifecycleLib._push(ds, ds._members[c.claimants[j]].key, award);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2015:13
+     │
+2015 │             TandaPayLifecycleLib._subTerminalReserveImpl(ds, periodId_, claimIds[i], entitlement);
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2056:18
+     │
+2056 │             if (!TandaPayLifecycleLib._isActive(ds, ids[i])) revert TandaPay.NotMember();
+     │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2056:62
+     │
+2056 │             if (!TandaPayLifecycleLib._isActive(ds, ids[i])) revert TandaPay.NotMember();
+     │                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2057:63
+     │
+2057 │             for (uint256 j; j < i; ++j) if (ids[j] == ids[i]) revert TandaPay.BadAmount();
+     │                                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2063:43
+     │
+2063 │         _succeedAtImpl(ds, next, trigger, uint64(block.timestamp));
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2080:68
+     │
+2080 │         ds._handovers[id] = TandaPay.Handover(id, nomineeMemberId, uint64(block.timestamp + HANDOVER_DELAY), true, true);
+     │                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2081:98
+     │
+2081 │ …retaryHandoverRequested(id, nomineeMemberId, uint64(block.timestamp + HANDOVER_DELAY));
+     │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2097:98
+     │
+2097 │ …gencyNomination(id, nomineeMemberId, signer, uint64(block.timestamp + HANDOVER_DELAY), true);
+     │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2099:87
+     │
+2099 │         emit TandaPay.EmergencySecretaryHandoffNominated(id, nomineeMemberId, signer, uint64(block.timestamp + HANDOVER_DELAY));
+     │                                                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2106:13
+     │
+2106 │         if (block.timestamp > e.deadline) revert TandaPay.ExpiredAuthorization();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2117:13
+     │
+2117 │         if (block.timestamp < m.start || block.timestamp >= m.end || day < 15 || day > 25) revert TandaPay.WindowClosed();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2117:42
+     │
+2117 │         if (block.timestamp < m.start || block.timestamp >= m.end || day < 15 || day > 25) revert TandaPay.WindowClosed();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2117:70
+     │
+2117 │         if (block.timestamp < m.start || block.timestamp >= m.end || day < 15 || day > 25) revert TandaPay.WindowClosed();
+     │                                                                      ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2117:82
+     │
+2117 │         if (block.timestamp < m.start || block.timestamp >= m.end || day < 15 || day > 25) revert TandaPay.WindowClosed();
+     │                                                                                  ━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2121:43
+     │
+2121 │         if (msg.sender != ds.secretary || deadline < block.timestamp) revert TandaPay.Unauthorized();
+     │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2128:13
+     │
+2128 │ …     if (deadline < block.timestamp || !ds._subgroups[subgroupId].exists || !TandaPayLifecycleLib._isActive(ds, newLeaderMemberId))…
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2131:89
+     │
+2131 │ …ry && sg.inactiveSince != 0 && block.timestamp >= uint256(sg.inactiveSince) + LEADER_INACTIVE_DELAY;
+     │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2135:100
+     │
+2135 │ …     emit TandaPay.SubgroupLeaderChanged(subgroupId, sg.leaderId, newLeaderMemberId, outgoing ? bytes32("OUTGOING_LEADER") : bytes3…
+     │                                                                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'bytes32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2135:129
+     │
+2135 │ …erId, outgoing ? bytes32("OUTGOING_LEADER") : bytes32("SECRETARY_INACTIVE_FALLBACK"));
+     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'bytes32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2136:23
+     │
+2136 │         sg.leaderId = uint32(newLeaderMemberId); sg.inactiveSince = 0; ds.leadersDirty = true;
+     │                       ━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2142:13
+     │
+2142 │ …     if (block.timestamp < uint256(m.start) + 15 days || block.timestamp >= ds._monthById[p.monthIndex + 1].stage1Start) revert Tan…
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2142:61
+     │
+2142 │ …     if (block.timestamp < uint256(m.start) + 15 days || block.timestamp >= ds._monthById[p.monthIndex + 1].stage1Start) revert Tan…
+     │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2147:58
+     │
+2147 │ …     ds._crChanges[id] = TandaPay.CRChange(id, newCR, uint64(block.timestamp), uint64(ds._monthById[effectiveMonth].stage1Start), t…
+     │                                                        ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2149:76
+     │
+2149 │ …     emit TandaPay.CRChangeScheduled(id, ds.coverageRequirement, newCR, uint64(block.timestamp), uint64(ds._monthById[effectiveMont…
+     │                                                                          ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2170:13
+     │
+2170 │ …     if (deadline < block.timestamp || newKey == address(0) || ds.memberIdByKey[newKey] != 0 || ds._members[memberId_].key == newKe…
+     │           ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[ecrecover]: `ecrecover` call does not reject malleable signatures
+     ╭▸ contracts/TandaPay.sol:2183:16
+     │
+2183 │         return ecrecover(digest, v, r, s) == expected;
+     │                ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/ecrecover
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2203:152
+     │
+2203 │ …t32[](a.length); for (uint256 i; i < a.length; ++i) r[i] = uint32(a[i]); }
+     │                                                             ━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2212:42
+     │
+2212 │             if (s.inactiveSince == 0 && !TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = uint64(block.timestamp);
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2213:41
+     │
+2213 │             if (s.inactiveSince != 0 && TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = 0;
+     │                                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2212:108
+     │
+2212 │             if (s.inactiveSince == 0 && !TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = uint64(block.timestamp);
+     │                                                                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2225:37
+     │
+2225 │                 for (uint256 k; k < n; ++k) if (unique[k] == id) found = true;
+     │                                     ━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2226:22
+     │
+2226 │                 if (!found) unique[n++] = id;
+     │                      ━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2238:43
+     │
+2238 │                 c.awards.push(p.cr / n + (rank < p.cr % n ? 1 : 0));
+     │                                           ━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2279:42
+     │
+2279 │         if (ds.pendingHandoverId != 0 && uint256(ds._handovers[ds.pendingHandoverId].deadline) <= block.timestamp) return true;
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2280:42
+     │
+2280 │         if (ds.pendingCRChangeId != 0 && uint256(ds._crChanges[ds.pendingCRChangeId].effectiveAt) <= block.timestamp) return true;
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2282:32
+     │
+2282 │         if (next.start != 0 && next.start <= block.timestamp) return true;
+     │                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2284:106
+     │
+2284 │ …&& !ds._periods[ds.currentPeriodId].savingsOnly && cur.start <= block.timestamp) return true;
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2287:64
+     │
+2287 │             if (!ds._periods[ds.lastMonthPeriodId].s3Closed && last.stage3End <= block.timestamp) return true;
+     │                                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2289:46
+     │
+2289 │ …     return (ds.claimHaltDeadline != 0 && ds.claimHaltDeadline <= block.timestamp) || (ds.premiumFreezeDeadline != 0 && ds.premiumF…
+     │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2289:124
+     │
+2289 │ …stamp) || (ds.premiumFreezeDeadline != 0 && ds.premiumFreezeDeadline <= block.timestamp);
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2322:34
+     │
+2322 │             section = 0; first = uint32(pageIndex * BOOTSTRAP_CALENDAR_PAGE);
+     │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2323:21
+     │
+2323 │             count = uint32(_minU256(BOOTSTRAP_CALENDAR_PAGE, ds.bootstrapCalendarCount - first));
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2328:34
+     │
+2328 │             section = 1; first = uint32(pageIndex * BOOTSTRAP_SUBGROUP_PAGE);
+     │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2329:21
+     │
+2329 │             count = uint32(_minU256(BOOTSTRAP_SUBGROUP_PAGE, ds.bootstrapSubgroupCount - first));
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2334:34
+     │
+2334 │             section = 2; first = uint32(pageIndex * BOOTSTRAP_FOUNDER_PAGE);
+     │                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2335:21
+     │
+2335 │             count = uint32(_minU256(BOOTSTRAP_FOUNDER_PAGE, ds.bootstrapFounderCount - first));
+     │                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2339:30
+     │
+2339 │         section = 3; first = uint32(pageIndex * BOOTSTRAP_SUCCESSOR_PAGE);
+     │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2340:17
+     │
+2340 │         count = uint32(_minU256(BOOTSTRAP_SUCCESSOR_PAGE, ds.bootstrapSuccessorCount - first));
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2413:18
+     │
+2413 │             if ((seenSuccessors & bit) != 0) revert TandaPay.BadAmount();
+     │                  ━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2406:14
+     │
+2406 │         if (!secretaryFound || !advocateFound) revert TandaPay.NotMember();
+     │              ━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[uninitialized-local]: local variable is read before being initialized
+     ╭▸ contracts/TandaPay.sol:2406:33
+     │
+2406 │         if (!secretaryFound || !advocateFound) revert TandaPay.NotMember();
+     │                                 ━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2389:52
+     │
+2389 │             TandaPay.MonthConfig memory expected = TandaPayLifecycleLib._calendarMonthImpl(ds, c.year, c.month);
+     │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2390:18
+     │
+2390 │             if (!TandaPayLifecycleLib._sameMonthImpl(c, expected)) revert TandaPay.BadCalendar();
+     │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2388:112
+     │
+2388 │ …pl(c.year, c.month) != cfg.initialMonthIndex + i) revert TandaPay.BadCalendar();
+     │                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2390:68
+     │
+2390 │             if (!TandaPayLifecycleLib._sameMonthImpl(c, expected)) revert TandaPay.BadCalendar();
+     │                                                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2394:116
+     │
+2394 │ …d > cfg.members.length || group.metadataHash == 0) revert TandaPay.BadAmount();
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2400:76
+     │
+2400 │             if (member.key == address(0) || member.joiningPledgeHash == 0) revert TandaPay.BadAddress();
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2401:85
+     │
+2401 │             if (member.subgroupId == 0 || member.subgroupId > cfg.subgroups.length) revert TandaPay.NotMember();
+     │                                                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2407:97
+     │
+2407 │ …gth; ++i) if (counts[i] < 4 || counts[i] > 7) revert TandaPay.InvalidSubgroupSize();
+     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2411:53
+     │
+2411 │             if (id == 0 || id > cfg.members.length) revert TandaPay.NotMember();
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2413:46
+     │
+2413 │             if ((seenSuccessors & bit) != 0) revert TandaPay.BadAmount();
+     │                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2320:50
+     │
+2320 │         if (pageIndex >= ds.bootstrapTotalPages) revert TandaPay.BootstrapPageOrder();
+     │                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2424:37
+     │
+2424 │         ds.bootstrapCalendarPages = uint32(calendarPages); ds.bootstrapSubgroupPages = uint32(subgroupPages);
+     │                                     ━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2424:88
+     │
+2424 │         ds.bootstrapCalendarPages = uint32(calendarPages); ds.bootstrapSubgroupPages = uint32(subgroupPages);
+     │                                                                                        ━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2425:36
+     │
+2425 │         ds.bootstrapFounderPages = uint32(founderPages); ds.bootstrapSuccessorPages = uint32(successorPages);
+     │                                    ━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2425:87
+     │
+2425 │         ds.bootstrapFounderPages = uint32(founderPages); ds.bootstrapSuccessorPages = uint32(successorPages);
+     │                                                                                       ━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2426:34
+     │
+2426 │         ds.bootstrapTotalPages = uint32(totalPages);
+     │                                  ━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2427:37
+     │
+2427 │         ds.bootstrapCalendarCount = uint32(cfg.calendar.length); ds.bootstrapSubgroupCount = uint32(cfg.subgroups.length);
+     │                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2427:94
+     │
+2427 │         ds.bootstrapCalendarCount = uint32(cfg.calendar.length); ds.bootstrapSubgroupCount = uint32(cfg.subgroups.length);
+     │                                                                                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2428:36
+     │
+2428 │         ds.bootstrapFounderCount = uint32(cfg.members.length); ds.bootstrapSuccessorCount = uint32(cfg.successors.length);
+     │                                    ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2428:93
+     │
+2428 │         ds.bootstrapFounderCount = uint32(cfg.members.length); ds.bootstrapSuccessorCount = uint32(cfg.successors.length);
+     │                                                                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2435:50
+     │
+2435 │ …     emit TandaPay.BootstrapCommitted(digest, uint32(cfg.members.length), uint32(cfg.subgroups.length), uint32(cfg.successors.lengt…
+     │                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2435:78
+     │
+2435 │ …     emit TandaPay.BootstrapCommitted(digest, uint32(cfg.members.length), uint32(cfg.subgroups.length), uint32(cfg.successors.lengt…
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2435:108
+     │
+2435 │ …cfg.members.length), uint32(cfg.subgroups.length), uint32(cfg.successors.length), uint32(cfg.calendar.length), uint32(totalPages));
+     │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2435:139
+     │
+2435 │ …g.subgroups.length), uint32(cfg.successors.length), uint32(cfg.calendar.length), uint32(totalPages));
+     │                                                      ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2435:168
+     │
+2435 │ …32(cfg.successors.length), uint32(cfg.calendar.length), uint32(totalPages));
+     │                                                          ━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2441:45
+     │
+2441 │             for (uint256 i; i < count; ++i) TandaPayLifecycleLib._appendMonthImpl(ds, records[i]);
+     │                                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+     ╭▸ contracts/TandaPay.sol:2458:17
+     │
+2458 │                 TandaPayLifecycleLib._indexMemberSubgroupImpl(ds, memberId, member.subgroupId);
+     │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2455:58
+     │
+2455 │                 if (memberIdByKeyExists(ds, member.key)) revert TandaPay.BadAddress();
+     │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2447:66
+     │
+2447 │                 ds._subgroups[first + i + 1] = TandaPay.Subgroup(uint32(group.leaderMemberId), 0, group.metadataHash, true);
+     │                                                                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2457:69
+     │
+2457 │ …     ds._members[memberId] = TandaPay.Member(member.key, uint32(member.subgroupId), TandaPay.MemberStatus.ACTIVE, 0, 0, 0, 0, 0, 0,…
+     │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2457:144
+     │
+2457 │ …roupId), TandaPay.MemberStatus.ACTIVE, 0, 0, 0, 0, 0, 0, uint32(memberId), member.joiningPledgeHash, true, 0, 1);
+     │                                                           ━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint32' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2475:42
+     │
+2475 │             if (page.section != section) revert TandaPay.BootstrapPageOrder();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2477:76
+     │
+2477 │             if (pageHash != ds._bootstrapPageHashes[page.globalPageIndex]) revert TandaPay.BootstrapPageHash();
+     │                                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2479:63
+     │
+2479 │             if (page.globalPageIndex != ds.bootstrapNextPage) revert TandaPay.BootstrapPageOrder();
+     │                                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2440:42
+     │
+2440 │             if (records.length != count) revert TandaPay.BadBootstrap();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2444:42
+     │
+2444 │             if (records.length != count) revert TandaPay.BadBootstrap();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2451:42
+     │
+2451 │             if (records.length != count) revert TandaPay.BadBootstrap();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+     ╭▸ contracts/TandaPay.sol:2463:42
+     │
+2463 │             if (records.length != count) revert TandaPay.BadBootstrap();
+     │                                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2499:13
+     │
+2499 │         if (block.timestamp < ds._months[0].stage1Start || block.timestamp >= ds._months[0].end) revert TandaPay.BootstrapWindow();
+     │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+     ╭▸ contracts/TandaPay.sol:2499:60
+     │
+2499 │         if (block.timestamp < ds._months[0].stage1Start || block.timestamp >= ds._months[0].end) revert TandaPay.BootstrapWindow();
+     │                                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[unsafe-typecast]: typecast can truncate values
+     ╭▸ contracts/TandaPay.sol:2511:35
+     │
+2511 │         ds.bootstrapActivatedAt = uint64(block.timestamp);
+     │                                   ━━━━━━━━━━━━━━━━━━━━━━━
+     │
+     ├ note: consider disabling this lint if you're certain the cast is safe
+     │       
+     │       // casting to 'uint64' is safe because [explain why]
+     │       // forge-lint: disable-next-line(unsafe-typecast)
+     │       
+     │       
+     ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+

@@ -228,7 +228,8 @@ contract BootstrapTest is BaseTest {
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.recordJoiningPledge.selector, uint256(1), bytes32(0), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.withdrawRefund.selector, emptyIds, uint256(0)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.fileClaimCommitment.selector, claim));
-        _expectNotInitialized(abi.encodeWithSelector(TandaPay.whitelistClaim.selector, uint256(1), bytes32(0), bytes32(0), bytes32(0), uint256(1)));
+        _expectNotInitialized(abi.encodeWithSelector(TandaPay.amendClaim.selector, uint256(1), uint256(1), bytes32(0), uint32(2), bytes32(0), uint256(1)));
+        _expectNotInitialized(abi.encodeWithSelector(TandaPay.whitelistClaim.selector, uint256(1), uint32(1), bytes32(0), bytes32(0), bytes32(0), bytes32(0), bytes32(0), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.finalizeClaim.selector, uint256(1), emptyIds, uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.defect.selector, uint256(1), emptyIds, uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.injectShortfall.selector, uint256(1), uint256(1), uint256(1)));
@@ -264,6 +265,14 @@ contract BootstrapTest is BaseTest {
         }
         vm.prank(people[0]); tp.activateBootstrap(digest);
         _eq(tp.memberCount(), 70, "mixed layout population"); _eq(tp.subgroupCount(), 14, "mixed layout groups"); _assertAccounting();
+    }
+
+    function testLifetimeCapDoesNotReuseDepartureSlot() public {
+        (TandaPay.InitializeConfig memory cfg,) = _activate70();
+        vm.prank(cfg.members[69].key); tp.quit(PID_MARCH, 1);
+        _eq(tp.memberCount(), 70, "departure preserves lifetime counter");
+        vm.prank(cfg.members[0].key); vm.expectRevert(abi.encodeWithSelector(TandaPay.CommunityFull.selector)); tp.inviteMember(address(0xbeef), 1, keccak256("consent"), 1, block.timestamp + 1 days);
+        _eq(tp.memberCount(), 70, "no member 71 after departure");
     }
 
     function testActivationCannotMoveOutsideCommittedWindow() public {

@@ -1,0 +1,142 @@
+{
+  "runs": [
+    {
+      "id": "RUN-2026-12-05-CLAIM-FIX",
+      "date": "2026-12-05",
+      "profile": "claim-fix-working-tree",
+      "sourceIdentity": "docs/spec/SOURCE-IDENTITY.json",
+      "semanticConformance": "NOT_REVIEWED",
+      "deployment": "none",
+      "commands": [
+        {
+          "command": "forge build --sizes",
+          "result": "PASS",
+          "summary": "TandaPay runtime 22,422 bytes; initcode 23,505 bytes.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/forge-build-sizes.log"
+        },
+        {
+          "command": "forge test --gas-report",
+          "result": "PASS",
+          "summary": "59 passed, 0 failed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/forge-test-gas-report.log"
+        },
+        {
+          "command": "npm test",
+          "result": "PASS",
+          "summary": "85 passed, 0 failed; includes 13 new R1-R4 regressions.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/npm-test.log"
+        },
+        {
+          "command": "npm run typecheck",
+          "result": "PASS",
+          "summary": "Root, web and simulator TypeScript projects passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/npm-typecheck.log"
+        },
+        {
+          "command": "npm run build",
+          "result": "PASS",
+          "summary": "Web and simulator production builds passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/npm-build.log"
+        },
+        {
+          "command": "./node_modules/.bin/vite-node tools/spec-trace-check.ts --self-test",
+          "result": "PASS",
+          "summary": "111 requirements, 33 transaction cards, 118 functions, 46 errors, 57 community events plus 1 external event; negative checks passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/spec-trace-check.log"
+        },
+        {
+          "command": "python -m unittest discover -s tests -v",
+          "result": "PASS",
+          "summary": "64 passed in Communities.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/communities-unittest.log"
+        },
+        {
+          "command": "python tools/charter.py doctor",
+          "result": "PASS",
+          "summary": "REPOSITORY_CHECKS_PASS; 101 runtime files.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/communities-doctor.log"
+        },
+        {
+          "command": "python tools/check_sidecars.py --self-test",
+          "result": "PASS",
+          "summary": "101 runtime hashes, 4 protected artifacts, 9 crosswalk rows and Deploy pin validated.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/communities-sidecars.log"
+        }
+      ],
+      "browserJourney": {
+        "status": "MOCK_BROWSER_SMOKE_PASS",
+        "steps": "Opened Claims, reviewed existing claim #104, confirmed Version 1/2 history, reloaded and monitored console/page errors.",
+        "screenshots": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/ChatGPT-review-fixes-2026-12-05/final-validation/browser-screenshots/",
+        "reason": "Headless Chromium mock-app rendering journey passed. No wallet signing or transaction submission was attempted."
+      }
+    },
+    {
+      "id": "RUN-2026-12-05-NEXT-PERIOD",
+      "date": "2026-12-05",
+      "profile": "claim-fix-working-tree",
+      "sourceIdentity": "docs/spec/SOURCE-IDENTITY.json",
+      "semanticConformance": "NOT_REVIEWED",
+      "deployment": "none",
+      "commands": [
+        {
+          "command": "forge build --sizes",
+          "result": "PASS",
+          "summary": "TandaPay runtime 22,422 bytes; initcode 23,505 bytes.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/forge-build-sizes.log"
+        },
+        {
+          "command": "forge test --gas-report",
+          "result": "PASS",
+          "summary": "64 passed, 0 failed; includes four next-period claim regressions and bounded-sync recovery.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/forge-test-gas-report.log"
+        },
+        {
+          "command": "npm test",
+          "result": "PASS",
+          "summary": "88 passed, 0 failed; includes bounded syncTime(1) UI plan regression.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/npm-test.log"
+        },
+        {
+          "command": "npm run typecheck",
+          "result": "PASS",
+          "summary": "Root, web and simulator TypeScript projects passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/npm-typecheck.log"
+        },
+        {
+          "command": "npm run build",
+          "result": "PASS",
+          "summary": "Web and simulator production builds passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/npm-build.log"
+        },
+        {
+          "command": "./node_modules/.bin/vite-node tools/spec-trace-check.ts --self-test",
+          "result": "PASS",
+          "summary": "Traceability graph and negative checks passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/spec-trace-check.log"
+        },
+        {
+          "command": "python -m unittest discover -s tests -v",
+          "result": "PASS",
+          "summary": "64 Communities tests passed.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/communities-unittest.log"
+        },
+        {
+          "command": "python tools/charter.py doctor",
+          "result": "PASS",
+          "summary": "REPOSITORY_CHECKS_PASS; 101 runtime files.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/communities-doctor.log"
+        },
+        {
+          "command": "python tools/check_sidecars.py --self-test",
+          "result": "PASS",
+          "summary": "101 runtime hashes, 4 protected artifacts, 9 crosswalk rows and Deploy pin validated.",
+          "log": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Next-period-whitelist-2026-12-05/final-validation/communities-sidecars.log"
+        }
+      ],
+      "browserJourney": {
+        "status": "NOT_RERUN",
+        "reason": "Contract and TypeScript regressions cover this change; the prior mock browser smoke journey remains separate evidence."
+      }
+    }
+  ]
+}

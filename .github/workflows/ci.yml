@@ -24,6 +24,7 @@ jobs:
       - run: npm ci --ignore-scripts
       # ABI parity tests require the freshly compiled contract artifact.
       - run: forge build
+      - run: npx vite-node tools/spec-trace-check.ts --self-test
       - run: npm test
       - run: npm run typecheck
       - run: npm run build

@@ -84,9 +84,10 @@ export function createMockSnapshot(): CommunitySnapshot {
 
 export const mockClaims: CommunitySnapshot['claims'] = [
   {
-    id: 104, incidentPeriodId: periodId, title: 'Wrongful strike after policy change',
+    id: 104, incidentPeriodId: periodId, fundingPeriodId: periodId, incidentAt: iso(-2, -3), filedAt: iso(-1), filerMemberId: 6, title: 'Wrongful strike after policy change',
     summary: 'A creator received a strike after applying YouTube’s published reusable-content policy. The claimant supplied the notice, appeal correspondence, and a comparison case. The community is asked whether the platform acted against its own rules.',
-    claimantIds: [6], status: 'FILED', filedAt: iso(-2, -3), evidenceHash: hash(1042), evidenceVersion: 2,
+    claimantIds: [6], status: 'FILED', evidenceHash: hash(1041), evidenceVersion: 1, currentEvidenceHash: hash(1042), currentEvidenceVersion: 2, currentFilingHash: hash(1043),
+    revisions: [{ version: 1, evidenceHash: hash(1041), filingHash: hash(1043), amendedBy: '0x0000000000000000000000000000000000001006', amendedAt: iso(-1) }, { version: 2, evidenceHash: hash(1042), filingHash: hash(1044), amendedBy: '0x0000000000000000000000000000000000001006', amendedAt: iso(-1, 1) }],
     evidenceUrls: [
       { label: 'Strike notice · redacted', url: 'https://example.org/evidence/strike-notice' },
       { label: 'Appeal correspondence · encrypted', url: '', encrypted: true },
@@ -95,16 +96,18 @@ export const mockClaims: CommunitySnapshot['claims'] = [
     award: '1200000000', funded: '1080000000', finalizedBy: [], defectedBy: [], corpusQuery: 'reusable content strike appeal',
   },
   {
-    id: 103, incidentPeriodId: periodId, title: 'Demonetization without rule citation',
+    id: 103, incidentPeriodId: periodId, fundingPeriodId: periodId, incidentAt: iso(-14), filedAt: iso(-13), whitelistedAt: iso(-12), filerMemberId: 7, title: 'Demonetization without rule citation',
     summary: 'Two creators allege inconsistent demonetization with no cited rule. The frozen set shares one period CR equally between the unique claimants.',
-    claimantIds: [7, 8], status: 'WHITELISTED', filedAt: iso(-13), evidenceHash: hash(1031), evidenceVersion: 1,
+    claimantIds: [7, 8], status: 'WHITELISTED', evidenceHash: hash(1031), evidenceVersion: 1, currentEvidenceHash: hash(1031), currentEvidenceVersion: 1, currentFilingHash: hash(1032), frozenEvidenceHash: hash(1031), frozenEvidenceVersion: 1, frozenFilingHash: hash(1032),
+    revisions: [{ version: 1, evidenceHash: hash(1031), filingHash: hash(1032), amendedBy: '0x0000000000000000000000000000000000001007', amendedAt: iso(-13) }],
     evidenceUrls: [{ label: 'Revenue analytics · encrypted', url: '', encrypted: true }, { label: 'Platform notice', url: 'https://example.org/evidence/notice' }],
     award: '1200000000', funded: '1200000000', finalizedBy: [1, 2, 3], defectedBy: [], corpusQuery: 'demonetization inconsistent enforcement',
   },
   {
-    id: 102, incidentPeriodId: periodId - 1, title: 'Video removal after successful appeal',
+    id: 102, incidentPeriodId: periodId - 1, fundingPeriodId: periodId, incidentAt: iso(-40), filedAt: iso(-39), whitelistedAt: iso(-38), filerMemberId: 10, title: 'Video removal after successful appeal',
     summary: 'The community found the grievance real and financially backed its conclusion. The record remains available for appeals, amplification, and documentation.',
-    claimantIds: [10], status: 'PAID', filedAt: iso(-40), evidenceHash: hash(1024), evidenceVersion: 3,
+    claimantIds: [10], status: 'PAID', evidenceHash: hash(1024), evidenceVersion: 3, currentEvidenceHash: hash(1024), currentEvidenceVersion: 3, currentFilingHash: hash(1025), frozenEvidenceHash: hash(1024), frozenEvidenceVersion: 3, frozenFilingHash: hash(1025),
+    revisions: [{ version: 1, evidenceHash: hash(1022), filingHash: hash(1023), amendedBy: '0x000000000000000000000000000000000000100A', amendedAt: iso(-41) }, { version: 2, evidenceHash: hash(1024), filingHash: hash(1025), amendedBy: '0x000000000000000000000000000000000000100A', amendedAt: iso(-40) }, { version: 3, evidenceHash: hash(1024), filingHash: hash(1026), amendedBy: '0x000000000000000000000000000000000000100A', amendedAt: iso(-39) }],
     evidenceUrls: [{ label: 'Paid claim record', url: 'https://example.org/evidence/paid-record' }],
     award: '1200000000', funded: '1200000000', finalizedBy: [1,2,3,4,5,6,7,8,9,10,11,12], defectedBy: [],
   },

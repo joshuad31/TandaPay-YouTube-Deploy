@@ -54,7 +54,7 @@ describe('web transaction plans', () => {
   it('uses actual sync, recovery and termination arguments', () => {
     const snapshot = createMockSnapshot();
     snapshot.lastMonthPeriodId = 202603;
-    expect(defaultPlan(snapshot, 'sync').args).toEqual([]);
+    expect(defaultPlan(snapshot, 'sync').args).toEqual([1]);
     expect(defaultPlan(snapshot, 'close-premium').functionName).toBe('syncTime');
     expect(defaultPlan(snapshot, 'recover').args).toEqual([202603]);
     expect(defaultPlan(snapshot, 'terminate').args).toHaveLength(1);

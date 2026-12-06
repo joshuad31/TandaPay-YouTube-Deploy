@@ -308,7 +308,7 @@ export class ViemAdapter implements Adapter {
     const nextPeriodId = Number(v.nextPeriodId);
     const periodInfo = await read('periodInfo', [periodId]);
     const lastPeriodInfo = lastMonthPeriodId ? await read('periodInfo', [lastMonthPeriodId]) : undefined;
-    const [members, subgroups, claims, refunds, shortfalls, successorIds, quote] = await Promise.all([
+    const [members, subgroups, claims, refunds, shortfalls, successorIds, quote, admissions] = await Promise.all([
       this.multicallRead(communityAddress, 'memberInfo', ids(Number(v.memberCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'subgroupInfo', ids(Number(v.subgroupCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'claimInfo', ids(Number(v.nextClaimId) - 1).map(id => [id]), at),
@@ -316,6 +316,7 @@ export class ViemAdapter implements Adapter {
       this.multicallRead(communityAddress, 'shortfallInfo', ids(Number(v.shortfallCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'successorAt', ids(Number(v.successorCount)).map(id => [id - 1n]), at),
       memberId ? read('premiumQuote', [memberId, periodId]).catch(() => [0n, 0n, 0n, false]) : Promise.resolve([0n, 0n, 0n, false]),
+      this.multicallRead(communityAddress, 'admittedAt', ids(Number(v.memberCount)).map(id => [id]), at),
     ]);
     const readMonth = async (monthIndex: number | bigint) => {
       const value = await read('monthConfig', [monthIndex]);
@@ -351,6 +352,7 @@ export class ViemAdapter implements Adapter {
       id, address: getAddress(m.key) as Address, name: `Member #${id}`, subgroupId: Number(m.subgroupId),
       status: MEMBER_STATUSES[Number(m.status)] as Member['status'] || 'ACTIVE', covered: false,
       pledge: Boolean(m.pledgeRecorded), savings: String(m.savings), refunds: '0',
+      admittedAt: Number(admissions[id - 1]) ? iso(admissions[id - 1]) : undefined,
       role: String(m.key).toLowerCase() === secretaryAddress ? 'Secretary' : String(m.key).toLowerCase() === advocateAddress ? 'Advocate' : undefined,
       inactiveDays: Number(m.inactiveSince) ? Math.max(0, Math.floor((Number(block.timestamp) - Number(m.inactiveSince)) / 86400)) : undefined,
     });
@@ -359,13 +361,14 @@ export class ViemAdapter implements Adapter {
     mappedMembers.forEach((m, i) => { m.covered = Boolean(coveredFlags[i]); });
     const successorMembers = successorIds.map((id: bigint) => mappedMembers[Number(id) - 1]).filter(Boolean);
     const emptyMember = (address: unknown): Member => ({ id: 0, address: String(address) as Address, name: 'Unassigned', subgroupId: 0, status: 'NONE' as Member['status'], covered: false, pledge: false, savings: '0', refunds: '0' });
+    const claimMetadata = await Promise.all(claims.map((_: any, index: number) => read('claimMetadata', [index + 1])));
     const finalizedBy = new Map<number, Set<number>>();
     const defectedBy = new Map<number, Set<number>>();
     // Reconstruct member/period decisions from the same public logs used by History.
     for (const log of history.logs) {
       if (log.eventName === 'ClaimFinalized' || log.eventName === 'MemberDefected') {
-        const period = Number(log.args.incidentPeriodId);
-        for (const [index, claim] of claims.entries()) if (Number(claim.incidentPeriodId) === period && (log.args.claimIds.length === 0 || log.args.claimIds.some((id: bigint) => id === BigInt(index + 1)))) {
+        const period = Number(log.args.fundingPeriodId);
+        for (const [index] of claims.entries()) if (Number(claimMetadata[index].fundingPeriodId) === period && (log.args.claimIds.length === 0 || log.args.claimIds.some((id: bigint) => id === BigInt(index + 1)))) {
           const target = log.eventName === 'ClaimFinalized' ? finalizedBy : defectedBy;
           if (!target.has(index + 1)) target.set(index + 1, new Set());
           target.get(index + 1)!.add(Number(log.args.memberId));
@@ -378,15 +381,23 @@ export class ViemAdapter implements Adapter {
       const entries = allocations.get(Number(log.args.shortfallId))!;
       entries.set(Number(log.args.memberId), (entries.get(Number(log.args.memberId)) || 0n) + BigInt(log.args.amount));
     }
+    const claimRevisions = await Promise.all(claims.map(async (_: any, index: number) => {
+      const count = Number(await read('claimRevisionCount', [index + 1]));
+      return Promise.all(Array.from({ length: count }, (_, revisionIndex) => read('claimRevision', [index + 1, revisionIndex])));
+    }));
     const mappedClaims = claims.map((c: any, i: number) => {
       const award = (c.awards as bigint[]).reduce((sum, value) => sum + value, 0n);
       const paid = BigInt(c.paid);
+      const metadata = claimMetadata[i];
       const status = paid >= award && award > 0n ? 'PAID' : Number(c.status) === 2 ? periodInfo.whitelistFrozen || periodInfo.s3Closed ? 'FINALIZING' : 'WHITELISTED' : 'FILED';
       return {
-        id: i + 1, incidentPeriodId: Number(c.incidentPeriodId), title: `Claim #${i + 1}`,
+        id: i + 1, incidentPeriodId: Number(c.incidentPeriodId), fundingPeriodId: Number(metadata.fundingPeriodId), incidentAt: iso(c.incidentAt), filedAt: iso(metadata.filedAt), whitelistedAt: Number(metadata.whitelistedAt) ? iso(metadata.whitelistedAt) : undefined,
+        filerMemberId: mappedMembers.find(member => member.address.toLowerCase() === String(metadata.filer).toLowerCase())?.id || 0, title: `Claim #${i + 1}`,
         summary: 'Narrative and evidence links are off-chain. Verify the filing commitment and evidence hash before relying on this record.',
         claimantIds: (c.claimants as bigint[]).map(Number), status,
-        filedAt: iso(c.incidentAt), evidenceHash: c.evidenceHash, evidenceVersion: Number(c.evidenceVersion), evidenceUrls: [],
+        evidenceHash: c.evidenceHash, evidenceVersion: Number(c.evidenceVersion), currentEvidenceHash: metadata.currentEvidenceHash, currentEvidenceVersion: Number(metadata.currentVersion), currentFilingHash: metadata.currentFilingHash,
+        frozenEvidenceHash: Number(metadata.frozenVersion) ? metadata.frozenEvidenceHash : undefined, frozenEvidenceVersion: Number(metadata.frozenVersion) ? Number(metadata.frozenVersion) : undefined, frozenFilingHash: Number(metadata.frozenVersion) ? metadata.frozenFilingHash : undefined,
+        revisions: claimRevisions[i].map((revision: any) => ({ version: Number(revision.version), evidenceHash: revision.evidenceHash, filingHash: revision.filingHash, amendedBy: revision.amendedBy, amendedAt: iso(revision.amendedAt) })), evidenceUrls: [],
         award: String(award), funded: String(paid), finalizedBy: [...(finalizedBy.get(i + 1) || [])], defectedBy: [...(defectedBy.get(i + 1) || [])],
       } as CommunitySnapshot['claims'][number];
     });

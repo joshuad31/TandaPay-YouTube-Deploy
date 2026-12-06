@@ -1,3 +1,5 @@
+> **Historical document.** Preserved for provenance; not the current specification or implementation evidence. See `docs/spec/README.md`.
+
 # TP-P0.2 — Executable Pilot Profile
 
 **Status:** proposed reference profile for testing; not a production authorization  

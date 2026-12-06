@@ -35,3 +35,7 @@ Useful areas are in `docs/KNOWN-ISSUES.md`. Use disposable test identities. Neve
 ## Automation
 
 `.github/workflows/ci.yml` checks source without deployment secrets. It does not broadcast transactions or publish a site. The earlier server workflow is preserved as the disabled `deploy/github-actions-deploy.example.yml`; review/configure it only when hosting and deployment authorization are supplied.
+
+## Specification and evidence changes
+
+Read `docs/spec/README.md` and `docs/spec/AUTHORITY.md`. Reference stable spec/FIND IDs, separate intended rules from observed behavior, and record actual commands/results. Run `npx vite-node tools/spec-trace-check.ts` after ABI or traceability changes. A disposition or linked test name is not a conformance certificate.

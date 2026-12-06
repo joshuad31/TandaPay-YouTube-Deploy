@@ -1,3 +1,4 @@
+// HISTORICAL TP-P0.2 EXPERIMENTAL KERNEL — not current protocol evidence.
 import { createHash } from "node:crypto";
 import { applyTransfers, assertConservation, balance, credit, transfer } from "./ledger";
 import type {

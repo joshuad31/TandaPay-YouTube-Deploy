@@ -1,0 +1,1229 @@
+# Generated from out/TandaPay.sol/TandaPay.json. Structural inventory, not semantic approval.
+- id: ABI:F:BPS()
+  kind: function
+  signature: BPS()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:CLAIM_CURE()
+  kind: function
+  signature: CLAIM_CURE()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:FRACTURE_BPS()
+  kind: function
+  signature: FRACTURE_BPS()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:HANDOVER_DELAY()
+  kind: function
+  signature: HANDOVER_DELAY()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:LEADER_INACTIVE_DELAY()
+  kind: function
+  signature: LEADER_INACTIVE_DELAY()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:MAX_MEMBERS()
+  kind: function
+  signature: MAX_MEMBERS()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:MAX_SUBGROUPS()
+  kind: function
+  signature: MAX_SUBGROUPS()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:PREMIUM_CURE()
+  kind: function
+  signature: PREMIUM_CURE()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:acceptSecretaryRole(uint256,uint256)
+  kind: function
+  signature: acceptSecretaryRole(uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:accounting()
+  kind: function
+  signature: accounting()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:activateBootstrap(bytes32)
+  kind: function
+  signature: activateBootstrap(bytes32)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:admittedAt(uint256)
+  kind: function
+  signature: admittedAt(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:advocate()
+  kind: function
+  signature: advocate()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:amendClaim(uint256,uint256,bytes32,uint32,bytes32,uint256)
+  kind: function
+  signature: amendClaim(uint256,uint256,bytes32,uint32,bytes32,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:appendCalendarMonths((uint16,uint8,uint64,uint64,uint64,uint64)[])
+  kind: function
+  signature: appendCalendarMonths((uint16,uint8,uint64,uint64,uint64,uint64)[])
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:appendNextCalendarMonths(uint256)
+  kind: function
+  signature: appendNextCalendarMonths(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:applyBootstrapPages(bytes32,(uint8,uint32,bytes)[])
+  kind: function
+  signature: applyBootstrapPages(bytes32,(uint8,uint32,bytes)[])
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:approveAssignment(uint256,uint256,uint256,bool,uint256,uint256,uint256,bytes)
+  kind: function
+  signature: approveAssignment(uint256,uint256,uint256,bool,uint256,uint256,uint256,bytes)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:assignmentIdByMember(uint256)
+  kind: function
+  signature: assignmentIdByMember(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:assignmentInfo(uint256)
+  kind: function
+  signature: assignmentInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:auditLedger()
+  kind: function
+  signature: auditLedger()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:basePremiumFor(uint256)
+  kind: function
+  signature: basePremiumFor(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:baseState()
+  kind: function
+  signature: baseState()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:beginBootstrap((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)),bytes32)
+  kind: function
+  signature: beginBootstrap((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)),bytes32)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:bootstrapPageHash(uint256)
+  kind: function
+  signature: bootstrapPageHash(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:bootstrapStatus()
+  kind: function
+  signature: bootstrapStatus()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:calendarMonthConfig(uint16,uint8)
+  kind: function
+  signature: calendarMonthConfig(uint16,uint8)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:calendarMonthsRemaining()
+  kind: function
+  signature: calendarMonthsRemaining()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:charterHash()
+  kind: function
+  signature: charterHash()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimHaltDeadline()
+  kind: function
+  signature: claimHaltDeadline()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimInfo(uint256)
+  kind: function
+  signature: claimInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimMetadata(uint256)
+  kind: function
+  signature: claimMetadata(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimPayout(uint256)
+  kind: function
+  signature: claimPayout(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimRevision(uint256,uint256)
+  kind: function
+  signature: claimRevision(uint256,uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:claimRevisionCount(uint256)
+  kind: function
+  signature: claimRevisionCount(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:closeStage3(uint256)
+  kind: function
+  signature: closeStage3(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:communityId()
+  kind: function
+  signature: communityId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:computeBootstrapDigest((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)))
+  kind: function
+  signature: computeBootstrapDigest((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)))
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:confirmEmergencySecretary(uint256,uint256,uint256)
+  kind: function
+  signature: confirmEmergencySecretary(uint256,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:contribution(uint256,uint256)
+  kind: function
+  signature: contribution(uint256,uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:coverageRequirement()
+  kind: function
+  signature: coverageRequirement()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:createSubgroup(uint256,bytes32,uint256,uint256)
+  kind: function
+  signature: createSubgroup(uint256,bytes32,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:currentPeriodId()
+  kind: function
+  signature: currentPeriodId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:declareGracefulExit(uint256,uint256)
+  kind: function
+  signature: declareGracefulExit(uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:defect(uint256,uint256[],uint256)
+  kind: function
+  signature: defect(uint256,uint256[],uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:deployerAgent()
+  kind: function
+  signature: deployerAgent()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:emergencyUsedPeriodId()
+  kind: function
+  signature: emergencyUsedPeriodId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:fileClaimCommitment((uint256,uint64,address[],bytes32,uint32,bytes32,uint256))
+  kind: function
+  signature: fileClaimCommitment((uint256,uint64,address[],bytes32,uint32,bytes32,uint256))
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:finalizeClaim(uint256,uint256[],uint256)
+  kind: function
+  signature: finalizeClaim(uint256,uint256[],uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:firstInitPayment()
+  kind: function
+  signature: firstInitPayment()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:initialize((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)))
+  kind: function
+  signature: initialize((bytes32,string,uint256,address,address,uint256[],(address,uint256,bytes32)[],(uint256,bytes32)[],(uint16,uint8,uint64,uint64,uint64,uint64)[],uint256,(int32,int32,bool,uint8,uint8,uint8,uint32,uint8,uint8,uint8,uint32)))
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:injectShortfall(uint256,uint256,uint256)
+  kind: function
+  signature: injectShortfall(uint256,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:inviteMember(address,uint256,bytes32,uint256,uint256)
+  kind: function
+  signature: inviteMember(address,uint256,bytes32,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:isCovered(uint256,uint256)
+  kind: function
+  signature: isCovered(uint256,uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:keyRotationDigest(uint256,address,uint256,uint256)
+  kind: function
+  signature: keyRotationDigest(uint256,address,uint256,uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:lastMonthPeriodId()
+  kind: function
+  signature: lastMonthPeriodId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:lastSyncedAt()
+  kind: function
+  signature: lastSyncedAt()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:memberCount()
+  kind: function
+  signature: memberCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:memberIdByKey(address)
+  kind: function
+  signature: memberIdByKey(address)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:memberInfo(uint256)
+  kind: function
+  signature: memberInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:membershipAtCRSet()
+  kind: function
+  signature: membershipAtCRSet()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:monthConfig(uint256)
+  kind: function
+  signature: monthConfig(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:monthCount()
+  kind: function
+  signature: monthCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextAssignmentId()
+  kind: function
+  signature: nextAssignmentId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextCRChangeId()
+  kind: function
+  signature: nextCRChangeId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextClaimId()
+  kind: function
+  signature: nextClaimId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextEmergencyId()
+  kind: function
+  signature: nextEmergencyId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextHandoverId()
+  kind: function
+  signature: nextHandoverId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextPeriodId()
+  kind: function
+  signature: nextPeriodId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextRefundId()
+  kind: function
+  signature: nextRefundId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nextShortfallId()
+  kind: function
+  signature: nextShortfallId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:nominateEmergencySecretary(uint256,uint256,uint256)
+  kind: function
+  signature: nominateEmergencySecretary(uint256,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:originalPremium()
+  kind: function
+  signature: originalPremium()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:overlay()
+  kind: function
+  signature: overlay()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:payPremium(uint256,uint256,uint256,uint256[],bool)
+  kind: function
+  signature: payPremium(uint256,uint256,uint256,uint256[],bool)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:pendingCRChangeId()
+  kind: function
+  signature: pendingCRChangeId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:pendingEmergencyId()
+  kind: function
+  signature: pendingEmergencyId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:pendingHandoverId()
+  kind: function
+  signature: pendingHandoverId()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:pendingTime()
+  kind: function
+  signature: pendingTime()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:periodInfo(uint256)
+  kind: function
+  signature: periodInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:premiumFreezeDeadline()
+  kind: function
+  signature: premiumFreezeDeadline()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:premiumQuote(uint256,uint256)
+  kind: function
+  signature: premiumQuote(uint256,uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:quit(uint256,uint256)
+  kind: function
+  signature: quit(uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:recordJoiningPledge(uint256,bytes32,uint256)
+  kind: function
+  signature: recordJoiningPledge(uint256,bytes32,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:recoverFracture(uint256)
+  kind: function
+  signature: recoverFracture(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:refundCount()
+  kind: function
+  signature: refundCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:refundInfo(uint256)
+  kind: function
+  signature: refundInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:removeMember(uint256,bytes32,uint256)
+  kind: function
+  signature: removeMember(uint256,bytes32,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:replaceMemberKey(uint256,address,uint256,uint256,bytes,bytes)
+  kind: function
+  signature: replaceMemberKey(uint256,address,uint256,uint256,bytes,bytes)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:requestSecretaryHandover(uint256,uint256)
+  kind: function
+  signature: requestSecretaryHandover(uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:respondToAssignment(uint256,bool,uint256)
+  kind: function
+  signature: respondToAssignment(uint256,bool,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:savingsTarget()
+  kind: function
+  signature: savingsTarget()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:scheduleCRChange(uint256,uint256)
+  kind: function
+  signature: scheduleCRChange(uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:secretary()
+  kind: function
+  signature: secretary()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:setAdvocate(address,uint256,uint256)
+  kind: function
+  signature: setAdvocate(address,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:setSecretarySuccessors(uint256[],uint256)
+  kind: function
+  signature: setSecretarySuccessors(uint256[],uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:setSubgroupLeader(uint256,uint256,uint256,uint256)
+  kind: function
+  signature: setSubgroupLeader(uint256,uint256,uint256,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:shortfallCount()
+  kind: function
+  signature: shortfallCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:shortfallInfo(uint256)
+  kind: function
+  signature: shortfallInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:stablePeriodCount()
+  kind: function
+  signature: stablePeriodCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:strandedX()
+  kind: function
+  signature: strandedX()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:subgroupCount()
+  kind: function
+  signature: subgroupCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:subgroupInfo(uint256)
+  kind: function
+  signature: subgroupInfo(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:successorAt(uint256)
+  kind: function
+  signature: successorAt(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:successorCount()
+  kind: function
+  signature: successorCount()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:successors(uint256)
+  kind: function
+  signature: successors(uint256)
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:successorsVersion()
+  kind: function
+  signature: successorsVersion()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:syncThrough(uint256)
+  kind: function
+  signature: syncThrough(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:syncTime()
+  kind: function
+  signature: syncTime()
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:syncTime(uint256)
+  kind: function
+  signature: syncTime(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:terminate(uint256)
+  kind: function
+  signature: terminate(uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:terminationReason()
+  kind: function
+  signature: terminationReason()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:timeZone()
+  kind: function
+  signature: timeZone()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:token()
+  kind: function
+  signature: token()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:totalInflows()
+  kind: function
+  signature: totalInflows()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:totalOutflows()
+  kind: function
+  signature: totalOutflows()
+  stateMutability: view
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:whitelistClaim(uint256,uint32,bytes32,bytes32,bytes32,bytes32,bytes32,uint256)
+  kind: function
+  signature: whitelistClaim(uint256,uint32,bytes32,bytes32,bytes32,bytes32,bytes32,uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:F:withdrawRefund(uint256[],uint256)
+  kind: function
+  signature: withdrawRefund(uint256[],uint256)
+  stateMutability: nonpayable
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:AdvocateChanged(address,address)
+  kind: event
+  signature: AdvocateChanged(address,address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:AssignmentAccepted(uint256,uint256,uint256,uint256,uint256)
+  kind: event
+  signature: AssignmentAccepted(uint256,uint256,uint256,uint256,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:AssignmentApprovedByLeader(uint256,uint256,uint256,uint256,uint256,bytes32,uint64,uint256)
+  kind: event
+  signature: AssignmentApprovedByLeader(uint256,uint256,uint256,uint256,uint256,bytes32,uint64,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:AssignmentRejected(uint256,uint256,bytes32)
+  kind: event
+  signature: AssignmentRejected(uint256,uint256,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:BootstrapActivated(bytes32)
+  kind: event
+  signature: BootstrapActivated(bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:BootstrapCommitted(bytes32,uint32,uint32,uint32,uint32,uint32)
+  kind: event
+  signature: BootstrapCommitted(bytes32,uint32,uint32,uint32,uint32,uint32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:BootstrapPageApplied(bytes32,uint32,uint8,uint32,uint32)
+  kind: event
+  signature: BootstrapPageApplied(bytes32,uint32,uint8,uint32,uint32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CRChangeCancelled(uint256,uint64)
+  kind: event
+  signature: CRChangeCancelled(uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CRChangeEffective(uint256,uint256,uint256,uint256,uint256,uint256,uint64)
+  kind: event
+  signature: CRChangeEffective(uint256,uint256,uint256,uint256,uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CRChangeScheduled(uint256,uint256,uint256,uint64,uint64,bool)
+  kind: event
+  signature: CRChangeScheduled(uint256,uint256,uint256,uint64,uint64,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CalendarMonthAppended(uint256,uint64,uint64,uint64,uint64)
+  kind: event
+  signature: CalendarMonthAppended(uint256,uint64,uint64,uint64,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimAmended(uint256,uint32,uint32,bytes32,bytes32,address)
+  kind: event
+  signature: ClaimAmended(uint256,uint32,uint32,bytes32,bytes32,address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimFiled(uint256,uint256,uint64,uint256[],bytes32,uint32,bytes32)
+  kind: event
+  signature: ClaimFiled(uint256,uint256,uint64,uint256[],bytes32,uint32,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimFinalized(uint256,uint256[],uint256,bool,uint256)
+  kind: event
+  signature: ClaimFinalized(uint256,uint256[],uint256,bool,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimFundingPeriodAssigned(uint256,uint256,uint64)
+  kind: event
+  signature: ClaimFundingPeriodAssigned(uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimPaid(uint256,uint256,uint256,uint256,bool)
+  kind: event
+  signature: ClaimPaid(uint256,uint256,uint256,uint256,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimSettlementCompleted(uint256,uint256)
+  kind: event
+  signature: ClaimSettlementCompleted(uint256,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimVersionFrozen(uint256,uint32,bytes32,bytes32)
+  kind: event
+  signature: ClaimVersionFrozen(uint256,uint32,bytes32,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ClaimWhitelisted(uint256,uint256,uint256,uint256[],bytes32,uint32,bytes32,bytes32,bytes32,bytes32)
+  kind: event
+  signature: ClaimWhitelisted(uint256,uint256,uint256,uint256[],bytes32,uint32,bytes32,bytes32,bytes32,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CommunityInitialized(bytes32,bytes32,string,address,uint256,uint256,uint256,uint256,uint256,address,address,address,uint256[],uint256[])
+  kind: event
+  signature: CommunityInitialized(bytes32,bytes32,string,address,uint256,uint256,uint256,uint256,uint256,address,address,address,uint256[],uint256[])
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CommunityTerminated(uint256,uint256,uint256,uint256,uint64)
+  kind: event
+  signature: CommunityTerminated(uint256,uint256,uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:CoverageActivated(uint256,uint256[],uint256)
+  kind: event
+  signature: CoverageActivated(uint256,uint256[],uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:EmergencySecretaryHandoffCompleted(uint256,uint256,uint256[],address)
+  kind: event
+  signature: EmergencySecretaryHandoffCompleted(uint256,uint256,uint256[],address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:EmergencySecretaryHandoffNominated(uint256,uint256,uint256,uint64)
+  kind: event
+  signature: EmergencySecretaryHandoffNominated(uint256,uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:FractureEntered(uint256,uint32,uint32)
+  kind: event
+  signature: FractureEntered(uint256,uint32,uint32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:FractureRecovered(uint256[],uint256)
+  kind: event
+  signature: FractureRecovered(uint256[],uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:GracefulExitDeclared(uint256,uint256,uint64,uint64)
+  kind: event
+  signature: GracefulExitDeclared(uint256,uint256,uint64,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:GracefulExitEffective(uint256,uint256,bytes32)
+  kind: event
+  signature: GracefulExitEffective(uint256,uint256,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:HandoverExpired(uint256,uint256,address)
+  kind: event
+  signature: HandoverExpired(uint256,uint256,address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:JoiningPledgeRecorded(uint256,bytes32,uint256)
+  kind: event
+  signature: JoiningPledgeRecorded(uint256,bytes32,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberDefected(uint256,uint256,uint256[],uint256,uint256,uint256,uint256,uint256,bool)
+  kind: event
+  signature: MemberDefected(uint256,uint256,uint256[],uint256,uint256,uint256,uint256,uint256,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberInvited(uint256,address,uint256,uint256,uint64,bytes32)
+  kind: event
+  signature: MemberInvited(uint256,address,uint256,uint256,uint64,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberKeyReplaced(uint256,address,address,uint256)
+  kind: event
+  signature: MemberKeyReplaced(uint256,address,address,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberQuit(uint256,uint256,bytes32,uint256)
+  kind: event
+  signature: MemberQuit(uint256,uint256,bytes32,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberRemoved(uint256,address,bytes32,uint256)
+  kind: event
+  signature: MemberRemoved(uint256,address,bytes32,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:MemberStatusChanged(uint256,uint256,uint8,uint8,bytes32)
+  kind: event
+  signature: MemberStatusChanged(uint256,uint256,uint8,uint8,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:PaymentRejected(uint256,uint256,uint256,uint256,uint8)
+  kind: event
+  signature: PaymentRejected(uint256,uint256,uint256,uint256,uint8)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:PeriodAdvanced(uint256,uint256,uint256,uint256,uint256)
+  kind: event
+  signature: PeriodAdvanced(uint256,uint256,uint256,uint256,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:PremiumPaid(uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool,bool)
+  kind: event
+  signature: PremiumPaid(uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:PremiumWindowClosed(uint256,uint32,uint256,uint256,uint256,bool)
+  kind: event
+  signature: PremiumWindowClosed(uint256,uint32,uint256,uint256,uint256,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:RefundCredited(uint256,uint256,uint256,uint8,uint256,uint8,bytes32,uint64)
+  kind: event
+  signature: RefundCredited(uint256,uint256,uint256,uint8,uint256,uint8,bytes32,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:RefundStatusChanged(uint256,uint8,uint8,bytes32)
+  kind: event
+  signature: RefundStatusChanged(uint256,uint8,uint8,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:RefundWithdrawn(uint256,uint256[],uint256,address)
+  kind: event
+  signature: RefundWithdrawn(uint256,uint256[],uint256,address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SavingsCredited(uint256,uint256,uint256)
+  kind: event
+  signature: SavingsCredited(uint256,uint256,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SavingsDebited(uint256,uint256,uint256,uint256,uint8)
+  kind: event
+  signature: SavingsDebited(uint256,uint256,uint256,uint256,uint8)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SecretaryHandoverRequested(uint256,uint256,uint64)
+  kind: event
+  signature: SecretaryHandoverRequested(uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SecretaryInjected(uint256,uint256,address,uint256,uint256,bool)
+  kind: event
+  signature: SecretaryInjected(uint256,uint256,address,uint256,uint256,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SecretaryRoleAccepted(uint256,address,address)
+  kind: event
+  signature: SecretaryRoleAccepted(uint256,address,address)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SecretarySucceeded(address,address,bytes32,uint64)
+  kind: event
+  signature: SecretarySucceeded(address,address,bytes32,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SecretarySuccessorsSet(uint256[],uint256)
+  kind: event
+  signature: SecretarySuccessorsSet(uint256[],uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ShortfallCreated(uint256,uint8,uint256,uint256,uint64)
+  kind: event
+  signature: ShortfallCreated(uint256,uint8,uint256,uint256,uint64)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:ShortfallCured(uint256,uint256)
+  kind: event
+  signature: ShortfallCured(uint256,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:Stage3Closed(uint256,uint256,uint256,uint256,uint32,uint32,bool)
+  kind: event
+  signature: Stage3Closed(uint256,uint256,uint256,uint256,uint32,uint32,bool)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SubgroupCreated(uint256,uint256,bytes32,uint256)
+  kind: event
+  signature: SubgroupCreated(uint256,uint256,bytes32,uint256)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SubgroupInvalidated(uint256,uint256,uint256,uint256[])
+  kind: event
+  signature: SubgroupInvalidated(uint256,uint256,uint256,uint256[])
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:SubgroupLeaderChanged(uint256,uint256,uint256,bytes32)
+  kind: event
+  signature: SubgroupLeaderChanged(uint256,uint256,uint256,bytes32)
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:TimeSynchronized(uint64,bytes32,bytes32,uint256[])
+  kind: event
+  signature: TimeSynchronized(uint64,bytes32,bytes32,uint256[])
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyDefected()
+  kind: error
+  signature: AlreadyDefected()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyFinalized()
+  kind: error
+  signature: AlreadyFinalized()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyInitialized()
+  kind: error
+  signature: AlreadyInitialized()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyPaid()
+  kind: error
+  signature: AlreadyPaid()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyPaidClaim()
+  kind: error
+  signature: AlreadyPaidClaim()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:AlreadyWithdrawn()
+  kind: error
+  signature: AlreadyWithdrawn()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BadAddress()
+  kind: error
+  signature: BadAddress()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BadAmount()
+  kind: error
+  signature: BadAmount()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BadBootstrap()
+  kind: error
+  signature: BadBootstrap()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BadCalendar()
+  kind: error
+  signature: BadCalendar()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BadToken()
+  kind: error
+  signature: BadToken()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapAlreadyStarted()
+  kind: error
+  signature: BootstrapAlreadyStarted()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapIncomplete()
+  kind: error
+  signature: BootstrapIncomplete()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapNotReady()
+  kind: error
+  signature: BootstrapNotReady()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapPageHash()
+  kind: error
+  signature: BootstrapPageHash()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapPageOrder()
+  kind: error
+  signature: BootstrapPageOrder()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:BootstrapWindow()
+  kind: error
+  signature: BootstrapWindow()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ClaimAmendmentNotAllowed()
+  kind: error
+  signature: ClaimAmendmentNotAllowed()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ClaimNotEligible()
+  kind: error
+  signature: ClaimNotEligible()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ClaimNotWhitelisted()
+  kind: error
+  signature: ClaimNotWhitelisted()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:CommunityFull()
+  kind: error
+  signature: CommunityFull()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ExpiredAuthorization()
+  kind: error
+  signature: ExpiredAuthorization()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:InvalidIncidentTime()
+  kind: error
+  signature: InvalidIncidentTime()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:InvalidSignature()
+  kind: error
+  signature: InvalidSignature()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:InvalidSubgroupSize()
+  kind: error
+  signature: InvalidSubgroupSize()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:LeaderApprovalRequired()
+  kind: error
+  signature: LeaderApprovalRequired()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:LedgerInvariant()
+  kind: error
+  signature: LedgerInvariant()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:NotAdmittedAtIncident()
+  kind: error
+  signature: NotAdmittedAtIncident()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:NotInitialized()
+  kind: error
+  signature: NotInitialized()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:NotMember()
+  kind: error
+  signature: NotMember()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:NothingDue()
+  kind: error
+  signature: NothingDue()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ReentrantCall()
+  kind: error
+  signature: ReentrantCall()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ShortfallOpen()
+  kind: error
+  signature: ShortfallOpen()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:StaleClaimVersion()
+  kind: error
+  signature: StaleClaimVersion()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:StaleNonce()
+  kind: error
+  signature: StaleNonce()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:StateForbidden()
+  kind: error
+  signature: StateForbidden()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:TimeBehind()
+  kind: error
+  signature: TimeBehind()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:TokenCallFailed()
+  kind: error
+  signature: TokenCallFailed()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:TokenReturnedFalse()
+  kind: error
+  signature: TokenReturnedFalse()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:TransferFailed()
+  kind: error
+  signature: TransferFailed()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:Unauthorized()
+  kind: error
+  signature: Unauthorized()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:UseBoundedBootstrap()
+  kind: error
+  signature: UseBoundedBootstrap()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:WindowClosed()
+  kind: error
+  signature: WindowClosed()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:WindowNotOpen()
+  kind: error
+  signature: WindowNotOpen()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:WrongBootstrapDigest()
+  kind: error
+  signature: WrongBootstrapDigest()
+  conformance: NOT_REVIEWED
+
+- id: ABI:E:ZeroRefund()
+  kind: error
+  signature: ZeroRefund()
+  conformance: NOT_REVIEWED
+
+- id: ABI:V:Transfer(address,address,uint256)
+  kind: event
+  signature: Transfer(address,address,uint256)
+  conformance: NOT_REVIEWED
+

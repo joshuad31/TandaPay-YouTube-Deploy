@@ -189,10 +189,14 @@ abstract contract BaseTest {
         q.incidentPeriodId = periodId; q.incidentAt = incidentAt; q.coClaimants = co; q.evidenceHash = evidence;
         q.evidenceVersion = version; q.filingHash = filing; q.nonce = nonce;
     }
+    function _whitelistClaim(uint256 claimId, bytes32 reviewHash, bytes32 writeupHash, bytes32 leaderReviewHash, uint256 nonce) internal {
+        TandaPay.ClaimMetadata memory metadata = tp.claimMetadata(claimId);
+        vm.prank(people[0]); tp.whitelistClaim(claimId, metadata.currentVersion, metadata.currentEvidenceHash, metadata.currentFilingHash, reviewHash, writeupHash, leaderReviewHash, nonce);
+    }
     function _claim(uint256 claimant) internal {
         vm.warp(APR_START + 2 days);
         vm.prank(people[claimant]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("evidence"), 1, keccak256("filing"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("review"), keccak256("writeup"), keccak256("leader"), 4);
+        _whitelistClaim(1, keccak256("review"), keccak256("writeup"), keccak256("leader"), 4);
     }
     function _assertAccounting() internal view {
         (uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) = tp.accounting();

@@ -1,0 +1,1449 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "93fc108e5df1d1a973a13c661fdbdc69906ecb66",
+  "documentationRevision": "pre-spec-integration-2026-12-05",
+  "chainId": 31337,
+  "compiler": {
+    "name": "solc",
+    "version": "0.8.24",
+    "viaIR": true,
+    "optimizerRuns": 1,
+    "evmVersion": "paris",
+    "bytecodeHash": "none"
+  },
+  "abiSha256": "78d614386c20691bdf22ee89f614a2010ccc456d0c8cb80b75397de99ede75e7",
+  "sourceSha256": {
+    "contracts/CALENDAR.md": "abe8c77bbe0be2c70cd2e29788b1e029d1fbaa8a728b33a93ffcb6c1be6acc43",
+    "contracts/DEPLOYMENT.md": "d82b8a7ffcb70c02cbea578b7472b1ebc92b18d575fc8578783172d00b8ab71b",
+    "contracts/TandaPay.sol": "1d472477ea693d529ccb2b6bb981b0aaffbbabdf7c529c4652869e393dc197ad",
+    "contracts/lib/SafeERC20.sol": "93054451062f798169b710e741a1e3a381cd4853679d665764909da8ac68e99f",
+    "contracts/script/Deploy.s.sol": "256cc455827b54613166b88baec2ebb1a344044f90f585d2b861ec699ed9c0fb",
+    "contracts/test/TestToken.sol": "3363834dfb6e75e3cccdaebf2946b13cb3d4089be6a4b9755d6598df9a32fc88",
+    "foundry.toml": "75c1b9aa5aaa3c0f4eedb49692c350584b5e0f052ab9c3425fd19991175867e9",
+    "package-lock.json": "3da8b228da30235c0785bafb4b19103cd30f165a8de87ffe91f3dfce916992e9",
+    "package.json": "81084533e49ad2328fe015a6d462ee0d685663c4705b201a1255a2a47fe26248",
+    "simulator/README.md": "39d1c11e2a6dba1413cef87f8f60b690451c7b55739afca9b0e23702e5b6e6c5",
+    "simulator/index.html": "01437fd2011f65d376a8af06ae8638f6e9819c6bb478a05200661b7db0fbeb02",
+    "simulator/src/App.tsx": "5009477a406bee568dd7165a17702854e89ecb53e446045020d0d59062b8c202",
+    "simulator/src/cli.ts": "f65b2141aac4d6b99f83fcf7f2343d9e6bf542e1625f4531d0d975886f26992b",
+    "simulator/src/engine.ts": "12ca93c7da3ce6c28e3b2182e5349851edbb06d4502348f1b59cbfdead891525",
+    "simulator/src/index.ts": "da8ffb160c83799c3eb750cc84650aca567c9293e06add7f2196ef610ce2a529",
+    "simulator/src/main.tsx": "88cf8d18a5df23f222fb84c80f5b53e5858db634bd5c0400a932cf4226855a0a",
+    "simulator/src/styles.css": "a3ec66e50e90d3f511a58884682f708a94dd5343602ee72760430708d819b9ab",
+    "simulator/tsconfig.json": "27b26a49f0288e24e8f214746b0c6cc0cac4349b3c6457459775bcf194507550",
+    "simulator/vite.config.ts": "8f36902561f5282552bedda24220fb5c836d9219851aa31ef276f660c26bf5ee",
+    "test/contract/BaseTest.sol": "c163202743893e9a2c4cf3bc35c566c4368a0dca4fc58d02fbbe749f0cd698a6",
+    "test/contract/Bootstrap.t.sol": "0667f202c787ea3f4e2c8482cb12b2e3e9295dcbe9943b38fbdea4f544f6994c",
+    "test/contract/Calendar.t.sol": "5763987ce3a7339f9e21cd93b149b026cdfffefdd1e72f30caa8414688327b4e",
+    "test/contract/FullCommunity.t.sol": "9c922d370b0737bd8d37d1ce3940e4e59b56e5652e816fa708a82a4bf0780f2e",
+    "test/contract/Gas.t.sol": "4622b488e2c3ab12c6d62446d1c7dcb0f59b286b1fe71a55a30923ea913b5fab",
+    "test/contract/IndependentAudit.t.sol": "eaf29090839e19695c2b1b9bcabf7b9b66d7de128d29f70023c3ac6754a319f3",
+    "test/contract/Invariants.t.sol": "8da88986ea26e28b246a98b064734572313b65ac2d7636d5c1fc68f383c4aaa4",
+    "test/contract/Roles.t.sol": "6323229092f443554e84a2534a6d9b2d94f8401c97360cd135b895aa70b75f7c",
+    "test/contract/Settlement.t.sol": "d607a8749e25f797fa00bfb33ef4e4fca0289c6f1e842bfa6e5df1eeb9aa03f6",
+    "test/contract/TandaPay.t.sol": "6a88e5a275c3a2f624f8c8a7b122085ab5ad1e4e759506ef4b019851b6e6a25c",
+    "test/kernel.test.ts": "48e160e1024dc417c129a40157b8b5ed681742ef6385a198f90f14f6e7a7e415",
+    "test/p03/calendar.test.ts": "68b5b68c648f875ec5c3612ef573e73e9371f758bee03d1b585e99725ce7da5a",
+    "test/p03/deploy.test.ts": "1a6d5fc7dfcf0c42625330bd49ce25d865af7cf73055f5dea5cbc35e552acbc5",
+    "test/p03/engine.test.ts": "43357c8f464f52f9b674f27a4b907fd34827598b81b9b514a5de3e3e525b99e7",
+    "test/p03/signing.test.ts": "993986c0f072d5d898cd1319637fa20c3ff62d88244569aec9f6001e23ea84e1",
+    "test/p03/wallets.test.ts": "cf1c6870f431279e926d81770d347bac6ec3bfed117b389e6d23bf45f1d76bf7",
+    "test/p03/web.test.ts": "55b25ea745ad615fdf71f2b7c2bfe03760de2df974c9010eb60bf66c98ba473a",
+    "tools/bootstrap-config.ts": "9fed1dae9d1ef5dabf5ab9f0f3c424c7afc2b3cc168657dc2e3f3819a1208efd",
+    "tools/calendar.ts": "f1a4d73a762ce990cf4fa8553bbe052fd886df36499ea7ca6387b8a077abbedc",
+    "tools/deploy.ts": "a21d6de65c73a607378a7f67d085e3d4e39c7b02202f9099076f3d211206300b",
+    "tools/maintain.ts": "614767c0a613db907dd7a0e9aa08253cdb843f208a54d6810fb371a01cd5a7aa",
+    "tools/resume-bootstrap.ts": "020b1db726eafc013b1c16502da3c4c1ba03a71cfeb8511e29effe74512eb237",
+    "tools/schema.ts": "be8a2d3d66f17eaf1c016ee7e7b76216766ed9233a63efd9b8adea578d482a49",
+    "tools/signing.ts": "b58bf4ebaf8baf9eb2807504eeb28cd0bb5809567518215dc785ac20070fb11e",
+    "tools/testnet-roster.ts": "d970323e387337566d281fb41fe0fe3032c2117cd66ef2880203407cca9d6027",
+    "tools/verify-deployment.ts": "611aabda97c7bb5ec6084a2ab12850593d7ad3ef66a8e49d2e2297b3642f3bb8",
+    "web/src/App.tsx": "298db0721f44874b642291fe9ec2c4e9f7558f7008a83763c8d670fa623dd262",
+    "web/src/abi.ts": "78d614386c20691bdf22ee89f614a2010ccc456d0c8cb80b75397de99ede75e7",
+    "web/src/adapters/index.ts": "7a90e62a15e30baedf1fb1d725264173b9d3bc119fa92c514cdb771ad6dee4d4",
+    "web/src/adapters/mock.ts": "3db663bb791fed68404e2cb9dc496027ec5fc65c5849bca3ce9856c6221533b8",
+    "web/src/adapters/viem.ts": "e8dd2e95f55c369c5945de64d0ef93fec946752c4eb4a47fec9723364e2c7b62",
+    "web/src/components/Layout.tsx": "ed1c43681a08ad600dfa9cad711f2932ce3903a44cd187014949f9dac9a6d111",
+    "web/src/components/TransactionDialog.tsx": "75ce29b6e7a979277a2c6ccb8ad8f0f85ad97b77254dad78f005e9d42c32d231",
+    "web/src/components/common.tsx": "936d6b5ca8864e32192f6ab6f8c5b6d988dd08b454f85a87f7a33aa83d87ac9f",
+    "web/src/config.ts": "a55df548289bfa6159804a259723fa88297d92332bf4648388c103f27f77d8b8",
+    "web/src/data/mock.ts": "29a1258f3596b0137113d274eea6307b10d39731c06c941e284f2178e989787d",
+    "web/src/lib/bootstrap.ts": "4465a1eb9848463e863261f713bfabac989282278f9dee50e5162fe133cba8f6",
+    "web/src/lib/evidence.ts": "69095d24a0a681fa477d33b6793b95914abeb0e07dd4702bdd1600b2f1909e19",
+    "web/src/lib/format.ts": "8a81ff114d48720106adc02ed8647b98ec737197cefa5fd2533e02315fc14a87",
+    "web/src/lib/history-cache.ts": "a587a02050f1e9ef2116a505e1adff8b8e6a704e411e3c161581c7c95ebe3a7d",
+    "web/src/lib/membership.test.ts": "4e2a4aded0b622b20674f9b78f528d1343feaa6a41beb49c52d976fa6ecf7f79",
+    "web/src/lib/membership.ts": "2f7f172071cf98503eff31043c6bc036712fe802dea2bf528eb81584fc79ffa9",
+    "web/src/lib/plans.ts": "07a0eb925723ccb67ea17d522b06097d5ddb31b729c719a197666fcac2da8bec",
+    "web/src/lib/wallets.ts": "99094384cb6d7b007705f541ecad3c0db949351c80122497a41457bd494815a2",
+    "web/src/main.tsx": "b05492b9d892002a0cf5e6306085e57c2e01bdca35085bb0c8908f68bb7fc155",
+    "web/src/pages/ClaimReview.tsx": "a0557cb1f64ab86cfe637ec61826d06fdac14d6c2f712093ac9f69a03f1bd922",
+    "web/src/pages/Claims.tsx": "46ee98e49fce3c4415d68fec9071d21ad5bdfc221e4e3b6b3da9dc5f4c022f13",
+    "web/src/pages/Dashboard.tsx": "3264847a81511028e0e4ba428d1681cb29272122adde5b49596061f71a46510c",
+    "web/src/pages/Exits.tsx": "bfb0e8f8fa8599b57735b14f7a67f87c0438082068a26c8ef25f50cb6a485e5c",
+    "web/src/pages/History.tsx": "d3daeddb32f011ffabca982f1e3a6fa8e088eebbd84c502593af619d35f2a23a",
+    "web/src/pages/Premiums.tsx": "6e6db1e85907430cbf169488de8d79d7c7fe1c9accf754edb3a302c49e065dd6",
+    "web/src/pages/Refunds.tsx": "97e59a8e9edaadba8fb38994cf01bf169103800252fc74658664bbeabc236da0",
+    "web/src/pages/Roles.tsx": "af32a1c347fb7b1de4bbfbc7b6ab8de589c83fc59d828ac244516ffbe06167ec",
+    "web/src/pages/Savings.tsx": "fd835abd8ec5f0156e0cfb6711b0f0aa9d9b6c1504eb7cca0275ca8980b3fa08",
+    "web/src/pages/Stage3.tsx": "cedd3383800bcfa61588844e2e3c6612960962d22e2e95896540b20a7a356ec2",
+    "web/src/pages/Termination.tsx": "dbe6cf5944c63f73edc2a5ebc61553ec07d4d4f80cc7cef01d8d02c95ba62dfa",
+    "web/src/pages/Time.tsx": "c472fd2e04a4844face6f8c2e630a0f559c2540918c4f8604f77a2bcadb19fad",
+    "web/src/store/AppContext.tsx": "62ced9737f522f985f96ef144bbd5cf2957548ccc76702adddb3ede5329ce8a2",
+    "web/src/styles.css": "2145dddcbae3fb34162a92b9a60f08bd9b55a08f90fb705d706ab1853f356d30",
+    "web/src/types.ts": "c15a6908d177ec60ddeec74bcacec116b1a982651b1bee5b1bec765aa7356985"
+  },
+  "deployment": {
+    "community": "0x482aC222ea5724ea8eF757A9ba0742EA708724d5",
+    "token": "0x06b3244b086cecc40f1e5a826f736ded68068a0f",
+    "factory": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+    "libraries": {
+      "TandaPayLifecycleLib": "0x7345b0B5b02ac1B3Caf95E3315551CA472De4A87",
+      "TandaPayMemberLib": "0xeD0539581313ed4c625cC985DFc27CaAE05B680d",
+      "TandaPayClaimLib": "0x01F0CD257c2Cebc3a190424D658CDE3C9974D353",
+      "TandaPaySettlementLib": "0xeaef2b74fDE829beb43032406439d94ae499feB2",
+      "TandaPayRoleLib": "0x2E20F772Cc4098E9d6CFD8e3cf282eF2420876B4",
+      "TandaPayViewLib": "0x273E978086adaDcc4aBD3be3Be22CD012bEBd79f",
+      "TandaPayBootstrapLib": "0x7f912483f8AFbb79c13FC490680157D536db492B"
+    },
+    "runtimeBytecodeSha256": {
+      "community": "0x6842cc421c0bdfeaa86e0d23dd338d274c7e20edd49e756878d2d99773e23014",
+      "TandaPayLifecycleLib": "0xb2e85d5740b1b50c30394f9bcf0bce6c3e3cb3c2aa3dd79a96acf89aca16ad73",
+      "TandaPayMemberLib": "0xe2782fb8a532a8d61d0e3518ba1240288ecbd7d7767176637c438afbea063e40",
+      "TandaPayClaimLib": "0xc2e57257c44d86e37238a92d6aaa80c936cfbe6faf9b7d9aabaede1297f26b83",
+      "TandaPaySettlementLib": "0xef5f3141bb08a6c5d54a11678baec83d9ddcffcf8417fb055e4704a3b4490048",
+      "TandaPayRoleLib": "0x6df0a26b597b64119e09d54fce50d984a81f9fc7d4669d5a22db06c5a73f46d3",
+      "TandaPayViewLib": "0x4d23a649d04556201d08ce0aefee3ae6ad2139606155605224fbfa4e5b1e5d20",
+      "TandaPayBootstrapLib": "0x53e812389d47f580595a727dcbcb4fb47f95013e0ecdeb0330398ae86b55ffe0"
+    }
+  },
+  "verification": {
+    "scope": "LOCAL_ANVIL_RPC_RECHECK_2026-12-05",
+    "genesisBlockHash": "0x80e9c60ca3f99afa3f505f7c60288be06ad5cb300456814abdcfd4ad0c95a97e",
+    "verificationBlock": 372,
+    "verificationBlockHash": "0xb1565532fae9d8d635c53daaf78c6b97b82808cbb6cf21d70f79e5c6da01cd4f",
+    "verificationBlockTimestamp": 1796437597,
+    "rpcUrl": "http://127.0.0.1:8545",
+    "publicTestnet": false
+  },
+  "receipts": {
+    "deploymentRecord": "deployments/31337/Local-Bootstrap-70.json",
+    "bootstrapReceipts": "review/bootstrap-receipts-70.json",
+    "transactions": [
+      {
+        "hash": "0xdd290ba5b517a01f1422897a56db57b927be683fbb686aa7cec911c0eb883586",
+        "contractName": "TestToken",
+        "contractAddress": "0x06b3244b086cecc40f1e5a826f736ded68068a0f",
+        "block": 292,
+        "gasLimit": 693691,
+        "gasUsed": 533609,
+        "status": "success"
+      },
+      {
+        "hash": "0x4bcdd8913af74e87b80d28c69a105c383716c0d703a81c73a5c39f0811f127f0",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 293,
+        "gasLimit": 216500,
+        "gasUsed": 166539,
+        "status": "success"
+      },
+      {
+        "hash": "0x0cf471a84975d0dfde872d5b5e29a215c68d3023b03514dab8587f1e595fb1ff",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 294,
+        "gasLimit": 6549055,
+        "gasUsed": 4477987,
+        "status": "success"
+      },
+      {
+        "hash": "0x1f03105f6dd3c2ba1e3b46e9a9a0682447f0a73acb27440e342ad2abdd08cf74",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 295,
+        "gasLimit": 6914537,
+        "gasUsed": 4727889,
+        "status": "success"
+      },
+      {
+        "hash": "0x0c0093c96de7ce408cd44726dc4f710d9d030b2472acd8e98c055de3e70b05c3",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 296,
+        "gasLimit": 7216561,
+        "gasUsed": 5224660,
+        "status": "success"
+      },
+      {
+        "hash": "0xa895a3ed312b893352eafb796e11cb7a693d3939ee8fef29df4982904aa502f1",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 296,
+        "gasLimit": 5947415,
+        "gasUsed": 4066609,
+        "status": "success"
+      },
+      {
+        "hash": "0xd68321827f4895ec2ec36834d355fec7a3432a559a29fdbd269caaa15f460338",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 297,
+        "gasLimit": 3739395,
+        "gasUsed": 2707255,
+        "status": "success"
+      },
+      {
+        "hash": "0x442e5748785d8ea67b5549daeaf303c8e903db1d311fdfbf93e507f3d98d283d",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 297,
+        "gasLimit": 2386442,
+        "gasUsed": 1727742,
+        "status": "success"
+      },
+      {
+        "hash": "0xb236b94e1592731f393b22bb6abf72f579a4518f9b113e2b0417c980c8924cc5",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 297,
+        "gasLimit": 4308937,
+        "gasUsed": 2946282,
+        "status": "success"
+      },
+      {
+        "hash": "0x3bda0a7e130aa2bda1168097c0d3b76ae96abf3d4b8647216949e4b71e366531",
+        "contractName": "DeployerFactory",
+        "contractAddress": "0xad2935e147b61175d5dc3a9e7bda93b0975a43ba",
+        "block": 297,
+        "gasLimit": 7140455,
+        "gasUsed": 4882363,
+        "status": "success"
+      },
+      {
+        "hash": "0x966fb7502d475877f084a970e23b03006b833b26316cd4c06a705e1458687ecd",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 297,
+        "gasLimit": 2978881,
+        "gasUsed": 2036842,
+        "status": "success"
+      },
+      {
+        "hash": "0x9dea1d4df6d244b013a5cfed518b4d950baea89a2ccf7f5db683aa393c8fa2f5",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 297,
+        "gasLimit": 1449996,
+        "gasUsed": 991451,
+        "status": "success"
+      },
+      {
+        "hash": "0x8368a82e950aaf1d37fee4a5d7ca3fc68957fc24921350fbd93a7806824ff737",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 297,
+        "gasLimit": 1485638,
+        "gasUsed": 1075576,
+        "status": "success"
+      },
+      {
+        "hash": "0x17c3ba00f3e0fb3075e732e03976637a7256b83550588312dbb102c8f8c36139",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 297,
+        "gasLimit": 2890092,
+        "gasUsed": 2092375,
+        "status": "success"
+      },
+      {
+        "hash": "0x06556b3c7ee1f13e5e2488a67a12e72aba6785387d478684096c6a39217acc4c",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 297,
+        "gasLimit": 4515644,
+        "gasUsed": 3269246,
+        "status": "success"
+      },
+      {
+        "hash": "0x8fb5bc117ea6f163b9e2ee510a4e61b8c9346a80b5f3388dad30257ddad15dbd",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 298,
+        "gasLimit": 4515644,
+        "gasUsed": 3269246,
+        "status": "success"
+      },
+      {
+        "hash": "0x7e88ef4e170e471c3710ecad9b494f27a76fe032369b1ae703a096ac9f26381d",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 299,
+        "gasLimit": 4806280,
+        "gasUsed": 3286346,
+        "status": "success"
+      },
+      {
+        "hash": "0x9a3879dd91e5e5fd984c8f45d38785273625226fb569504ab4552cd5b06c4db6",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 299,
+        "gasLimit": 3948165,
+        "gasUsed": 2858400,
+        "status": "success"
+      },
+      {
+        "hash": "0xbb7935f61d0d91ab45e3ee15d4eff4560f45e7a73899d9cc7c30ace9ad1750bd",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 300,
+        "gasLimit": 1158697,
+        "gasUsed": 838877,
+        "status": "success"
+      },
+      {
+        "hash": "0x8450d2a6abf946efcc2ec8f003910bac3c78c51ddf3954f1d63dd71087525242",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 301,
+        "gasLimit": 1201848,
+        "gasUsed": 821777,
+        "status": "success"
+      },
+      {
+        "hash": "0x0bf251fc52dde4f0708465696ba2f1931c8e77862fa1fbf65993e181e69926a0",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 301,
+        "gasLimit": 275971,
+        "gasUsed": 199799,
+        "status": "success"
+      },
+      {
+        "hash": "0x15ed2491f597b749363d1f7263876e01e375aa81f4c902cb993022ca15913cfc",
+        "contractName": null,
+        "contractAddress": "0x482ac222ea5724ea8ef757a9ba0742ea708724d5",
+        "block": 301,
+        "gasLimit": 1156980,
+        "gasUsed": 791098,
+        "status": "success"
+      }
+    ],
+    "tokenDistributionCount": 71
+  },
+  "bootstrap": {
+    "config": {
+      "initialCR": "1200000000",
+      "secretary": "0x0000000000000000000000000000000000000001",
+      "advocate": "0x0000000000000000000000000000000000000001",
+      "successors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "members": [
+        {
+          "key": "0x0000000000000000000000000000000000000001",
+          "subgroupId": 1,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000002",
+          "subgroupId": 1,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000002"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000003",
+          "subgroupId": 1,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000003"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000004",
+          "subgroupId": 1,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000004"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000005",
+          "subgroupId": 1,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000005"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000006",
+          "subgroupId": 2,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000006"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000007",
+          "subgroupId": 2,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000007"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000008",
+          "subgroupId": 2,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000008"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000009",
+          "subgroupId": 2,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000009"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000a",
+          "subgroupId": 2,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000a"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000b",
+          "subgroupId": 3,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000b"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000c",
+          "subgroupId": 3,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000c"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000d",
+          "subgroupId": 3,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000d"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000e",
+          "subgroupId": 3,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000e"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000000f",
+          "subgroupId": 3,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000000f"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000010",
+          "subgroupId": 4,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000010"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000011",
+          "subgroupId": 4,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000011"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000012",
+          "subgroupId": 4,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000012"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000013",
+          "subgroupId": 4,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000013"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000014",
+          "subgroupId": 4,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000014"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000015",
+          "subgroupId": 5,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000015"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000016",
+          "subgroupId": 5,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000016"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000017",
+          "subgroupId": 5,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000017"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000018",
+          "subgroupId": 5,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000018"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000019",
+          "subgroupId": 5,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000019"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001a",
+          "subgroupId": 6,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001a"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001b",
+          "subgroupId": 6,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001b"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001c",
+          "subgroupId": 6,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001c"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001d",
+          "subgroupId": 6,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001d"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001e",
+          "subgroupId": 6,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001e"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000001f",
+          "subgroupId": 7,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000001f"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000020",
+          "subgroupId": 7,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000020"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000021",
+          "subgroupId": 7,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000021"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000022",
+          "subgroupId": 7,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000022"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000023",
+          "subgroupId": 7,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000023"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000024",
+          "subgroupId": 8,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000024"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000025",
+          "subgroupId": 8,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000025"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000026",
+          "subgroupId": 8,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000026"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000027",
+          "subgroupId": 8,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000027"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000028",
+          "subgroupId": 8,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000028"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000029",
+          "subgroupId": 9,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000029"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002a",
+          "subgroupId": 9,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002a"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002b",
+          "subgroupId": 9,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002b"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002c",
+          "subgroupId": 9,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002c"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002d",
+          "subgroupId": 9,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002d"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002e",
+          "subgroupId": 10,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002e"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000002f",
+          "subgroupId": 10,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000002f"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000030",
+          "subgroupId": 10,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000030"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000031",
+          "subgroupId": 10,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000031"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000032",
+          "subgroupId": 10,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000032"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000033",
+          "subgroupId": 11,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000033"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000034",
+          "subgroupId": 11,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000034"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000035",
+          "subgroupId": 11,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000035"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000036",
+          "subgroupId": 11,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000036"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000037",
+          "subgroupId": 11,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000037"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000038",
+          "subgroupId": 12,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000038"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000039",
+          "subgroupId": 12,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000039"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003a",
+          "subgroupId": 12,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003a"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003b",
+          "subgroupId": 12,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003b"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003c",
+          "subgroupId": 12,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003c"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003d",
+          "subgroupId": 13,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003d"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003e",
+          "subgroupId": 13,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003e"
+        },
+        {
+          "key": "0x000000000000000000000000000000000000003f",
+          "subgroupId": 13,
+          "joiningPledgeHash": "0x000000000000000000000000000000000000000000000000000000000000003f"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000040",
+          "subgroupId": 13,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000040"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000041",
+          "subgroupId": 13,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000041"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000042",
+          "subgroupId": 14,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000042"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000043",
+          "subgroupId": 14,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000043"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000044",
+          "subgroupId": 14,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000044"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000045",
+          "subgroupId": 14,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000045"
+        },
+        {
+          "key": "0x0000000000000000000000000000000000000046",
+          "subgroupId": 14,
+          "joiningPledgeHash": "0x0000000000000000000000000000000000000000000000000000000000000046"
+        }
+      ],
+      "subgroups": [
+        {
+          "leaderMemberId": 1,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003e8"
+        },
+        {
+          "leaderMemberId": 6,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003e9"
+        },
+        {
+          "leaderMemberId": 11,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003ea"
+        },
+        {
+          "leaderMemberId": 16,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003eb"
+        },
+        {
+          "leaderMemberId": 21,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003ec"
+        },
+        {
+          "leaderMemberId": 26,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003ed"
+        },
+        {
+          "leaderMemberId": 31,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003ee"
+        },
+        {
+          "leaderMemberId": 36,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003ef"
+        },
+        {
+          "leaderMemberId": 41,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f0"
+        },
+        {
+          "leaderMemberId": 46,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f1"
+        },
+        {
+          "leaderMemberId": 51,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f2"
+        },
+        {
+          "leaderMemberId": 56,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f3"
+        },
+        {
+          "leaderMemberId": 61,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f4"
+        },
+        {
+          "leaderMemberId": 66,
+          "metadataHash": "0x00000000000000000000000000000000000000000000000000000000000003f5"
+        }
+      ],
+      "calendar": [
+        {
+          "year": 2026,
+          "month": 12,
+          "stage1Start": 1795824000,
+          "start": 1796083200,
+          "end": 1798761600,
+          "stage3End": 1799020800
+        },
+        {
+          "year": 2027,
+          "month": 1,
+          "stage1Start": 1798502400,
+          "start": 1798761600,
+          "end": 1801440000,
+          "stage3End": 1801699200
+        },
+        {
+          "year": 2027,
+          "month": 2,
+          "stage1Start": 1801180800,
+          "start": 1801440000,
+          "end": 1803859200,
+          "stage3End": 1804118400
+        },
+        {
+          "year": 2027,
+          "month": 3,
+          "stage1Start": 1803600000,
+          "start": 1803859200,
+          "end": 1806537600,
+          "stage3End": 1806796800
+        },
+        {
+          "year": 2027,
+          "month": 4,
+          "stage1Start": 1806278400,
+          "start": 1806537600,
+          "end": 1809129600,
+          "stage3End": 1809388800
+        },
+        {
+          "year": 2027,
+          "month": 5,
+          "stage1Start": 1808870400,
+          "start": 1809129600,
+          "end": 1811808000,
+          "stage3End": 1812067200
+        },
+        {
+          "year": 2027,
+          "month": 6,
+          "stage1Start": 1811548800,
+          "start": 1811808000,
+          "end": 1814400000,
+          "stage3End": 1814659200
+        },
+        {
+          "year": 2027,
+          "month": 7,
+          "stage1Start": 1814140800,
+          "start": 1814400000,
+          "end": 1817078400,
+          "stage3End": 1817337600
+        },
+        {
+          "year": 2027,
+          "month": 8,
+          "stage1Start": 1816819200,
+          "start": 1817078400,
+          "end": 1819756800,
+          "stage3End": 1820016000
+        },
+        {
+          "year": 2027,
+          "month": 9,
+          "stage1Start": 1819497600,
+          "start": 1819756800,
+          "end": 1822348800,
+          "stage3End": 1822608000
+        },
+        {
+          "year": 2027,
+          "month": 10,
+          "stage1Start": 1822089600,
+          "start": 1822348800,
+          "end": 1825027200,
+          "stage3End": 1825286400
+        },
+        {
+          "year": 2027,
+          "month": 11,
+          "stage1Start": 1824768000,
+          "start": 1825027200,
+          "end": 1827619200,
+          "stage3End": 1827878400
+        },
+        {
+          "year": 2027,
+          "month": 12,
+          "stage1Start": 1827360000,
+          "start": 1827619200,
+          "end": 1830297600,
+          "stage3End": 1830556800
+        },
+        {
+          "year": 2028,
+          "month": 1,
+          "stage1Start": 1830038400,
+          "start": 1830297600,
+          "end": 1832976000,
+          "stage3End": 1833235200
+        },
+        {
+          "year": 2028,
+          "month": 2,
+          "stage1Start": 1832716800,
+          "start": 1832976000,
+          "end": 1835481600,
+          "stage3End": 1835740800
+        },
+        {
+          "year": 2028,
+          "month": 3,
+          "stage1Start": 1835222400,
+          "start": 1835481600,
+          "end": 1838160000,
+          "stage3End": 1838419200
+        },
+        {
+          "year": 2028,
+          "month": 4,
+          "stage1Start": 1837900800,
+          "start": 1838160000,
+          "end": 1840752000,
+          "stage3End": 1841011200
+        },
+        {
+          "year": 2028,
+          "month": 5,
+          "stage1Start": 1840492800,
+          "start": 1840752000,
+          "end": 1843430400,
+          "stage3End": 1843689600
+        },
+        {
+          "year": 2028,
+          "month": 6,
+          "stage1Start": 1843171200,
+          "start": 1843430400,
+          "end": 1846022400,
+          "stage3End": 1846281600
+        },
+        {
+          "year": 2028,
+          "month": 7,
+          "stage1Start": 1845763200,
+          "start": 1846022400,
+          "end": 1848700800,
+          "stage3End": 1848960000
+        },
+        {
+          "year": 2028,
+          "month": 8,
+          "stage1Start": 1848441600,
+          "start": 1848700800,
+          "end": 1851379200,
+          "stage3End": 1851638400
+        },
+        {
+          "year": 2028,
+          "month": 9,
+          "stage1Start": 1851120000,
+          "start": 1851379200,
+          "end": 1853971200,
+          "stage3End": 1854230400
+        },
+        {
+          "year": 2028,
+          "month": 10,
+          "stage1Start": 1853712000,
+          "start": 1853971200,
+          "end": 1856649600,
+          "stage3End": 1856908800
+        },
+        {
+          "year": 2028,
+          "month": 11,
+          "stage1Start": 1856390400,
+          "start": 1856649600,
+          "end": 1859241600,
+          "stage3End": 1859500800
+        }
+      ],
+      "memberKeys": [
+        "0x0000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000002",
+        "0x0000000000000000000000000000000000000003",
+        "0x0000000000000000000000000000000000000004",
+        "0x0000000000000000000000000000000000000005",
+        "0x0000000000000000000000000000000000000006",
+        "0x0000000000000000000000000000000000000007",
+        "0x0000000000000000000000000000000000000008",
+        "0x0000000000000000000000000000000000000009",
+        "0x000000000000000000000000000000000000000a",
+        "0x000000000000000000000000000000000000000b",
+        "0x000000000000000000000000000000000000000c",
+        "0x000000000000000000000000000000000000000d",
+        "0x000000000000000000000000000000000000000e",
+        "0x000000000000000000000000000000000000000f",
+        "0x0000000000000000000000000000000000000010",
+        "0x0000000000000000000000000000000000000011",
+        "0x0000000000000000000000000000000000000012",
+        "0x0000000000000000000000000000000000000013",
+        "0x0000000000000000000000000000000000000014",
+        "0x0000000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000016",
+        "0x0000000000000000000000000000000000000017",
+        "0x0000000000000000000000000000000000000018",
+        "0x0000000000000000000000000000000000000019",
+        "0x000000000000000000000000000000000000001a",
+        "0x000000000000000000000000000000000000001b",
+        "0x000000000000000000000000000000000000001c",
+        "0x000000000000000000000000000000000000001d",
+        "0x000000000000000000000000000000000000001e",
+        "0x000000000000000000000000000000000000001f",
+        "0x0000000000000000000000000000000000000020",
+        "0x0000000000000000000000000000000000000021",
+        "0x0000000000000000000000000000000000000022",
+        "0x0000000000000000000000000000000000000023",
+        "0x0000000000000000000000000000000000000024",
+        "0x0000000000000000000000000000000000000025",
+        "0x0000000000000000000000000000000000000026",
+        "0x0000000000000000000000000000000000000027",
+        "0x0000000000000000000000000000000000000028",
+        "0x0000000000000000000000000000000000000029",
+        "0x000000000000000000000000000000000000002a",
+        "0x000000000000000000000000000000000000002b",
+        "0x000000000000000000000000000000000000002c",
+        "0x000000000000000000000000000000000000002d",
+        "0x000000000000000000000000000000000000002e",
+        "0x000000000000000000000000000000000000002f",
+        "0x0000000000000000000000000000000000000030",
+        "0x0000000000000000000000000000000000000031",
+        "0x0000000000000000000000000000000000000032",
+        "0x0000000000000000000000000000000000000033",
+        "0x0000000000000000000000000000000000000034",
+        "0x0000000000000000000000000000000000000035",
+        "0x0000000000000000000000000000000000000036",
+        "0x0000000000000000000000000000000000000037",
+        "0x0000000000000000000000000000000000000038",
+        "0x0000000000000000000000000000000000000039",
+        "0x000000000000000000000000000000000000003a",
+        "0x000000000000000000000000000000000000003b",
+        "0x000000000000000000000000000000000000003c",
+        "0x000000000000000000000000000000000000003d",
+        "0x000000000000000000000000000000000000003e",
+        "0x000000000000000000000000000000000000003f",
+        "0x0000000000000000000000000000000000000040",
+        "0x0000000000000000000000000000000000000041",
+        "0x0000000000000000000000000000000000000042",
+        "0x0000000000000000000000000000000000000043",
+        "0x0000000000000000000000000000000000000044",
+        "0x0000000000000000000000000000000000000045",
+        "0x0000000000000000000000000000000000000046"
+      ],
+      "memberSubgroups": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        11,
+        11,
+        11,
+        11,
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        13,
+        13,
+        13,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "memberPledges": [
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "0x0000000000000000000000000000000000000000000000000000000000000006",
+        "0x0000000000000000000000000000000000000000000000000000000000000007",
+        "0x0000000000000000000000000000000000000000000000000000000000000008",
+        "0x0000000000000000000000000000000000000000000000000000000000000009",
+        "0x000000000000000000000000000000000000000000000000000000000000000a",
+        "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "0x000000000000000000000000000000000000000000000000000000000000000d",
+        "0x000000000000000000000000000000000000000000000000000000000000000e",
+        "0x000000000000000000000000000000000000000000000000000000000000000f",
+        "0x0000000000000000000000000000000000000000000000000000000000000010",
+        "0x0000000000000000000000000000000000000000000000000000000000000011",
+        "0x0000000000000000000000000000000000000000000000000000000000000012",
+        "0x0000000000000000000000000000000000000000000000000000000000000013",
+        "0x0000000000000000000000000000000000000000000000000000000000000014",
+        "0x0000000000000000000000000000000000000000000000000000000000000015",
+        "0x0000000000000000000000000000000000000000000000000000000000000016",
+        "0x0000000000000000000000000000000000000000000000000000000000000017",
+        "0x0000000000000000000000000000000000000000000000000000000000000018",
+        "0x0000000000000000000000000000000000000000000000000000000000000019",
+        "0x000000000000000000000000000000000000000000000000000000000000001a",
+        "0x000000000000000000000000000000000000000000000000000000000000001b",
+        "0x000000000000000000000000000000000000000000000000000000000000001c",
+        "0x000000000000000000000000000000000000000000000000000000000000001d",
+        "0x000000000000000000000000000000000000000000000000000000000000001e",
+        "0x000000000000000000000000000000000000000000000000000000000000001f",
+        "0x0000000000000000000000000000000000000000000000000000000000000020",
+        "0x0000000000000000000000000000000000000000000000000000000000000021",
+        "0x0000000000000000000000000000000000000000000000000000000000000022",
+        "0x0000000000000000000000000000000000000000000000000000000000000023",
+        "0x0000000000000000000000000000000000000000000000000000000000000024",
+        "0x0000000000000000000000000000000000000000000000000000000000000025",
+        "0x0000000000000000000000000000000000000000000000000000000000000026",
+        "0x0000000000000000000000000000000000000000000000000000000000000027",
+        "0x0000000000000000000000000000000000000000000000000000000000000028",
+        "0x0000000000000000000000000000000000000000000000000000000000000029",
+        "0x000000000000000000000000000000000000000000000000000000000000002a",
+        "0x000000000000000000000000000000000000000000000000000000000000002b",
+        "0x000000000000000000000000000000000000000000000000000000000000002c",
+        "0x000000000000000000000000000000000000000000000000000000000000002d",
+        "0x000000000000000000000000000000000000000000000000000000000000002e",
+        "0x000000000000000000000000000000000000000000000000000000000000002f",
+        "0x0000000000000000000000000000000000000000000000000000000000000030",
+        "0x0000000000000000000000000000000000000000000000000000000000000031",
+        "0x0000000000000000000000000000000000000000000000000000000000000032",
+        "0x0000000000000000000000000000000000000000000000000000000000000033",
+        "0x0000000000000000000000000000000000000000000000000000000000000034",
+        "0x0000000000000000000000000000000000000000000000000000000000000035",
+        "0x0000000000000000000000000000000000000000000000000000000000000036",
+        "0x0000000000000000000000000000000000000000000000000000000000000037",
+        "0x0000000000000000000000000000000000000000000000000000000000000038",
+        "0x0000000000000000000000000000000000000000000000000000000000000039",
+        "0x000000000000000000000000000000000000000000000000000000000000003a",
+        "0x000000000000000000000000000000000000000000000000000000000000003b",
+        "0x000000000000000000000000000000000000000000000000000000000000003c",
+        "0x000000000000000000000000000000000000000000000000000000000000003d",
+        "0x000000000000000000000000000000000000000000000000000000000000003e",
+        "0x000000000000000000000000000000000000000000000000000000000000003f",
+        "0x0000000000000000000000000000000000000000000000000000000000000040",
+        "0x0000000000000000000000000000000000000000000000000000000000000041",
+        "0x0000000000000000000000000000000000000000000000000000000000000042",
+        "0x0000000000000000000000000000000000000000000000000000000000000043",
+        "0x0000000000000000000000000000000000000000000000000000000000000044",
+        "0x0000000000000000000000000000000000000000000000000000000000000045",
+        "0x0000000000000000000000000000000000000000000000000000000000000046"
+      ],
+      "subgroupLeaders": [
+        1,
+        6,
+        11,
+        16,
+        21,
+        26,
+        31,
+        36,
+        41,
+        46,
+        51,
+        56,
+        61,
+        66
+      ],
+      "subgroupMetadata": [
+        "0x00000000000000000000000000000000000000000000000000000000000003e8",
+        "0x00000000000000000000000000000000000000000000000000000000000003e9",
+        "0x00000000000000000000000000000000000000000000000000000000000003ea",
+        "0x00000000000000000000000000000000000000000000000000000000000003eb",
+        "0x00000000000000000000000000000000000000000000000000000000000003ec",
+        "0x00000000000000000000000000000000000000000000000000000000000003ed",
+        "0x00000000000000000000000000000000000000000000000000000000000003ee",
+        "0x00000000000000000000000000000000000000000000000000000000000003ef",
+        "0x00000000000000000000000000000000000000000000000000000000000003f0",
+        "0x00000000000000000000000000000000000000000000000000000000000003f1",
+        "0x00000000000000000000000000000000000000000000000000000000000003f2",
+        "0x00000000000000000000000000000000000000000000000000000000000003f3",
+        "0x00000000000000000000000000000000000000000000000000000000000003f4",
+        "0x00000000000000000000000000000000000000000000000000000000000003f5"
+      ],
+      "calendarYears": [
+        2026,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2027,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028,
+        2028
+      ],
+      "calendarMonths": [
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "calendarStage1Starts": [
+        1795824000,
+        1798502400,
+        1801180800,
+        1803600000,
+        1806278400,
+        1808870400,
+        1811548800,
+        1814140800,
+        1816819200,
+        1819497600,
+        1822089600,
+        1824768000,
+        1827360000,
+        1830038400,
+        1832716800,
+        1835222400,
+        1837900800,
+        1840492800,
+        1843171200,
+        1845763200,
+        1848441600,
+        1851120000,
+        1853712000,
+        1856390400
+      ],
+      "calendarStarts": [
+        1796083200,
+        1798761600,
+        1801440000,
+        1803859200,
+        1806537600,
+        1809129600,
+        1811808000,
+        1814400000,
+        1817078400,
+        1819756800,
+        1822348800,
+        1825027200,
+        1827619200,
+        1830297600,
+        1832976000,
+        1835481600,
+        1838160000,
+        1840752000,
+        1843430400,
+        1846022400,
+        1848700800,
+        1851379200,
+        1853971200,
+        1856649600
+      ],
+      "calendarEnds": [
+        1798761600,
+        1801440000,
+        1803859200,
+        1806537600,
+        1809129600,
+        1811808000,
+        1814400000,
+        1817078400,
+        1819756800,
+        1822348800,
+        1825027200,
+        1827619200,
+        1830297600,
+        1832976000,
+        1835481600,
+        1838160000,
+        1840752000,
+        1843430400,
+        1846022400,
+        1848700800,
+        1851379200,
+        1853971200,
+        1856649600,
+        1859241600
+      ],
+      "calendarStage3Ends": [
+        1799020800,
+        1801699200,
+        1804118400,
+        1806796800,
+        1809388800,
+        1812067200,
+        1814659200,
+        1817337600,
+        1820016000,
+        1822608000,
+        1825286400,
+        1827878400,
+        1830556800,
+        1833235200,
+        1835740800,
+        1838419200,
+        1841011200,
+        1843689600,
+        1846281600,
+        1848960000,
+        1851638400,
+        1854230400,
+        1856908800,
+        1859500800
+      ],
+      "timeZoneRule": {
+        "standardOffset": 0,
+        "daylightOffset": 0,
+        "hasDST": false,
+        "startMonth": 0,
+        "startWeek": 0,
+        "startWeekday": 0,
+        "startTime": 0,
+        "endMonth": 0,
+        "endWeek": 0,
+        "endWeekday": 0,
+        "endTime": 0
+      },
+      "initialMonthIndex": 24323,
+      "charterHash": "0x0000000000000000000000000000000000000000000000000000000000002222",
+      "timeZone": "UTC"
+    },
+    "digest": "0xa56acee32e5a2be643e63faf9228ffc7fdeecc5f5c5565e24576f001de25e4f6",
+    "phase": 3,
+    "totalPages": 37
+  },
+  "limits": {
+    "maxMembers": 70,
+    "maxSubgroups": 17,
+    "transactionGasCap": 16777216
+  },
+  "notes": [
+    "The deployed bytecode is the pre-claim-fix baseline. Later working-tree claim changes require a new build and deployment identity.",
+    "Block 372 was freshly read from the local Anvil RPC; this is not public-testnet evidence."
+  ]
+}

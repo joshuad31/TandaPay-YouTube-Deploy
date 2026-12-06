@@ -27,7 +27,7 @@ contract FullCommunityTest is BaseTest {
     function _openClaim70(TandaPay.MemberConfig[] memory r, uint256 nonce) internal {
         vm.warp(APR_START); tp.syncTime(); vm.warp(APR_START + 1 days);
         vm.prank(r[0].key); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(block.timestamp), new address[](0), keccak256("full-e"), 1, keccak256("full-f"), nonce));
-        vm.prank(r[0].key); tp.whitelistClaim(1, keccak256("full-r"), keccak256("full-w"), keccak256("full-l"), nonce + 1);
+        _whitelistClaim(1, keccak256("full-r"), keccak256("full-w"), keccak256("full-l"), nonce + 1);
     }
 
     function test70MemberSmoothAndAutomaticSecretarySuccession() public {

@@ -224,6 +224,25 @@ export const tandaPayAbi = [
   },
   {
     "type": "function",
+    "name": "admittedAt",
+    "inputs": [
+      {
+        "name": "memberId_",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "advocate",
     "inputs": [],
     "outputs": [
@@ -234,6 +253,44 @@ export const tandaPayAbi = [
       }
     ],
     "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "amendClaim",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "expectedVersion",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "newEvidenceHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "newEvidenceVersion",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "newFilingHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
     "type": "function",
@@ -981,10 +1038,81 @@ export const tandaPayAbi = [
   },
   {
     "type": "function",
+    "name": "claimMetadata",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct TandaPay.ClaimMetadata",
+        "components": [
+          {
+            "name": "fundingPeriodId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "filedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "whitelistedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "filer",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "currentVersion",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "currentEvidenceHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "currentFilingHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "frozenVersion",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "frozenEvidenceHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "frozenFilingHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "claimPayout",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "periodId",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -994,10 +1122,80 @@ export const tandaPayAbi = [
   },
   {
     "type": "function",
+    "name": "claimRevision",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "index",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct TandaPay.ClaimRevision",
+        "components": [
+          {
+            "name": "version",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "evidenceHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "filingHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "amendedBy",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "amendedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "claimRevisionCount",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "closeStage3",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "periodId",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -1363,7 +1561,7 @@ export const tandaPayAbi = [
     "name": "defect",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "periodId",
         "type": "uint256",
         "internalType": "uint256"
       },
@@ -1462,7 +1660,7 @@ export const tandaPayAbi = [
     "name": "finalizeClaim",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "periodId",
         "type": "uint256",
         "internalType": "uint256"
       },
@@ -1765,12 +1963,34 @@ export const tandaPayAbi = [
     "type": "function",
     "name": "keyRotationDigest",
     "inputs": [
-      { "name": "memberId_", "type": "uint256", "internalType": "uint256" },
-      { "name": "newKey", "type": "address", "internalType": "address" },
-      { "name": "nonce", "type": "uint256", "internalType": "uint256" },
-      { "name": "deadline", "type": "uint256", "internalType": "uint256" }
+      {
+        "name": "memberId_",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "newKey",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "deadline",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
     "stateMutability": "view"
   },
   {
@@ -3041,6 +3261,21 @@ export const tandaPayAbi = [
         "internalType": "uint256"
       },
       {
+        "name": "expectedEvidenceVersion",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "expectedEvidenceHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "expectedFilingHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
         "name": "reviewHash",
         "type": "bytes32",
         "internalType": "bytes32"
@@ -3461,6 +3696,49 @@ export const tandaPayAbi = [
   },
   {
     "type": "event",
+    "name": "ClaimAmended",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "previousVersion",
+        "type": "uint32",
+        "indexed": false,
+        "internalType": "uint32"
+      },
+      {
+        "name": "newVersion",
+        "type": "uint32",
+        "indexed": true,
+        "internalType": "uint32"
+      },
+      {
+        "name": "evidenceHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "filingHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "amendedBy",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "ClaimFiled",
     "inputs": [
       {
@@ -3513,7 +3791,7 @@ export const tandaPayAbi = [
     "name": "ClaimFinalized",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "fundingPeriodId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
@@ -3547,10 +3825,35 @@ export const tandaPayAbi = [
   },
   {
     "type": "event",
+    "name": "ClaimFundingPeriodAssigned",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "fundingPeriodId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "filedAt",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
     "name": "ClaimPaid",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "fundingPeriodId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
@@ -3587,7 +3890,7 @@ export const tandaPayAbi = [
     "name": "ClaimSettlementCompleted",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "fundingPeriodId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
@@ -3597,6 +3900,37 @@ export const tandaPayAbi = [
         "type": "uint256",
         "indexed": false,
         "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ClaimVersionFrozen",
+    "inputs": [
+      {
+        "name": "claimId",
+        "type": "uint256",
+        "indexed": true,
+        "internalType": "uint256"
+      },
+      {
+        "name": "evidenceVersion",
+        "type": "uint32",
+        "indexed": true,
+        "internalType": "uint32"
+      },
+      {
+        "name": "evidenceHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "filingHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
       }
     ],
     "anonymous": false
@@ -4044,7 +4378,7 @@ export const tandaPayAbi = [
         "internalType": "uint256"
       },
       {
-        "name": "incidentPeriodId",
+        "name": "fundingPeriodId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
@@ -4828,7 +5162,7 @@ export const tandaPayAbi = [
     "name": "Stage3Closed",
     "inputs": [
       {
-        "name": "incidentPeriodId",
+        "name": "fundingPeriodId",
         "type": "uint256",
         "indexed": true,
         "internalType": "uint256"
@@ -5083,6 +5417,11 @@ export const tandaPayAbi = [
   },
   {
     "type": "error",
+    "name": "ClaimAmendmentNotAllowed",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "ClaimNotEligible",
     "inputs": []
   },
@@ -5103,6 +5442,11 @@ export const tandaPayAbi = [
   },
   {
     "type": "error",
+    "name": "InvalidIncidentTime",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "InvalidSignature",
     "inputs": []
   },
@@ -5119,6 +5463,11 @@ export const tandaPayAbi = [
   {
     "type": "error",
     "name": "LedgerInvariant",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotAdmittedAtIncident",
     "inputs": []
   },
   {
@@ -5144,6 +5493,11 @@ export const tandaPayAbi = [
   {
     "type": "error",
     "name": "ShortfallOpen",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "StaleClaimVersion",
     "inputs": []
   },
   {
@@ -5205,6 +5559,24 @@ export const tandaPayAbi = [
     "type": "error",
     "name": "ZeroRefund",
     "inputs": []
+  },
+  {
+    "type": "event",
+    "name": "Transfer",
+    "stateMutability": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "type": "uint256"
+      }
+    ]
   }
 ] as const;
 

@@ -1,3 +1,5 @@
+> **Historical document.** Preserved for provenance; not the current specification or implementation evidence. See `docs/spec/README.md`.
+
 # TandaPay Complete Protocol Specification
 
 **Document status:** consolidated specification draft; not yet implementation-final  

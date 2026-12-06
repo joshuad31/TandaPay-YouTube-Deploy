@@ -81,8 +81,8 @@ export function injectionPlan(s: CommunitySnapshot, shortfallId: number, amount:
 }
 export function defaultPlan(s: CommunitySnapshot, action: 'sync' | 'close-premium' | 'close-stage3' | 'terminate' | 'recover' | 'append-calendar'): TransactionPlan {
   const config = {
-    sync: ['A30', 'Process due transitions', 'syncTime', [], ['Apply every due calendar transition in canonical chronological order. Idempotent repeats emit nothing.']],
-    'close-premium': ['A14', 'Process Stage 1 close', 'syncTime', [], ['Check Next escrow only. Fewer than three valid subgroups terminates immediately with no emergency window.']],
+    sync: ['A30', 'Process next due transition (bounded)', 'syncTime', [1], ['Apply up to one due calendar transition in canonical chronological order. Repeat until no transition remains pending; bounded steps avoid the over-cap no-arg catch-up case.']],
+    'close-premium': ['A14', 'Process next due transition (bounded)', 'syncTime', [1], ['Apply one due transition. Repeat bounded steps until the premium close is materialized; fewer than three valid subgroups terminates immediately with no emergency window.']],
     'close-stage3': ['A15', 'Process Stage 3 close', 'closeStage3', [s.lastMonthPeriodId || s.periodId], ['Finalize every covered non-defector by silence. Check claim escrow first, then Next.']],
     terminate: ['A31', 'Materialize termination', 'terminate', [s.deadlines.find(d => d.label === 'Claim cure expires' && new Date(d.at) <= new Date()) ? 1 : 2], ['Termination is permanent and available only after a governing trigger. Reserved claim entitlement is protected before refunds.']],
     recover: ['A32', 'Materialize fracture recovery', 'recoverFracture', [s.lastMonthPeriodId || s.periodId], ['Requires three consecutive stable periods with no defections or quits. Only QUEUED refunds become AVAILABLE.']],

@@ -1,3 +1,4 @@
+// HISTORICAL TP-P0.2 EXPERIMENTAL KERNEL — not current protocol evidence.
 import { describe, expect, it } from "vitest";
 import { accountNames, applyEvent, DEFAULT_PROFILE, replay, TandaPayKernel, type KernelConfig } from "../src";
 import { assertConservation, balance } from "../src/ledger";

@@ -1,22 +1,22 @@
 # TandaPay Complete Specification
 
-**Canonical contract, accounting, time, outbound-movement, and interaction specification**  
-**Date:** December 3, 2026 · **Revision:** Governing-Principles application  
-**Status:** documentation-complete for covered behavior; D-01, D-02 and D-03 are settled. No implementation, deployment, build, or test execution is claimed.  
-**Scope:** one TandaPay community contract and supporting UI. Federation is excluded.  
+**Canonical contract, accounting, time, outbound-movement, and interaction specification**
+**Date:** December 5, 2026 · **Revision:** reviewed specification integration
+**Status:** current intended specification tied to the implementation baseline in [spec/BASELINE.md](spec/BASELINE.md). Local build/test/deployment evidence is recorded there and in `review/`; no public-testnet deployment is claimed.
+**Scope:** one TandaPay community contract and supporting UI. Federation is excluded.
 **Preserved predecessor:** [Pre-Governing-Principles archive](Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-COMPLETE-SPECIFICATION.md), unchanged and historical rather than governing.
 
 ## 0. Authority, notation, and sources
 
-### 0.1 Authority order
+### 0.1 Authority and provenance
 
-1. `[GP]` — `docs/Updates/TandaPay-Governing-Principles.md` — is the top authority. The later owner Reply `[REPLY]` (`../../Reply-to-StepFun-Build-Inputs.md`) approves E-1–E-4 and RD-1–RD-4 as written and supplies the final scope/correction instructions. It overrides every specification, trace, matrix, UI flow and implementation choice.
-2. `[OD]` — the owner record registered below — is next.
-3. `[DL]` — `docs/Updates/TandaPay-Decision-Log.md` — records the owner decisions; `[COR]` — `docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md` — is the C-01–C-25 application map. Both are subordinate to `[GP]` and `[OD]`.
-4. `[PTD]` applies only where it agrees with `[GP]`/`[OD]`. Its former 24-hour pay-then-defect cure has no authority and is removed.
-5. Older sources `[P03]`, `[A1]`–`[A5]`, `[S1]`, `[D1]`–`[D3]`, archived `[S9]`, and delegated choices `[DEC]` apply only when consistent with levels 1–4.
+Authority is subject-specific and dated. Later explicit owner decisions amend older text only on their subject. See [spec/AUTHORITY.md](spec/AUTHORITY.md) for the full provenance register.
 
-This file is canonical among companion specifications, but it is subordinate to `[GP]` and `[OD]`. The matrix, UI, traces, and coverage audit are reconciled to the same C-01–C-25 policy. `[OD]` Addendum B confirms immediate removal of all defector funds and two defector shortfalls; its inferred readings do not override the later explicit GP-08/C-05 close-time allocation rule or GP-06/C-08 separate emergency windows.
+- `[GP]` Governing Principles and `[REPLY]` settlements remain applicable except where later amended.
+- `[DL]` includes `LOG:D-14` (70 members / 17 subgroups and bounded bootstrap). `[DEPLOY]` includes `DEPLOY:D-8` calendar authority.
+- Direct December 5 owner clarifications establish present-period whitelisting with a 36-day incident-to-whitelist charter/app norm, and the pre-whitelist amendment lifecycle in `spec/FINDINGS.md` FIND-02–04.
+- Attributed rulings without a bundled primary owner record remain attributed and are not promoted to decision-log authority.
+- Code and tests describe execution; they do not approve a rule.
 
 ### 0.2 Notation and trace rule
 
@@ -32,7 +32,7 @@ This file is canonical among companion specifications, but it is subordinate to 
 |---|---|
 | `[GP]` | `docs/Updates/TandaPay-Governing-Principles.md`, GP-01–GP-22, parameters, RD-1–RD-4 and E-1–E-4; top authority. |
 | `[OD]` | `docs/Updates/TandaPay-Architecture-Answers-StepFun.md`, Dec 2–3, 2026, including Addendum B; current owner record, second authority. |
-| `[REPLY]` | `../../Reply-to-StepFun-Build-Inputs.md`, owner answers on build inputs; latest authority for final corrections, release scope and settled E/RD readings. |
+| `[REPLY]` | `docs/Updates/Reply-to-StepFun-Build-Inputs.md`, owner answers on build inputs; latest authority for final corrections, release scope and settled E/RD readings. |
 | `[DL]` | `docs/Updates/TandaPay-Decision-Log.md`, Dec 3, 2026; owner-decision record. |
 | `[COR]` | `docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md`, C-01–C-25; mandatory correction map. |
 | `[PTD]` | `../HANDOFF.md`; historical only where consistent with `[GP]`/`[OD]`. |
@@ -70,7 +70,7 @@ This file is canonical among companion specifications, but it is subordinate to 
 | C-09 | MEM-03, A15, §5: paid-invalid held premium releases after the contentious period, with no N−3 queue; settled E-2. |
 | C-10 | MEM-05, A17: declaration permitted under any overlay; current period is final; no further premium; claim/no-claim branches; size judged at next close counting reorgs; 15th is settled RD-2 reorg deadline; funds only after final debits. |
 | C-11 | MEM-06, A18: declaration permitted under any overlay; quit/removal creates no immediate allocation or paid-invalid cascade; structural effects are future-period; funds wait for final debits; A13 remains Stage 3-only. The structural timing implements GP-13. |
-| C-12 | CLM-01, A10/A11: A10 filing accepts Stage 2A or Stage 2B submissions; whitelisting remains days 1–15; contract enforces coverage and days 1–15 only; 36-day limit is an app/charter norm. |
+| C-12 | CLM-01, A10/A11: filing belongs to the present funding/whitelisting period; the incident may be earlier; current-period coverage is required; whitelisting remains days 1–15; the 36-day incident-to-whitelist limit is an app/charter norm, not a contract rejection. |
 | C-13 | CLM-02, A11: secretary may whitelist own claim; app warns; leader consultation is a charter norm. |
 | C-14 | CR-01–CR-04, A21: day 16 until Stage 1, DEFAULT only; no-claim/claim effect rules; only fracture cancels at effect; A22 retired. |
 | C-15 | ROLE-01, A01/A25/A26/A28, ERR-01: secretary and Advocate may share roles at any size; size restriction/error removed. |
@@ -171,7 +171,7 @@ Savings belong to their member; refund liabilities to their named member; reserv
 
 **MEM-03.** PAID_INVALID means paid without subgroup coverage. Premium becomes HELD refund; savings stay liable for old-subgroup Stage 3 defector debits. Withdrawal unlocks only after contentious Stage 3 settlement and related defector debits. The held premium is then released without the N−3 fracture queue (settled E-2). A leader-approved assignment is required before next premium to seek coverage. Failure to regroup does not reset recovery. *(GP-05, GP-10; OD paid-invalid; E-2 settled.)*
 
-**MEM-04.** DEFECTOR is permanent, requires signed A13 only in Stage 3, receives all original own funds by same-transaction push, and counts once per incident period across all claims. A13 may follow Stage 1 payment. A13 debits nobody’s savings and creates no paid-invalid cascade; all shortfalls are tallied for A15, and every defector in the window receives all original own funds regardless of action order. *(GP-02, GP-08, GP-10; OD defection.)*
+**MEM-04.** DEFECTOR is permanent, requires signed A13 only in Stage 3, receives all original own funds by same-transaction push, and counts once per funding period across all claims. A13 may follow Stage 1 payment. A13 debits nobody’s savings and creates no paid-invalid cascade; all shortfalls are tallied for A15, and every defector in the window receives all original own funds regardless of action order. *(GP-02, GP-08, GP-10; OD defection.)*
 
 **MEM-05.** GRACEFUL_EXIT makes the current period the final covered period and imposes no further premium. A17 declaration is permitted under any overlay, but money is never released before final debits. With no claim in the present period, the member may declare before Stage 1 opens; the current premium cycle is final, no further premium is due, and structural exit takes effect at the next premium-window close. With a claim present, savings stay until Stage 3 settlement and the member finalizes or defects even if structural exit has already taken effect. Judge subgroup size at that same next premium-window close, counting completed reorgs; if fewer than four remain, the exit is a quit. If a reorg is needed, the request must leave time before the premium window; the 15th is the settled RD-2 reorg-request deadline. Funds release after final debits. The current premium stays in escrow; final-period claim right and pledge remain. *(GP-10, GP-14; OD graceful exit; RD-2 settled.)*
 
@@ -181,15 +181,17 @@ Savings belong to their member; refund liabilities to their named member; reserv
 
 **MEM-08.** A03 is INVITED, not final membership/coverage. A04 records receiving-leader approval; A05 acceptance completes admission/regrouping for a future premium period. Secretary/Advocate cannot override A04. New admission is forbidden in fracture; existing-member reorganization and A02 subgroup creation are allowed during fracture, effective next period. *(GP-04, GP-13; OD regrouping.)*
 
+**MEM-09.** Version 1.0 supports 12–70 founders and at most 70 member records / 17 subgroup records over the community lifetime. `MAX_MEMBERS()` and `MAX_SUBGROUPS()` are the authoritative limits. The current counters do not decrement on departure, so a slot is not reused; this is the documented FIND-01 v1.0 limitation, not a statement of 70 simultaneously active members. *(LOG:D-14; FIND-01.)*
+
 ### 1.4 Claims and CR (CLM-01–CLM-07; CR-01–CR-04)
 
-**CLM-01.** A10 commits incident period/timestamp, unique claimant IDs, evidence hash/version and filing hash. Bodies, redaction, write-up and vibe-check are off-chain. Claimant needs incident-period coverage, including eligible graceful departee. One active claim per claimant/incident period. The contract checks coverage and the days 1–15 whitelist window only; the 36-day incident limit is an app/charter norm. *(GP-16; OD claims.)*
+**CLM-01.** A10 commits the actual incident period/timestamp, the target funding/whitelisting period, unique claimant IDs, evidence hash/version and filing hash. The incident may precede the funding period. A filing made in Stage 2A targets the present period; a filing made after day 15 targets the next period, and an unwhitelisted present-period filing rolls once to the next period at the day-15 freeze. Every claimant must have completed admission by the declared incident time and have coverage in the target funding period at whitelist (and at filing when the present period is the target). There is one active claim per claimant per target funding period. The 36-day incident-to-whitelisting maximum is a charter/app norm: the app flags it, while the contract validates only the declared timestamps, admission and mechanical eligibility. *(GP-16; direct owner clarification December 5, 2026; FIND-02/03.)*
 
-**CLM-02.** Only secretary A11 whitelists in Stage 2A. It freezes claimants, evidence and review/write-up/leader-review hashes. There is no A08 snapshot, contract vote, vote verification, popularity test or truth oracle. The secretary may whitelist their own claim; the app warns members and the charter should require consultation with other subgroup leaders. *(GP-16, GP-17; OD whitelist.)*
+**CLM-02.** Only secretary A11 whitelists in Stage 2A of the current target funding period. The original filing is version 1. Before whitelisting, the original filer may create attributable, sequential evidence amendments; version 1 and every intermediate version remain committed and retrievable under existing privacy permissions. Amendments cannot change claimants, incident time, filed period or the selected target funding period; the one permitted day-15 rollover changes only the target period and preserves the claim ID and complete history. A11 explicitly binds the reviewed final version, evidence hash and filing hash; stale-version whitelisting reverts. After whitelisting, no claim-content/evidence amendment is permitted through any supported path, while financial processing continues. There is no contract vote or truth oracle. *(GP-16, GP-17; direct owner amendment clarification December 5, 2026; FIND-04.)*
 
 **CLM-03.** D-02 is settled: one period CR is shared by all frozen whitelisted claims. A member’s single base contribution is reserved once even when finalizing multiple claims. Unique claimants split one CR equally. At T-S2B sort claimant IDs ascending: `floor(CR/n)+1` to lowest `CR mod n`, floor to others; if CR<n, lowest CR IDs get one unit and later IDs zero. There is no funding-rule flag. *(GP-03, parameters; OD multiple claims.)*
 
-**CLM-04.** A12 is optional explicit early finalization and moves eligible LastMonth base contribution from U to L once. A08 is the irrevocable joining pledge and never a precondition. At Stage 3 close, A15 finalizes every member covered for the incident period who has not defected, with no abstain outcome, revocation, expiry or authorization epoch. An underfunded claim escrow is never refunded around the claimant. *(GP-01, GP-02; OD silence/finalization.)*
+**CLM-04.** A12 is optional explicit early finalization and moves eligible LastMonth base contribution from U to L once. A08 is the irrevocable joining pledge and never a precondition. At Stage 3 close, A15 finalizes every member covered for the funding period who has not defected, with no abstain outcome, revocation, expiry or authorization epoch. An underfunded claim escrow is never refunded around the claimant. *(GP-01, GP-02; OD silence/finalization.)*
 
 **CLM-05.** Active-cycle claims pay only when full applicable CR is funded/reserved. No partial award/deficit tolerance. A20 pays all claimant awards atomically; any failed transfer reverts all debits/marks/events. Claimant signature is unnecessary; caller never receives funds. *(GP-06; OD payout.)*
 
@@ -277,12 +279,12 @@ All other IDs A01–A32 remain stable. No A33 is introduced: automatic secretary
 
 ## 3. Deployment and initialization sequence
 
-1. An agentic deployer is required; humans do not deploy communities by hand. The deployer handles initialization mechanics and the IANA time zone. The spec states only preconditions: three valid subgroups, a CR, and at least two ranked successors before the first covered period. *(GP-22; OD deployment.)*
-2. Deployer verifies chain and conventional ERC-20 code/address/decimals, obtains charter hash, IANA zone, CR, role holders, complete founding member/subgroup roster with active founding leaders, and an ordered successor list of at least two. There are no D-01/D-02/D-03 configuration flags. *(GP-12, GP-20, GP-22; C-01/C-21.)*
-3. If a factory is used, deployer signs the factory deployment transaction and verifies its address/code. Factory has no fund authority. Without a factory, deployer signs the direct constructor transaction with identical immutable arguments. *(OD deployment.)*
-4. Deployer reads the new instance, verifies UNINITIALIZED/token/deployer/bytecode, then signs A01 with the complete founding snapshot. Constructor and A01 are separate signed transactions. Failed A01 leaves an uninitialized instance, not partial configuration. *(GP-22; OD deployment.)*
-5. A01 atomically admits the complete founding snapshot and stores immutable charter/zone/token/deployer, roles, CR, positive membershipAtCRSet, original premium, target, successors and initial period/escrow records. Every founding subgroup has 4–7 founders and an active member leader; at least three subgroups are structurally valid. All balances start zero; first period is savings-only and has no coverage. *(GP-12, GP-20, GP-22; OD initialization.)*
-6. Only after successful A01 may A02 create additional subgroup shells or A03–A05 admit/regroup later members. They cannot repair an empty founding snapshot. *(GP-22; OD initialization.)*
+1. An agentic deployer verifies chain/token identity, charter hash, IANA zone, CR, roles, 12–70 founders, 3–17 subgroups, 4–7 founders per subgroup, ordered successors and the complete 24-month calendar. `MAX_MEMBERS()` / `MAX_SUBGROUPS()` are authoritative. *(LOG:D-14; GP-22.)*
+2. Construction deploys the factory, seven linked libraries and one community. The legacy atomic `initialize(cfg)` is disabled and reverts `UseBoundedBootstrap`. *(LOG:D-14; FIND-07.)*
+3. Only the deployer calls `beginBootstrap(cfg,expectedDigest)` once. The versioned domain binds chain, community, token, deployer, charter, timezone and complete configuration. The whole configuration is validated, including the 70/17 limits, and one hash per page is stored before any page is written. *(LOG:D-14.)*
+4. Anyone may relay `applyBootstrapPages(digest,pages)` in fixed calendar → subgroup → founder → successor order. Every page is checked against its precommitted hash before writing. Verified replay is a no-op; wrong digest, bytes, index, section, length, overlap or order reverts. Resume reuses the exact persisted `bootstrapConfig`; it never regenerates the calendar. *(LOG:D-14.)*
+5. `activateBootstrap(digest)` is permissionless, requires every page complete and the committed activation window, sets the live state once without re-looping over every founder, and emits `CommunityInitialized` exactly once. No calendar boundary moves. *(LOG:D-14.)*
+6. Every ordinary mutator, including payments, claims, exits, roles and `syncTime`, reverts `NotInitialized` before activation. `BaseState` numeric values remain unchanged; progress is exposed separately by `bootstrapStatus()`. *(LOG:D-14.)*
 
 ## 4. Reads, events, and time triggers
 
@@ -295,7 +297,7 @@ All other IDs A01–A32 remain stable. No A33 is introduced: automatic secretary
 | R03 member | `memberId,key,status,subgroupId,paidPeriods,coverageByPeriod,savings,refunds,joiningPledgeHash,nonces,gracefulExit` |
 | R04 period/escrow | immutable `periodId,kind,CR,balance,eligibleBalance,contributions,obligations,shortfalls,funded,settled,coverageStatus` |
 | R05 subgroup | `subgroupId,leader,roster,paidCount,valid,invalidReason,pendingAssignments,leaderInactiveSince` |
-| R06 claim | `claimId,incidentPeriod,claimants,evidenceHash/version,status,whitelistSetCommitment,award,finalizedBy,defectedBy,paidAmount,reservedEntitlement` |
+| R06 claim | `claimId,incidentPeriod,incidentAt,fundingPeriod,filedAt,whitelistedAt,filer,claimants,originalEvidenceHash/version,currentEvidenceHash/version/filingHash,frozenEvidenceHash/version/filingHash,revisionHistory,status,award,finalizedBy,defectedBy,paidAmount,reservedEntitlement` |
 | R07 shortfall | `shortfallId,cause,escrowId,amount,allocations,residual,deadline,status,priority` |
 | R08 refund | `refundId,member,sourcePeriod,class,amount,queuedAt,eligibleAt,status,holdReason` |
 | R09 roles | `secretary,advocate,leaders,successors,pendingHandover,nominees,deadlines,roleNonces,leaderInactiveSince` |
@@ -316,17 +318,17 @@ Every event includes `communityId,chainId,transactionHash,logIndex,blockTimestam
 | E-A05 | `AssignmentAccepted(assignmentId,memberId,fromSubgroupId,toSubgroupId,effectivePeriodId)` / `AssignmentRejected(assignmentId,memberId,reason)` |
 | E-A06 | `PremiumPaid(memberId,periodId,base,replenishment,externalAmount,walletCredit,excessRefundId,firstInit,browserReminderUsed)` / `PaymentRejected(memberId,periodId,amount,refundId,reason)` |
 | E-A08 | `JoiningPledgeRecorded(memberId,pledgeHash,admissionId)` |
-| E-A10 | `ClaimFiled(claimId,incidentPeriodId,incidentAt,claimantIds,evidenceHash,evidenceVersion,filingHash)` |
-| E-A11 | `ClaimWhitelisted(claimId,incidentPeriodId,whitelistPeriodId,claimantIds,evidenceHash,evidenceVersion,reviewHash,writeupHash,leaderReviewHash,whitelistSetCommitment)` |
-| E-A12 | `ClaimFinalized(claimIds,memberId,incidentPeriodId,explicit,reservedAmount)` |
-| E-A13 | `MemberDefected(memberId,incidentPeriodId,claimIds,refundBreakdown,totalPushed,oldSubgroupId,fractureEvaluation)` |
+| E-A10 | `ClaimFiled(claimId,incidentPeriodId,incidentAt,claimantIds,evidenceHash,evidenceVersion,filingHash)` / `ClaimFundingPeriodAssigned(claimId,fundingPeriodId,filedAt)` / `ClaimAmended(claimId,previousVersion,newVersion,evidenceHash,filingHash,amendedBy)` |
+| E-A11 | `ClaimVersionFrozen(claimId,evidenceVersion,evidenceHash,filingHash)` / `ClaimWhitelisted(claimId,incidentPeriodId,whitelistPeriodId,claimantIds,evidenceHash,evidenceVersion,reviewHash,writeupHash,leaderReviewHash,whitelistSetCommitment)` |
+| E-A12 | `ClaimFinalized(claimIds,memberId,fundingPeriodId,explicit,reservedAmount)` |
+| E-A13 | `MemberDefected(memberId,fundingPeriodId,claimIds,refundBreakdown,totalPushed,oldSubgroupId,fractureEvaluation)` |
 | E-A14 | `PremiumWindowClosed(periodId,validSubgroupCount,validN,paidCount,unpaidInvalidIds,paidInvalidIds,shortfallIds,escrowBalance,CR,freezeDeadline,terminationTriggered)` |
-| E-A15 | `Stage3Closed(incidentPeriodId,outcome,awards,shortfallIds,claimHaltDeadline,premiumFreezeDeadline,refundIds,recoveryStableCount,validSubgroupCount,terminationTriggered)` |
+| E-A15 | `Stage3Closed(fundingPeriodId,outcome,awards,shortfallIds,claimHaltDeadline,premiumFreezeDeadline,refundIds,recoveryStableCount,validSubgroupCount,terminationTriggered)` |
 | E-A16 | `SecretaryInjected(shortfallId,escrowId,secretary,amount,residualAfter,allCured)` |
 | E-A17 | `GracefulExitDeclared(memberId,finalPeriodId,noticeTimestamp,effectiveAt)` / `GracefulExitEffective(memberId,finalPeriodId,refundIds,outcome)` |
 | E-A18 | `MemberQuit(memberId,periodId,reason,refundIds,effectivePeriodId)` / `MemberRemoved(memberId,advocate,evidenceHash,refundIds,effectivePeriodId)` |
 | E-A19 | `RefundWithdrawn(refundIds,memberId,amount,recipient)` |
-| E-A20 | `ClaimPaid(claimIds,incidentPeriodId,claimantId,award,escrowId,terminationEntitlement)` / `ClaimSettlementCompleted(incidentPeriodId,totalAwards)` |
+| E-A20 | `ClaimPaid(claimIds,fundingPeriodId,claimantId,award,escrowId,terminationEntitlement)` / `ClaimSettlementCompleted(fundingPeriodId,totalAwards)` |
 | E-A21 | `CRChangeScheduled(changeId,oldCR,newCR,signedAt,effectiveAt,hasWhitelistedClaim)` |
 | E-A23 | `SecretarySuccessorsSet(successorMemberIds,listVersion)` |
 | E-A24 | `SecretaryHandoverRequested(requestId,nomineeMemberId,deadline)` |
@@ -344,7 +346,7 @@ Every event includes `communityId,chainId,transactionHash,logIndex,blockTimestam
 | E-T04 | `PeriodAdvanced(completedPeriodId,newPeriodId,oldCurrentAsLastMonthId,nextAsCurrentId,newNextId)` |
 | E-T05/E-T06 | `RefundsAvailable(refundIds,reason=DAY4)` / `QueueReleased(refundIds,sourcePeriodId,reason=ROLLING_N_MINUS_3)` |
 | E-T07 | `CRChangeEffective(changeId,oldCR,newCR,membershipAtCRSet,originalPremium,savingsTarget,effectiveAt)` |
-| E-T08/E-T09 | `FreezeEnded(periodId,cured,terminationTriggered)` / `HaltEnded(incidentPeriodId,cured,terminationTriggered)` |
+| E-T08/E-T09 | `FreezeEnded(periodId,cured,terminationTriggered)` / `HaltEnded(fundingPeriodId,cured,terminationTriggered)` |
 | E-T11 | `HandoverExpired(requestId,nomineeMemberId,newSecretary)` |
 
 Required child events: `SavingsDebited(shortfallId,memberId,amount,balanceAfter,tier)`, `RefundCredited(refundId,memberId,sourcePeriodId,class,amount,status,holdReason,eligibleAt)`, `RefundStatusChanged(refundId,fromStatus,toStatus,reason)`, `ShortfallCreated(shortfallId,cause,escrowId,amount,deadline)`, `ShortfallCured(shortfallId,amount)`, `MemberStatusChanged(memberId,periodId,fromStatus,toStatus,reason)`, `SubgroupInvalidated(subgroupId,periodId,paidCount,paidInvalidMemberIds)`, `CoverageActivated(periodId,memberIds,escrowId)`, `FractureEntered(periodId,defectorCount,denominator,comparator)`, `SecretarySucceeded(oldSecretary,newSecretary,triggerActionId,effectiveAt)`.
@@ -415,7 +417,7 @@ Direct configured-token transfers outside A06/A16 are stranded in `X`: B and F i
 
 ## 7. Security and invariants
 
-Every transition preserves: I-01 `B=U+S+Q+L+X`; I-02 `F=O+B`; I-03 no negative balance; I-04 exact CR before active coverage/payout; I-05 subgroup-only coverage with 4–7 paid and at least three valid subgroups; I-06 one premium/member/period; I-07 one finalize/defect outcome/member/incident period; I-08 one withdrawal/refund; I-09 one payout/award; I-10 irrevocable defection/termination; I-11 CR lock in fracture; I-12 role authorization and receiving-leader approval; I-13 half-open windows/chronological catch-up; I-14 queue age independent of recovery reset; I-15 finalized claimant entitlement survives termination; I-16 no member charge beyond premium and owned savings debits at the two checks; I-17 no double-counted refund/reserve; I-18 exact-delta external calls and reentrancy guard; I-19 X is never usable; I-20 all covered nondefectors finalize at A15 without authorization preconditions. *(GP-01, GP-05–GP-12, GP-16, GP-21; OD invariants.)*
+Every transition preserves: I-01 `B=U+S+Q+L+X`; I-02 `F=O+B`; I-03 no negative balance; I-04 exact CR before active coverage/payout; I-05 subgroup-only coverage with 4–7 paid and at least three valid subgroups; I-06 one premium/member/period; I-07 one finalize/defect outcome/member/funding period; I-08 one withdrawal/refund; I-09 one payout/award; I-10 irrevocable defection/termination; I-11 CR lock in fracture; I-12 role authorization and receiving-leader approval; I-13 half-open windows/chronological catch-up; I-14 queue age independent of recovery reset; I-15 finalized claimant entitlement survives termination; I-16 no member charge beyond premium and owned savings debits at the two checks; I-17 no double-counted refund/reserve; I-18 exact-delta external calls and reentrancy guard; I-19 X is never usable; I-20 all covered nondefectors finalize at A15 without authorization preconditions. *(GP-01, GP-05–GP-12, GP-16, GP-21; OD invariants.)*
 
 Threat notes: collusive defection is allocated only at A15 and may terminate. Secretary absence never extends deadlines; succession never resets them. Advocate censorship affects admission only; no secretary override of receiving-leader approval. Chain timestamp controls without reopening closed windows. EIP-712/nonces bind replay/front-running. Autopay failure is nonpayment. Explicit defect remains available only in Stage 3. Premium rounding cannot create a shortfall. Halt DoS is time-bounded. Evidence privacy remains off-chain. Stray tokens remain stranded forever.
 
@@ -427,7 +429,7 @@ Before signing UI MUST verify chain/community/token, refresh R01–R10 at one bl
 
 Every flow implements DRAFT → QUOTE_VALID → AWAITING_SIGNATURE → SIGNED → SUBMITTED → PENDING_CONFIRMATION → CONFIRMED → POSTCONDITION_CHECK → SUCCESS, with signature rejection, dropped/replaced, revert, disconnect, stale quote, indexer lag, restart and other-device branches. Resume by reads plus nonce/hash/event matching; never blindly resubmit. Notifications are convenience and acknowledgment is never protocol-required.
 
-App/charter norms, not contract guards, include the 36-day incident limit, honoring timely graceful-exit requests, secretary consultation with other leaders on a self-whitelisted claim, successor eligibility guidance, and the recommendation for more than two successors in large communities. Autopay is an app setting only; the browser may remind the member and prefill A06, but only the member’s injected-wallet signature submits payment. No transaction is pre-signed and no third party executes it. *(GP-15–GP-20; OD app/contract split.)*
+App/charter norms, not contract guards, include the 36-day incident-to-whitelisting limit, honoring timely graceful-exit requests, secretary consultation with other leaders on a self-whitelisted claim, successor eligibility guidance, and the recommendation for more than two successors in large communities. Autopay is an app setting only; the browser may remind the member and prefill A06, but only the member’s injected-wallet signature submits payment. No transaction is pre-signed and no third party executes it. *(GP-15–GP-20; OD app/contract split.)*
 ### 8.1 Release architecture, hosting, evidence, and claims meaning
 
 - **Web only.** The client is a desktop-first static SPA, usable at tablet width, English-only, with no native mobile app. It reads the contract directly over RPC; an optional indexer is only a cache and RPC remains authoritative. Any community may host the static build itself, including on IPFS or GitHub Pages. Centralized hosting is optional, not required.
@@ -445,22 +447,22 @@ App/charter norms, not contract guards, include the 36-day incident limit, honor
 
 A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining interactions each have exactly fourteen numbered parts. Shared rules are incorporated with explicit dependencies. No A33 is added; secretary succession is structural inside A13/A14/A17/A18.
 
-### A01 initialize
+### A01 bounded bootstrap
 
-1. **Identity, purpose, authority.** A01 / initialize creates the sole community configuration and initial period/escrow records. Authority: GP-12, GP-20, GP-22; OD deployment/initialization; C-01/C-21.
-2. **Actors and targets.** UI actor, signer and caller: agentic deployer. Target: newly deployed TandaPay instance. Asset sender: none; zero value; no approval.
-3. **Proposed signature and values.** `initialize(bytes32 charterHash,string calldata ianaTimeZone,uint256 initialCR,address secretary,address communityAdvocate,uint256[] calldata successorMemberIds,MemberConfig[] calldata initialMembers,SubgroupConfig[] calldata initialSubgroups)`. `MemberConfig=(address key,uint256 subgroupId,bytes32 joiningPledgeHash)`; `SubgroupConfig=(uint256 leaderMemberId,bytes32 metadataHash)`. IDs are one-based array positions; keys and IDs are unique/nonzero; zone is IANA; CR>0. No native value.
-4. **Lifecycle/window/membership.** Only UNINITIALIZED, no overlay, no calendar window. Complete founding snapshot only: at least three structurally valid founding subgroups, each with 4–7 assigned founders, at least 12 founders total, and every subgroup led by an active founding member. Structural validity is not coverage validity; the first initialization period is savings-only and has no coverage until ordinary paid Stage 1 close rules apply.
-5. **Ordered preconditions/authorization.** Lazy sync; caller=deployerAgent; valid token/zone/CR; nonzero secretary and Advocate, each an active founder; role sharing allowed at any size; at least two unique active successor IDs, no maximum; unique member keys/IDs and pledge hashes; every member assigned once; every subgroup 4–7; at least three structurally valid subgroups; checked arithmetic succeeds.
-6. **Transition steps.** Store immutable charter/zone/token/deployer, roles, ordered successors, CR and positive membershipAtCRSet. Admit all founders ACTIVE/ASSIGNED with their subgroups/leaders and joining pledge hashes. Compute ACC-02 values, including `firstInitPayment`. Create initial Current/Next escrow records and period bounds. Set INITIALIZED/NONE. No balances or queues change.
-7. **Debits/credits/transfers.** None. `B=U=S=Q=L=X=F=O=0`. No external call.
-8. **Postconditions.** One initialized community with a complete structurally valid founding roster, CR and successors; first payment quote is savings-only; no initial coverage; A02–A05 cannot repair a missing founding snapshot.
-9. **Events.** E-A01 `CommunityInitialized` with configuration, computed values, successors and initial period/escrow IDs; E-A08 for each founder’s joining pledge.
-10. **Errors/revert/credit.** `WRONG_ROLE`, `BAD_ADDRESS`, `BAD_AMOUNT`, `BAD_TOKEN`, `INVALID_SUBGROUP_SIZE`, `NOT_MEMBER`, `STALE_NONCE`. No configuration-required or role-sharing error exists.
-11. **Repeat/conflict/replay.** Exact replay returns receipt; second initialization reverts `ALREADY_INITIALIZED`; no partial state survives failure.
-12. **Atomicity/retry.** Snapshot, roles, successors, members, subgroups, values and periods commit atomically. Retry only on a fresh uninitialized instance after correcting input.
-13. **UI flow/reads/events/notifications.** F-A01/S02: deployer preconditions, roster, leaders, CR, successors and role sharing; reads R01/R03/R05/R09/R10. Deployer signs; E-A01 publishes initialization.
-14. **Examples/boundaries.** Twelve founders in three subgroups of four with CR 2,400 and two successors initialize. Two subgroups revert `INVALID_SUBGROUP_SIZE`. Secretary and Advocate may be the same founder at any community size.
+1. **Identity, purpose, authority.** A01 creates the sole community through authenticated bounded bootstrap. Authority: LOG:D-14; GP-12, GP-20, GP-22.
+2. **Actors and targets.** Deployer signs commitment; anyone may relay pages and activate. Target: newly deployed TandaPay. No asset movement.
+3. **Signatures.** `beginBootstrap(InitializeConfig cfg,bytes32 expectedDigest)`, `applyBootstrapPages(bytes32 digest,BootstrapPage[] pages)`, `activateBootstrap(bytes32 digest)`. `initialize(InitializeConfig)` remains in the ABI only to revert `UseBoundedBootstrap`.
+4. **Lifecycle/window/membership.** BootstrapPhase NONE → LOADING → READY → ACTIVATED. Complete founding snapshot: 12–70 founders, 3–17 subgroups, 4–7 founders per subgroup, at least two ordered successors, complete calendar and timezone rule. Activation must occur inside the committed first-month window.
+5. **Ordered preconditions/authorization.** Commitment: caller is deployer, phase NONE, BaseState UNINITIALIZED, immutable identity matches, full config valid. Pages: digest matches, section/index/length/hash/order match precommitment. Activation: all counts complete and window open.
+6. **Transition steps.** Commitment validates and stores page hashes. Pages append calendar, subgroups, founders and successors in fixed order. Activation sets counters, roles, CR, premium formulas, initial periods and ACTIVATED exactly once. No committed boundary or configuration can be replaced.
+7. **Debits/credits/transfers.** None. All balances and queues start zero.
+8. **Postconditions.** Live BaseState INITIALIZED, bootstrap phase ACTIVATED, complete founding state, no initial coverage, ordinary mutators enabled only after activation.
+9. **Events.** `BootstrapCommitted`, `BootstrapPageApplied`, `BootstrapActivated`, then one `CommunityInitialized` at activation.
+10. **Errors/revert/credit.** `UseBoundedBootstrap`, `BootstrapAlreadyStarted`, `WrongBootstrapDigest`, `BootstrapPageOrder`, `BootstrapPageHash`, `BadBootstrap`, `BootstrapNotReady`, `BootstrapIncomplete`, `BootstrapWindow`, `CommunityFull`, `InvalidSubgroupSize`.
+11. **Repeat/conflict/replay.** A second commitment or replacement configuration reverts. Verified page replay is a no-op. Activation replay reverts.
+12. **Atomicity/retry.** Each transaction is atomic. Interrupted setup resumes from `bootstrapStatus().nextPage` using the exact persisted configuration.
+13. **UI flow/reads/events/notifications.** F-A01/S02 shows page progress and each transaction hash; reads `bootstrapStatus`, page hashes and configuration digest.
+14. **Examples/boundaries.** 70 founders in 14 subgroups of five succeed. 71 founders revert `CommunityFull` at commitment. Four founders per page and up to four pages per transaction keep each setup transaction below the Base cap.
 
 ### A02 createSubgroup
 
@@ -534,7 +536,7 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 1. **Identity, purpose, authority.** A06 / payPremium pays the exact required amount, applies wallet credit and records under/excess outcomes. Authority: GP-07, GP-15; OD savings/payments/autopay; C-02/C-04.
 2. **Actors and targets.** UI actor/signer/caller: member. Browser reminder/prefill assistance only prefills A06 and reminds the member; the member personally reviews, signs and sends it. It never executes automatically. There is no mandate or third-party executor. Target: TandaPay. Asset sender: member wallet. AP01 approval required for external remainder.
-3. **Proposed signature.** `payPremium(uint256 periodId,uint256 amount,uint256 nonce,uint256[] calldata applyRefundIds)`. `amount>0`; credits are same-member AVAILABLE liabilities. No autopay signature or cap. Wallet credit is deducted first; token pull equals amount minus applied credit.
+3. **Proposed signature.** `payPremium(uint256 periodId,uint256 amount,uint256 nonce,uint256[] calldata applyRefundIds,bool appSentAutopay)`. `amount>0`; credits are same-member AVAILABLE liabilities. No autopay signature or cap. Wallet credit is deducted first; token pull equals amount minus applied credit.
 4. **Lifecycle/window/membership.** Stage 1 for periodId, DEFAULT/FRACTURED or first/second INITIALIZED payment; overlay NONE. Member accepted/assigned or eligible unpaid-invalid return; not already paid. Coverage is provisional until A14 validates a 4–7 paid subgroup and the escrow’s full CR is funded. First initialization payment is savings-only/no coverage.
 5. **Ordered preconditions/authorization.** Lazy sync; fixed token; active/no overlay; eligible member; Stage 1 open; not paid; member caller; one-snapshot ACC-02/ACC-03 quote; valid owned credits; balance/allowance for remainder; reserve nonce; X02 exact-delta; then classify.
 6. **Transition steps.** Consume applied credits. Underpay: AVAILABLE refund for full amount, unpaid/no coverage. First initialization payment: require exactly `firstInitPayment`; underpay follows the full-refund/unpaid rule, exact payment posts the required amount to savings, and excess above `firstInitPayment` becomes AVAILABLE refund. No base escrow or coverage is created. Later exact/excess payments: post `basePremium=ceil(lockedCR/validN)` to immutable escrow, replenishment to savings, excess above required to AVAILABLE refund. Excess above CR remains in escrow for normal refund/post-award surplus. Mark paid; `browserReminderUsed` records device-origin only. A14 rebases authoritatively.
@@ -564,46 +566,46 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 13. **UI flow/reads/events/notifications.** F-A08/S06: explain irrevocable pledge, silence-finalizes rule and Stage 3 defect right; reads R03/R06. Member signs at admission; E-A08 confirms.
 14. **Examples/boundaries.** Member joins, records pledge, then uninstalls the app. At the next covered claim’s Stage 3 close, A15 finalizes the member automatically. No expiry, revocation, epoch or abstention can prevent it; only A13 defection in Stage 3 withdraws from the pledge.
 
-### A10 fileClaimCommitment
+### A10 fileClaimCommitment and amendClaim
 
-1. **Identity, purpose, authority.** A10 / fileClaimCommitment commits a claim and evidence version without publishing sensitive evidence. Authority: GP-16; OD claims; C-12.
-2. **Actors and targets.** UI actor/signer/caller: eligible claimant. Target: TandaPay. Asset sender: none; zero value; no approval.
-3. **Proposed signature.** `fileClaimCommitment(uint256 incidentPeriodId,uint64 incidentAt,address[] calldata coClaimants,bytes32 evidenceHash,uint32 evidenceVersion,bytes32 filingHash,uint256 nonce)`. Claimants include signer plus unique co-claimants; incidentAt is Unix second; version≥1; hashes nonzero.
-4. **Lifecycle/window/membership.** Stage 2A or Stage 2B (the full Stage 2 calendar month) of the applicable claim period, DEFAULT/FRACTURED, overlay NONE. Whitelisting remains restricted to Stage 2A days 1–15. Signer needs incident-period coverage, including eligible graceful departee. One active claim/claimant/incident period. Contract does not enforce a 36-day maximum.
-5. **Ordered preconditions/authorization.** Lazy sync; active/no overlay; eligible claimant; coverage matches incident period; incidentAt inside covered period; applicable filing window open; unique eligible claimants; no duplicate active claim; valid hashes/version/nonce; off-chain manifest match.
-6. **Transition steps.** Allocate claim ID; store FILED/COMMITTED, incident period/time, claimant set, evidence hash/version, filing hash, filer and timestamp. No whitelist, award, reserve or payment. Pre-whitelist revision uses new hash/version/nonce; post-whitelist immutable.
-7. **Debits/credits/transfers.** None; accounting unchanged. No external call.
-8. **Postconditions.** Claim is committed but not approved or funded. App warns if incident is older than the 36-day charter norm; that warning has no contract effect.
-9. **Events.** E-A10 `ClaimFiled(...)`.
-10. **Errors/revert/credit.** `WRONG_ROLE`, `STATE_FORBIDDEN`, `WINDOW_CLOSED`, `CLAIM_NOT_ELIGIBLE`, `BAD_AMOUNT`, `STALE_NONCE`. Revert only.
-11. **Repeat/conflict/replay.** Exact replay returns receipt; duplicate active claim reverts `BAD_AMOUNT`; evidence cannot be silently substituted.
-12. **Atomicity/retry.** Claim ID/record/nonce commit atomically. Failure leaves no claim. Retry while the Stage 2 filing window remains open; reconcile E-A10.
-13. **UI flow/reads/events/notifications.** F-A10/S08: incident, coverage proof, narrative, witnesses, encrypted evidence, co-claimants and 36-day norm warning; reads R02/R03/R06 and off-chain manifest. Claimant signs; E-A10 notifies secretary.
-14. **Examples/boundaries.** A stale but covered incident may be filed and whitelisted; the app marks the 36-day norm breach and members may defect. Incident outside coverage reverts `CLAIM_NOT_ELIGIBLE`. Duplicate active claim reverts `BAD_AMOUNT`.
+1. **Identity, purpose, authority.** A10 commits the original claim and creates pre-whitelist evidence amendments. Authority: GP-16; direct owner clarifications December 5, 2026; C-12 as amended.
+2. **Actors and targets.** Eligible claimant files; only the original filer amends. Target: TandaPay. No asset movement.
+3. **Signatures.** `fileClaimCommitment(FileClaimInput q)` where `q=(incidentPeriodId,incidentAt,coClaimants,evidenceHash,evidenceVersion,filingHash,nonce)`. `amendClaim(claimId,expectedVersion,newEvidenceHash,newEvidenceVersion,newFilingHash,nonce)`.
+4. **Lifecycle/window/membership.** Filing occurs in Stage 2 of the present calendar period. A filing made while Stage 2A is open targets the present funding period; a filing made after day 15 targets the next period's Stage 2A. The incident may be earlier but must be a real calendar period, not future, and no claimant may predate completed admission. When the target is the present period, every claimant needs present-period coverage. Otherwise coverage is checked at whitelist. One active claim per claimant is reserved in the target funding period. Amendments are allowed only while FILED, either in the current target period or while a first-and-only next-period rollover is pending, and always before whitelisting.
+5. **Ordered preconditions/authorization.** Lazy sync; active/no overlay; valid hashes/version/nonce; incident timestamp inside its declared incident period; admission time <= incident time for signer and co-claimants; present-period coverage only when the present period is the target; unique claimants; no active claim in the target funding period. Amendment additionally requires caller=filer, expected current version and exactly next version.
+6. **Transition steps.** Filing allocates claim ID, stores version 1, incident period/time, filed period, target funding period, filer, filing time, claimant set and commitments, and reserves claimant uniqueness in the target funding period. At the day-15 whitelist freeze, every still-FILED claim that was filed in the current period and has not already rolled moves once to the next period; its claim ID, filer, filing time, claimants, incident data and complete revision history are preserved, and its uniqueness reservation moves with it. A post-day-15 filing is assigned directly to that same next period. Amendment appends a distinct revision with version, evidence hash, filing hash, author and time; it never overwrites version 1 or changes claimants, incident data, filed period or the current target funding period.
+7. **Debits/credits/transfers.** None; accounting unchanged.
+8. **Postconditions.** Claim is FILED, not approved or funded. The app flags a projected or actual whitelist more than 36 days after incident; the contract does not enforce that charter norm.
+9. **Events.** `ClaimFiled`, `ClaimFundingPeriodAssigned`, `ClaimAmended`.
+10. **Errors/revert/credit.** `ClaimNotEligible`, `InvalidIncidentTime`, `NotAdmittedAtIncident`, `WindowClosed`, `ClaimAmendmentNotAllowed`, `StaleClaimVersion`, `BadAmount`, `StaleNonce`.
+11. **Repeat/conflict/replay.** Duplicate active claim reverts. Stale amendment version or nonce reverts. Evidence cannot be silently substituted.
+12. **Atomicity/retry.** Claim/revision/nonce commit atomically. Failure leaves no partial version. Retry after read reconciliation while the window remains open.
+13. **UI flow/reads/events/notifications.** F-A10/S08 requires actual incident date/time, derives incident period in the community timezone, checks admission and co-claimants, shows funding period and 36-day warning, and stores versioned encrypted evidence.
+14. **Examples/boundaries.** A March 20 incident filed April 2 belongs to April funding if claimants were admitted by March 20 and covered in April. A filing made April 16 is assigned to May Stage 2A and uses May coverage/funding; a claim filed April 10 but not whitelisted by April 15 rolls once to May at the freeze. In both cases the claim ID, original filing and every amendment remain intact. A pre-admission incident reverts `NotAdmittedAtIncident`. A 48-day declared age may be filed/whitelisted on chain but is flagged as a charter norm breach.
 
 ### A11 whitelistClaim
 
-1. **Identity, purpose, authority.** A11 / whitelistClaim freezes a committed claim for member finalization. Authority: GP-16, GP-17; OD whitelist; C-13.
-2. **Actors and targets.** UI actor/signer/caller: secretary. Target: TandaPay. Asset sender: none; zero value; no approval.
-3. **Proposed signature.** `whitelistClaim(uint256 claimId,bytes32 reviewHash,bytes32 writeupHash,bytes32 leaderReviewHash,uint256 nonce)`. Hashes commit off-chain review/write-up/leader consultation; none is an on-chain vote.
-4. **Lifecycle/window/membership.** Stage 2A `[day 1,day 16)`, DEFAULT/FRACTURED, overlay NONE. Claim FILED/COMMITTED and eligible; not already whitelisted/rejected. Claimants’ coverage is revalidated.
-5. **Ordered preconditions/authorization.** Lazy sync; secretary; active/no overlay; Stage 2A open; claim committed; evidence/version and claimant set unchanged/eligible; hashes nonzero; nonce current; no duplicate whitelist. Secretary may be a claimant.
-6. **Transition steps.** Set WHITELISTED; freeze claimants/evidence/review hashes; add claim to incident-period whitelist set; record secretary/time. Do not snapshot A08 or any authorization. Do not compute final awards until T-S2B freezes the complete set. No funds move.
-7. **Debits/credits/transfers.** None; accounting unchanged. No external call.
-8. **Postconditions.** Claim enters Stage 3 response set; fields immutable; A12/A13 available in S3. Multiple claims share one period CR under settled D-02. App warns when secretary is a claimant; charter norm calls for leader consultation.
-9. **Events.** E-A11 `ClaimWhitelisted(...)` without authorization snapshot.
-10. **Errors/revert/credit.** `WRONG_ROLE`, `STATE_FORBIDDEN`, `WINDOW_CLOSED`, `CLAIM_NOT_ELIGIBLE`, `BAD_AMOUNT`, `STALE_NONCE`. No claim-funding-unconfirmed error exists.
-11. **Repeat/conflict/replay.** Exact replay returns receipt; second whitelist reverts `BAD_AMOUNT`; evidence cannot be substituted; no cancellation after whitelist.
-12. **Atomicity/retry.** Claim/frozen-fields/nonce commit atomically. Failure leaves FILED. Retry while S2A open.
-13. **UI flow/reads/events/notifications.** F-A11/S09: review packet, coverage, evidence version, self-claim warning, leader consultation and award explanation; reads R02/R03/R06/R09. Secretary signs; E-A11 publishes claim.
-14. **Examples/boundaries.** Secretary may whitelist their own covered claim; the app warns all members. Call at day 16 00:00 reverts `WINDOW_CLOSED`. Two claimants under CR 2,200 receive provisional awards 1,100 each.
+1. **Identity, purpose, authority.** A11 freezes the exact reviewed claim version for the funding period. Authority: GP-16, GP-17; direct owner amendment clarification; C-13.
+2. **Actors and targets.** Secretary only. Target: TandaPay. No asset movement.
+3. **Signature.** `whitelistClaim(claimId,expectedEvidenceVersion,expectedEvidenceHash,expectedFilingHash,reviewHash,writeupHash,leaderReviewHash,nonce)`.
+4. **Lifecycle/window/membership.** Stage 2A `[day 1,day 16)` of the current whitelist/funding period; claim FILED; the claim's target funding period must equal that current period; all claimants must be covered in that period. No post-whitelist content change is possible.
+5. **Ordered preconditions/authorization.** Lazy sync; secretary; active/no overlay; target funding period current; Stage 2A open; expected version/hash/filing hash equal the current amendment; review hashes nonzero; nonce current.
+6. **Transition steps.** Set WHITELISTED; freeze exact version/evidence/filing commitments and review hashes; add to the current funding-period whitelist set; record whitelist time. The claim ID, filed period/time, incident data, claimant set and complete revision history remain unchanged. Do not compute final awards until T-S2B.
+7. **Debits/credits/transfers.** None.
+8. **Postconditions.** Exact reviewed version is immutable. Original and earlier versions remain viewable under existing permissions. Financial status changes continue normally.
+9. **Events.** `ClaimVersionFrozen` and `ClaimWhitelisted` with actual incident period, funding/whitelist period and frozen evidence fields.
+10. **Errors/revert/credit.** `Unauthorized`, `WindowClosed`, `ClaimNotEligible`, `StaleClaimVersion`, `BadAmount`, `StaleNonce`.
+11. **Repeat/conflict/replay.** Second whitelist or stale reviewed version reverts. No cancellation or content amendment afterward.
+12. **Atomicity/retry.** Status, frozen commitments and nonce commit atomically. Failure leaves FILED; retry while Stage 2A remains open.
+13. **UI flow/reads/events/notifications.** F-A11/S09 shows complete version history, exact final hash, 36-day warning, self-claim warning and leader-consultation norm.
+14. **Examples/boundaries.** Versions 1→2→3 may be created; only an explicit version-3 binding can whitelist. A version-2 binding after version 3 reverts `StaleClaimVersion`. A grievance filed April 16, or an April filing that missed the April day-15 freeze, whitelists in May using May coverage and funding while preserving its original ID and all versions. A claim that also misses May Stage 2A cannot roll to June.
 
 ### A12 finalizeClaim
 
 1. **Identity, purpose, authority.** A12 / finalizeClaim explicitly releases a member’s eligible contribution to all frozen claims. Authority: GP-01; OD finalization; C-03.
 2. **Actors and targets.** UI actor/signer/caller: eligible member. Target: TandaPay. Asset sender: none; zero value; no approval. No executor or A08 signature path.
-3. **Proposed signature.** `finalizeClaim(uint256 incidentPeriodId,uint256[] calldata claimIds,uint256 nonce)`. `claimIds` is a nonempty subset of the frozen whitelist set; canonical call lists all. No amount input; reserved amount is derived.
-4. **Lifecycle/window/membership.** Stage 3 for incident period, DEFAULT/FRACTURED, overlay NONE. Member covered for incident period, not defected, no prior outcome. A12 is optional because A15 will finalize silence anyway.
+3. **Proposed signature.** `finalizeClaim(uint256 fundingPeriodId,uint256[] calldata claimIds,uint256 nonce)`. `claimIds` is a nonempty subset of the frozen whitelist set; canonical call lists all. No amount input; reserved amount is derived.
+4. **Lifecycle/window/membership.** Stage 3 for funding period, DEFAULT/FRACTURED, overlay NONE. Member covered for funding period, not defected, no prior outcome. A12 is optional because A15 will finalize silence anyway.
 5. **Ordered preconditions/authorization.** Lazy sync; active/no overlay; Stage 3 open; caller=member; incident coverage valid; every claim ID whitelisted/frozen; no prior outcome; nonce current; eligible contribution>0; full funding not required to record consent.
 6. **Transition steps.** Mark FINALIZED_EXPLICIT once for member/period. Move eligible LastMonth base contribution from U to L once, allocating claim weights by frozen set without duplicating contribution. Record each claim response; consume nonce. Do not transfer to claimant.
 7. **Debits/credits/transfers.** Debit named LastMonth U; credit L by exact eligible contribution. No external transfer; B/F/O unchanged.
@@ -619,8 +621,8 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 1. **Identity, purpose, authority.** A13 / defect irrevocably exits, immediately returns all original own funds and records the window’s contention tally. Authority: GP-02, GP-08, GP-10, GP-20; OD defection; C-05/C-08/C-19.
 2. **Actors and targets.** UI actor/signer/caller: covered or affected paid-invalid member. Target: TandaPay. Asset sender: contract to defector’s registered key via X05. Zero native value; no approval.
-3. **Proposed signature.** `defect(uint256 incidentPeriodId,uint256[] calldata claimIds,uint256 nonce)`. Claim IDs identify the frozen set; nonce belongs to member. No amount input; total is derived from original own funds.
-4. **Lifecycle/window/membership.** Stage 3 only, DEFAULT/FRACTURED, overlay NONE. A nonempty frozen whitelisted claim set must exist for the incident period. Member covered for incident period or affected paid-invalid member with old-subgroup liability; no prior finalize/defect outcome. There is no 24-hour pay-then-defect deadline.
+3. **Proposed signature.** `defect(uint256 fundingPeriodId,uint256[] calldata claimIds,uint256 nonce)`. Claim IDs identify the frozen set; nonce belongs to member. No amount input; total is derived from original own funds.
+4. **Lifecycle/window/membership.** Stage 3 only, DEFAULT/FRACTURED, overlay NONE. A nonempty frozen whitelisted claim set must exist for the funding period. Member covered for funding period or affected paid-invalid member with old-subgroup liability; no prior finalize/defect outcome. There is no 24-hour pay-then-defect deadline.
 5. **Ordered preconditions/authorization.** Lazy sync; active/no overlay; Stage 3 open; caller=member; eligible incident relationship; nonempty frozen whitelist set and every supplied claim ID whitelisted/frozen; no prior outcome; nonce current; derive all original own escrow/savings/refund funds; reserve nonce; X05 exact-delta.
 6. **Transition steps.** Snapshot original own funds and old subgroup. Mark DEFECTOR permanently and remove from future eligibility. Push the full original amount immediately. Tally claim/next-escrow shortfalls for A15 without debiting savings, without allocating to anyone, and without creating paid-invalid status. Count member once across all claims. If defector is secretary, install top-ranked successor in the same transaction regardless of overlay.
 7. **Debits/credits/transfers.** X05 debits defector-owned U/S/Q and B, credits recipient and O by the full original total. No other member’s balance changes; no savings cure occurs.
@@ -651,12 +653,12 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 ### A15 closeStage3
 
-1. **Identity, purpose, authority.** A15 / closeStage3 finalizes silence, processes the defection tally, performs shortfall check 2 and settles the incident period. Authority: GP-01–GP-03, GP-06, GP-08, GP-10, GP-21; OD Stage 3; C-03/C-05–C-09/C-22.
+1. **Identity, purpose, authority.** A15 / closeStage3 finalizes silence, processes the defection tally, performs shortfall check 2 and settles the funding period. Authority: GP-01–GP-03, GP-06, GP-08, GP-10, GP-21; OD Stage 3; C-03/C-05–C-09/C-22.
 2. **Actors and targets.** Permissionless materializer. Target: TandaPay. Asset sender: none except atomic A20 payout when fully funded.
-3. **Proposed signature.** `closeStage3(uint256 incidentPeriodId)` (or equivalent A30 lazy trigger).
+3. **Proposed signature.** `closeStage3(uint256 fundingPeriodId)` (or equivalent A30 lazy trigger).
 4. **Lifecycle/window/membership.** Due exactly at Stage 3 close in any active base. No user window.
 5. **Ordered preconditions/authorization.** Lazy sync through close; trigger due/not materialized; frozen claim set and A13 tallies available; coverage snapshot fixed at incident Stage 1 close.
-6. **Transition steps.** Finalize every member covered for the incident period who has not defected, with no A08/authorization precondition. Freeze outcomes. Tally all A13 shortfalls once. Close-time cascade under settled E-3: at this close, if defection leaves a subgroup with fewer than four remaining members who paid the next-period premium and remain assigned, mark only those next-period payers PAID_INVALID, hold their paid next-period premium, create the corresponding paid-invalid shortfalls for allocation at this same check, and exclude them from next-escrow liability. Next-period nonpayers are not cascaded; they retain the status already assigned at the next-period A14 (UNPAID_INVALID or QUIT). Repeat the three-valid-subgroup check under settled E-3. If fewer than three remain, record a pending structural termination. Following settled E-1, this does not shorten an open claim halt: finish the claim’s full 72-hour window and wait for it to resolve before §5 termination settlement; if no claim halt is needed, settle structural termination after the funded claim payout. Otherwise allocate savings once: claim escrow first, then next escrow, each only to members covered for that escrow’s period. Reserve/pay full CR if funded. If claim remains short, start CLAIM_HALT for 259,200 seconds from Stage 3 close. If next escrow remains short, independently start PREMIUM_FREEZE for 86,400 seconds from Stage 3 close. Release normal refunds and paid-invalid holds as applicable; evaluate recovery.
+6. **Transition steps.** Finalize every member covered for the funding period who has not defected, with no A08/authorization precondition. Freeze outcomes. Tally all A13 shortfalls once. Close-time cascade under settled E-3: at this close, if defection leaves a subgroup with fewer than four remaining members who paid the next-period premium and remain assigned, mark only those next-period payers PAID_INVALID, hold their paid next-period premium, create the corresponding paid-invalid shortfalls for allocation at this same check, and exclude them from next-escrow liability. Next-period nonpayers are not cascaded; they retain the status already assigned at the next-period A14 (UNPAID_INVALID or QUIT). Repeat the three-valid-subgroup check under settled E-3. If fewer than three remain, record a pending structural termination. Following settled E-1, this does not shorten an open claim halt: finish the claim’s full 72-hour window and wait for it to resolve before §5 termination settlement; if no claim halt is needed, settle structural termination after the funded claim payout. Otherwise allocate savings once: claim escrow first, then next escrow, each only to members covered for that escrow’s period. Reserve/pay full CR if funded. If claim remains short, start CLAIM_HALT for 259,200 seconds from Stage 3 close. If next escrow remains short, independently start PREMIUM_FREEZE for 86,400 seconds from Stage 3 close. Release normal refunds and paid-invalid holds as applicable; evaluate recovery.
 7. **Debits/credits/transfers.** Internal U→L reserves, S→U cures, U/Q refund reclassifications; A20/X04 only if full active CR funded. No PTD transfer/timer.
 8. **Postconditions.** Every covered nondefector is finalized; no abstainers/revocations/epochs. All defectors already received full original funds. Claim is prioritized. Timers, if any, share the S3-close origin. E-1 governs premium expiry during an open claim halt.
 9. **Events.** E-A15 `Stage3Closed(...claimHaltDeadline,premiumFreezeDeadline...)`; E-A12 automatic finalizations; `SavingsDebited`, `ShortfallCreated/Cured`, refund events, E-A20/E-A31/E-A32 as applicable.
@@ -738,7 +740,7 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 1. **Identity, purpose, authority.** A20 / claimPayout pays a fully funded active incident award or a reserved termination entitlement. Authority: GP-06, GP-21; OD claims/termination; C-01/C-04.
 2. **Actors and targets.** Permissionless caller; UI may assist claimant. Target: TandaPay. Asset sender: contract to each claimant via X04. Claimant signature unnecessary; caller never receives funds.
-3. **Proposed signature.** `claimPayout(uint256 incidentPeriodId)` (or equivalent permissionless materializer). No amount input; awards are frozen/derived.
+3. **Proposed signature.** `claimPayout(uint256 fundingPeriodId)` (or equivalent permissionless materializer). No amount input; awards are frozen/derived.
 4. **Lifecycle/window/membership.** Active cycle: only after full applicable CR is funded/reserved. TERMINATED: only reserved entitlement under §5. No partial active payout.
 5. **Ordered preconditions/authorization.** Lazy sync; incident exists; active full funding or terminal reserved entitlement; no prior settlement; claimant IDs/awards frozen; sufficient B; reentrancy lock.
 6. **Transition steps.** Sort claimant IDs ascending. For active cycle verify full CR and reserve all awards atomically. For terminated cycle verify reserved entitlement. Mark paid and X04 transfer each exact award; any transfer failure reverts all debits/marks/events.
@@ -891,7 +893,7 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 1. **Identity, purpose, authority.** A30 / syncTime materializes all due logical transitions. Authority: GP-06, GP-08, GP-21; OD lazy time; C-08.
 2. **Actors and targets.** Permissionless caller. Target: TandaPay. Asset sender: none except child payouts triggered by due settlement.
-3. **Proposed signature.** `syncTime()` or `syncThrough(uint256 throughTimestamp)`; caller cannot choose an inconsistent future beyond chain time.
+3. **Proposed signatures.** `syncTime()`, `syncTime(uint256 maxSteps)` and `syncThrough(uint256 throughTimestamp)`. Bounded `maxSteps` supports resumable catch-up without exceeding the transaction gas cap; caller cannot choose an inconsistent future beyond chain time.
 4. **Lifecycle/window/membership.** Any base/overlay, including TERMINATED for terminal idempotence. No user window.
 5. **Ordered preconditions/authorization.** Lazy sync semantics; `throughTimestamp<=block.timestamp`; chronological trigger order TIME-06; reentrancy lock.
 6. **Transition steps.** Apply every due trigger at its original effective time in TIME-06 order: cure expiry/A31, month advance, A14, stage opens, A15, freeze/halt end, day4, N−3, CR effect, recovery, handover. Complete child effects before advancing. There is no PTD trigger.
@@ -960,7 +962,7 @@ Off-chain: charter/pledge text, evidence bodies, redaction, write-ups, vibe-chec
 
 ### D-01 — Fracture denominator
 
-**Settled.** The denominator is the number of members covered for the claim’s incident period, fixed at that period’s Stage 1 close. It includes members who later defect. The numerator is members who defected against a claim in the period, counted once each across all claims. Fracture begins at 12% or more. Members who finalized never count, regardless of paid-invalid/unpaid-invalid status. *(GP-03; OD fracture; C-01.)*
+**Settled.** The denominator is the number of members covered for the claim’s funding period, fixed at that period’s Stage 1 close. It includes members who later defect. The numerator is members who defected against a claim in the period, counted once each across all claims. Fracture begins at 12% or more. Members who finalized never count, regardless of paid-invalid/unpaid-invalid status. *(GP-03; OD fracture; C-01.)*
 
 ### D-02 — Multiple claims
 

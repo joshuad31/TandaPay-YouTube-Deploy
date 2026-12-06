@@ -104,8 +104,8 @@ contract InvariantsTest is BaseTest {
         address[] memory none = new address[](0);
         vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), none, keccak256("e0"), 1, keccak256("f0"), 3));
         vm.prank(people[1]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), none, keccak256("e1"), 1, keccak256("f1"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("r0"), keccak256("w0"), keccak256("l0"), 4);
-        vm.prank(people[0]); tp.whitelistClaim(2, keccak256("r1"), keccak256("w1"), keccak256("l1"), 5);
+        _whitelistClaim(1, keccak256("r0"), keccak256("w0"), keccak256("l0"), 4);
+        _whitelistClaim(2, keccak256("r1"), keccak256("w1"), keccak256("l1"), 5);
 
         vm.warp(MAY_START - 1 days);
         for (uint256 i; i < 12; ++i) _payAtNonce(i, PID_MAY, i == 0 ? 6 : i == 1 ? 4 : 3);

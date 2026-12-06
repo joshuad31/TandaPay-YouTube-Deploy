@@ -30,6 +30,66 @@ contract GasTest is BaseTest {
         }
     }
 
+    function testNoArgSyncMeasurementAndBoundedRecoveryConverge() public {
+        _deploy();
+        for (uint256 i; i < 12; ++i) token.mint(people[i], 1_000_000_000_000);
+        TandaPay.MonthConfig[] memory calendar = _calendarN(14);
+        (TandaPay.MemberConfig[] memory r, TandaPay.SubgroupConfig[] memory g) = _roster();
+        uint256[] memory successors = new uint256[](2); successors[0] = 2; successors[1] = 3;
+        vm.warp(APR_START - 31 days + 10 days);
+        _initialize(1200, "UTC", successors, r, g, calendar, MARCH);
+        for (uint256 i; i < 12; ++i) _payInit(i);
+        for (uint256 month = 1; month < 10; ++month) {
+            vm.warp(calendar[month].start - 2 days);
+            for (uint256 i; i < 12; ++i) _pay(i, PID_MARCH + month, month + 1);
+            vm.warp(calendar[month].start); tp.syncTime(64);
+        }
+        vm.warp(calendar[10].start + 9 days);
+        uint256 snapshot = vm.snapshot();
+        uint256 beforeNoArg = gasleft(); tp.syncTime(); uint256 noArgGas = beforeNoArg - gasleft();
+        emit log_named_uint("no-arg syncTime() workflow gas (internal 32-step cap)", noArgGas);
+        emit log_named_uint("no-arg syncTime() exceeds Base cap", noArgGas > BASE_TX_GAS_CAP ? 1 : 0);
+        bool complete;
+        for (uint256 i; i < 64 && !complete; ++i) complete = tp.syncTime(1);
+        _check(complete && !tp.pendingTime(), "no-arg branch must drain remaining transitions");
+        SyncFingerprint memory expected = _syncFingerprint();
+        _assertAccounting();
+
+        _check(vm.revertTo(snapshot), "restore pre-sync snapshot");
+        uint256 maxBounded; uint256 steps;
+        do {
+            uint256 before = gasleft(); complete = tp.syncTime(1); uint256 used = before - gasleft();
+            _le(used, BASE_TX_GAS_CAP, "bounded sync recovery step exceeds Base cap");
+            if (used > maxBounded) maxBounded = used;
+            ++steps;
+        } while (!complete && steps < 64);
+        _check(complete && !tp.pendingTime(), "bounded calls must drain catch-up");
+        SyncFingerprint memory actual = _syncFingerprint();
+        _eq(actual.currentPeriodId, expected.currentPeriodId, "bounded recovery current period");
+        _eq(actual.lastMonthPeriodId, expected.lastMonthPeriodId, "bounded recovery last period");
+        _eq(actual.lastSyncedAt, expected.lastSyncedAt, "bounded recovery sync timestamp");
+        _eq(uint256(actual.baseState), uint256(expected.baseState), "bounded recovery base state");
+        _eq(uint256(actual.overlay), uint256(expected.overlay), "bounded recovery overlay");
+        _eq(actual.pending ? 1 : 0, expected.pending ? 1 : 0, "bounded recovery pending flag");
+        _eq(actual.b, expected.b, "bounded recovery token balance"); _eq(actual.u, expected.u, "bounded recovery unallocated");
+        _eq(actual.s, expected.s, "bounded recovery savings"); _eq(actual.q, expected.q, "bounded recovery refunds");
+        _eq(actual.l, expected.l, "bounded recovery claims"); _eq(actual.x, expected.x, "bounded recovery stranded");
+        emit log_named_uint("bounded sync recovery max step gas", maxBounded);
+        emit log_named_uint("bounded sync recovery steps", steps);
+        _assertAccounting();
+    }
+
+    struct SyncFingerprint {
+        uint256 currentPeriodId; uint256 lastMonthPeriodId; uint256 lastSyncedAt;
+        TandaPay.BaseState baseState; TandaPay.Overlay overlay; bool pending;
+        uint256 b; uint256 u; uint256 s; uint256 q; uint256 l; uint256 x;
+    }
+    function _syncFingerprint() internal view returns (SyncFingerprint memory f) {
+        f.currentPeriodId = tp.currentPeriodId(); f.lastMonthPeriodId = tp.lastMonthPeriodId(); f.lastSyncedAt = tp.lastSyncedAt();
+        f.baseState = tp.baseState(); f.overlay = tp.overlay(); f.pending = tp.pendingTime();
+        (f.b, f.u, f.s, f.q, f.l, f.x,,) = tp.accounting();
+    }
+
     function testFullyActive70CommunityLongHistoryWritesStayBounded() public {
         _deploy();
         TandaPay.MonthConfig[] memory calendar = calendar40();
@@ -76,8 +136,7 @@ contract GasTest is BaseTest {
         uint256 beforeClaim = gasleft(); ++nonces[1]; vm.prank(r[1].key);
         tp.fileClaimCommitment(_claimInput(claimPeriod, uint64(block.timestamp), co, keccak256("e1"), 1, keccak256("f1"), nonces[1]));
         underCap(beforeClaim - gasleft(), "co-claim filing gas"); under5m(beforeClaim - gasleft(), "co-claim filing gas target");
-        beforeClaim = gasleft(); ++nonces[0]; vm.prank(r[0].key);
-        tp.whitelistClaim(1, keccak256("r1"), keccak256("w1"), keccak256("l1"), nonces[0]);
+        beforeClaim = gasleft(); ++nonces[0]; _whitelistClaim(1, keccak256("r1"), keccak256("w1"), keccak256("l1"), nonces[0]);
         underCap(beforeClaim - gasleft(), "whitelist gas"); under5m(beforeClaim - gasleft(), "whitelist gas target");
 
         uint256 nextPeriod = claimPeriod + 1;

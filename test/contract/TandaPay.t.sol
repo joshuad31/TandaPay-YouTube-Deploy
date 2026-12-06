@@ -80,7 +80,7 @@ contract TandaPayTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); vm.warp(APR_START + 2 days);
         address[] memory co = new address[](1); co[0] = people[1];
         vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), co, keccak256("e"), 1, keccak256("f"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("r"), keccak256("w"), keccak256("l"), 4);
+        _whitelistClaim(1, keccak256("r"), keccak256("w"), keccak256("l"), 4);
         vm.warp(MAY_START - 1 days); for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 5 : 3);
         vm.warp(MAY_START + 3 days); tp.syncTime();
         TandaPay.Claim memory c = tp.claimInfo(1);

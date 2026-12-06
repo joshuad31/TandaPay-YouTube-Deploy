@@ -7,8 +7,8 @@ import { defectPlan, finalizePlan } from '../lib/plans';
 export function Stage3() {
   const app = useApp(); const s = app.snapshot!;
   const [acknowledged, setAcknowledged] = useState(false);
-  const incidentPeriodId = s.lastMonthPeriodId || s.periodId;
-  const claims = s.claims.filter(c => c.incidentPeriodId === incidentPeriodId && ['WHITELISTED','FINALIZING'].includes(c.status));
+  const fundingPeriodId = s.lastMonthPeriodId || s.periodId;
+  const claims = s.claims.filter(c => c.fundingPeriodId === fundingPeriodId && ['WHITELISTED','FINALIZING'].includes(c.status));
   const ids = claims.map(c => c.id);
   const numerator = new Set(claims.flatMap(c => c.defectedBy)).size;
   const denominator = s.coveredDenominator || s.memberCount;

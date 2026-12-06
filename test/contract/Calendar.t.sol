@@ -68,10 +68,11 @@ contract CalendarTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); _claim(0);
         vm.warp(APR_START + 14 days);
         vm.prank(people[1]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("e2"), 1, keccak256("f2"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(2, keccak256("r2"), keccak256("w2"), keccak256("l2"), 5);
+        _whitelistClaim(2, keccak256("r2"), keccak256("w2"), keccak256("l2"), 5);
         _eq(uint256(tp.claimInfo(2).status), uint256(TandaPay.ClaimStatus.WHITELISTED), "day15 accepted");
         vm.warp(APR_START + 15 days);
         vm.prank(people[2]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("e3"), 1, keccak256("f3"), 3));
-        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.WindowClosed.selector)); tp.whitelistClaim(3, keccak256("r3"), keccak256("w3"), keccak256("l3"), 6);
+        TandaPay.ClaimMetadata memory metadata = tp.claimMetadata(3);
+        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.WindowClosed.selector)); tp.whitelistClaim(3, metadata.currentVersion, metadata.currentEvidenceHash, metadata.currentFilingHash, keccak256("r3"), keccak256("w3"), keccak256("l3"), 6);
     }
 }

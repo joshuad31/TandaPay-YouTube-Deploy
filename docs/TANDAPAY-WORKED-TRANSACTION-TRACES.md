@@ -343,6 +343,19 @@ These checks are balance-independent unless a stated refund/termination rule app
 
 **Conservation:** `F5,120=O3,520+B1,600`; immediately before payout `B4,800=U_Mar1,600+U_Apr1,600+S1,600`. Automatic succession changes no bucket by itself.
 
+### T19 — Prior-period incident, current-period funding, versioned amendment freeze
+
+**Pre.** A 70-member community has completed April coverage. A claimant admitted March 1 reports a March 20 incident. No claimant has an active April claim.
+
+1. April 2, claimant calls A10 with `incidentPeriodId=March`, `incidentAt=March20`, current funding period April, evidence v1 and filing hash f1. `ClaimFiled` and `ClaimFundingPeriodAssigned(April)` are emitted. Coverage/uniqueness use April.
+2. Claimant calls `amendClaim(expected=1,v2,e2,f2)`, then `amendClaim(expected=2,v3,e3,f3)`. `ClaimAmended` records v2 and v3; v1/e1/f1 remain unchanged and retrievable.
+3. Secretary attempts to whitelist v2. The call reverts `StaleClaimVersion`; no state changes.
+4. Secretary calls A11 with v3/e3/f3 and review hashes. `ClaimVersionFrozen` and `ClaimWhitelisted` bind v3. A later amendment reverts `ClaimAmendmentNotAllowed`.
+5. If whitelisting is more than 36 days after the declared incident, S09 displays the charter warning. The contract does not reject on that age.
+6. Stage 3 finalization, defection, fracture and payout use April, not March. No double funding or duplicate claimant allocation is created.
+
+**Assertions.** Original v1 fields unchanged; revision count 3; funding period April; frozen v3/e3/f3; post-whitelist amendment rejected; accounting unchanged by filing/amendment/whitelist.
+
 ## 4. Canonical interaction coverage
 
 | Action | Trace(s) | Result |
