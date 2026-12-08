@@ -270,7 +270,7 @@ export class ViemAdapter implements Adapter {
       pendingCRChangeId: 0, pendingHandoverId: 0, pendingEmergencyId: 0, coveredDenominator: 0, currentMemberId: 0, memberAddress: this.account || ZERO_ADDRESS,
       memberStatus: 'NONE', covered: false, pledge: false, subgroupId: 0, savings: '0', premiumRequired: '0', premiumBase: '0', premiumSavings: '0',
       premiumObligationPeriodId: 0, premiumObligationKind: 'INITIALIZATION', premiumObligationDeadline: epoch, premiumWindowOpen: false, premiumPaid: false,
-      allowance: '0', refundCredit: '0', secretary: empty(ZERO_ADDRESS), advocate: empty(ZERO_ADDRESS), successors: [], members: [], subgroups: [], claims: [], refunds: [], shortfalls: [], events: [],
+      allowance: '0', refundCredit: '0', refundSweep: { cursor: 1, due: false, active: false }, secretary: empty(ZERO_ADDRESS), advocate: empty(ZERO_ADDRESS), successors: [], members: [], subgroups: [], claims: [], refunds: [], shortfalls: [], events: [],
       injectionAllTime: '0', injectionThisPeriod: '0', communityFunds: '0', chainVerified: true, codeVerified: true, tokenVerified: true,
       warnings: ['Bootstrap is incomplete. Live financial and membership actions remain blocked until activation.'], canInitialize: phase === 'NONE',
       bootstrap: { digest: String(input.bootstrap.digest), phase, nextPage: Number(input.bootstrap.nextPage), totalPages: Number(input.bootstrap.totalPages), foundersLoaded: Number(input.bootstrap.foundersLoaded), subgroupsLoaded: Number(input.bootstrap.subgroupsLoaded), successorsLoaded: Number(input.bootstrap.successorsLoaded), calendarMonthsLoaded: Number(input.bootstrap.calendarMonthsLoaded) },
@@ -298,7 +298,7 @@ export class ViemAdapter implements Adapter {
     const scalarNames = ['baseState', 'overlay', 'timeZone', 'charterHash', 'coverageRequirement', 'originalPremium', 'savingsTarget',
       'membershipAtCRSet', 'currentPeriodId', 'lastMonthPeriodId', 'memberCount', 'subgroupCount', 'nextPeriodId', 'nextClaimId',
       'refundCount', 'shortfallCount', 'nextAssignmentId', 'accounting', 'premiumFreezeDeadline', 'claimHaltDeadline', 'lastSyncedAt',
-      'pendingTime', 'pendingSteps', 'maintenanceProgress', 'stablePeriodCount', 'secretary', 'advocate', 'successorCount', 'pendingCRChangeId', 'pendingHandoverId',
+      'pendingTime', 'pendingSteps', 'maintenanceProgress', 'stablePeriodCount', 'refundSweepProgress', 'secretary', 'advocate', 'successorCount', 'pendingCRChangeId', 'pendingHandoverId',
       'pendingEmergencyId', 'terminationReason', 'monthCount', 'calendarMonthsRemaining', 'firstInitPayment', 'totalInflows', 'totalOutflows', 'strandedX', 'communityId', 'deployerAgent'];
     const raw = await Promise.all(scalarNames.map(name => read(name)));
     const v = Object.fromEntries(scalarNames.map((name, index) => [name, raw[index]])) as Record<string, any>;
@@ -485,7 +485,7 @@ export class ViemAdapter implements Adapter {
       premiumCredit: obligationCredit.toString(), premiumExternal: obligationExternal.toString(), pendingSteps: Number(v.pendingSteps),
       maintenance: { jobId: Number(v.maintenanceProgress[0]), kind: Number(v.maintenanceProgress[1]), phase: Number(v.maintenanceProgress[2]), cursor: Number(v.maintenanceProgress[3]), pending: Number(v.maintenanceProgress[4]), active: Boolean(v.maintenanceProgress[5]) },
       premiumObligationPeriodId: obligationPeriodId, premiumObligationKind: initializationObligation ? 'INITIALIZATION' : 'ORDINARY',
-      premiumObligationDeadline: iso(initializationObligation ? (nextMonth?.stage1Start || 0) : (obligationMonth?.start || 0)), premiumWindowOpen, premiumPaid, allowance: String(allowance), refundCredit: String(availableRefunds), terminalCredit: String(position?.terminalCredit || 0),
+      premiumObligationDeadline: iso(initializationObligation ? (nextMonth?.stage1Start || 0) : (obligationMonth?.start || 0)), premiumWindowOpen, premiumPaid, allowance: String(allowance), refundCredit: String(availableRefunds), refundSweep: { cursor: Number(v.refundSweepProgress[0]), due: Boolean(v.refundSweepProgress[1]), active: Boolean(v.refundSweepProgress[2]) }, terminalCredit: String(position?.terminalCredit || 0),
       secretary: mappedMembers.find(m => m.address.toLowerCase() === secretaryAddress) || emptyMember(v.secretary),
       advocate: mappedMembers.find(m => m.address.toLowerCase() === advocateAddress) || emptyMember(v.advocate),
       successors: successorMembers, members: mappedMembers, subgroups: mappedSubgroups, claims: mappedClaims, refunds: mappedRefunds, shortfalls: mappedShortfalls, events: history.events,
@@ -546,8 +546,7 @@ export class ViemAdapter implements Adapter {
     const args = fn.inputs.map((input: any, index: number) => this.encodeArg(input, plan.args[index]));
     const nonceIndex = fn.inputs.findIndex((input: any) => input.name === 'nonce');
     if (nonceIndex >= 0) {
-      // Key rotation may be submitted by the new key, which is not a member yet.
-      const memberId = plan.functionName === 'replaceMemberKey' ? BigInt(args[0]) : BigInt(await this.read(communityAddress, 'memberIdByKey', [this.account]));
+      const memberId = BigInt(await this.read(communityAddress, 'memberIdByKey', [this.account]));
       if (!memberId) throw new Error('E_NOT_MEMBER: The connected key is not a community member');
       const member = await this.read(communityAddress, 'memberInfo', [memberId]);
       args[nonceIndex] = BigInt(member.nonce) + 1n;

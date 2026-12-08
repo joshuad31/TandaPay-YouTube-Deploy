@@ -34,6 +34,25 @@ contract RolesTest is BaseTest {
         _check(tp.subgroupInfo(4).exists, "shell exists");
         _eq(tp.subgroupCount(), 4, "four shells");
     }
+    function testNewAddressAdmissionIsDistinctAndInheritsNothing() public {
+        _initAndPay(); _ordinaryPremiums(); vm.warp(APR_START + 1 days);
+        vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START), new address[](0), keccak256("old-e"), 1, keccak256("old-f"), 3));
+        uint256 oldSavings = tp.memberInfo(1).savings;
+        address candidate = address(0xCAFE);
+        vm.prank(people[0]); tp.inviteMember(candidate, 1, keccak256("consent"), 4, APR_START + 2 days);
+        vm.prank(people[0]); tp.approveAssignment(1, 13, 1, true, PID_MAY, 5, APR_START + 2 days, "");
+        vm.prank(candidate); tp.respondToAssignment(1, true, 1);
+        _eq(tp.memberIdByKey(candidate), 13, "new address receives a distinct member ID");
+        _eq(tp.memberIdByKey(people[0]), 1, "old membership keeps its approved address");
+        _eq(tp.memberInfo(13).savings, 0, "new membership inherits no savings");
+        _eq(tp.memberInfo(1).savings, oldSavings, "old savings remain with old member ID");
+        _eq(tp.claimInfo(1).claimants.length, 1, "new admission does not join old claim");
+        _eq(tp.claimInfo(1).claimants[0], 1, "old claim remains with old member ID");
+        vm.prank(candidate); vm.expectRevert(abi.encodeWithSelector(TandaPay.NotAdmittedAtIncident.selector));
+        tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START), new address[](0), keccak256("pre-admission-e"), 1, keccak256("pre-admission-f"), 2));
+        vm.prank(candidate); vm.expectRevert(abi.encodeWithSelector(TandaPay.ClaimNotEligible.selector));
+        tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("uncovered-e"), 1, keccak256("uncovered-f"), 3));
+    }
     function testCRChangeCancelledOnlyByFractureAtEffect() public {
         _initAndPay(); _ordinaryPremiums(); _claim(0); vm.warp(APR_START + 16 days);
         vm.prank(people[0]); tp.scheduleCRChange(2400, 5);

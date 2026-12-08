@@ -64,6 +64,10 @@ Use a community-approved JSON file with:
 
 Keep private keys outside this file. `initialMembers` contains key, subgroup and joining-pledge hash. Subgroups contain leader member ID and metadata hash. All IDs/keys are unique/nonzero. The machine-readable schema is `docs/community-config.schema.json`; the deploy wrapper validates it before sending any transaction and generates 24 contiguous calendar months with `tools/calendar.ts` from the configured IANA zone. `communityId` and `charterHash` must be exact 32-byte hex values and are stored unchanged.
 
+Each membership has one approved address for life. This new build has no key-replacement function or event; restoring the same key on another device needs no transaction, while a different address requires normal Advocate admission as a new member ID and inherits no old funds or claims. Existing historical deployment pins do not certify this new build.
+
+Refund operators do not need a member role. Use the Refunds page or `tools/sweep-refunds.ts` with `RPC_URL`, `COMMUNITY_ADDRESS` and a gas-funded `SWEEPER_PRIVATE_KEY` to invoke bounded `sweepRefunds()` pages. The CLI reports submitted gas, actual gas, cursor and ledger audit; it is not an operating keeper. Due refunds pay recorded wallets, covered fracture cohorts pay at C(k+3), recovery pays all remaining queues, and paid-invalid uncovered base pays at classification. Token rejection reverts the current page and is not bypassed.
+
 ## 4. Preflight checks
 
 The deployer must record a pass/fail and evidence for every check:

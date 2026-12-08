@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { tandaPayAbi } from '../../web/src/abi';
-import { approvalPlan, defaultPlan, defectPlan, filingCommitment, finalizePlan, formatAmountInput, premiumAmountReview, premiumPlan } from '../../web/src/lib/plans';
+import { approvalPlan, defaultPlan, defectPlan, filingCommitment, finalizePlan, formatAmountInput, premiumAmountReview, premiumPlan, refundSweepPlan } from '../../web/src/lib/plans';
 import { createMockSnapshot } from '../../web/src/data/mock';
 
 type AbiFunction = Extract<typeof tandaPayAbi[number], { type: 'function' }>;
@@ -57,7 +57,9 @@ describe('web transaction plans', () => {
     snapshot.lastMonthPeriodId = 202603;
     expect(defaultPlan(snapshot, 'sync').args).toEqual([4]);
     expect(defaultPlan(snapshot, 'close-premium').functionName).toBe('advance');
-    expect(defaultPlan(snapshot, 'recover').args).toEqual([202603]);
+    expect(defaultPlan(snapshot, 'recover').args).toEqual([202602]);
+    expect(refundSweepPlan().functionName).toBe('sweepRefunds');
+    expect(refundSweepPlan().args).toEqual([]);
     expect(defaultPlan(snapshot, 'terminate').args).toHaveLength(1);
   });
 

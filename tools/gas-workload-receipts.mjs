@@ -5,12 +5,13 @@ import { mnemonicToAccount } from 'viem/accounts';
 const rpcUrl = process.env.RPC_URL || 'http://127.0.0.1:8545';
 const output = process.env.OUTPUT || 'gas-workload-receipts.json';
 const CREATE_GAS = 8_000_000n;
-const POST_GAS = 3_000_000n;
+const POST_GAS = 4_000_000n;
 const MNEMONIC = 'test test test test test test test test test test test junk';
 const chain = defineChain({ id: 31337, name: 'Anvil', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
 const publicClient = createPublicClient({ chain, transport: http(rpcUrl, { timeout: 120_000, retryCount: 2 }) });
 const deployer = mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: 0 });
 const accounts = Array.from({ length: 70 }, (_, index) => mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: index }));
+const outsider = mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: 70 });
 const wallets = new Map();
 const artifact = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const tandaPayAbi = artifact('out/TandaPay.sol/TandaPay.json').abi;
@@ -116,9 +117,9 @@ async function deployComponents(label) {
   await send(`${label}:TandaPay CREATE`, deployer, factory, factoryAbi, 'create', [linkInitcode(communityArtifact.bytecode.object, 'TandaPay', libraries) + args.slice(2)], { phase: 'creation', scenario: label, gas: CREATE_GAS });
   return { token, factory, libraries, community: predictedCommunity };
 }
-function calendarConfig(count = 18) {
+function calendarConfig(count = 18, startYear = 2027, startMonth = 1) {
   const calendar = [];
-  let year = 2027; let month = 1; let start = Date.UTC(year, month - 1, 1) / 1000;
+  let year = startYear; let month = startMonth; let start = Date.UTC(year, month - 1, 1) / 1000;
   for (let i = 0; i < count; ++i) {
     const next = Date.UTC(year, month, 1) / 1000;
     calendar.push({ year, month, stage1Start: start - 3 * 86400, start, end: next, stage3End: next + 3 * 86400 });
@@ -158,10 +159,11 @@ async function setupConfiguration(label, members, groups) {
   const deployed = await deployComponents(label);
   Object.assign(current, deployed);
   report.configurations.push(current);
-  const calendar = calendarConfig(18);
+  const refundCalendar = selectedScenarios.includes('refunddefection');
+  const calendar = refundCalendar ? calendarConfig(18, 2027, 3) : calendarConfig(18);
   const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups);
   current.memberGroups = memberGroups;
-  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR: 1_200_000_000n, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: 2027 * 12, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
+  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR: 1_200_000_000n, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: calendar[0].year * 12 + calendar[0].month - 1, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
   current.calendar = calendar; current.initialId = cfg.initialMonthIndex + 1;
   await setTime(calendar[0].start + 10 * 86400);
   const digest = await read('computeBootstrapDigest', [cfg]);
@@ -365,6 +367,145 @@ async function scenarioCrDecrease() {
   await setTime(current.calendar[2].start); noteAdvance(await drain(`${name}:open-2`));
   return endScenario(name, { oldCR: String(oldCR), newCR: String(newCR), effectiveCR: String(effectiveCR) });
 }
+async function scenarioIdentityClaims() {
+    const name = 'identity-claims'; await beginScenario(name);
+    const periodId = current.initialId + 1;
+    await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-pay`));
+    for (let id = 1; id <= current.members; ++id) await pay(id, periodId, `${name}-pay`);
+    await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:open`));
+    const claimIds = await fileClaims(periodId, 1);
+    const duplicateInput = { incidentPeriodId: periodId, incidentAt: current.calendar[1].start, coClaimants: [], evidenceHash: keccak256(stringToHex(`duplicate-${current.label}`)), evidenceVersion: 1, filingHash: keccak256(stringToHex(`duplicate-f-${current.label}`)), nonce: await nextNonce(1) };
+    await protocol('duplicate-filing', accounts[0], 'fileClaimCommitment', [duplicateInput], { expected: 'reverted' });
+    const before = await read('claimMetadata', [claimIds[0]]);
+    await setTime(current.calendar[1].start + 15 * 86400); noteAdvance(await drain(`${name}:day15`));
+    const after = await read('claimMetadata', [claimIds[0]]);
+    if (Number(before.fundingPeriodId) !== periodId || Number(after.fundingPeriodId) !== periodId + 1) throw new Error(`${name}: rollover metadata mismatch`);
+    return endScenario(name, { claimId: claimIds[0], fundingBefore: Number(before.fundingPeriodId), fundingAfter: Number(after.fundingPeriodId), duplicateRejected: true });
+}
+
+async function tokenBalance(address) {
+  const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
+  return publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [address] });
+}
+async function scenarioRefundSweep70() {
+  const name = 'refund-sweep-70'; await beginScenario(name);
+  const february = current.initialId + 1; const march = current.initialId + 2;
+  await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-feb`));
+  for (let id = 1; id <= current.members; ++id) await pay(id, february, `${name}-feb`);
+  await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:open-feb`));
+  await setTime(current.calendar[2].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-mar`));
+  for (let id = 1; id <= current.members; ++id) await pay(id, march, `${name}-mar`);
+  await setTime(current.calendar[2].start); noteAdvance(await drain(`${name}:open-mar`));
+  await setTime(current.calendar[2].start + 3 * 86400); noteAdvance(await drain(`${name}:close-feb`));
+  const count = Number(await read('refundCount')); if (count !== current.members) throw new Error(`${name}: expected ${current.members} refund records, got ${count}`);
+  const walletsBefore = await Promise.all(accounts.slice(0, current.members).map(account => tokenBalance(account.address)));
+  const pages = [];
+  for (let page = 0; page < 10; ++page) {
+    const progress = await read('refundSweepProgress');
+    if (!progress[1] && !progress[2]) break;
+    pages.push(await protocol(`${name}:sweep-${page + 1}`, outsider, 'sweepRefunds', [], { gas: POST_GAS }));
+  }
+  const walletsAfter = await Promise.all(accounts.slice(0, current.members).map(account => tokenBalance(account.address)));
+  const walletDelta = walletsAfter.reduce((sum, value, i) => sum + value - walletsBefore[i], 0n);
+  const remaining = await read('availableRefund', [1]); const audit = await read('auditLedger');
+  if (walletDelta <= 0n || remaining !== 0n || !audit[0]) throw new Error(`${name}: wallet/remaining/audit mismatch`);
+  return endScenario(name, { refundRecords: count, sweepPages: pages.length, walletPaid: String(walletDelta), remainingRefund: String(remaining), pageGas: pages.map(row => ({ gasLimit: row.gasLimit, gasUsed: row.gasUsed })) });
+}
+async function scenarioPaidInvalid70() {
+  const name = 'paid-invalid-70'; await beginScenario(name);
+  const periodId = current.initialId + 1;
+  await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-pay`));
+  for (let id = 1; id <= current.members; ++id) if (id !== 4 && id !== 5) await pay(id, periodId, `${name}-pay`);
+  const member = await read('memberInfo', [1]); const contributionBefore = await read('contribution', [periodId, 1]); const walletBefore = await tokenBalance(accounts[0].address);
+  await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:classify`));
+  const walletAfter = await tokenBalance(accounts[0].address); const savingsAfter = await read('memberInfo', [1]);
+  const paid = walletAfter - walletBefore;
+  if (paid !== contributionBefore.base || paid <= 0n) throw new Error(`${name}: paid-invalid wallet return missing`);
+  if (Number(savingsAfter.status) !== 4 || savingsAfter.savings !== member.savings) throw new Error(`${name}: paid-invalid status/savings mismatch`);
+  const audit = await read('auditLedger'); if (!audit[0]) throw new Error(`${name}: audit failed`);
+  return endScenario(name, { memberId: 1, walletPaid: String(paid), savingsBefore: String(member.savings), savingsAfter: String(savingsAfter.savings), status: Number(savingsAfter.status) });
+}
+
+async function scenarioFractureQueue70() {
+  const name = 'fracture-queue-70'; await beginScenario(name);
+  const { periodId, nextPeriodId, claimIds } = await prepareClaimPeriod(1, 1, false);
+  await setTime(current.calendar[2].start + 86400);
+  const defectors = spreadDefectIndices(9); const skipped = new Set(defectors);
+  for (const memberId of defectors) await protocol(`${name}:defect-${memberId}`, accounts[memberId - 1], 'defect', [periodId, claimIds, await nextNonce(memberId)]);
+  await setTime(current.calendar[2].start + 3 * 86400); noteAdvance(await drain(`${name}:close-f1`));
+  if (Number(await read('baseState')) !== 3) throw new Error(`${name}: F1 did not fracture`);
+  let cohortId = 0; let cohortAmount = 0n; let maturity = 0n; let walletBefore = 0n;
+  for (let month = 3; month <= 5; ++month) {
+    await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
+    for (let id = 1; id <= current.members; ++id) if (!skipped.has(id)) await pay(id, current.initialId + month, `${name}-${month}`);
+    await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:open-${month}`));
+    await setTime(current.calendar[month].start + 3 * 86400); noteAdvance(await drain(`${name}:close-${month}`));
+    if (month === 3) {
+      noteAdvance(await drain(`${name}:materialize-f2`));
+      const count = Number(await read('refundCount'));
+      for (let id = 1; id <= count; ++id) {
+        const refund = await read('refundInfo', [id]);
+        if (Number(refund.memberId) === 2 && Number(refund.sourcePeriodId) === nextPeriodId) { cohortId = id; cohortAmount = refund.amount; maturity = refund.eligibleAt; break; }
+      }
+      if (!cohortId || Number((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: F2 cohort not queued (count=${count}, source=${nextPeriodId}, id=${cohortId}, status=${cohortId ? (await read('refundInfo', [cohortId])).status : 'missing'})`);
+      walletBefore = await tokenBalance(accounts[1].address);
+    }
+  }
+  await setTime(current.calendar[6].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-f5-current`));
+  for (let id = 1; id <= current.members; ++id) if (!skipped.has(id)) await pay(id, current.initialId + 6, `${name}-f5-current`);
+  await setTime(current.calendar[6].start); noteAdvance(await drain(`${name}:open-f5-current`));
+  await setTime(maturity - 2n);
+  await protocol(`${name}:premature-sweep`, outsider, 'sweepRefunds', [], { gas: POST_GAS });
+  if (Number((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: cohort paid before C(k+3)`);
+  const awardBefore = await read('claimantAward', [periodId, 1]);
+  await setTime(maturity); noteAdvance(await drain(`${name}:maturity-recovery`));
+  const walletAfter = await tokenBalance(accounts[1].address); const awardAfter = await read('claimantAward', [periodId, 1]);
+  const state = Number(await read('baseState')); const audit = await read('auditLedger');
+  if (state !== 2 || walletAfter <= walletBefore || awardAfter[1] !== awardBefore[1] || !audit[0]) throw new Error(`${name}: recovery/payout/award/audit mismatch`);
+  return endScenario(name, { defectors, cohortId, cohortAmount: String(cohortAmount), maturity: String(maturity), walletPaid: String(walletAfter - walletBefore), claimantAwardPaidBefore: String(awardBefore[1]), claimantAwardPaidAfter: String(awardAfter[1]), baseState: state });
+}
+
+async function scenarioRefundDefection() {
+    const name = 'refund-defection'; await beginScenario(name);
+    const periodId = current.initialId + 1;
+    await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-april`));
+    for (let id = 1; id <= current.members; ++id) await pay(id, periodId, `${name}-april`);
+    await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:open-april`));
+    await setTime(current.calendar[1].start + 16 * 86400);
+    noteAdvance(await drain(`${name}:pre-schedule`));
+    const oldCR = await read('coverageRequirement');
+    const newCR = oldCR / 2n;
+    const sec = await secretary();
+    await protocol('scheduleCRChange', sec.account, 'scheduleCRChange', [newCR, await nextNonce(sec.id)]);
+    await setTime(current.calendar[2].start - 2 * 86400); noteAdvance(await drain(`${name}:effective`));
+    for (let id = 1; id <= current.members; ++id) await pay(id, periodId + 1, `${name}-may`);
+    await setTime(current.calendar[2].start); noteAdvance(await drain(`${name}:open-may`));
+    const claimPeriodId = periodId + 1;
+    const claimIds = await fileClaims(claimPeriodId, 1); await whitelistClaims(claimIds);
+    await setTime(current.calendar[3].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-june`));
+    for (let id = 1; id <= current.members; ++id) await pay(id, periodId + 2, `${name}-june`);
+    await setTime(current.calendar[3].start); noteAdvance(await drain(`${name}:open-june`));
+    await setTime(current.calendar[3].start + 86400);
+    const memberId = 2; const account = accounts[memberId - 1];
+    const creditBefore = await read('availableRefund', [memberId]);
+    if (current.members === 12 && creditBefore !== 50_000_000n) throw new Error(`${name}: expected 50-unit refund credit, got ${creditBefore}`);
+    const member = await read('memberInfo', [memberId]);
+    const oldContribution = await read('contribution', [claimPeriodId, memberId]);
+    const nextContribution = await read('contribution', [claimPeriodId + 1, memberId]);
+    const expected = member.savings + oldContribution.base + nextContribution.base + creditBefore;
+    if (current.members === 12 && expected !== 270_000_000n) throw new Error(`${name}: expected 270-unit payout, got ${expected}`);
+    const walletBefore = await publicClient.getBalance({ address: account.address });
+    const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
+    const tokenBalanceBefore = await publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [account.address] });
+    const receipt = await protocol('defect-with-aggregate-refund', account, 'defect', [claimPeriodId, claimIds, await nextNonce(memberId)], { gas: POST_GAS });
+    const tokenBalanceAfter = await publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [account.address] });
+    const paid = tokenBalanceAfter - tokenBalanceBefore;
+    const creditAfter = await read('availableRefund', [memberId]);
+    const auditAfter = await read('auditLedger');
+    if (paid !== expected || creditAfter !== 0n || !auditAfter[0]) throw new Error(`${name}: payout/credit/audit mismatch`);
+    return endScenario(name, { memberId, expectedPush: String(expected), actualPush: String(paid), refundCreditBefore: String(creditBefore), refundCreditAfter: String(creditAfter), submittedGasLimit: receipt.gasLimit, actualGasUsed: receipt.gasUsed, transactionHash: receipt.hash, nativeWalletBefore: String(walletBefore), nativeWalletAfter: String(await publicClient.getBalance({ address: account.address })) });
+}
+
 async function scenarioDepletedSavings() {
   const name = 'depleted-savings'; await beginScenario(name);
   const unpaid = spreadDefectIndices(Math.max(1, Math.floor(current.members / 4)));
@@ -411,6 +552,7 @@ async function scenarioLongIdle() {
 }
 async function runConfiguration(label, members, groups, scenarios) {
   for (let id = 0; id < members; ++id) await publicClient.request({ method: 'anvil_setBalance', params: [accounts[id].address, '0x3635c9adc5dea00000'] });
+  await publicClient.request({ method: 'anvil_setBalance', params: [outsider.address, '0x3635c9adc5dea00000'] });
   await setupConfiguration(label, members, groups);
   for (const scenario of scenarios) {
     console.error(`RUN ${label} ${scenario}`);
@@ -423,7 +565,7 @@ async function runConfiguration(label, members, groups, scenarios) {
 }
 const selectedSizes = (process.env.SIZES || '12,35,70').split(',').map((value) => value.trim());
 const selectedScenarios = (process.env.SCENARIOS || 'steady,claimants,defections,unpaid,fracture,cr,depleted,longidle').split(',').map((value) => value.trim());
-const scenarioMap = { steady: scenarioSteady, claimants: scenarioClaimants, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
+const scenarioMap = { steady: scenarioSteady, claimants: scenarioClaimants, identityclaims: scenarioIdentityClaims, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, refundsweep70: scenarioRefundSweep70, paidinvalid70: scenarioPaidInvalid70, fracturequeue70: scenarioFractureQueue70, refunddefection: scenarioRefundDefection, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
 try {
   for (const size of selectedSizes) {
     if (size === '12') await runConfiguration('12x3', 12, 3, selectedScenarios);

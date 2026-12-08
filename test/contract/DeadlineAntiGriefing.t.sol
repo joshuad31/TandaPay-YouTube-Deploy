@@ -300,7 +300,7 @@ contract DeadlineAntiGriefingTest is BaseTest {
         _check(started.active, "return job was not initiated");
         _eq(uint256(started.kind), uint256(TandaPay.JobKind.NO_CLAIM_RETURN), "expected no-claim return job");
         _eq(started.cursor, 1, "first page has not started");
-        _eq(started.pending, 3, "70 members require exactly three pages");
+        _eq(started.pending, 6, "70 members require six 12-record pages");
         _check(started.jobId != 0, "maintenance job has no identity");
         uint256 initialCalls = cappedCalls;
 
@@ -308,12 +308,12 @@ contract DeadlineAntiGriefingTest is BaseTest {
             (bool done, uint256 pending, uint256 used) = _advanceCapped(outsiderA, 0);
             if (used > maxGas) maxGas = used;
             ++cappedCalls;
-            _check(!done && pending == 3, "zero-step call changed pending work");
+            _check(!done && pending == 6, "zero-step call changed pending work");
             _sameProgress(started, _progress());
         }
 
-        uint256[3] memory expectedCursors = [uint256(25), 49, 71];
-        for (uint256 page; page < 3; ++page) {
+        uint256[6] memory expectedCursors = [uint256(13), 25, 37, 49, 61, 71];
+        for (uint256 page; page < 6; ++page) {
             uint256 used;
             bool done;
             uint256 pending;
@@ -323,9 +323,9 @@ contract DeadlineAntiGriefingTest is BaseTest {
             Progress memory next = _progress();
             _eq(next.jobId, started.jobId, "adversarial call replaced the job");
             _eq(next.cursor, expectedCursors[page], "cursor did not advance by one canonical page");
-            _eq(next.pending, 2 - page, "pending page count is not monotonic");
-            if (page == 2) {
-                _check(done && pending == 0 && !next.active, "third page did not finish the job");
+            _eq(next.pending, 5 - page, "pending page count is not monotonic");
+            if (page == 5) {
+                _check(done && pending == 0 && !next.active, "sixth page did not finish the job");
             } else {
                 _check(!done && next.active, "return job finished before its final page");
             }
@@ -342,7 +342,7 @@ contract DeadlineAntiGriefingTest is BaseTest {
         _check(doneAfter && pendingAfter == 0, "completed job reported due work");
         _eq(_progress().jobId, completed.jobId, "completed job was reopened");
         _check(!_progress().active, "completed job became active again");
-        _eq(cappedCalls, initialCalls + 11, "unexpected maintenance transaction count");
+        _eq(cappedCalls, initialCalls + 17, "unexpected maintenance transaction count");
         _eq(tp.availableRefund(1), 100, "70-member return was not materialized exactly once");
 
         vm.warp(JUNE_START - 2 days);

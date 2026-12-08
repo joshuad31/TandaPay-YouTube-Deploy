@@ -112,6 +112,16 @@ contract ClaimLifecycleTest is BaseTest {
         _eq(tp.claimMetadata(1).fundingPeriodId, PID_MAY, "rolled claim whitelists in May"); _assertAccounting();
     }
 
+    function testFuzz_CoClaimantMemberIdReservesFundingPeriod(uint8 raw) public {
+        uint256 memberIndex = uint256(raw % 11) + 1;
+        _initAndPay(); _ordinaryPremiums(); vm.warp(APR_START + 1 days);
+        address[] memory co = new address[](1); co[0] = people[memberIndex];
+        vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START), co, keccak256("fuzz-e"), 1, keccak256("fuzz-f"), 3));
+        vm.prank(people[memberIndex]); vm.expectRevert(abi.encodeWithSelector(TandaPay.ClaimNotEligible.selector));
+        tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START), new address[](0), keccak256("second-e"), 1, keccak256("second-f"), 3));
+        _eq(tp.nextClaimId(), 2, "reserved co-claimant cannot create a second claim ID");
+    }
+
     function testNextPeriodWhitelistRequiresWhitelistPeriodCoverage() public {
         _init20AndPay(); vm.warp(APR_START + 16 days);
         address[] memory co = new address[](1); co[0] = address(uint160(0x1001));

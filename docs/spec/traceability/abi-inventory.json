@@ -1,11 +1,11 @@
 {
   "profile": "gas-redesign-working-tree",
-  "abiSha256": "de5cff86abe366526746d27965932b381cae6cb160b927be52739fdb4595ccef",
+  "abiSha256": "4bd2640fe675a84bf5f0ee4b68100caad3df11610ccfbc6cb3b531cc1ed04e23",
   "counts": {
-    "functions": 121,
+    "functions": 123,
     "errors": 52,
-    "communityEvents": 61,
-    "events": 62,
+    "communityEvents": 62,
+    "events": 63,
     "constructors": 1,
     "receive": 1,
     "fallback": 1
@@ -44,7 +44,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L360-L360",
+      "code": "contracts/TandaPay.sol#L373-L373",
       "requirements": [
         "DEPLOY-SURFACE"
       ],
@@ -61,7 +61,7 @@
       "stateMutability": "payable",
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L645-L645",
+      "code": "contracts/TandaPay.sol#L664-L664",
       "requirements": [
         "DEPLOY-SURFACE"
       ],
@@ -78,7 +78,7 @@
       "stateMutability": "payable",
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L644-L644",
+      "code": "contracts/TandaPay.sol#L663-L663",
       "requirements": [
         "DEPLOY-SURFACE"
       ],
@@ -306,7 +306,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L559-L559",
+      "code": "contracts/TandaPay.sol#L575-L575",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -379,7 +379,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L459-L459",
+      "code": "contracts/TandaPay.sol#L472-L472",
       "requirements": [
         "R04"
       ],
@@ -404,7 +404,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L450-L450",
+      "code": "contracts/TandaPay.sol#L463-L463",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -446,7 +446,7 @@
           "internalType": "uint64"
         }
       ],
-      "code": "contracts/TandaPay.sol#L616-L616",
+      "code": "contracts/TandaPay.sol#L626-L626",
       "requirements": [
         "GP-05",
         "GP-16",
@@ -503,7 +503,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L465-L465",
+      "code": "contracts/TandaPay.sol#L478-L478",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -538,7 +538,7 @@
           "internalType": "address"
         }
       ],
-      "code": "contracts/TandaPay.sol#L398-L398",
+      "code": "contracts/TandaPay.sol#L411-L411",
       "requirements": [
         "R09"
       ],
@@ -595,7 +595,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L427-L427",
+      "code": "contracts/TandaPay.sol#L440-L440",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -630,7 +630,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L432-L432",
+      "code": "contracts/TandaPay.sol#L445-L445",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -687,7 +687,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L447-L447",
+      "code": "contracts/TandaPay.sol#L460-L460",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -758,7 +758,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L499-L499",
+      "code": "contracts/TandaPay.sol#L512-L512",
       "requirements": [
         "GP-16",
         "SEC-01",
@@ -808,7 +808,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L410-L410",
+      "code": "contracts/TandaPay.sol#L423-L423",
       "requirements": [
         "R03"
       ],
@@ -876,7 +876,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L637-L637",
+      "code": "contracts/TandaPay.sol#L656-L656",
       "requirements": [
         "R03"
       ],
@@ -941,7 +941,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L462-L462",
+      "code": "contracts/TandaPay.sol#L475-L475",
       "requirements": [
         "R04"
       ],
@@ -972,7 +972,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L514-L514",
+      "code": "contracts/TandaPay.sol#L530-L530",
       "requirements": [
         "GP-05",
         "GP-07",
@@ -1027,7 +1027,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L487-L487",
+      "code": "contracts/TandaPay.sol#L500-L500",
       "requirements": [
         "GP-05",
         "GP-07",
@@ -1076,7 +1076,7 @@
           "internalType": "enum TandaPay.BaseState"
         }
       ],
-      "code": "contracts/TandaPay.sol#L379-L379",
+      "code": "contracts/TandaPay.sol#L392-L392",
       "requirements": [
         "R01"
       ],
@@ -1281,7 +1281,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L444-L444",
+      "code": "contracts/TandaPay.sol#L457-L457",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -1323,7 +1323,7 @@
           "internalType": "bytes32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L456-L456",
+      "code": "contracts/TandaPay.sol#L469-L469",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -1401,7 +1401,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L453-L453",
+      "code": "contracts/TandaPay.sol#L466-L466",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -1480,7 +1480,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L435-L435",
+      "code": "contracts/TandaPay.sol#L448-L448",
       "requirements": [
         "R02"
       ],
@@ -1505,7 +1505,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L592-L592",
+      "code": "contracts/TandaPay.sol#L602-L602",
       "requirements": [
         "R02"
       ],
@@ -1530,7 +1530,7 @@
           "internalType": "bytes32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L375-L375",
+      "code": "contracts/TandaPay.sol#L388-L388",
       "requirements": [
         "R01"
       ],
@@ -1555,7 +1555,7 @@
           "internalType": "uint64"
         }
       ],
-      "code": "contracts/TandaPay.sol#L391-L391",
+      "code": "contracts/TandaPay.sol#L404-L404",
       "requirements": [
         "R02"
       ],
@@ -1678,7 +1678,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L610-L610",
+      "code": "contracts/TandaPay.sol#L620-L620",
       "requirements": [
         "R06"
       ],
@@ -1766,7 +1766,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L613-L613",
+      "code": "contracts/TandaPay.sol#L623-L623",
       "requirements": [
         "GP-05",
         "GP-16",
@@ -1812,7 +1812,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L538-L538",
+      "code": "contracts/TandaPay.sol#L554-L554",
       "requirements": [
         "GP-01",
         "GP-05",
@@ -1876,7 +1876,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L477-L477",
+      "code": "contracts/TandaPay.sol#L490-L490",
       "requirements": [
         "GP-01",
         "GP-05",
@@ -1927,7 +1927,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L535-L535",
+      "code": "contracts/TandaPay.sol#L551-L551",
       "requirements": [
         "GP-01",
         "GP-02",
@@ -1989,7 +1989,7 @@
           "internalType": "bytes32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L374-L374",
+      "code": "contracts/TandaPay.sol#L387-L387",
       "requirements": [
         "R01"
       ],
@@ -2195,7 +2195,7 @@
           "internalType": "bytes32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L441-L441",
+      "code": "contracts/TandaPay.sol#L454-L454",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -2241,7 +2241,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L565-L565",
+      "code": "contracts/TandaPay.sol#L581-L581",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -2317,7 +2317,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L604-L604",
+      "code": "contracts/TandaPay.sol#L614-L614",
       "requirements": [
         "R03"
       ],
@@ -2342,7 +2342,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L381-L381",
+      "code": "contracts/TandaPay.sol#L394-L394",
       "requirements": [
         "R01"
       ],
@@ -2382,7 +2382,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L493-L493",
+      "code": "contracts/TandaPay.sol#L506-L506",
       "requirements": [
         "GP-12",
         "GP-13",
@@ -2421,7 +2421,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L386-L386",
+      "code": "contracts/TandaPay.sol#L399-L399",
       "requirements": [
         "R01"
       ],
@@ -2451,7 +2451,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L541-L541",
+      "code": "contracts/TandaPay.sol#L557-L557",
       "requirements": [
         "GP-04",
         "GP-10",
@@ -2507,7 +2507,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L529-L529",
+      "code": "contracts/TandaPay.sol#L545-L545",
       "requirements": [
         "GP-01",
         "GP-02",
@@ -2576,7 +2576,7 @@
           "internalType": "address"
         }
       ],
-      "code": "contracts/TandaPay.sol#L378-L378",
+      "code": "contracts/TandaPay.sol#L391-L391",
       "requirements": [
         "R01"
       ],
@@ -2601,7 +2601,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L405-L405",
+      "code": "contracts/TandaPay.sol#L418-L418",
       "requirements": [
         "R09"
       ],
@@ -2663,7 +2663,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L520-L520",
+      "code": "contracts/TandaPay.sol#L536-L536",
       "requirements": [
         "GP-05",
         "GP-16",
@@ -2716,7 +2716,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L526-L526",
+      "code": "contracts/TandaPay.sol#L542-L542",
       "requirements": [
         "GP-01",
         "GP-02",
@@ -2760,7 +2760,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L384-L384",
+      "code": "contracts/TandaPay.sol#L397-L397",
       "requirements": [
         "R01"
       ],
@@ -2960,7 +2960,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L438-L438",
+      "code": "contracts/TandaPay.sol#L451-L451",
       "requirements": [
         "GP-16",
         "GP-22",
@@ -3006,7 +3006,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L532-L532",
+      "code": "contracts/TandaPay.sol#L548-L548",
       "requirements": [
         "GP-06",
         "GP-07",
@@ -3079,7 +3079,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L496-L496",
+      "code": "contracts/TandaPay.sol#L509-L509",
       "requirements": [
         "GP-16",
         "SEC-01",
@@ -3134,83 +3134,13 @@
           "internalType": "bool"
         }
       ],
-      "code": "contracts/TandaPay.sol#L607-L607",
+      "code": "contracts/TandaPay.sol#L617-L617",
       "requirements": [
         "R03"
       ],
       "transactions": [],
       "reads": [
         "R03"
-      ],
-      "raiseSites": [],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:F:keyRotationDigest(uint256,address,uint256,uint256)",
-      "kind": "function",
-      "signature": "keyRotationDigest(uint256,address,uint256,uint256)",
-      "stateMutability": "view",
-      "inputs": [
-        {
-          "name": "memberId_",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "newKey",
-          "type": "address",
-          "internalType": "address"
-        },
-        {
-          "name": "nonce",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "deadline",
-          "type": "uint256",
-          "internalType": "uint256"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "",
-          "type": "bytes32",
-          "internalType": "bytes32"
-        }
-      ],
-      "code": "contracts/TandaPay.sol#L577-L577",
-      "requirements": [
-        "GP-16",
-        "GP-17",
-        "SEC-01",
-        "SEC-02",
-        "SEC-03",
-        "SEC-04",
-        "SEC-05",
-        "SEC-06",
-        "SEC-07",
-        "SEC-08",
-        "MEM-01",
-        "MEM-02",
-        "MEM-03",
-        "MEM-04",
-        "MEM-05",
-        "MEM-06",
-        "MEM-07",
-        "MEM-08",
-        "MEM-09",
-        "A27",
-        "R09",
-        "ROLE-01",
-        "ERR-01"
-      ],
-      "transactions": [
-        "A27"
-      ],
-      "reads": [
-        "R09"
       ],
       "raiseSites": [],
       "emitSites": [],
@@ -3229,7 +3159,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L388-L388",
+      "code": "contracts/TandaPay.sol#L401-L401",
       "requirements": [
         "R01"
       ],
@@ -3254,7 +3184,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L396-L396",
+      "code": "contracts/TandaPay.sol#L409-L409",
       "requirements": [
         "R02"
       ],
@@ -3304,7 +3234,7 @@
           "internalType": "bool"
         }
       ],
-      "code": "contracts/TandaPay.sol#L474-L474",
+      "code": "contracts/TandaPay.sol#L487-L487",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -3342,7 +3272,7 @@
           "internalType": "uint32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L399-L399",
+      "code": "contracts/TandaPay.sol#L412-L412",
       "requirements": [
         "R05"
       ],
@@ -3373,7 +3303,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L406-L406",
+      "code": "contracts/TandaPay.sol#L419-L419",
       "requirements": [
         "R03"
       ],
@@ -3476,7 +3406,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L598-L598",
+      "code": "contracts/TandaPay.sol#L608-L608",
       "requirements": [
         "R03"
       ],
@@ -3564,38 +3494,11 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L517-L517",
+      "code": "contracts/TandaPay.sol#L533-L533",
       "requirements": [
-        "GP-06",
-        "GP-10",
-        "GP-11",
-        "GP-15",
-        "GP-16",
-        "SEC-01",
-        "SEC-02",
-        "SEC-03",
-        "SEC-04",
-        "SEC-05",
-        "SEC-06",
-        "SEC-07",
-        "SEC-08",
-        "TOK-01",
-        "ACC-01",
-        "ACC-02",
-        "ACC-03",
-        "ACC-04",
-        "ACC-05",
-        "ACC-06",
-        "ACC-07",
-        "ACC-08",
-        "ACC-09",
-        "A19",
-        "R03",
-        "ERR-01"
+        "R03"
       ],
-      "transactions": [
-        "A19"
-      ],
+      "transactions": [],
       "reads": [
         "R03"
       ],
@@ -3616,7 +3519,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L385-L385",
+      "code": "contracts/TandaPay.sol#L398-L398",
       "requirements": [
         "R01"
       ],
@@ -3662,7 +3565,7 @@
           "internalType": "uint64"
         }
       ],
-      "code": "contracts/TandaPay.sol#L586-L586",
+      "code": "contracts/TandaPay.sol#L596-L596",
       "requirements": [
         "R02"
       ],
@@ -3687,7 +3590,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L589-L589",
+      "code": "contracts/TandaPay.sol#L599-L599",
       "requirements": [
         "R02"
       ],
@@ -3712,7 +3615,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L414-L414",
+      "code": "contracts/TandaPay.sol#L427-L427",
       "requirements": [
         "R03"
       ],
@@ -3737,7 +3640,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L418-L418",
+      "code": "contracts/TandaPay.sol#L431-L431",
       "requirements": [
         "R01"
       ],
@@ -3762,7 +3665,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L415-L415",
+      "code": "contracts/TandaPay.sol#L428-L428",
       "requirements": [
         "R06"
       ],
@@ -3787,7 +3690,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L420-L420",
+      "code": "contracts/TandaPay.sol#L433-L433",
       "requirements": [
         "R09"
       ],
@@ -3812,7 +3715,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L419-L419",
+      "code": "contracts/TandaPay.sol#L432-L432",
       "requirements": [
         "R09"
       ],
@@ -3837,7 +3740,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L387-L387",
+      "code": "contracts/TandaPay.sol#L400-L400",
       "requirements": [
         "R01"
       ],
@@ -3862,7 +3765,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L416-L416",
+      "code": "contracts/TandaPay.sol#L429-L429",
       "requirements": [
         "R08"
       ],
@@ -3887,7 +3790,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L417-L417",
+      "code": "contracts/TandaPay.sol#L430-L430",
       "requirements": [
         "R07"
       ],
@@ -3922,7 +3825,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L562-L562",
+      "code": "contracts/TandaPay.sol#L578-L578",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -3960,7 +3863,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L382-L382",
+      "code": "contracts/TandaPay.sol#L395-L395",
       "requirements": [
         "R01"
       ],
@@ -3985,7 +3888,7 @@
           "internalType": "enum TandaPay.Overlay"
         }
       ],
-      "code": "contracts/TandaPay.sol#L380-L380",
+      "code": "contracts/TandaPay.sol#L393-L393",
       "requirements": [
         "R01"
       ],
@@ -4025,7 +3928,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L490-L490",
+      "code": "contracts/TandaPay.sol#L503-L503",
       "requirements": [
         "GP-05",
         "GP-07",
@@ -4074,7 +3977,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L402-L402",
+      "code": "contracts/TandaPay.sol#L415-L415",
       "requirements": [
         "R01"
       ],
@@ -4099,7 +4002,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L404-L404",
+      "code": "contracts/TandaPay.sol#L417-L417",
       "requirements": [
         "R09"
       ],
@@ -4124,7 +4027,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L403-L403",
+      "code": "contracts/TandaPay.sol#L416-L416",
       "requirements": [
         "R09"
       ],
@@ -4149,7 +4052,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L471-L471",
+      "code": "contracts/TandaPay.sol#L484-L484",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -4187,7 +4090,7 @@
           "internalType": "bool"
         }
       ],
-      "code": "contracts/TandaPay.sol#L640-L640",
+      "code": "contracts/TandaPay.sol#L659-L659",
       "requirements": [
         "R02"
       ],
@@ -4345,7 +4248,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L595-L595",
+      "code": "contracts/TandaPay.sol#L605-L605",
       "requirements": [
         "R02"
       ],
@@ -4370,7 +4273,7 @@
           "internalType": "uint64"
         }
       ],
-      "code": "contracts/TandaPay.sol#L392-L392",
+      "code": "contracts/TandaPay.sol#L405-L405",
       "requirements": [
         "R02"
       ],
@@ -4421,7 +4324,7 @@
           "internalType": "bool"
         }
       ],
-      "code": "contracts/TandaPay.sol#L484-L484",
+      "code": "contracts/TandaPay.sol#L497-L497",
       "requirements": [
         "GP-05",
         "GP-07",
@@ -4475,7 +4378,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L544-L544",
+      "code": "contracts/TandaPay.sol#L560-L560",
       "requirements": [
         "GP-04",
         "GP-10",
@@ -4531,7 +4434,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L505-L505",
+      "code": "contracts/TandaPay.sol#L518-L518",
       "requirements": [
         "GP-16",
         "A08",
@@ -4558,7 +4461,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L550-L550",
+      "code": "contracts/TandaPay.sol#L566-L566",
       "requirements": [
         "GP-03",
         "GP-04",
@@ -4596,6 +4499,79 @@
       "conformance": "NOT_REVIEWED"
     },
     {
+      "id": "ABI:F:recoveryWindow()",
+      "kind": "function",
+      "signature": "recoveryWindow()",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "periods",
+          "type": "uint256[3]",
+          "internalType": "uint256[3]"
+        },
+        {
+          "name": "count",
+          "type": "uint8",
+          "internalType": "uint8"
+        },
+        {
+          "name": "stable",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "epoch",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "epochStartPeriodId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "code": "contracts/TandaPay.sol#L638-L638",
+      "requirements": [
+        "GP-03",
+        "GP-04",
+        "GP-12",
+        "GP-16",
+        "GP-18",
+        "TIME-01",
+        "TIME-02",
+        "TIME-03",
+        "TIME-04",
+        "TIME-05",
+        "TIME-06",
+        "MEM-01",
+        "MEM-02",
+        "MEM-03",
+        "MEM-04",
+        "MEM-05",
+        "MEM-06",
+        "MEM-07",
+        "MEM-08",
+        "MEM-09",
+        "CR-01",
+        "CR-02",
+        "CR-03",
+        "CR-04",
+        "A32",
+        "R02",
+        "ERR-01"
+      ],
+      "transactions": [
+        "A32"
+      ],
+      "reads": [
+        "R02"
+      ],
+      "raiseSites": [],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
       "id": "ABI:F:refundCount()",
       "kind": "function",
       "signature": "refundCount()",
@@ -4608,7 +4584,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L622-L622",
+      "code": "contracts/TandaPay.sol#L641-L641",
       "requirements": [
         "R08"
       ],
@@ -4671,11 +4647,131 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L619-L619",
+      "code": "contracts/TandaPay.sol#L629-L629",
       "requirements": [
         "R08"
       ],
       "transactions": [],
+      "reads": [
+        "R08"
+      ],
+      "raiseSites": [],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:F:refundQueuePosition(uint256)",
+      "kind": "function",
+      "signature": "refundQueuePosition(uint256)",
+      "stateMutability": "view",
+      "inputs": [
+        {
+          "name": "refundId",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "uint8",
+          "internalType": "uint8"
+        }
+      ],
+      "code": "contracts/TandaPay.sol#L635-L635",
+      "requirements": [
+        "GP-06",
+        "GP-10",
+        "GP-11",
+        "GP-15",
+        "GP-16",
+        "SEC-01",
+        "SEC-02",
+        "SEC-03",
+        "SEC-04",
+        "SEC-05",
+        "SEC-06",
+        "SEC-07",
+        "SEC-08",
+        "TOK-01",
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-04",
+        "ACC-05",
+        "ACC-06",
+        "ACC-07",
+        "ACC-08",
+        "ACC-09",
+        "A19",
+        "R08",
+        "ERR-01"
+      ],
+      "transactions": [
+        "A19"
+      ],
+      "reads": [
+        "R08"
+      ],
+      "raiseSites": [],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:F:refundSweepProgress()",
+      "kind": "function",
+      "signature": "refundSweepProgress()",
+      "stateMutability": "view",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "cursor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "due",
+          "type": "bool",
+          "internalType": "bool"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "code": "contracts/TandaPay.sol#L632-L632",
+      "requirements": [
+        "GP-06",
+        "GP-10",
+        "GP-11",
+        "GP-15",
+        "GP-16",
+        "SEC-01",
+        "SEC-02",
+        "SEC-03",
+        "SEC-04",
+        "SEC-05",
+        "SEC-06",
+        "SEC-07",
+        "SEC-08",
+        "TOK-01",
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-04",
+        "ACC-05",
+        "ACC-06",
+        "ACC-07",
+        "ACC-08",
+        "ACC-09",
+        "A19",
+        "R08",
+        "ERR-01"
+      ],
+      "transactions": [
+        "A19"
+      ],
       "reads": [
         "R08"
       ],
@@ -4706,82 +4802,11 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L547-L547",
+      "code": "contracts/TandaPay.sol#L563-L563",
       "requirements": [
         "MEM-06"
       ],
       "transactions": [],
-      "reads": [],
-      "raiseSites": [],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:F:replaceMemberKey(uint256,address,uint256,uint256,bytes,bytes)",
-      "kind": "function",
-      "signature": "replaceMemberKey(uint256,address,uint256,uint256,bytes,bytes)",
-      "stateMutability": "nonpayable",
-      "inputs": [
-        {
-          "name": "memberId_",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "newKey",
-          "type": "address",
-          "internalType": "address"
-        },
-        {
-          "name": "nonce",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "deadline",
-          "type": "uint256",
-          "internalType": "uint256"
-        },
-        {
-          "name": "oldKeySignature",
-          "type": "bytes",
-          "internalType": "bytes"
-        },
-        {
-          "name": "newKeySignature",
-          "type": "bytes",
-          "internalType": "bytes"
-        }
-      ],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L580-L580",
-      "requirements": [
-        "GP-16",
-        "GP-17",
-        "SEC-01",
-        "SEC-02",
-        "SEC-03",
-        "SEC-04",
-        "SEC-05",
-        "SEC-06",
-        "SEC-07",
-        "SEC-08",
-        "MEM-01",
-        "MEM-02",
-        "MEM-03",
-        "MEM-04",
-        "MEM-05",
-        "MEM-06",
-        "MEM-07",
-        "MEM-08",
-        "MEM-09",
-        "A27",
-        "ROLE-01",
-        "ERR-01"
-      ],
-      "transactions": [
-        "A27"
-      ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [],
@@ -4805,7 +4830,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L556-L556",
+      "code": "contracts/TandaPay.sol#L572-L572",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -4853,7 +4878,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L502-L502",
+      "code": "contracts/TandaPay.sol#L515-L515",
       "requirements": [
         "GP-16",
         "MEM-01",
@@ -4889,7 +4914,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L383-L383",
+      "code": "contracts/TandaPay.sol#L396-L396",
       "requirements": [
         "R01"
       ],
@@ -4919,7 +4944,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L574-L574",
+      "code": "contracts/TandaPay.sol#L590-L590",
       "requirements": [
         "GP-13",
         "GP-16",
@@ -4962,7 +4987,7 @@
           "internalType": "address"
         }
       ],
-      "code": "contracts/TandaPay.sol#L397-L397",
+      "code": "contracts/TandaPay.sol#L410-L410",
       "requirements": [
         "R09"
       ],
@@ -4997,7 +5022,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L568-L568",
+      "code": "contracts/TandaPay.sol#L584-L584",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -5040,7 +5065,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L553-L553",
+      "code": "contracts/TandaPay.sol#L569-L569",
       "requirements": [
         "GP-16",
         "GP-17",
@@ -5085,7 +5110,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L571-L571",
+      "code": "contracts/TandaPay.sol#L587-L587",
       "requirements": [
         "GP-12",
         "GP-13",
@@ -5133,7 +5158,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L628-L628",
+      "code": "contracts/TandaPay.sol#L647-L647",
       "requirements": [
         "R07"
       ],
@@ -5196,7 +5221,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L625-L625",
+      "code": "contracts/TandaPay.sol#L644-L644",
       "requirements": [
         "R07"
       ],
@@ -5221,7 +5246,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L389-L389",
+      "code": "contracts/TandaPay.sol#L402-L402",
       "requirements": [
         "R01"
       ],
@@ -5246,7 +5271,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L395-L395",
+      "code": "contracts/TandaPay.sol#L408-L408",
       "requirements": [
         "R10"
       ],
@@ -5271,7 +5296,7 @@
           "internalType": "uint32"
         }
       ],
-      "code": "contracts/TandaPay.sol#L400-L400",
+      "code": "contracts/TandaPay.sol#L413-L413",
       "requirements": [
         "R05"
       ],
@@ -5324,7 +5349,7 @@
           ]
         }
       ],
-      "code": "contracts/TandaPay.sol#L601-L601",
+      "code": "contracts/TandaPay.sol#L611-L611",
       "requirements": [
         "R05"
       ],
@@ -5355,7 +5380,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L634-L634",
+      "code": "contracts/TandaPay.sol#L653-L653",
       "requirements": [
         "R09"
       ],
@@ -5380,7 +5405,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L631-L631",
+      "code": "contracts/TandaPay.sol#L650-L650",
       "requirements": [
         "R09"
       ],
@@ -5411,7 +5436,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L421-L421",
+      "code": "contracts/TandaPay.sol#L434-L434",
       "requirements": [
         "R09"
       ],
@@ -5436,7 +5461,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L401-L401",
+      "code": "contracts/TandaPay.sol#L414-L414",
       "requirements": [
         "R09"
       ],
@@ -5444,6 +5469,70 @@
       "reads": [
         "R09"
       ],
+      "raiseSites": [],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:F:sweepRefunds()",
+      "kind": "function",
+      "signature": "sweepRefunds()",
+      "stateMutability": "nonpayable",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "cursor",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "paidCount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "paidAmount",
+          "type": "uint256",
+          "internalType": "uint256"
+        },
+        {
+          "name": "done",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "code": "contracts/TandaPay.sol#L524-L524",
+      "requirements": [
+        "GP-06",
+        "GP-10",
+        "GP-11",
+        "GP-15",
+        "GP-16",
+        "SEC-01",
+        "SEC-02",
+        "SEC-03",
+        "SEC-04",
+        "SEC-05",
+        "SEC-06",
+        "SEC-07",
+        "SEC-08",
+        "TOK-01",
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-04",
+        "ACC-05",
+        "ACC-06",
+        "ACC-07",
+        "ACC-08",
+        "ACC-09",
+        "A19",
+        "ERR-01"
+      ],
+      "transactions": [
+        "A19"
+      ],
+      "reads": [],
       "raiseSites": [],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -5461,7 +5550,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L480-L480",
+      "code": "contracts/TandaPay.sol#L493-L493",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -5502,7 +5591,7 @@
           "internalType": "bool"
         }
       ],
-      "code": "contracts/TandaPay.sol#L468-L468",
+      "code": "contracts/TandaPay.sol#L481-L481",
       "requirements": [
         "GP-08",
         "GP-16",
@@ -5537,7 +5626,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L583-L583",
+      "code": "contracts/TandaPay.sol#L593-L593",
       "requirements": [
         "GP-01",
         "GP-06",
@@ -5591,7 +5680,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L390-L390",
+      "code": "contracts/TandaPay.sol#L403-L403",
       "requirements": [
         "R01"
       ],
@@ -5616,7 +5705,7 @@
           "internalType": "string"
         }
       ],
-      "code": "contracts/TandaPay.sol#L376-L376",
+      "code": "contracts/TandaPay.sol#L389-L389",
       "requirements": [
         "R01"
       ],
@@ -5641,7 +5730,7 @@
           "internalType": "address"
         }
       ],
-      "code": "contracts/TandaPay.sol#L377-L377",
+      "code": "contracts/TandaPay.sol#L390-L390",
       "requirements": [
         "R01",
         "R10"
@@ -5668,7 +5757,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L393-L393",
+      "code": "contracts/TandaPay.sol#L406-L406",
       "requirements": [
         "R04"
       ],
@@ -5693,7 +5782,7 @@
           "internalType": "uint256"
         }
       ],
-      "code": "contracts/TandaPay.sol#L394-L394",
+      "code": "contracts/TandaPay.sol#L407-L407",
       "requirements": [
         "R04"
       ],
@@ -5753,7 +5842,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L523-L523",
+      "code": "contracts/TandaPay.sol#L539-L539",
       "requirements": [
         "GP-05",
         "GP-16",
@@ -5792,7 +5881,7 @@
       "stateMutability": "nonpayable",
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L508-L508",
+      "code": "contracts/TandaPay.sol#L521-L521",
       "requirements": [
         "GP-06",
         "GP-10",
@@ -5846,7 +5935,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L511-L511",
+      "code": "contracts/TandaPay.sol#L527-L527",
       "requirements": [
         "GP-06",
         "GP-10",
@@ -5920,7 +6009,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L169-L169",
+      "code": "contracts/TandaPay.sol#L168-L168",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -5930,7 +6019,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L989-L989"
+        "contracts/TandaPay.sol#L1008-L1008"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -5954,7 +6043,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L148-L148",
+      "code": "contracts/TandaPay.sol#L147-L147",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -5970,14 +6059,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2866-L2866"
+        "contracts/TandaPay.sol#L2971-L2971"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6035,14 +6123,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1450-L1450"
+        "contracts/TandaPay.sol#L1472-L1472"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6118,14 +6205,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1437-L1437"
+        "contracts/TandaPay.sol#L1459-L1459"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6171,15 +6257,14 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1433-L1433",
-        "contracts/TandaPay.sol#L1453-L1453"
+        "contracts/TandaPay.sol#L1455-L1455",
+        "contracts/TandaPay.sol#L1475-L1475"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6197,7 +6282,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L168-L168",
+      "code": "contracts/TandaPay.sol#L167-L167",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -6207,7 +6292,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L3314-L3314"
+        "contracts/TandaPay.sol#L3405-L3405"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6255,7 +6340,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L166-L166",
+      "code": "contracts/TandaPay.sol#L165-L165",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -6265,7 +6350,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L3236-L3236"
+        "contracts/TandaPay.sol#L3327-L3327"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6307,7 +6392,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L167-L167",
+      "code": "contracts/TandaPay.sol#L166-L166",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -6317,7 +6402,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L3287-L3287"
+        "contracts/TandaPay.sol#L3378-L3378"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6467,7 +6552,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2891-L2891"
+        "contracts/TandaPay.sol#L2996-L2996"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6509,7 +6594,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L165-L165",
+      "code": "contracts/TandaPay.sol#L164-L164",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -6521,7 +6606,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L693-L693"
+        "contracts/TandaPay.sol#L712-L712"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6590,7 +6675,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1803-L1803"
+        "contracts/TandaPay.sol#L1810-L1810"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6647,7 +6732,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1891-L1891"
+        "contracts/TandaPay.sol#L1898-L1898"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6692,8 +6777,8 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1804-L1804",
-        "contracts/TandaPay.sol#L1824-L1824"
+        "contracts/TandaPay.sol#L1811-L1811",
+        "contracts/TandaPay.sol#L1831-L1831"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6750,7 +6835,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2643-L2643",
+        "contracts/TandaPay.sol#L2651-L2651",
         "contracts/TandaPay.sol#L2728-L2728",
         "contracts/TandaPay.sol#L2736-L2736"
       ],
@@ -6791,7 +6876,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2608-L2608",
+        "contracts/TandaPay.sol#L2616-L2616",
         "contracts/TandaPay.sol#L2740-L2740"
       ],
       "conformance": "NOT_REVIEWED"
@@ -6843,7 +6928,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1859-L1859"
+        "contracts/TandaPay.sol#L1866-L1866"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -6930,7 +7015,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1865-L1865"
+        "contracts/TandaPay.sol#L1872-L1872"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7036,7 +7121,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L790-L790"
+        "contracts/TandaPay.sol#L809-L809"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7078,7 +7163,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L151-L151",
+      "code": "contracts/TandaPay.sol#L150-L150",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7116,7 +7201,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L156-L156",
+      "code": "contracts/TandaPay.sol#L155-L155",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7124,9 +7209,9 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2045-L2045",
-        "contracts/TandaPay.sol#L2076-L2076",
-        "contracts/TandaPay.sol#L2433-L2433"
+        "contracts/TandaPay.sol#L2052-L2052",
+        "contracts/TandaPay.sol#L2084-L2084",
+        "contracts/TandaPay.sol#L2441-L2441"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7178,14 +7263,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2853-L2853"
+        "contracts/TandaPay.sol#L2958-L2958"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7237,14 +7321,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2841-L2841"
+        "contracts/TandaPay.sol#L2946-L2946"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7274,7 +7357,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L153-L153",
+      "code": "contracts/TandaPay.sol#L152-L152",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7285,7 +7368,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1924-L1924"
+        "contracts/TandaPay.sol#L1931-L1931"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7309,7 +7392,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L152-L152",
+      "code": "contracts/TandaPay.sol#L151-L151",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7320,7 +7403,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2789-L2789"
+        "contracts/TandaPay.sol#L2894-L2894"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7364,7 +7447,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1632-L1632"
+        "contracts/TandaPay.sol#L1664-L1664"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7402,7 +7485,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1664-L1664"
+        "contracts/TandaPay.sol#L1696-L1696"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7486,15 +7569,14 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1463-L1463",
-        "contracts/TandaPay.sol#L3260-L3260"
+        "contracts/TandaPay.sol#L1485-L1485",
+        "contracts/TandaPay.sol#L3351-L3351"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7524,7 +7606,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L171-L171",
+      "code": "contracts/TandaPay.sol#L170-L170",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7534,7 +7616,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L990-L990"
+        "contracts/TandaPay.sol#L1009-L1009"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7616,14 +7698,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1926-L1926"
+        "contracts/TandaPay.sol#L1933-L1933"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7687,73 +7768,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1410-L1410"
-      ],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:V:MemberKeyReplaced(uint256,address,address,uint256)",
-      "kind": "event",
-      "signature": "MemberKeyReplaced(uint256,address,address,uint256)",
-      "stateMutability": null,
-      "inputs": [
-        {
-          "name": "memberId",
-          "type": "uint256",
-          "indexed": true,
-          "internalType": "uint256"
-        },
-        {
-          "name": "oldKey",
-          "type": "address",
-          "indexed": false,
-          "internalType": "address"
-        },
-        {
-          "name": "newKey",
-          "type": "address",
-          "indexed": false,
-          "internalType": "address"
-        },
-        {
-          "name": "nonce",
-          "type": "uint256",
-          "indexed": false,
-          "internalType": "uint256"
-        }
-      ],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L147-L147",
-      "requirements": [
-        "EVENT-SURFACE"
-      ],
-      "transactions": [
-        "A02",
-        "A03",
-        "A04",
-        "A05",
-        "A08",
-        "A17",
-        "A18",
-        "A23",
-        "A24",
-        "A25",
-        "A26",
-        "A27",
-        "A28",
-        "A29"
-      ],
-      "reads": [],
-      "raiseSites": [],
-      "emitSites": [
-        "contracts/TandaPay.sol#L2918-L2918"
+        "contracts/TandaPay.sol#L1432-L1432"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7805,14 +7826,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1652-L1652"
+        "contracts/TandaPay.sol#L1684-L1684"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7860,7 +7880,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L174-L174",
+      "code": "contracts/TandaPay.sol#L173-L173",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7875,8 +7895,8 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1385-L1385",
-        "contracts/TandaPay.sol#L1507-L1507"
+        "contracts/TandaPay.sol#L1407-L1407",
+        "contracts/TandaPay.sol#L1530-L1530"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7928,14 +7948,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1651-L1651"
+        "contracts/TandaPay.sol#L1683-L1683"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -7977,7 +7996,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L155-L155",
+      "code": "contracts/TandaPay.sol#L154-L154",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -7993,14 +8012,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L843-L843"
+        "contracts/TandaPay.sol#L862-L862"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8042,7 +8060,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L164-L164",
+      "code": "contracts/TandaPay.sol#L163-L163",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8054,7 +8072,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1264-L1264"
+        "contracts/TandaPay.sol#L1286-L1286"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8131,7 +8149,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1359-L1359"
+        "contracts/TandaPay.sol#L1381-L1381"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8190,7 +8208,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2047-L2047"
+        "contracts/TandaPay.sol#L2054-L2054"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8250,7 +8268,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L160-L160",
+      "code": "contracts/TandaPay.sol#L159-L159",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8265,7 +8283,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1518-L1518"
+        "contracts/TandaPay.sol#L1542-L1542"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8301,7 +8319,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L161-L161",
+      "code": "contracts/TandaPay.sol#L160-L160",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8316,8 +8334,116 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1375-L1375",
-        "contracts/TandaPay.sol#L1530-L1530"
+        "contracts/TandaPay.sol#L1397-L1397",
+        "contracts/TandaPay.sol#L1555-L1555"
+      ],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:V:RefundSweepProgress(uint256,uint256,uint256,bool)",
+      "kind": "event",
+      "signature": "RefundSweepProgress(uint256,uint256,uint256,bool)",
+      "stateMutability": null,
+      "inputs": [
+        {
+          "name": "cursor",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "paidCount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "paidAmount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "done",
+          "type": "bool",
+          "indexed": false,
+          "internalType": "bool"
+        }
+      ],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L175-L175",
+      "requirements": [
+        "EVENT-SURFACE"
+      ],
+      "transactions": [
+        "A13",
+        "A15",
+        "A17",
+        "A18",
+        "A19",
+        "A30"
+      ],
+      "reads": [],
+      "raiseSites": [],
+      "emitSites": [
+        "contracts/TandaPay.sol#L2826-L2826"
+      ],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:V:RefundSwept(uint256,uint256,address,uint256,uint256)",
+      "kind": "event",
+      "signature": "RefundSwept(uint256,uint256,address,uint256,uint256)",
+      "stateMutability": null,
+      "inputs": [
+        {
+          "name": "refundId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "memberId",
+          "type": "uint256",
+          "indexed": true,
+          "internalType": "uint256"
+        },
+        {
+          "name": "recipient",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "amount",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        },
+        {
+          "name": "sourcePeriodId",
+          "type": "uint256",
+          "indexed": false,
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L174-L174",
+      "requirements": [
+        "EVENT-SURFACE"
+      ],
+      "transactions": [
+        "A13",
+        "A15",
+        "A17",
+        "A18",
+        "A19",
+        "A30"
+      ],
+      "reads": [],
+      "raiseSites": [],
+      "emitSites": [
+        "contracts/TandaPay.sol#L2810-L2810"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8368,7 +8494,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1621-L1621"
+        "contracts/TandaPay.sol#L1653-L1653"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8398,7 +8524,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L159-L159",
+      "code": "contracts/TandaPay.sol#L158-L158",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8406,7 +8532,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1357-L1357"
+        "contracts/TandaPay.sol#L1379-L1379"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8448,7 +8574,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L158-L158",
+      "code": "contracts/TandaPay.sol#L157-L157",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8456,8 +8582,8 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2269-L2269",
-        "contracts/TandaPay.sol#L2298-L2298"
+        "contracts/TandaPay.sol#L2277-L2277",
+        "contracts/TandaPay.sol#L2306-L2306"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8503,14 +8629,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2823-L2823"
+        "contracts/TandaPay.sol#L2928-L2928"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8574,14 +8699,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2153-L2153"
+        "contracts/TandaPay.sol#L2161-L2161"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8627,14 +8751,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2830-L2830"
+        "contracts/TandaPay.sol#L2935-L2935"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8670,7 +8793,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L154-L154",
+      "code": "contracts/TandaPay.sol#L153-L153",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8686,14 +8809,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2813-L2813"
+        "contracts/TandaPay.sol#L2918-L2918"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8733,14 +8855,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2802-L2802"
+        "contracts/TandaPay.sol#L2907-L2907"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8782,7 +8903,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L162-L162",
+      "code": "contracts/TandaPay.sol#L161-L161",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8793,7 +8914,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2101-L2101"
+        "contracts/TandaPay.sol#L2109-L2109"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8817,7 +8938,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L163-L163",
+      "code": "contracts/TandaPay.sol#L162-L162",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8828,13 +8949,13 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2115-L2115",
-        "contracts/TandaPay.sol#L2152-L2152",
-        "contracts/TandaPay.sol#L2220-L2220",
-        "contracts/TandaPay.sol#L2242-L2242",
-        "contracts/TandaPay.sol#L2312-L2312",
-        "contracts/TandaPay.sol#L2362-L2362",
-        "contracts/TandaPay.sol#L2395-L2395"
+        "contracts/TandaPay.sol#L2123-L2123",
+        "contracts/TandaPay.sol#L2160-L2160",
+        "contracts/TandaPay.sol#L2228-L2228",
+        "contracts/TandaPay.sol#L2250-L2250",
+        "contracts/TandaPay.sol#L2320-L2320",
+        "contracts/TandaPay.sol#L2370-L2370",
+        "contracts/TandaPay.sol#L2403-L2403"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8870,7 +8991,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L170-L170",
+      "code": "contracts/TandaPay.sol#L169-L169",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -8882,7 +9003,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2944-L2944"
+        "contracts/TandaPay.sol#L3032-L3032"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -8948,8 +9069,8 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2494-L2494",
-        "contracts/TandaPay.sol#L2597-L2597"
+        "contracts/TandaPay.sol#L2502-L2502",
+        "contracts/TandaPay.sol#L2605-L2605"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9001,14 +9122,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1394-L1394"
+        "contracts/TandaPay.sol#L1416-L1416"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9044,7 +9164,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L157-L157",
+      "code": "contracts/TandaPay.sol#L156-L156",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -9060,14 +9180,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1996-L1996"
+        "contracts/TandaPay.sol#L2003-L2003"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9103,7 +9222,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L149-L149",
+      "code": "contracts/TandaPay.sol#L148-L148",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -9119,14 +9238,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L2877-L2877"
+        "contracts/TandaPay.sol#L2982-L2982"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9156,7 +9274,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L172-L172",
+      "code": "contracts/TandaPay.sol#L171-L171",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -9169,10 +9287,10 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1107-L1107",
-        "contracts/TandaPay.sol#L1123-L1123",
-        "contracts/TandaPay.sol#L1157-L1157",
-        "contracts/TandaPay.sol#L1167-L1167"
+        "contracts/TandaPay.sol#L1129-L1129",
+        "contracts/TandaPay.sol#L1145-L1145",
+        "contracts/TandaPay.sol#L1179-L1179",
+        "contracts/TandaPay.sol#L1189-L1189"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9214,7 +9332,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L173-L173",
+      "code": "contracts/TandaPay.sol#L172-L172",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -9227,7 +9345,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L1601-L1601"
+        "contracts/TandaPay.sol#L1633-L1633"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9263,7 +9381,7 @@
         }
       ],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L150-L150",
+      "code": "contracts/TandaPay.sol#L149-L149",
       "requirements": [
         "EVENT-SURFACE"
       ],
@@ -9275,7 +9393,7 @@
       "reads": [],
       "raiseSites": [],
       "emitSites": [
-        "contracts/TandaPay.sol#L988-L988"
+        "contracts/TandaPay.sol#L1007-L1007"
       ],
       "conformance": "NOT_REVIEWED"
     },
@@ -9286,7 +9404,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L180-L180",
+      "code": "contracts/TandaPay.sol#L181-L181",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9296,8 +9414,8 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1873-L1873",
-        "contracts/TandaPay.sol#L1899-L1899"
+        "contracts/TandaPay.sol#L1880-L1880",
+        "contracts/TandaPay.sol#L1906-L1906"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9309,7 +9427,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L180-L180",
+      "code": "contracts/TandaPay.sol#L181-L181",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9319,8 +9437,8 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1874-L1874",
-        "contracts/TandaPay.sol#L1900-L1900"
+        "contracts/TandaPay.sol#L1881-L1881",
+        "contracts/TandaPay.sol#L1907-L1907"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9332,7 +9450,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L177-L177",
+      "code": "contracts/TandaPay.sol#L178-L178",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9351,7 +9469,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L179-L179",
+      "code": "contracts/TandaPay.sol#L180-L180",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9360,7 +9478,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1322-L1322"
+        "contracts/TandaPay.sol#L1344-L1344"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9372,7 +9490,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L181-L181",
+      "code": "contracts/TandaPay.sol#L182-L182",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9398,7 +9516,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L180-L180",
+      "code": "contracts/TandaPay.sol#L181-L181",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9407,7 +9525,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1614-L1614"
+        "contracts/TandaPay.sol#L1646-L1646"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9419,19 +9537,16 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L176-L176",
+      "code": "contracts/TandaPay.sol#L177-L177",
       "requirements": [
         "ERROR-SURFACE"
       ],
-      "transactions": [
-        "A27"
-      ],
+      "transactions": [],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L362-L362",
-        "contracts/TandaPay.sol#L2912-L2912",
-        "contracts/TandaPay.sol#L3201-L3201",
-        "contracts/TandaPay.sol#L3256-L3256"
+        "contracts/TandaPay.sol#L375-L375",
+        "contracts/TandaPay.sol#L3292-L3292",
+        "contracts/TandaPay.sol#L3347-L3347"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9443,7 +9558,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L176-L176",
+      "code": "contracts/TandaPay.sol#L177-L177",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9459,25 +9574,26 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L364-L364",
-        "contracts/TandaPay.sol#L825-L825",
-        "contracts/TandaPay.sol#L1391-L1391",
-        "contracts/TandaPay.sol#L1422-L1422",
-        "contracts/TandaPay.sol#L1459-L1459",
-        "contracts/TandaPay.sol#L1461-L1461",
-        "contracts/TandaPay.sol#L1611-L1611",
-        "contracts/TandaPay.sol#L1618-L1618",
-        "contracts/TandaPay.sol#L1636-L1636",
-        "contracts/TandaPay.sol#L2145-L2145",
-        "contracts/TandaPay.sol#L2147-L2147",
+        "contracts/TandaPay.sol#L377-L377",
+        "contracts/TandaPay.sol#L844-L844",
+        "contracts/TandaPay.sol#L1413-L1413",
+        "contracts/TandaPay.sol#L1444-L1444",
+        "contracts/TandaPay.sol#L1481-L1481",
+        "contracts/TandaPay.sol#L1483-L1483",
+        "contracts/TandaPay.sol#L1643-L1643",
+        "contracts/TandaPay.sol#L1650-L1650",
+        "contracts/TandaPay.sol#L1668-L1668",
+        "contracts/TandaPay.sol#L2153-L2153",
+        "contracts/TandaPay.sol#L2155-L2155",
         "contracts/TandaPay.sol#L2767-L2767",
-        "contracts/TandaPay.sol#L2799-L2799",
-        "contracts/TandaPay.sol#L2870-L2870",
-        "contracts/TandaPay.sol#L2953-L2953",
-        "contracts/TandaPay.sol#L3179-L3179",
-        "contracts/TandaPay.sol#L3180-L3180",
-        "contracts/TandaPay.sol#L3195-L3195",
-        "contracts/TandaPay.sol#L3214-L3214"
+        "contracts/TandaPay.sol#L2792-L2792",
+        "contracts/TandaPay.sol#L2904-L2904",
+        "contracts/TandaPay.sol#L2975-L2975",
+        "contracts/TandaPay.sol#L3041-L3041",
+        "contracts/TandaPay.sol#L3270-L3270",
+        "contracts/TandaPay.sol#L3271-L3271",
+        "contracts/TandaPay.sol#L3286-L3286",
+        "contracts/TandaPay.sol#L3305-L3305"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9489,7 +9605,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L186-L186",
+      "code": "contracts/TandaPay.sol#L187-L187",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9498,14 +9614,14 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3168-L3168",
-        "contracts/TandaPay.sol#L3184-L3184",
-        "contracts/TandaPay.sol#L3241-L3241",
-        "contracts/TandaPay.sol#L3245-L3245",
-        "contracts/TandaPay.sol#L3252-L3252",
-        "contracts/TandaPay.sol#L3264-L3264",
-        "contracts/TandaPay.sol#L3270-L3270",
-        "contracts/TandaPay.sol#L3272-L3272"
+        "contracts/TandaPay.sol#L3259-L3259",
+        "contracts/TandaPay.sol#L3275-L3275",
+        "contracts/TandaPay.sol#L3332-L3332",
+        "contracts/TandaPay.sol#L3336-L3336",
+        "contracts/TandaPay.sol#L3343-L3343",
+        "contracts/TandaPay.sol#L3355-L3355",
+        "contracts/TandaPay.sol#L3361-L3361",
+        "contracts/TandaPay.sol#L3363-L3363"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9517,7 +9633,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L184-L184",
+      "code": "contracts/TandaPay.sol#L185-L185",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9526,21 +9642,21 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L481-L481",
-        "contracts/TandaPay.sol#L660-L660",
-        "contracts/TandaPay.sol#L663-L663",
-        "contracts/TandaPay.sol#L664-L664",
-        "contracts/TandaPay.sol#L666-L666",
-        "contracts/TandaPay.sol#L673-L673",
-        "contracts/TandaPay.sol#L696-L696",
-        "contracts/TandaPay.sol#L698-L698",
-        "contracts/TandaPay.sol#L701-L701",
-        "contracts/TandaPay.sol#L714-L714",
-        "contracts/TandaPay.sol#L731-L731",
-        "contracts/TandaPay.sol#L1258-L1258",
-        "contracts/TandaPay.sol#L2654-L2654",
-        "contracts/TandaPay.sol#L3189-L3189",
-        "contracts/TandaPay.sol#L3191-L3191"
+        "contracts/TandaPay.sol#L494-L494",
+        "contracts/TandaPay.sol#L679-L679",
+        "contracts/TandaPay.sol#L682-L682",
+        "contracts/TandaPay.sol#L683-L683",
+        "contracts/TandaPay.sol#L685-L685",
+        "contracts/TandaPay.sol#L692-L692",
+        "contracts/TandaPay.sol#L715-L715",
+        "contracts/TandaPay.sol#L717-L717",
+        "contracts/TandaPay.sol#L720-L720",
+        "contracts/TandaPay.sol#L733-L733",
+        "contracts/TandaPay.sol#L750-L750",
+        "contracts/TandaPay.sol#L1280-L1280",
+        "contracts/TandaPay.sol#L2785-L2785",
+        "contracts/TandaPay.sol#L3280-L3280",
+        "contracts/TandaPay.sol#L3282-L3282"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9552,7 +9668,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L176-L176",
+      "code": "contracts/TandaPay.sol#L177-L177",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9567,9 +9683,9 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L363-L363",
-        "contracts/TandaPay.sol#L644-L644",
-        "contracts/TandaPay.sol#L645-L645"
+        "contracts/TandaPay.sol#L376-L376",
+        "contracts/TandaPay.sol#L663-L663",
+        "contracts/TandaPay.sol#L664-L664"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9581,7 +9697,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L186-L186",
+      "code": "contracts/TandaPay.sol#L187-L187",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9590,7 +9706,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3178-L3178"
+        "contracts/TandaPay.sol#L3269-L3269"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9602,7 +9718,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L188-L188",
+      "code": "contracts/TandaPay.sol#L189-L189",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9611,7 +9727,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3299-L3299"
+        "contracts/TandaPay.sol#L3390-L3390"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9623,7 +9739,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L188-L188",
+      "code": "contracts/TandaPay.sol#L189-L189",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9632,7 +9748,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3292-L3292"
+        "contracts/TandaPay.sol#L3383-L3383"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9644,7 +9760,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L187-L187",
+      "code": "contracts/TandaPay.sol#L188-L188",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9653,7 +9769,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3278-L3278"
+        "contracts/TandaPay.sol#L3369-L3369"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9662,29 +9778,6 @@
       "id": "ABI:E:BootstrapPageOrder()",
       "kind": "error",
       "signature": "BootstrapPageOrder()",
-      "stateMutability": null,
-      "inputs": [],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L187-L187",
-      "requirements": [
-        "ERROR-SURFACE"
-      ],
-      "transactions": [
-        "A01"
-      ],
-      "reads": [],
-      "raiseSites": [
-        "contracts/TandaPay.sol#L3121-L3121",
-        "contracts/TandaPay.sol#L3276-L3276",
-        "contracts/TandaPay.sol#L3280-L3280"
-      ],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:E:BootstrapWindow()",
-      "kind": "error",
-      "signature": "BootstrapWindow()",
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
@@ -9697,7 +9790,30 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3300-L3300"
+        "contracts/TandaPay.sol#L3212-L3212",
+        "contracts/TandaPay.sol#L3367-L3367",
+        "contracts/TandaPay.sol#L3371-L3371"
+      ],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:E:BootstrapWindow()",
+      "kind": "error",
+      "signature": "BootstrapWindow()",
+      "stateMutability": null,
+      "inputs": [],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L189-L189",
+      "requirements": [
+        "ERROR-SURFACE"
+      ],
+      "transactions": [
+        "A01"
+      ],
+      "reads": [],
+      "raiseSites": [
+        "contracts/TandaPay.sol#L3391-L3391"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9709,16 +9825,16 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L190-L190",
+      "code": "contracts/TandaPay.sol#L191-L191",
       "requirements": [
         "ERROR-SURFACE"
       ],
       "transactions": [],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L994-L994",
-        "contracts/TandaPay.sol#L1009-L1009",
-        "contracts/TandaPay.sol#L1014-L1014"
+        "contracts/TandaPay.sol#L1013-L1013",
+        "contracts/TandaPay.sol#L1028-L1028",
+        "contracts/TandaPay.sol#L1033-L1033"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9730,7 +9846,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L189-L189",
+      "code": "contracts/TandaPay.sol#L190-L190",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9754,37 +9870,6 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L181-L181",
-      "requirements": [
-        "ERROR-SURFACE"
-      ],
-      "transactions": [
-        "A10",
-        "A11",
-        "A12",
-        "A13",
-        "A15",
-        "A20"
-      ],
-      "reads": [],
-      "raiseSites": [
-        "contracts/TandaPay.sol#L820-L820",
-        "contracts/TandaPay.sol#L1790-L1790",
-        "contracts/TandaPay.sol#L1819-L1819",
-        "contracts/TandaPay.sol#L1831-L1831",
-        "contracts/TandaPay.sol#L1836-L1836",
-        "contracts/TandaPay.sol#L1906-L1906"
-      ],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:E:ClaimNotWhitelisted()",
-      "kind": "error",
-      "signature": "ClaimNotWhitelisted()",
-      "stateMutability": null,
-      "inputs": [],
-      "outputs": [],
       "code": "contracts/TandaPay.sol#L182-L182",
       "requirements": [
         "ERROR-SURFACE"
@@ -9799,24 +9884,24 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1875-L1875",
-        "contracts/TandaPay.sol#L1878-L1878",
-        "contracts/TandaPay.sol#L1901-L1901",
-        "contracts/TandaPay.sol#L1904-L1904",
-        "contracts/TandaPay.sol#L2628-L2628",
-        "contracts/TandaPay.sol#L2713-L2713"
+        "contracts/TandaPay.sol#L839-L839",
+        "contracts/TandaPay.sol#L1797-L1797",
+        "contracts/TandaPay.sol#L1826-L1826",
+        "contracts/TandaPay.sol#L1838-L1838",
+        "contracts/TandaPay.sol#L1843-L1843",
+        "contracts/TandaPay.sol#L1913-L1913"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
     },
     {
-      "id": "ABI:E:ClaimantLimit()",
+      "id": "ABI:E:ClaimNotWhitelisted()",
       "kind": "error",
-      "signature": "ClaimantLimit()",
+      "signature": "ClaimNotWhitelisted()",
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L190-L190",
+      "code": "contracts/TandaPay.sol#L183-L183",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9830,8 +9915,39 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1853-L1853",
-        "contracts/TandaPay.sol#L2947-L2947"
+        "contracts/TandaPay.sol#L1882-L1882",
+        "contracts/TandaPay.sol#L1885-L1885",
+        "contracts/TandaPay.sol#L1908-L1908",
+        "contracts/TandaPay.sol#L1911-L1911",
+        "contracts/TandaPay.sol#L2636-L2636",
+        "contracts/TandaPay.sol#L2713-L2713"
+      ],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:E:ClaimantLimit()",
+      "kind": "error",
+      "signature": "ClaimantLimit()",
+      "stateMutability": null,
+      "inputs": [],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L191-L191",
+      "requirements": [
+        "ERROR-SURFACE"
+      ],
+      "transactions": [
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A15",
+        "A20"
+      ],
+      "reads": [],
+      "raiseSites": [
+        "contracts/TandaPay.sol#L1860-L1860",
+        "contracts/TandaPay.sol#L3035-L3035"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9843,7 +9959,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L185-L185",
+      "code": "contracts/TandaPay.sol#L186-L186",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9852,8 +9968,8 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1401-L1401",
-        "contracts/TandaPay.sol#L3182-L3182"
+        "contracts/TandaPay.sol#L1423-L1423",
+        "contracts/TandaPay.sol#L3273-L3273"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9865,7 +9981,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L184-L184",
+      "code": "contracts/TandaPay.sol#L185-L185",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9887,18 +10003,17 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1402-L1402",
-        "contracts/TandaPay.sol#L1415-L1415",
-        "contracts/TandaPay.sol#L1423-L1423",
-        "contracts/TandaPay.sol#L1444-L1444",
-        "contracts/TandaPay.sol#L1832-L1832",
-        "contracts/TandaPay.sol#L2848-L2848"
+        "contracts/TandaPay.sol#L1424-L1424",
+        "contracts/TandaPay.sol#L1437-L1437",
+        "contracts/TandaPay.sol#L1445-L1445",
+        "contracts/TandaPay.sol#L1466-L1466",
+        "contracts/TandaPay.sol#L1839-L1839",
+        "contracts/TandaPay.sol#L2953-L2953"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9910,7 +10025,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L189-L189",
+      "code": "contracts/TandaPay.sol#L190-L190",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9924,7 +10039,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1778-L1778"
+        "contracts/TandaPay.sol#L1785-L1785"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9936,7 +10051,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L191-L191",
+      "code": "contracts/TandaPay.sol#L192-L192",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -9957,17 +10072,18 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1043-L1043",
-        "contracts/TandaPay.sol#L1133-L1133",
-        "contracts/TandaPay.sol#L1148-L1148",
-        "contracts/TandaPay.sol#L1221-L1221",
-        "contracts/TandaPay.sol#L1724-L1724",
-        "contracts/TandaPay.sol#L1945-L1945",
-        "contracts/TandaPay.sol#L2137-L2137",
-        "contracts/TandaPay.sol#L2345-L2345",
-        "contracts/TandaPay.sol#L2405-L2405",
+        "contracts/TandaPay.sol#L1065-L1065",
+        "contracts/TandaPay.sol#L1155-L1155",
+        "contracts/TandaPay.sol#L1170-L1170",
+        "contracts/TandaPay.sol#L1243-L1243",
+        "contracts/TandaPay.sol#L1952-L1952",
+        "contracts/TandaPay.sol#L2145-L2145",
+        "contracts/TandaPay.sol#L2353-L2353",
         "contracts/TandaPay.sol#L2413-L2413",
-        "contracts/TandaPay.sol#L2487-L2487"
+        "contracts/TandaPay.sol#L2421-L2421",
+        "contracts/TandaPay.sol#L2495-L2495",
+        "contracts/TandaPay.sol#L2831-L2831",
+        "contracts/TandaPay.sol#L2865-L2865"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -9979,7 +10095,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L184-L184",
+      "code": "contracts/TandaPay.sol#L185-L185",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10001,14 +10117,12 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L2897-L2897",
-        "contracts/TandaPay.sol#L2915-L2915"
+        "contracts/TandaPay.sol#L3002-L3002"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10020,7 +10134,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L179-L179",
+      "code": "contracts/TandaPay.sol#L180-L180",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10031,12 +10145,12 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1392-L1392",
-        "contracts/TandaPay.sol#L1400-L1400",
-        "contracts/TandaPay.sol#L1426-L1426",
-        "contracts/TandaPay.sol#L3181-L3181",
-        "contracts/TandaPay.sol#L3183-L3183",
-        "contracts/TandaPay.sol#L3208-L3208"
+        "contracts/TandaPay.sol#L1414-L1414",
+        "contracts/TandaPay.sol#L1422-L1422",
+        "contracts/TandaPay.sol#L1448-L1448",
+        "contracts/TandaPay.sol#L3272-L3272",
+        "contracts/TandaPay.sol#L3274-L3274",
+        "contracts/TandaPay.sol#L3299-L3299"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10048,7 +10162,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L179-L179",
+      "code": "contracts/TandaPay.sol#L180-L180",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10057,7 +10171,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1443-L1443"
+        "contracts/TandaPay.sol#L1465-L1465"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10069,7 +10183,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L185-L185",
+      "code": "contracts/TandaPay.sol#L186-L186",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10084,17 +10198,17 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L905-L905",
-        "contracts/TandaPay.sol#L922-L922",
-        "contracts/TandaPay.sol#L923-L923",
-        "contracts/TandaPay.sol#L1084-L1084",
-        "contracts/TandaPay.sol#L1090-L1090",
+        "contracts/TandaPay.sol#L924-L924",
+        "contracts/TandaPay.sol#L941-L941",
+        "contracts/TandaPay.sol#L942-L942",
+        "contracts/TandaPay.sol#L1106-L1106",
         "contracts/TandaPay.sol#L1112-L1112",
-        "contracts/TandaPay.sol#L1137-L1137",
-        "contracts/TandaPay.sol#L1169-L1169",
-        "contracts/TandaPay.sol#L1175-L1175",
-        "contracts/TandaPay.sol#L1362-L1362",
-        "contracts/TandaPay.sol#L2316-L2316"
+        "contracts/TandaPay.sol#L1134-L1134",
+        "contracts/TandaPay.sol#L1159-L1159",
+        "contracts/TandaPay.sol#L1191-L1191",
+        "contracts/TandaPay.sol#L1197-L1197",
+        "contracts/TandaPay.sol#L1384-L1384",
+        "contracts/TandaPay.sol#L2324-L2324"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10106,7 +10220,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L190-L190",
+      "code": "contracts/TandaPay.sol#L191-L191",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10115,7 +10229,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1332-L1332"
+        "contracts/TandaPay.sol#L1354-L1354"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10127,7 +10241,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L191-L191",
+      "code": "contracts/TandaPay.sol#L192-L192",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10137,8 +10251,8 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1586-L1586",
-        "contracts/TandaPay.sol#L2634-L2634"
+        "contracts/TandaPay.sol#L1618-L1618",
+        "contracts/TandaPay.sol#L2642-L2642"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10150,7 +10264,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L189-L189",
+      "code": "contracts/TandaPay.sol#L190-L190",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10164,7 +10278,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L819-L819"
+        "contracts/TandaPay.sol#L838-L838"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10176,7 +10290,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L177-L177",
+      "code": "contracts/TandaPay.sol#L178-L178",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10186,10 +10300,10 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L353-L353",
-        "contracts/TandaPay.sol#L659-L659",
-        "contracts/TandaPay.sol#L672-L672",
-        "contracts/TandaPay.sol#L682-L682"
+        "contracts/TandaPay.sol#L366-L366",
+        "contracts/TandaPay.sol#L678-L678",
+        "contracts/TandaPay.sol#L691-L691",
+        "contracts/TandaPay.sol#L701-L701"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10201,7 +10315,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L178-L178",
+      "code": "contracts/TandaPay.sol#L179-L179",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10223,20 +10337,19 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L829-L829",
-        "contracts/TandaPay.sol#L1315-L1315",
-        "contracts/TandaPay.sol#L2798-L2798",
-        "contracts/TandaPay.sol#L2864-L2864",
-        "contracts/TandaPay.sol#L2875-L2875",
-        "contracts/TandaPay.sol#L3202-L3202",
-        "contracts/TandaPay.sol#L3207-L3207",
-        "contracts/TandaPay.sol#L3212-L3212"
+        "contracts/TandaPay.sol#L848-L848",
+        "contracts/TandaPay.sol#L1337-L1337",
+        "contracts/TandaPay.sol#L2903-L2903",
+        "contracts/TandaPay.sol#L2969-L2969",
+        "contracts/TandaPay.sol#L2980-L2980",
+        "contracts/TandaPay.sol#L3293-L3293",
+        "contracts/TandaPay.sol#L3298-L3298",
+        "contracts/TandaPay.sol#L3303-L3303"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10248,7 +10361,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L182-L182",
+      "code": "contracts/TandaPay.sol#L183-L183",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10270,7 +10383,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L183-L183",
+      "code": "contracts/TandaPay.sol#L184-L184",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10285,7 +10398,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L349-L349"
+        "contracts/TandaPay.sol#L362-L362"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10297,7 +10410,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L182-L182",
+      "code": "contracts/TandaPay.sol#L183-L183",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10308,8 +10421,8 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L2627-L2627",
-        "contracts/TandaPay.sol#L2630-L2630"
+        "contracts/TandaPay.sol#L2635-L2635",
+        "contracts/TandaPay.sol#L2638-L2638"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10321,7 +10434,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L189-L189",
+      "code": "contracts/TandaPay.sol#L190-L190",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10345,7 +10458,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L183-L183",
+      "code": "contracts/TandaPay.sol#L184-L184",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10367,14 +10480,13 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29"
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L833-L833",
-        "contracts/TandaPay.sol#L1333-L1333"
+        "contracts/TandaPay.sol#L852-L852",
+        "contracts/TandaPay.sol#L1355-L1355"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10386,7 +10498,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L177-L177",
+      "code": "contracts/TandaPay.sol#L178-L178",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10412,21 +10524,21 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L356-L356",
-        "contracts/TandaPay.sol#L1313-L1313",
-        "contracts/TandaPay.sol#L1318-L1318",
-        "contracts/TandaPay.sol#L1399-L1399",
-        "contracts/TandaPay.sol#L1425-L1425",
-        "contracts/TandaPay.sol#L1445-L1445",
-        "contracts/TandaPay.sol#L1581-L1581",
-        "contracts/TandaPay.sol#L1606-L1606",
-        "contracts/TandaPay.sol#L1615-L1615",
-        "contracts/TandaPay.sol#L1628-L1628",
-        "contracts/TandaPay.sol#L1646-L1646",
+        "contracts/TandaPay.sol#L369-L369",
+        "contracts/TandaPay.sol#L1335-L1335",
+        "contracts/TandaPay.sol#L1340-L1340",
+        "contracts/TandaPay.sol#L1421-L1421",
+        "contracts/TandaPay.sol#L1447-L1447",
+        "contracts/TandaPay.sol#L1467-L1467",
+        "contracts/TandaPay.sol#L1613-L1613",
+        "contracts/TandaPay.sol#L1638-L1638",
         "contracts/TandaPay.sol#L1647-L1647",
-        "contracts/TandaPay.sol#L2149-L2149",
-        "contracts/TandaPay.sol#L2782-L2782",
-        "contracts/TandaPay.sol#L2882-L2882"
+        "contracts/TandaPay.sol#L1660-L1660",
+        "contracts/TandaPay.sol#L1678-L1678",
+        "contracts/TandaPay.sol#L1679-L1679",
+        "contracts/TandaPay.sol#L2157-L2157",
+        "contracts/TandaPay.sol#L2886-L2886",
+        "contracts/TandaPay.sol#L2987-L2987"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10438,7 +10550,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L185-L185",
+      "code": "contracts/TandaPay.sol#L186-L186",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10498,7 +10610,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L193-L193",
+      "code": "contracts/TandaPay.sol#L194-L194",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10525,7 +10637,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L183-L183",
+      "code": "contracts/TandaPay.sol#L184-L184",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10540,9 +10652,9 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L946-L946",
-        "contracts/TandaPay.sol#L953-L953",
-        "contracts/TandaPay.sol#L1344-L1344"
+        "contracts/TandaPay.sol#L965-L965",
+        "contracts/TandaPay.sol#L972-L972",
+        "contracts/TandaPay.sol#L1366-L1366"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10554,7 +10666,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L176-L176",
+      "code": "contracts/TandaPay.sol#L177-L177",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10576,28 +10688,27 @@
         "A24",
         "A25",
         "A26",
-        "A27",
         "A28",
         "A29",
         "A02"
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L352-L352",
-        "contracts/TandaPay.sol#L1390-L1390",
-        "contracts/TandaPay.sol#L1398-L1398",
-        "contracts/TandaPay.sol#L1419-L1419",
-        "contracts/TandaPay.sol#L1613-L1613",
-        "contracts/TandaPay.sol#L1641-L1641",
-        "contracts/TandaPay.sol#L1829-L1829",
-        "contracts/TandaPay.sol#L2144-L2144",
-        "contracts/TandaPay.sol#L2795-L2795",
-        "contracts/TandaPay.sol#L2819-L2819",
-        "contracts/TandaPay.sol#L2828-L2828",
-        "contracts/TandaPay.sol#L2836-L2836",
-        "contracts/TandaPay.sol#L2847-L2847",
-        "contracts/TandaPay.sol#L2863-L2863",
-        "contracts/TandaPay.sol#L2874-L2874"
+        "contracts/TandaPay.sol#L365-L365",
+        "contracts/TandaPay.sol#L1412-L1412",
+        "contracts/TandaPay.sol#L1420-L1420",
+        "contracts/TandaPay.sol#L1441-L1441",
+        "contracts/TandaPay.sol#L1645-L1645",
+        "contracts/TandaPay.sol#L1673-L1673",
+        "contracts/TandaPay.sol#L1836-L1836",
+        "contracts/TandaPay.sol#L2152-L2152",
+        "contracts/TandaPay.sol#L2900-L2900",
+        "contracts/TandaPay.sol#L2924-L2924",
+        "contracts/TandaPay.sol#L2933-L2933",
+        "contracts/TandaPay.sol#L2941-L2941",
+        "contracts/TandaPay.sol#L2952-L2952",
+        "contracts/TandaPay.sol#L2968-L2968",
+        "contracts/TandaPay.sol#L2979-L2979"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10606,103 +10717,6 @@
       "id": "ABI:E:UseBoundedBootstrap()",
       "kind": "error",
       "signature": "UseBoundedBootstrap()",
-      "stateMutability": null,
-      "inputs": [],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L186-L186",
-      "requirements": [
-        "ERROR-SURFACE"
-      ],
-      "transactions": [
-        "A01"
-      ],
-      "reads": [],
-      "raiseSites": [
-        "contracts/TandaPay.sol#L788-L788"
-      ],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:E:WindowClosed()",
-      "kind": "error",
-      "signature": "WindowClosed()",
-      "stateMutability": null,
-      "inputs": [],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L178-L178",
-      "requirements": [
-        "ERROR-SURFACE"
-      ],
-      "transactions": [
-        "A06",
-        "A10",
-        "A11",
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A17",
-        "A18",
-        "A21",
-        "A30",
-        "A31",
-        "A32"
-      ],
-      "reads": [],
-      "raiseSites": [
-        "contracts/TandaPay.sol#L1320-L1320",
-        "contracts/TandaPay.sol#L1324-L1324",
-        "contracts/TandaPay.sol#L1327-L1327",
-        "contracts/TandaPay.sol#L1630-L1630",
-        "contracts/TandaPay.sol#L1781-L1781",
-        "contracts/TandaPay.sol#L1835-L1835",
-        "contracts/TandaPay.sol#L1871-L1871",
-        "contracts/TandaPay.sol#L1897-L1897",
-        "contracts/TandaPay.sol#L2856-L2856",
-        "contracts/TandaPay.sol#L2859-L2859",
-        "contracts/TandaPay.sol#L2884-L2884"
-      ],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:E:WindowNotOpen()",
-      "kind": "error",
-      "signature": "WindowNotOpen()",
-      "stateMutability": null,
-      "inputs": [],
-      "outputs": [],
-      "code": "contracts/TandaPay.sol#L178-L178",
-      "requirements": [
-        "ERROR-SURFACE"
-      ],
-      "transactions": [
-        "A06",
-        "A10",
-        "A11",
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A17",
-        "A18",
-        "A21",
-        "A30",
-        "A31",
-        "A32"
-      ],
-      "reads": [],
-      "raiseSites": [
-        "contracts/TandaPay.sol#L2468-L2468"
-      ],
-      "emitSites": [],
-      "conformance": "NOT_REVIEWED"
-    },
-    {
-      "id": "ABI:E:WrongBootstrapDigest()",
-      "kind": "error",
-      "signature": "WrongBootstrapDigest()",
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
@@ -10715,9 +10729,106 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L3221-L3221",
-        "contracts/TandaPay.sol#L3271-L3271",
-        "contracts/TandaPay.sol#L3293-L3293"
+        "contracts/TandaPay.sol#L807-L807"
+      ],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:E:WindowClosed()",
+      "kind": "error",
+      "signature": "WindowClosed()",
+      "stateMutability": null,
+      "inputs": [],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L179-L179",
+      "requirements": [
+        "ERROR-SURFACE"
+      ],
+      "transactions": [
+        "A06",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A17",
+        "A18",
+        "A21",
+        "A30",
+        "A31",
+        "A32"
+      ],
+      "reads": [],
+      "raiseSites": [
+        "contracts/TandaPay.sol#L1342-L1342",
+        "contracts/TandaPay.sol#L1346-L1346",
+        "contracts/TandaPay.sol#L1349-L1349",
+        "contracts/TandaPay.sol#L1662-L1662",
+        "contracts/TandaPay.sol#L1788-L1788",
+        "contracts/TandaPay.sol#L1842-L1842",
+        "contracts/TandaPay.sol#L1878-L1878",
+        "contracts/TandaPay.sol#L1904-L1904",
+        "contracts/TandaPay.sol#L2961-L2961",
+        "contracts/TandaPay.sol#L2964-L2964",
+        "contracts/TandaPay.sol#L2989-L2989"
+      ],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:E:WindowNotOpen()",
+      "kind": "error",
+      "signature": "WindowNotOpen()",
+      "stateMutability": null,
+      "inputs": [],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L179-L179",
+      "requirements": [
+        "ERROR-SURFACE"
+      ],
+      "transactions": [
+        "A06",
+        "A10",
+        "A11",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A17",
+        "A18",
+        "A21",
+        "A30",
+        "A31",
+        "A32"
+      ],
+      "reads": [],
+      "raiseSites": [
+        "contracts/TandaPay.sol#L2476-L2476"
+      ],
+      "emitSites": [],
+      "conformance": "NOT_REVIEWED"
+    },
+    {
+      "id": "ABI:E:WrongBootstrapDigest()",
+      "kind": "error",
+      "signature": "WrongBootstrapDigest()",
+      "stateMutability": null,
+      "inputs": [],
+      "outputs": [],
+      "code": "contracts/TandaPay.sol#L188-L188",
+      "requirements": [
+        "ERROR-SURFACE"
+      ],
+      "transactions": [
+        "A01"
+      ],
+      "reads": [],
+      "raiseSites": [
+        "contracts/TandaPay.sol#L3312-L3312",
+        "contracts/TandaPay.sol#L3362-L3362",
+        "contracts/TandaPay.sol#L3384-L3384"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10729,7 +10840,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L190-L190",
+      "code": "contracts/TandaPay.sol#L191-L191",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10743,7 +10854,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L2622-L2622"
+        "contracts/TandaPay.sol#L2630-L2630"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"
@@ -10755,7 +10866,7 @@
       "stateMutability": null,
       "inputs": [],
       "outputs": [],
-      "code": "contracts/TandaPay.sol#L181-L181",
+      "code": "contracts/TandaPay.sol#L182-L182",
       "requirements": [
         "ERROR-SURFACE"
       ],
@@ -10764,7 +10875,7 @@
       ],
       "reads": [],
       "raiseSites": [
-        "contracts/TandaPay.sol#L1608-L1608"
+        "contracts/TandaPay.sol#L1640-L1640"
       ],
       "emitSites": [],
       "conformance": "NOT_REVIEWED"

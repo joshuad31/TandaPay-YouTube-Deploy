@@ -5,16 +5,16 @@
   "origin": "https://github.com/joshuad31/TandaPay-YouTube-Deploy.git",
   "dirty": true,
   "abiArtifact": "out/TandaPay.sol/TandaPay.json",
-  "abiSha256": "de5cff86abe366526746d27965932b381cae6cb160b927be52739fdb4595ccef",
-  "treeSha256": "3be28f7bb6182a8127f85f40c046aa7957ad016b2786dc0d9afcb016d88b94c9",
+  "abiSha256": "4bd2640fe675a84bf5f0ee4b68100caad3df11610ccfbc6cb3b531cc1ed04e23",
+  "treeSha256": "8c983fbf32a1f9e9370ebaf519691ee1b158642a46d08550f77e0b4136cc7e32",
   "files": [
     {
       "path": "contracts/TandaPay.sol",
-      "sha256": "257d842fd87b3fe576075fbdc44f3d81bf2c3718dd288f7b9542d37123241c48"
+      "sha256": "19615b5e0ca0b07385ec96f84cd11b73334d99813d40a2aa2e65b0d139c0b9ef"
     },
     {
       "path": "docs/TANDAPAY-COMPLETE-SPECIFICATION.md",
-      "sha256": "b3ed9cbc8631550028005befe4cc23c5e745cefdfe386fdf54d1edf0fa80cf16"
+      "sha256": "cee8284253ea22af3a47733e6ffdf1ec82d4326caefc6610101ac86b56a8c1bb"
     },
     {
       "path": "docs/spec/AUTHORITY.md",
@@ -69,6 +69,10 @@
       "sha256": "fc154ff436b5ba5bf5b5e6fe521058417c4425c15c60ce8f6b6a6a0488a7745e"
     },
     {
+      "path": "docs/spec/authorities/OWNER-REFUNDS-2026-12-08.md",
+      "sha256": "69fd379e3c817a2a41b19f3ff27363458c2cccbff8b3b854a25c88b84a249226"
+    },
+    {
       "path": "docs/spec/traceability/abi-inventory.yaml",
       "sha256": "327d1b002ac09a6083bb52c5b12442856d1587d87976fdf06e7293612b6a7a13"
     },
@@ -98,7 +102,7 @@
     },
     {
       "path": "test/contract/Bootstrap.t.sol",
-      "sha256": "186dab2b9a6a443838ee2b503699d5e9feee875b157f6941d1fb817478d43ca3"
+      "sha256": "dddf9f1823a6fff792286be225da85cccc4ff84603a3b860d9d4020358908c28"
     },
     {
       "path": "test/contract/Calendar.t.sol",
@@ -106,11 +110,11 @@
     },
     {
       "path": "test/contract/ClaimLifecycle.t.sol",
-      "sha256": "c80ebc3857928ab08ac0f7132f8372fb308278c0527af1444fceea993a67f90f"
+      "sha256": "ced1b3569c43f9df757430ce723fcd2ea3c8ba1ea8e0e043dc6b83c3f8c40e18"
     },
     {
       "path": "test/contract/DeadlineAntiGriefing.t.sol",
-      "sha256": "485d0b32342debccfaf72622fd8acd8ef9d7f623f8d5f98d7d3eef6a58ac70fe"
+      "sha256": "c5d553af089c5c8e6d3423c8cfe4a5f5b0df53beab16df7c6b9d05e2a8685b5f"
     },
     {
       "path": "test/contract/FullCommunity.t.sol",
@@ -137,12 +141,20 @@
       "sha256": "739ffc4aa672e6b09c3e7e95ced57597ff958eefb7756ae0fdbe7a3dd38651fa"
     },
     {
+      "path": "test/contract/RefundWalletQueue.t.sol",
+      "sha256": "dacb4c54c98c15c86427a3df29b3da2011c4241a106e0a3e85b7ea40d2c5c35c"
+    },
+    {
+      "path": "test/contract/ReviewDefectionRefund.t.sol",
+      "sha256": "bd086df426dc32f7e01338e363bd9eef512ed5e1fc7bb97afbe8d175a7028129"
+    },
+    {
       "path": "test/contract/Roles.t.sol",
-      "sha256": "a13db9d0c24f4c93334ccdfc6e61ec75950ea81e526a92cd6f9204ef6b1af5f5"
+      "sha256": "a962f8f3f84460a02cfd2416fc1b053397d06539cfb24cd2d61ad5be9e16ae24"
     },
     {
       "path": "test/contract/SemanticChecks.t.sol",
-      "sha256": "50dbd8a18706722894916d670521c103e8b379081f48cf367cfa0bebbc600167"
+      "sha256": "45ad5e246ea4d3305835645ef6ca7eb8288093f9985035d72663ed4e63ed5f2d"
     },
     {
       "path": "test/contract/Settlement.t.sol",
@@ -178,7 +190,7 @@
     },
     {
       "path": "test/p03/web.test.ts",
-      "sha256": "6b68508d7860bb9e48c96a3977ede489419f2d6c82fbc60474e0dbc0c84f8af1"
+      "sha256": "7345f03972ddcb1865dd6ca9651419c1c38853c1800fce765f647e34d3034961"
     },
     {
       "path": "test/reference/gas-redesign-model.test.ts",
@@ -194,7 +206,7 @@
     },
     {
       "path": "tools/spec-trace-check.ts",
-      "sha256": "a1d825febe46915a53e719d2f5686d21907deaa316d0611e4f0d524f7a1f777c"
+      "sha256": "abcabfd9b9ba7bfffb2307142e4651266a75aab3dceddfb34ae0f9335ad3d82a"
     },
     {
       "path": "web/src/App.tsx",
@@ -202,7 +214,7 @@
     },
     {
       "path": "web/src/abi.ts",
-      "sha256": "2b2f1593f6abc312518ed5dcba8c2ee5ac3a28dfc8cbcfd50a08a3fa030df776"
+      "sha256": "15585144cee9c78f719c95bb6df431876868bdb281b23e365da5882f15ee1383"
     },
     {
       "path": "web/src/adapters/index.ts",
@@ -210,7 +222,7 @@
     },
     {
       "path": "web/src/adapters/mock.ts",
-      "sha256": "41fb3d3ddfc0956fd999e0d976928b7f49aadc92b12e0af061f600fc6c3ae389"
+      "sha256": "02761682406a704052643bdc3051bafef73fdf5ce767d01bd093431e3cde1ff0"
     },
     {
       "path": "web/src/adapters/viem.test.ts",
@@ -218,7 +230,7 @@
     },
     {
       "path": "web/src/adapters/viem.ts",
-      "sha256": "ecd36783884c750eb0a8088bad916efb6f63fa14e9ff64207fecda999a7fee06"
+      "sha256": "dc04c4307effbd88d60a15232650606158b902709563778b10db3993d5560162"
     },
     {
       "path": "web/src/components/Layout.tsx",
@@ -238,7 +250,7 @@
     },
     {
       "path": "web/src/data/mock.ts",
-      "sha256": "85c3f4f4b73c940d32382d3a296490ab61b77002a09e75f835fadd8d7cc4003b"
+      "sha256": "db1711e7ad356f78cd34de808953b1e6e1c4a9d4ab3147a9a410b8ca1d402f09"
     },
     {
       "path": "web/src/lib/bootstrap.ts",
@@ -290,7 +302,15 @@
     },
     {
       "path": "web/src/lib/plans.ts",
-      "sha256": "e637c2a2cf9d155d63518b6208fe69281c4ae2bda86d1ab071f158d6030f363e"
+      "sha256": "ad43c6fae9c3bf73703735da3da518b1b31381b250bd271d1f1c7f7ec221accc"
+    },
+    {
+      "path": "web/src/lib/retired-actions.test.ts",
+      "sha256": "955c725eb61fab078f183f14845f40db41360da171cdb58a860d006fe133c42b"
+    },
+    {
+      "path": "web/src/lib/retired-actions.ts",
+      "sha256": "e27d7bdb3916feaa7021245fa3c991594690513997918e0880320a4fbec70fb5"
     },
     {
       "path": "web/src/lib/wallets.ts",
@@ -330,11 +350,11 @@
     },
     {
       "path": "web/src/pages/Refunds.tsx",
-      "sha256": "d2e8d1dff1882dac18c2e852bcf0c0cb7e686b72af4ee28cc2ade0c92f730463"
+      "sha256": "b8ca4766112fb35f2633e9b158fc53d51f1f07962f8acd73a3cfb8e5baf42f17"
     },
     {
       "path": "web/src/pages/Roles.tsx",
-      "sha256": "af32a1c347fb7b1de4bbfbc7b6ab8de589c83fc59d828ac244516ffbe06167ec"
+      "sha256": "cb6af30e7468e2ad815de7cd0d1d0afaa34bafc9da4470af78c7e4c62df5cae1"
     },
     {
       "path": "web/src/pages/Savings.tsx",
@@ -354,7 +374,7 @@
     },
     {
       "path": "web/src/store/AppContext.tsx",
-      "sha256": "5df5cf050fa1dfd711dbe19c5a31c9c5a1aa3a13801cb9946054ad0434fc746c"
+      "sha256": "902e93538f82b96b3bc6270a307fff08af950cc0332e3eb604c78636ed86ff17"
     },
     {
       "path": "web/src/styles.css",
@@ -362,7 +382,7 @@
     },
     {
       "path": "web/src/types.ts",
-      "sha256": "4420a9ffb73c567da31f3a9e52e9920c12841ab9fbb3c83f5aa4fe02de3435c0"
+      "sha256": "2f7b1fe926d7b0190c3851e6d2426a12bf6bd0bd3dcbd74ad07b2cd6736c599e"
     }
   ],
   "deployment": "none; baseline receipts do not transfer"

@@ -4,6 +4,7 @@ import { getRuntimeConfig, loadRuntimeConfig } from '../config';
 import { subscribeWallets, walletError, type WalletInfo } from '../lib/wallets';
 import { saveEvidenceVersion, type StoredEvidenceVersion } from '../lib/evidence';
 import { validateWhitelistPlanAgainstSnapshot } from '../lib/claim-review';
+import { isRetiredMemberKeyAction, retiredMemberKeyMessage } from '../lib/retired-actions';
 import type { Adapter, CommunitySnapshot, TransactionPlan, TxPreview, TxRecord } from '../types';
 
 interface AppContextValue {
@@ -25,7 +26,12 @@ const STORAGE_TX = 'tandapay.transactions.v1';
 const STORAGE_LOCK = 'tandapay.pending-lock.v1';
 const tabId = crypto.randomUUID();
 function readTransactions(): TxRecord[] {
-  try { return JSON.parse(localStorage.getItem(STORAGE_TX) || '[]') as TxRecord[]; } catch { return []; }
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_TX) || '[]') as TxRecord[];
+    return stored.map(tx => isRetiredMemberKeyAction(tx.action, tx.plan?.functionName)
+      ? { ...tx, plan: undefined, state: 'REVERTED', error: retiredMemberKeyMessage }
+      : tx);
+  } catch { return []; }
 }
 function saveTransactions(txs: TxRecord[]) { localStorage.setItem(STORAGE_TX, JSON.stringify(txs.slice(0, 100))); }
 
@@ -255,11 +261,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const openTransaction = useCallback((plan: TransactionPlan) => {
+    if (isRetiredMemberKeyAction(plan.actionId, plan.functionName)) { setToast(retiredMemberKeyMessage); return false; }
     if (!acquireLock(plan.actionId)) { setToast('This action is pending in another tab. Reconcile before retrying.'); return false; }
     setPreview(plan); return true;
   }, [acquireLock]);
   const closeTransaction = useCallback(() => { if (preview) releaseLock(preview.actionId); setPreview(null); }, [preview, releaseLock]);
   const retryTransaction = useCallback((tx: TxRecord) => {
+    if (isRetiredMemberKeyAction(tx.action, tx.plan?.functionName)) { setToast(retiredMemberKeyMessage); return; }
     releaseLock(tx.action);
     if (!tx.plan) { setToast('No local calldata draft is available. Re-open the action from its protocol page.'); return; }
     if (tx.quoteVersion && snapshotRef.current?.version !== tx.quoteVersion) setToast('The quote changed. The reopened draft must be refreshed and reviewed again.');

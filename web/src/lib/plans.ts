@@ -88,6 +88,9 @@ export function defectPlan(s: CommunitySnapshot, claimIds: number[]): Transactio
 export function refundPlan(_ids: number[], total: string): TransactionPlan {
   return simplePlan('A19', 'Withdraw all available member credits', 'withdraw', [], ['All AVAILABLE refunds and materialized terminal credits are settled together; held/queued credits are excluded until eligible.'], ['A successful withdrawal marks the settled credits PAID and cannot be repeated.'], { functionSignature: 'withdraw()', buckets: [{ label: 'Available member liabilities → your wallet', amount: total }] });
 }
+export function refundSweepPlan(): TransactionPlan {
+  return simplePlan('A19-SWEEP', 'Sweep due refunds to recorded wallets', 'sweepRefunds', [], ['Any caller may pay one bounded page of due refunds. Recipients are the immutable recorded owners, never the caller-selected address.', 'Queued refunds pay only at C(k+3) while fracture continues, or all pay after recovery. Savings and claimant-only awards are excluded.'], ['A failed token transfer reverts the current page; retry pays completed earlier pages only once.'], { functionSignature: 'sweepRefunds()', buckets: [{ label: 'Due refund liabilities → recorded owner wallets', amount: '0' }] });
+}
 export function injectionPlan(s: CommunitySnapshot, shortfallId: number, amount: string): TransactionPlan {
   return simplePlan('A16', 'Inject exact shortfall residual', 'injectShortfall', [shortfallId, amount, nextNonce(s)], [
     'Claim escrow is cured first when multiple emergencies are open. The deadline does not move.',
@@ -100,7 +103,7 @@ export function defaultPlan(s: CommunitySnapshot, action: 'sync' | 'close-premiu
     'close-premium': ['A14', 'Advance bounded maintenance', 'advance', [4], ['Apply up to four canonical bounded steps; heavy units remain isolated. Repeat until the premium close/terminal checkpoint is complete; fewer than three valid subgroups terminates with no emergency window.']],
     'close-stage3': ['A15', 'Process Stage 3 close', 'closeStage3', [s.lastMonthPeriodId || s.periodId], ['Finalize every covered non-defector by silence. Check claim escrow first, then Next.']],
     terminate: ['A31', 'Materialize termination', 'terminate', [s.deadlines.find(d => d.label === 'Claim cure expires' && new Date(d.at) <= new Date()) ? 1 : 2], ['Termination is permanent and available only after a governing trigger. Reserved claim entitlement is protected before refunds.']],
-    recover: ['A32', 'Materialize fracture recovery', 'recoverFracture', [s.lastMonthPeriodId || s.periodId], ['Requires three consecutive stable periods with no defections or quits. Only QUEUED refunds become AVAILABLE.']],
+    recover: ['A32', 'Materialize fracture recovery', 'recoverFracture', [Math.max(1, (s.lastMonthPeriodId || s.periodId) - 1)], ['Requires the owner\'s rolling three-clean-period window; defections and unpaid-invalid losses reset it, graceful exits and paid-invalid classification do not.', 'Recovery makes every remaining queued refund due and bounded maintenance pays the recorded wallets.']],
     'append-calendar': ['A30-CALENDAR', 'Append 24 deterministic calendar months', 'appendNextCalendarMonths', [24], ['Any caller may append future months. The contract derives every timestamp from the immutable timezone rule.', 'Existing months are immutable and no caller can choose dates or deadlines.']],
   } as const;
   const [actionId, label, functionName, args, consequences] = config[action];

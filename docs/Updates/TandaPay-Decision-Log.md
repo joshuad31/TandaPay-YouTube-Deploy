@@ -1,6 +1,18 @@
 # TandaPay Decision Log
 
-State as of December 5, 2026. The December 2–3 owner decisions are preserved below. The later [Base Sepolia test checkpoint](../OWNER-DECISIONS-TESTNET.md) supersedes conflicting D-1–D-13 recommendations for test execution; it resolves D-8 calendar authority and D-9 automation without authorizing mainnet or real funds.
+State as of December 8, 2026. The December 2–3 owner decisions are preserved below. The later [Base Sepolia test checkpoint](../OWNER-DECISIONS-TESTNET.md) supersedes conflicting D-1–D-13 recommendations for test execution; it resolves D-8 calendar authority and D-9 automation without authorizing mainnet or real funds.
+
+## D-17 — Post-creation gas ceiling raised to 4M (owner correction, December 8, 2026)
+
+The owner raised the project post-creation whole-transaction ceiling from 3M to 4M. CREATE remains capped at 8M and code-size limits are unchanged. Smaller operation budgets remain non-blocking targets. No additional redesign is authorized for the superseded 3M ceiling.
+
+## D-16 — Wallet refunds, C(k+3) fracture queue and paid-invalid return (owner instruction, December 8, 2026)
+
+Refunds complete only when tokens reach the recorded owner's wallet. Paid-invalid uncovered base premiums are returned in the classification transaction, including during fracture; savings remain until legitimate exit/final debits. Covered fracture refunds retain source age in a three-slot waiting queue and pay at `C(k+3)` at the latest (source F1 pays at end of F4). Recovery pays all remaining queued refunds. Anyone may trigger bounded due-refund sweeps, including on the local 25th; the 25th is not a hold. Claimant-only awards remain separate. Atomic token failure reverts the current page without skipping recipients or redesigning credit. The rolling recovery window examines the three periods before the current epoch period; the initial trigger and later defection/unpaid-invalid losses reset it, while graceful exits and paid-invalid classification do not. This supersedes older AVAILABLE-as-completed, day-1/N−3 and paid-invalid Stage-3-hold descriptions.
+
+## D-15 — One approved member address; key replacement retired (owner clarification, December 8, 2026)
+
+Joshua explicitly prohibited key rotation. A27/E-A27/O-14 are retired without renumbering. The new build removes `replaceMemberKey`, `keyRotationDigest` and `MemberKeyReplaced`; restoring the same key on another device is not a change, and a different address requires ordinary Advocate admission as a distinct member ID with no inherited funds or claims. Open-claim reservations use immutable member IDs. This records enforcement of the owner's clarification, not a claim about who originally inserted A27. Historical pins and receipts remain historical and do not certify this new build.
 
 ## D-14 — Maximum community size is 70 members (owner decision, December 5, 2026)
 

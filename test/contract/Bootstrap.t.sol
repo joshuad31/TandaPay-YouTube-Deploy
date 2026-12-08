@@ -154,31 +154,43 @@ contract BootstrapTest is BaseTest {
         _eq(tp.memberCount(), 70, "no member 71");
     }
 
-    function testKeyReplacementAt70DoesNotCreateMember71() public {
+    function testRemovedKeyRotationCannotExecuteOnInitializedContract() public {
         _deploy(); vm.warp(1_806_537_600 - 31 days + 10 days);
         (TandaPay.InitializeConfig memory cfg,) = _config(70);
         address oldKey = address(0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf);
         address newKey = address(0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF);
         cfg.members[0].key = oldKey; cfg.secretary = oldKey; cfg.advocate = oldKey;
         TandaPay.BootstrapPage[] memory pages = _bootstrapPages(cfg);
-        bytes32 digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
+        bytes32 bootstrapDigest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, bootstrapDigest);
         for (uint256 i; i < pages.length; i += 3) {
             uint256 count = _minBootstrap(pages.length - i, 3); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
-            vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
+            vm.prank(people[0]); tp.applyBootstrapPages(bootstrapDigest, batch);
         }
-        vm.prank(people[0]); tp.activateBootstrap(digest);
+        vm.prank(people[0]); tp.activateBootstrap(bootstrapDigest);
         uint256 nonce = 1; uint256 deadline = block.timestamp + 1 hours;
-        bytes32 digestToSign = tp.keyRotationDigest(1, newKey, nonce, deadline);
+        bytes32 domain = keccak256(abi.encode(
+            keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
+            keccak256("TandaPay"), keccak256("1"), block.chainid, address(tp)));
+        bytes32 inner = keccak256(abi.encode(keccak256("KeyRotation(uint256 memberId,address oldKey,address newKey,uint256 nonce,uint256 deadline)"), uint256(1), oldKey, newKey, nonce, deadline));
+        bytes32 digestToSign = keccak256(abi.encodePacked(bytes2(0x1901), domain, inner));
         (uint8 v1, bytes32 r1, bytes32 s1) = vm.sign(uint256(1), digestToSign);
         (uint8 v2, bytes32 r2, bytes32 s2) = vm.sign(uint256(2), digestToSign);
         _eq(uint256(uint160(ecrecover(digestToSign, v1, r1, s1))), uint256(uint160(oldKey)), "old key signature");
         _eq(uint256(uint160(ecrecover(digestToSign, v2, r2, s2))), uint256(uint160(newKey)), "new key signature");
-        _eq(uint256(uint160(tp.memberInfo(1).key)), uint256(uint160(oldKey)), "stored old key");
-        vm.prank(newKey); tp.replaceMemberKey(1, newKey, nonce, deadline, abi.encodePacked(r1, s1, uint8(v1 - 27)), abi.encodePacked(r2, s2, uint8(v2 - 27)));
-        _eq(tp.memberCount(), 70, "key replacement preserves population");
-        _eq(tp.memberIdByKey(newKey), 1, "new key maps to same member");
-        _eq(tp.memberIdByKey(oldKey), 0, "old key removed");
+        uint256 savingsBefore = tp.memberInfo(1).savings;
+        bytes memory rotationCall = abi.encodeWithSelector(bytes4(keccak256("replaceMemberKey(uint256,address,uint256,uint256,bytes,bytes)")), uint256(1), newKey, nonce, deadline, abi.encodePacked(r1, s1, uint8(v1 - 27)), abi.encodePacked(r2, s2, uint8(v2 - 27)));
+        vm.prank(newKey); (bool rotated, bytes memory rotationResult) = address(tp).call(rotationCall);
+        _check(!rotated && rotationResult.length >= 4, "removed rotation selector executed");
+        bytes4 rotationReason; assembly { rotationReason := mload(add(rotationResult, 32)) }
+        _check(rotationReason == TandaPay.BadToken.selector, "removed rotation selector did not hit reverting fallback");
+        (bool digested, bytes memory digestResult) = address(tp).staticcall(abi.encodeWithSelector(bytes4(keccak256("keyRotationDigest(uint256,address,uint256,uint256)")), uint256(1), newKey, nonce, deadline));
+        _check(!digested && digestResult.length >= 4, "removed digest selector executed");
+        bytes4 digestReason; assembly { digestReason := mload(add(digestResult, 32)) }
+        _check(digestReason == TandaPay.BadToken.selector, "removed digest selector did not hit reverting fallback");
+        _eq(tp.memberCount(), 70, "population unchanged"); _eq(tp.memberInfo(1).key, oldKey, "approved key unchanged");
+        _eq(tp.memberIdByKey(oldKey), 1, "old key remains approved"); _eq(tp.memberIdByKey(newKey), 0, "new key not admitted");
+        _eq(tp.memberInfo(1).savings, savingsBefore, "savings unchanged"); _eq(tp.memberInfo(1).nonce, 0, "nonce unchanged");
     }
 
     function testFounderBatchSizeGasMeasurements() public {
@@ -246,7 +258,6 @@ contract BootstrapTest is BaseTest {
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.setAdvocate.selector, address(1), uint256(1), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.setSubgroupLeader.selector, uint256(1), uint256(1), uint256(1), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.scheduleCRChange.selector, uint256(1), uint256(1)));
-        _expectNotInitialized(abi.encodeWithSelector(TandaPay.replaceMemberKey.selector, uint256(1), address(1), uint256(1), uint256(1), bytes(""), bytes("")));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.terminate.selector, uint256(1)));
     }
 

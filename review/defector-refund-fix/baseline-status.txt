@@ -1,0 +1,74 @@
+ M .github/ISSUE_TEMPLATE/bug_report.md
+ M .github/pull_request_template.md
+ M .github/workflows/ci.yml
+ M CONTRIBUTING.md
+ M PROGRESS.md
+ M README.md
+ M contracts/DEPLOYMENT.md
+ M contracts/TandaPay.sol
+ M contracts/script/Deploy.s.sol
+ M docs/DEPLOYMENT.md
+ M docs/KNOWN-ISSUES.md
+ M docs/TANDAPAY-COMPLETE-SPECIFICATION.md
+ M docs/TANDAPAY-SPECIFICATION-BASELINE-R1.md
+ M docs/TANDAPAY-TRANSACTION-MATRIX.md
+ M docs/TANDAPAY-UI-TRANSACTION-FLOWS.md
+ M docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md
+ M docs/TP-P0.2.md
+ M docs/Updates/TandaPay-Decision-Log.md
+ M review/ACCEPTANCE-REPORT.md
+ M review/GAS-REPORT-70.md
+ M src/kernel.ts
+ M test/contract/BaseTest.sol
+ M test/contract/Bootstrap.t.sol
+ M test/contract/Calendar.t.sol
+ M test/contract/FullCommunity.t.sol
+ M test/contract/Gas.t.sol
+ M test/contract/IndependentAudit.t.sol
+ M test/contract/Invariants.t.sol
+ M test/contract/Roles.t.sol
+ M test/contract/Settlement.t.sol
+ M test/contract/TandaPay.t.sol
+ M test/kernel.test.ts
+ M test/p03/web.test.ts
+ M tools/deploy.ts
+ M tools/resume-bootstrap.ts
+ M tools/verify-deployment.ts
+ M web/src/abi.ts
+ M web/src/adapters/mock.ts
+ M web/src/adapters/viem.ts
+ M web/src/data/mock.ts
+ M web/src/lib/evidence.ts
+ M web/src/lib/plans.ts
+ M web/src/pages/ClaimReview.tsx
+ M web/src/pages/Claims.tsx
+ M web/src/pages/Premiums.tsx
+ M web/src/pages/Refunds.tsx
+ M web/src/pages/Stage3.tsx
+ M web/src/pages/Termination.tsx
+ M web/src/pages/Time.tsx
+ M web/src/store/AppContext.tsx
+ M web/src/types.ts
+?? deployments/31337/Local-Bootstrap-70.manifest.json
+?? docs/Archive/Pre-Spec-Integration-2026-12-05/
+?? docs/spec/
+?? review/GAS-REPORT-REDESIGN.md
+?? review/build-sizes-claim-fix.txt
+?? review/full-forge-gas-report-claim-fix.txt
+?? test/contract/ClaimLifecycle.t.sol
+?? test/contract/DeadlineAntiGriefing.t.sol
+?? test/contract/GasBoundedFeatures.t.sol
+?? test/contract/IndependentSync.t.sol
+?? test/contract/SemanticChecks.t.sol
+?? test/reference/
+?? tools/gas-create-receipts.mjs
+?? tools/gas-workload-receipts.mjs
+?? tools/spec-trace-check.ts
+?? web/src/adapters/viem.test.ts
+?? web/src/lib/claim-review.test.ts
+?? web/src/lib/claim-review.ts
+?? web/src/lib/claims.test.ts
+?? web/src/lib/claims.ts
+?? web/src/lib/evidence.test.ts
+?? web/src/lib/plans.test.ts
+?? web/src/pages/ClaimReview.test.tsx

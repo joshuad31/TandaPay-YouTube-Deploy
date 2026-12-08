@@ -97,6 +97,7 @@ export interface Refund {
   amount: string;
   availableAt: string;
   status: 'QUEUED' | 'AVAILABLE' | 'PAID' | 'HELD';
+  queuePosition?: number;
   holdReason?: string;
 }
 
@@ -200,6 +201,7 @@ export interface CommunitySnapshot {
   premiumPaid: boolean;
   allowance: string;
   refundCredit: string;
+  refundSweep: { cursor: number; due: boolean; active: boolean };
   terminalCredit?: string;
   secretary: Member;
   advocate: Member;

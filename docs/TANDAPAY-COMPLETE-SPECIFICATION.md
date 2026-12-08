@@ -67,7 +67,7 @@ Authority is subject-specific and dated. Later explicit owner decisions amend ol
 | C-06 | ACC-06, A13–A15: each escrow’s shortfall is charged only to members covered for that escrow’s period; newly paid-invalid members are excluded from next escrow. |
 | C-07 | ACC-07, A14–A16: claim escrow is cured before next escrow; IC-05 retired. |
 | C-08 | TIME-03/TIME-06, A13/A15/A16, §4: all PTD timers/events/triggers/fixtures removed; S3-close starts claim halt 72h and premium freeze 24h independently. |
-| C-09 | MEM-03, A15, §5: paid-invalid held premium releases after the contentious period, with no N−3 queue; settled E-2. |
+| C-09 | MEM-03, A15, §5: paid-invalid uncovered base is paid to the recorded wallet when classification materializes; no Stage-3 hold or fracture queue (D-16 supersedes E-2). |
 | C-10 | MEM-05, A17: declaration permitted under any overlay; current period is final; no further premium; claim/no-claim branches; size judged at next close counting reorgs; 15th is settled RD-2 reorg deadline; funds only after final debits. |
 | C-11 | MEM-06, A18: declaration permitted under any overlay; quit/removal creates no immediate allocation or paid-invalid cascade; structural effects are future-period; funds wait for final debits; A13 remains Stage 3-only. The structural timing implements GP-13. |
 | C-12 | CLM-01, A10/A11: filing belongs to the present funding/whitelisting period; the incident may be earlier; current-period coverage is required; whitelisting remains days 1–15; the 36-day incident-to-whitelist limit is an app/charter norm, not a contract rejection. |
@@ -94,7 +94,7 @@ Companions: [transaction matrix](TANDAPAY-TRANSACTION-MATRIX.md) · [UI flows](T
 
 **SEC-01 One instance.** One contract is one community. No federation, cross-community transfer, migration, upgrade, or shared escrow. A factory has no post-deployment authority. *(GP-16; OD architecture.)*
 
-**SEC-02 Actor/caller.** Direct actions require `msg.sender` to be the registered actor. Delegation is limited to A04 attached receiving-leader approval and A27 attached old-key authorization. A06 payment assistance is a browser reminder with prefilled calldata that the member personally reviews, signs and sends; there is no A07 mandate or third-party executor. A12 is direct/optional; A15 is permissionless. Anyone may execute A14/A15/A20/A30/A31/A32; sponsorship grants no authority. *(GP-15, GP-16; OD delegation/autopay.)*
+**SEC-02 Actor/caller.** Direct actions require `msg.sender` to be the registered actor. Delegation is limited to A04 attached receiving-leader approval; A27 key replacement is retired. A06 payment assistance is a browser reminder with prefilled calldata that the member personally reviews, signs and sends; there is no A07 mandate or third-party executor. A12 is direct/optional; A15 is permissionless. Anyone may execute A14/A15/A20/A30/A31/A32; sponsorship grants no authority. *(GP-15, GP-16; OD delegation/autopay.)*
 
 **SEC-03 Domain.** EIP-712 domain is `name="TandaPay"`, `version="1"`, `chainId`, `verifyingContract`. Typed data binds community, action, actor/role, period/claim/change/subgroup, nonce, deadline and all material hashes/amounts. Direct calldata binds the same values. No cross-chain/community replay. *(GP-16; OD security.)*
 
@@ -159,7 +159,7 @@ Savings belong to their member; refund liabilities to their named member; reserv
 
 **TIME-03.** Stage 1 close starts a 24-hour `PREMIUM_FREEZE` if next escrow remains short after savings allocation. Stage 3 close, after savings allocation, independently starts `CLAIM_HALT` for 72 hours if the claim escrow remains short and `PREMIUM_FREEZE` for 24 hours if next escrow remains short. Both Stage 3 timers run from Stage 3 close; there is no PTD timer, trigger or event. Injections cure claim first. Under settled E-1, if premium freeze expires while claim halt remains open, the claim keeps its full 72 hours and termination settlement waits for the claim window to resolve. Expiry/termination precedes same-instant unlock, payout, CR effect or recovery. *(GP-02, GP-06, GP-08; OD deadlines; E-1 settled.)*
 
-**TIME-04.** Normal no-claim refunds become AVAILABLE at local day 4 00:00. In fracture they are QUEUED until local day 1 00:00 three named months after source month (month N releases N−3). Queue age never resets. Every non-defector exit flushes that member’s queue only after final debits; recovery flushes all still-QUEUED credits. Paid-invalid held premium releases when the contentious period ends and does not enter the N−3 queue (settled E-2). *(GP-04, GP-10; OD refunds; E-2 settled.)*
+**TIME-04 (superseded by D-16).** A refund is complete only when tokens reach the recorded owner's wallet. Ordinary due refunds and paid-invalid base returns are paid by `sweepRefunds`; AVAILABLE is a due liability, not completion. Covered refunds earned during fracture retain their source period in the three-slot waiting queue. A cohort entering at `C(k)` pays at `C(k+3)` at the latest, where `C(k)` is the source month's Stage 3 close; source F1 therefore pays at the end of F4. The local 25th is only a fallback sweep occasion and never delays earlier eligibility. Recovery makes all remaining queued refunds due and bounded maintenance pays them. Claimant-only awards and savings are excluded. *(GP-04, GP-10; OWNER:2026-12-08-REFUNDS.)*
 
 **TIME-05.** Recovery requires three consecutive named periods with no defections and no quits. Quit, defection or a member going unpaid-invalid sets stable count zero. Graceful exit and paid-invalid status do not reset. Recovery occurs after the third period’s Stage 3 settlement; no signature is required. *(GP-04; OD recovery.)*
 
@@ -169,7 +169,7 @@ Savings belong to their member; refund liabilities to their named member; reserv
 
 **MEM-02.** UNPAID_INVALID means no successful required payment. Outside fracture it has one-period grace and may return by next on-time payment unless receiving leader or Advocate refuses; a second consecutive miss removes as QUIT. In fracture the first miss is QUIT and resets recovery. No member-signed browser payment, insufficient funds or a failed transaction are nonpayment. *(GP-15; OD nonpayment.)*
 
-**MEM-03.** PAID_INVALID means paid without subgroup coverage. Premium becomes HELD refund; savings stay liable for old-subgroup Stage 3 defector debits. Withdrawal unlocks only after contentious Stage 3 settlement and related defector debits. The held premium is then released without the N−3 fracture queue (settled E-2). A leader-approved assignment is required before next premium to seek coverage. Failure to regroup does not reset recovery. *(GP-05, GP-10; OD paid-invalid; E-2 settled.)*
+**MEM-03.** PAID_INVALID means paid without subgroup coverage. When classification materializes, the uncovered coverage base is pushed immediately to the recorded wallet, including during fracture; it is not held to Stage 3 and does not enter the fracture queue. Savings remain until legitimate exit, subject to prior/final obligations. Becoming paid-invalid later does not reclassify earlier covered refunds or reset recovery. A leader-approved assignment is required before the next premium to seek coverage. *(GP-05, GP-10; OWNER:2026-12-08-REFUNDS.)*
 
 **MEM-04.** DEFECTOR is permanent, requires signed A13 only in Stage 3, receives all original own funds by same-transaction push, and counts once per funding period across all claims. A13 may follow Stage 1 payment. A13 debits nobody’s savings and creates no paid-invalid cascade; all shortfalls are tallied for A15, and every defector in the window receives all original own funds regardless of action order. *(GP-02, GP-08, GP-10; OD defection.)*
 
@@ -211,7 +211,7 @@ Savings belong to their member; refund liabilities to their named member; reserv
 
 Advocate admits/removes; receiving leader alone approves assignment; secretary alone whitelists, changes CR and injects. One person may hold both secretary and Advocate roles at any community size; there is no size restriction or retired role-sharing rejection error. *(GP-17, GP-19; OD roles.)*
 
-At least two ranked successors are required before the first covered period; more are allowed with no maximum. Six above 35 members is app guidance only. A24/A25 smooth hand-off requires outgoing secretary and nominee signatures within 24 hours; if the nominee does not accept, the top-ranked successor becomes secretary. A26 emergency hand-off is allowed only on days 16–26, once per period, with two listed successors signing within 24 hours and naming the same successor; differing names install the top-ranked successor. RD-4 succession details are settled. A27 rotates a member key. A28 appoints Advocate. A29 changes a subgroup leader and never supplies A04 approval. No ordinary role action is allowed in freeze/halt/terminated, but automatic top-ranked succession when the secretary’s exit takes effect is structural and occurs inside A13/A14/A17/A18 regardless of overlay. *(GP-16, GP-20; OD succession; RD-3/RD-4 settled.)*
+At least two ranked successors are required before the first covered period; more are allowed with no maximum. Six above 35 members is app guidance only. A24/A25 smooth hand-off requires outgoing secretary and nominee signatures within 24 hours; if the nominee does not accept, the top-ranked successor becomes secretary. A26 emergency hand-off is allowed only on days 16–26, once per period, with two listed successors signing within 24 hours and naming the same successor; differing names install the top-ranked successor. RD-4 succession details are settled. A27 key replacement is retired. A28 appoints Advocate. A29 changes a subgroup leader and never supplies A04 approval. No ordinary role action is allowed in freeze/halt/terminated, but automatic top-ranked succession when the secretary’s exit takes effect is structural and occurs inside A13/A14/A17/A18 regardless of overlay. *(GP-16, GP-20; OD succession; RD-3/RD-4 settled.)*
 
 ### 1.6 Stable errors and outcomes (ERR-01)
 
@@ -330,14 +330,14 @@ Every event includes `communityId,chainId,transactionHash,logIndex,blockTimestam
 | E-A16 | `SecretaryInjected(shortfallId,escrowId,secretary,amount,residualAfter,allCured)` |
 | E-A17 | `GracefulExitDeclared(memberId,finalPeriodId,noticeTimestamp,effectiveAt)` / `GracefulExitEffective(memberId,finalPeriodId,refundIds,outcome)` |
 | E-A18 | `MemberQuit(memberId,periodId,reason,refundIds,effectivePeriodId)` / `MemberRemoved(memberId,advocate,evidenceHash,refundIds,effectivePeriodId)` |
-| E-A19 | `RefundWithdrawn(refundIds,memberId,amount,recipient)` |
+| E-A19 | `RefundWithdrawn(refundIds,memberId,amount,recipient)`; canonical sweep emits `RefundSwept(refundId,memberId,recipient,amount,sourcePeriodId)` and `RefundSweepProgress(cursor,paidCount,paidAmount,done)` |
 | E-A20 | `ClaimPaid(claimIds,fundingPeriodId,claimantId,award,escrowId,terminationEntitlement)` / `ClaimSettlementCompleted(fundingPeriodId,totalAwards)` |
 | E-A21 | `CRChangeScheduled(changeId,oldCR,newCR,signedAt,effectiveAt,hasWhitelistedClaim)` |
 | E-A23 | `SecretarySuccessorsSet(successorMemberIds,listVersion)` |
 | E-A24 | `SecretaryHandoverRequested(requestId,nomineeMemberId,deadline)` |
 | E-A25 | `SecretaryRoleAccepted(requestId,oldSecretary,newSecretary)` |
 | E-A26 | `EmergencySecretaryHandoffNominated(requestId,nomineeMemberId,nominatorMemberId,deadline)` / `EmergencySecretaryHandoffCompleted(requestId,nomineeMemberId,nominatorMemberIds,newSecretary)` |
-| E-A27 | `MemberKeyReplaced(memberId,oldKey,newKey,nonce)` |
+| E-A27 | **Retired** `MemberKeyReplaced`; removed from ABI with no producer/listener |
 | E-A28 | `AdvocateChanged(oldAdvocate,newAdvocate)` |
 | E-A29 | `SubgroupLeaderChanged(subgroupId,oldLeaderMemberId,newLeaderMemberId,authority)` |
 | E-A30 | `TimeSynchronized(throughTimestamp,dueIds,appliedIds,skippedIds,baseState,overlay)` |
@@ -366,7 +366,7 @@ Required child events: `SavingsDebited(shortfallId,memberId,amount,balanceAfter,
 | T-freeze-end | applicable close + 86,400s | A31/A30/lazy: terminate if that escrow remains short, subject to settled E-1 claim-window wait |
 | T-halt-end | S3 close + 259,200s | A31/A30/lazy: terminate if claim remains short |
 | T-day4 | local day 4 00:00 | A30/lazy or A15 child: normal refunds AVAILABLE |
-| T-Nminus3 | local day 1 of source month + 3 months | A30/lazy: rolling queue maturity |
+| T-CkPlus3 | source month Stage 3 close + three scheduled period boundaries | A30/lazy or permissionless sweep: oldest fracture cohort pays recorded wallets |
 | T-CR-effective | A21 stored instant | A30/lazy: apply if unfractured, else cancel |
 | T-recovery | third stable period S3 complete | A32/A30/lazy: F→D/flush |
 | T-handover | A24 + 86,400s | A30/lazy: install top-ranked successor if nominee has not accepted |
@@ -394,7 +394,7 @@ A14 invokes this algorithm immediately for trigger (2). A31 has no discretionary
 1. Set TERMINATED/NONE; record reason/shortfall; stop periods and business actions. Completed payouts are historical outflows, never clawed back. Defectors already received all original own funds and have no balance. *(GP-10, GP-21; OD termination.)*
 2. For each underfunded claim escrow, preserve only finalized claim liability. Let `A_i>0` be each frozen provisional award, `E` the unpaid claim asset base (attributable U plus unpaid L), and `F_i` existing unpaid L attributable to finalized eligible base and savings cures. Cap `F_i` at `A_i`; return excess L to U. There are no abstainer or potential-entitlement weights. If `sum(F_i)==0`, no finalized claim entitlement exists: reserve zero, do not divide by zero, and retain all remaining claim-escrow balance unattributed in U with no refund or award; the no-claim surplus rule applies only to a genuinely non-claim escrow. Otherwise reserve `R=min(E,sum(A_i))` proportionally to finalized weights `F_i`: repeatedly propose `floor(remainingR*F_i/remainingF)` over uncapped claims, cap at `A_i`, subtract capped amounts, remove capped claims and repeat; assign integer residue one unit at a time to lowest still-uncapped claim IDs with `F_i>0`; a zero-weight claim receives no residue. Move `target_i-F_i` from U to L. Any remaining contribution in an underfunded claim escrow is never refunded around the claimant. *(GP-01, GP-21; OD finalized entitlement.)*
 3. Only surplus above all claim reserves and provisional award caps returns pro rata by recorded eligible base contribution, floor division with residue to lowest member IDs. Injections are not member weights. Unused injection first offsets obligations and creates no secretary debt; injection-only residual with no member weights remains unattributed surplus in U, never a secretary receivable or rescue path. *(GP-07, GP-09, GP-10; OD surplus.)*
-4. A premium escrow with no claim returns remaining balance pro rata by base contribution, floor division with residue to lowest IDs. Savings return fully to owners after final debits. Existing refund liabilities remain Q. Paid-invalid holds become AVAILABLE because the contentious period ended and do not enter the N−3 queue (settled E-2). *(GP-07, GP-10; OD refunds; E-2 settled.)*
+4. A premium escrow with no claim returns remaining balance pro rata by base contribution, floor division with residue to the appropriate active escrow/terminal remainder exception. The returned amount leaves reusable escrow and becomes a source-period refund liability. Outside fracture it is due for wallet payment; during fracture it retains C(k+3) age. Savings return only after legitimate exit/final debits. Paid-invalid base returns are immediate wallet payments at classification, not held credits. *(GP-07, GP-10; OWNER:2026-12-08-REFUNDS.)*
 5. Resulting refunds are AVAILABLE, paid oldest refund ID first via A19/X03. Reserved claims remain payable via A20/X04 in TERMINATED. No new coverage, premium, claim, role, CR or recovery action is accepted. *(GP-10, GP-21; OD terminal actions.)*
 6. Stranded `X` remains untouched and unusable after termination. Recheck `B=U+S+Q+L+X` and `F=O+B`; A31 itself leaves B/F/O unchanged. *(GP-11; OD conservation.)*
 
@@ -722,22 +722,22 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 13. **UI flow/reads/events/notifications.** F-A18/S14/S03: future structural effect, funds held until final debits, claim exclusions, recovery reset and removal evidence; reads R02/R03/R04/R05/R08/R09. Member/Advocate signs; E-A18 notifies affected views.
 14. **Examples/boundaries.** Member with savings 50 and queued refund 20 receives AVAILABLE credit 70 only after last-period debits are final. Quit does not immediately invalidate a four-paid subgroup or charge anyone. Secretary removal installs the top-ranked successor at effectiveness.
 
-### A19 withdrawRefund
+### A19 sweepRefunds
 
-1. **Identity, purpose, authority.** Canonical `withdraw()` settles all caller AVAILABLE refunds plus materialized terminal credit. The legacy list API is compatibility-only. Authority: GP-10, GP-11.
-2. **Actors and targets.** Connected member only; recipient is the current authorized member key. No approval.
-3. **Signature.** `withdraw()`. Legacy `withdrawRefund(uint256[] refundIds,uint256 expectedTotal)` remains for old callers but is not the canonical selection-independent flow.
-4. **Lifecycle/window/membership.** Any active base or TERMINATED; no calendar window. CLAIM_HALT blocks; held/queued credits are excluded until eligible.
-5. **Ordered preconditions/authorization.** Safe catch-up; connected member; nonzero available/terminal balance; reentrancy lock.
-6. **Transition steps.** Sum the caller's maintained AVAILABLE and terminal-credit balances; mark consumed records/aggregate before one exact transfer. No caller-selected ordering or unrelated member history is required.
-7. **Debits/credits/transfers.** AVAILABLE/terminal liabilities decrease; B decreases and recipient increases by the exact total.
-8. **Postconditions.** Credits paid once; no duplicate terminal/source liability; other members untouched.
-9. **Events.** `TerminalWithdrawn` plus refund-status events.
-10. **Errors/revert/credit.** `NoEntitlement`, `StateForbidden`, `TransferFailed`; whole call reverts on failure.
-11. **Repeat/conflict/replay.** A second call with no remaining entitlement reverts; paid credits cannot be reused.
-12. **Atomicity/retry.** Balance consumption and transfer commit together.
-13. **UI flow/reads/events/notifications.** Show AVAILABLE, held, queued, live/terminal claim and terminal-credit components from `memberPosition`.
-14. **Examples/boundaries.** Terminal base plus savings credit 220 transfers exactly once. Held/queued amounts are not included before eligibility.
+1. **Identity, purpose, authority.** Canonical permissionless `sweepRefunds()` pays due refund liabilities to recorded owner wallets. Optional member `withdraw()` remains a compatibility/self-service path, not a prerequisite. Authority: GP-10, GP-11; OWNER:2026-12-08-REFUNDS.
+2. **Actors and targets.** Any caller, including a nonmember; each recipient is the immutable `_members[refund.memberId].key`. The caller cannot select or redirect recipients.
+3. **Signature.** `sweepRefunds() returns (uint256 cursor,uint256 paidCount,uint256 paidAmount,bool done)`. One call scans at most 24 records.
+4. **Lifecycle/window/membership.** Callable whenever due records exist, including before/on the local 25th. QUEUED fracture records are due only at C(k+3) while fracture continues, or immediately after recovery. Savings and claimant-only awards are excluded.
+5. **Ordered preconditions/authorization.** Reentrancy lock; durable cursor; immutable owner lookup; exact conventional-token transfer. No member nonce or role.
+6. **Transition steps.** Scan one bounded page; for each due record mark PAID and push its exact amount to the recorded wallet; advance cursor only after the page succeeds. A failed transfer reverts the whole page.
+7. **Debits/credits/transfers.** Refund liabilities and contract token balance decrease; recorded wallets increase. Reusable premium escrow is never replenished from a due refund.
+8. **Postconditions.** Paid records cannot be collected again; immature queues, savings and claimant awards remain unchanged and backed.
+9. **Events.** `RefundSwept` per payment and `RefundSweepProgress` per page; `refundSweepProgress()` exposes cursor/due/active state.
+10. **Errors/revert/credit.** `TransferFailed` or token revert; whole current page reverts with cursor/liabilities intact. No recipient skipping or alternate-address fallback.
+11. **Repeat/conflict/replay.** Repeating after completion is a no-op; retry after failure pays only unpaid records once.
+12. **Atomicity/retry.** Earlier successful pages remain completed; the failed page changes nothing.
+13. **UI flow/reads/events/notifications.** Refunds page shows due amount, C(k+3), cursor and a permissionless sweep action. CLI `tools/sweep-refunds.ts` repeats bounded pages without a keeper.
+14. **Examples/boundaries.** A 20-record ordinary refund cohort pays in one outsider call. A 70-record community uses multiple pages; no page can pay a still-queued F2 cohort before C(F5).
 
 ### A20 claimPayout
 
@@ -841,22 +841,11 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 13. **UI flow/reads/events/notifications.** F-A26/S16: days 16–26, once/period, listed-successor signers, 24h window, same/different nominee outcome; reads R02/R03/R09. Each successor signs; E-A26 notifies members.
 14. **Examples/boundaries.** Alice and Bob, both listed, name Carol within 24h → Carol secretary. Bob names Dave instead → top-ranked successor becomes secretary. Non-successor signer or day 27 reverts. A second emergency hand-off in the same period reverts.
 
-### A27 replaceMemberKey
+### A27 replaceMemberKey — retired
 
-1. **Identity, purpose, authority.** A27 / replaceMemberKey rotates a member signing key while preserving member ID and funds. Authority: GP-15, GP-16; OD key responsibility.
-2. **Actors and targets.** UI actors: old key and new key. Signer: old-key EIP-712; new key co-signs and may submit. Target: TandaPay. No asset movement.
-3. **Proposed signature.** `replaceMemberKey(uint256 memberId,address newKey,uint256 nonce,uint256 deadline,bytes calldata oldKeySignature,bytes calldata newKeySignature)`. Both signatures bind domain/member/old/new/nonce/deadline; new key nonzero/unique.
-4. **Lifecycle/window/membership.** INITIALIZED/DEFAULT/FRACTURED, overlay NONE; current old key valid; before inclusive deadline; not terminated. Funds/status/subgroup remain with member ID.
-5. **Ordered preconditions/authorization.** Lazy sync; active/no overlay; member exists; validate both signatures/domain/nonce/deadline; new key nonzero/unique/distinct; no completed rotation for nonce.
-6. **Transition steps.** Rebind signing address; increment key epoch; invalidate old-key action authorizations and device app setting for the old key. Preserve savings, refunds, coverage, obligations, joining pledge and role membership; a personally held role rebinds to the new key. Consume nonce/store receipt.
-7. **Debits/credits/transfers.** None; accounting unchanged. Future refunds/payouts use the new key.
-8. **Postconditions.** Only new key can act for member; old signatures fail. Member ID/economics/pledge unchanged. Lost old key has no recovery in this release.
-9. **Events.** E-A27 `MemberKeyReplaced(...)`.
-10. **Errors/revert/credit.** `WRONG_ROLE`, `INVALID_SIGNATURE`, `BAD_DOMAIN`, `STALE_NONCE`, `EXPIRED_AUTHORIZATION`, `BAD_ADDRESS`, `STATE_FORBIDDEN`. Revert only.
-11. **Repeat/conflict/replay.** Exact replay returns receipt; reused nonce/different key reverts `STALE_NONCE`; further rotation needs new key authorization.
-12. **Atomicity/retry.** Key/epoch/invalidation commit atomically. Failure preserves old key. Retry with both signatures before deadline.
-13. **UI flow/reads/events/notifications.** F-A27/S16: old/new keys, preserved funds/obligations/pledge and old browser payment assistance disabled; reads R03/R09. Both keys sign; E-A27 updates signer everywhere.
-14. **Examples/boundaries.** Member rotates an old browser-wallet key to a new key; savings/refunds/pledge remain. The old key can no longer sign. New key already used by another member reverts `BAD_ADDRESS`.
+**Retired by the owner's explicit December 8, 2026 clarification.** A27, E-A27 `MemberKeyReplaced`, F-A27 and the `replaceMemberKey`/`keyRotationDigest` ABI entries are removed. This enforces the stated one-key policy; it does not claim to establish who originally inserted A27 into an earlier generated specification.
+
+Each membership keeps its approved address for life. Restoring the same key on another device is not an address change and needs no transaction. A lost key does not cause the old address's funds or claims to be reassigned. A different address must receive ordinary Advocate admission as a new member ID and inherits no old funds or claims. Normal admission/removal remains Advocate-only. The legacy `keyEpoch` and address-keyed reservation storage slots remain reserved and unused in this new-build layout; no live migration is authorized or claimed.
 
 ### A28 setAdvocate
 
@@ -928,20 +917,20 @@ A07, A09 and A22 are retired in §2.1 and are not renumbered. The 29 remaining i
 
 ### A32 recoverFracture
 
-1. **Identity, purpose, authority.** A32 / recoverFracture ends a fracture after three stable periods. Authority: GP-04; OD recovery.
-2. **Actors and targets.** Permissionless materializer. Target: TandaPay. Asset sender: none; queued refunds become AVAILABLE for later A19.
-3. **Proposed signature.** `recoverFracture(uint256 stablePeriodId)` or equivalent A30 child.
-4. **Lifecycle/window/membership.** Due after the third consecutive named period’s Stage 3 settlement with no defections or quits; base FRACTURED, overlay NONE.
-5. **Ordered preconditions/authorization.** Lazy sync; stable count=3; triggering period settled; no reset event in the streak.
-6. **Transition steps.** Set DEFAULT/NONE; release all still-QUEUED refunds to AVAILABLE; reset stable count for future use. Do not alter AVAILABLE/PAID credits or paid-invalid holds outside their own release rule.
-7. **Debits/credits/transfers.** Internal Q status changes only; no external call; B/F/O unchanged.
-8. **Postconditions.** New admissions and CR signing become available subject to their windows; queued refunds released; no coverage or savings change.
-9. **Events.** E-A32 `FractureRecovered(...)`; `RefundStatusChanged`/E-T06 as applicable.
+1. **Identity, purpose, authority.** A32 ends a fracture only after the owner's rolling three-clean-period window. Authority: GP-04; OWNER:2026-12-08-REFUNDS.
+2. **Actors and targets.** Permissionless materializer. Target: TandaPay. Remaining queued refunds become due for actual wallet payment through bounded maintenance/A19.
+3. **Proposed signature.** `recoverFracture(uint256 stablePeriodId)`; the ID must be one of the three completed periods preceding the current epoch period, or equivalent A30 child.
+4. **Lifecycle/window/membership.** Current epoch period 4 examines F1–F3; period 5 examines F2–F4; period 6 examines F3–F5; period 7 examines F4–F6. No exit before period 4. Base FRACTURED.
+5. **Ordered preconditions/authorization.** Lazy sync; stable count=3 from the preceding window; named stable period closed; no reset in that window.
+6. **Transition steps.** Set DEFAULT; make every remaining QUEUED refund due; start bounded member-release sweep pages; reset the stable counter. Paid-invalid classification itself is not another reset; defection and unpaid-invalid loss reset, graceful exit does not.
+7. **Debits/credits/transfers.** Refund statuses become due, then each sweep page decreases Q/B and increases recorded wallets. Claimant awards and savings are untouched.
+8. **Postconditions.** No refund is stranded in a fresh queue after recovery; new admissions/CR signing remain subject to their ordinary windows.
+9. **Events.** `FractureRecovered` with the three preceding stable IDs; `RefundSwept`/`RefundSweepProgress` for payments.
 10. **Errors/revert/credit.** `STATE_FORBIDDEN` if not due; exact repeat idempotent; no discretionary early recovery.
-11. **Repeat/conflict/replay.** Idempotent by stable period; a quit/defection/unpaid-invalid before completion resets the streak.
-12. **Atomicity/retry.** Base state and queue release commit atomically. Retry through A30 after reads.
-13. **UI flow/reads/events/notifications.** F-A32/S17/S13: three stable periods and released queue; reads R01/R02/R08. E-A32 notifies all members.
-14. **Examples/boundaries.** Graceful exits and paid-invalid status do not reset the streak; a member going unpaid-invalid does. Recovery releases all still-QUEUED refunds, while AVAILABLE/PAID credits remain unchanged.
+11. **Repeat/conflict/replay.** The initial trigger is not counted as clean history. A later reset excludes that period from the next rolling window.
+12. **Atomicity/retry.** Recovery state and due-liability changes commit together; payment pages commit separately and atomically.
+13. **UI flow/reads/events/notifications.** Show `recoveryWindow()` epoch/periods/count/stable plus sweep progress; do not label the current closing period as an examined stable period.
+14. **Examples/boundaries.** With trigger F1 and clean F2/F3/F4, recovery is first eligible at F5, not F4. A reset in F3 makes F7 the first clean-window boundary after F4/F5/F6.
 
 ## 10. Approval, off-chain, and complete interaction inventory
 
@@ -951,9 +940,9 @@ AP01 is a separate token transaction, not a TandaPay interaction. The wallet sig
 
 ### 10.2 Active and retired inventory
 
-Active contract interactions, in stable order: A01, A02, A03, A04, A05, A06, A08, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A23, A24, A25, A26, A27, A28, A29, A30, A31, A32. Each has exactly fourteen numbered parts.
+Active contract interactions, in stable order: A01, A02, A03, A04, A05, A06, A08, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A23, A24, A25, A26, A28, A29, A30, A31, A32. Each active interaction has fourteen numbered parts.
 
-Retired with no renumbering: A07 authorizeAutopay, A09 revokeAutoFinalize, A22 cancelCRChange. See §2.1. No A33 exists.
+Retired with no renumbering: A07 authorizeAutopay, A09 revokeAutoFinalize, A22 cancelCRChange, A27 replaceMemberKey. See §2.1. No A33 exists.
 
 Outbound movements X01–X09, reads R01–R10, events E-A01–E-A32 (retired event IDs omitted), E-AP01, E-T01–E-T11 (E-T10 retired) and child events are specified in §§4 and 6.
 
@@ -987,7 +976,7 @@ Off-chain: charter/pledge text, evidence bodies, redaction, write-ups, vibe-chec
 | IC-06 | EIP-712 domain/nonces/deadlines and embedded signatures only where SEC-02 allows |
 | IC-07 | Permissionless A30/lazy chronological materialization; pending reads |
 | IC-08 | Role/key succession mechanics in §1.5 and A23–A29; RD-3/RD-4 details settled |
-| IC-09 | Defector-only immediate push; other refunds pull; hold/queue/flush after final debits and oldest-ID order |
+| IC-09 | Defector immediate push; ordinary due refunds and recovery queues pay recorded wallets through bounded permissionless sweep after final debits; C(k+3) source age |
 | IC-10 | Injection is non-refundable obligation gift, no debt; absence never extends deadline |
 | IC-11 | Evidence/charter hashes on-chain; bodies/review/retention off-chain |
 | IC-12 | **Retired.** A22 secretary cancellation is removed; only fracture cancels at effect |
@@ -1004,7 +993,7 @@ The later owner Reply approves RD-1–RD-4 and E-1–E-4 as written. These label
 | RD-3 | Six successors above 35 members is app guidance, not a contract rule |
 | RD-4 | One-sided fallback, differing-emergency-nominee fallback, days 16–26/once-per-period and replaced-secretary placement in the vacated succession position |
 | E-1 | Claim halt keeps full 72h; if premium freeze expires first, termination settlement waits for claim resolution |
-| E-2 | Paid-invalid held premium releases after the contentious period with no N−3 queue |
+| E-2 | **Superseded by D-16.** Paid-invalid uncovered base is paid immediately at classification; savings remain subject to legitimate obligations |
 | E-3 | A15 repeats the three-valid-subgroup check after pay-then-defect; following E-1, structural termination does not shorten an open claim halt and settlement waits for its resolution |
 | E-4 | Newcomer savings-only amount is 1.1× under IC-01 |
 
@@ -1029,7 +1018,7 @@ No owner protocol question remains open in this canonical profile.
 | O-11 | Delegated | A30/lazy sync |
 | O-12 | Corrected | Required premiums ceil; refunds/awards floor with lowest-ID residue |
 | O-13 | Corrected | A23–A29; at least two successors, no maximum; automatic succession in A13/A14/A17/A18 |
-| O-14 | Delegated | A27 old-key signed rotation |
+| O-14 | Retired | A27/E-A27 removed by owner clarification 2026-12-08; one approved address per membership |
 | O-15 | Retired | A09/abstention removed; A08 irrevocable pledge; A15 silence finalizes all covered nondefectors |
 | O-16 | Delegated | EIP-712/SEC-03–05 |
 | O-17 | Delegated | Hash/version on-chain; bodies off-chain |
@@ -1041,7 +1030,7 @@ No owner protocol question remains open in this canonical profile.
 | O-23 | Settled | Lowest-claimant-ID residue |
 | O-24 | Corrected | Finalized eligible weight only; zero reserve only if no finalized contribution; no partial active payout |
 | O-25 | Delegated | IC-10 gift accounting |
-| O-26 | Corrected | No coverage until regroup/payment; paid-invalid hold releases after contentious period without N−3 queue (E-2) |
+| O-26 | Corrected | No coverage until regroup/payment; paid-invalid uncovered base pays the recorded wallet at classification (D-16) |
 | O-27 | Settled | Leader or Advocate may refuse unpaid-invalid return; no on-chain appeal |
 | O-28 | Delegated | A29 outgoing leader or secretary after seven inactive days |
 | O-29 | Delegated | A28 secretary appointment; role sharing allowed at any size |
@@ -1094,7 +1083,7 @@ No owner protocol question remains open in this canonical profile.
 
 The unchanged pre-Governing-Principles package is preserved under `docs/Archive/Pre-Governing-Principles-2026-12-03/`. It is historical evidence, not authority.
 
-The companion worked traces have been recomputed under this canonical file: T03 silence without A08 precondition; T04/T07/T09/T12/T13 ceiling premiums; T06 below-four termination and a regrouping fixture with at least four subgroups, with held premiums released on March 4; T05 pay-then-defect settled at A15 with no PTD cure; T08 three defectors each receive 320 with claim-first, coverage-limited A15 allocation and E-2 held-premium release; T10/T12 close-time allocation; T11 settled D-02/no A09; T13 corrected graceful exit; T14 CR timing/no cancellation; T15/T16 no rounding-residue termination and corrected A26 signers; T17 no PTD rows. T18 covers the secretary defecting during Stage 3 and the top-ranked successor taking over in the same A13 transaction. This is a trace, not a new A interaction.
+Historical companion traces remain evidence for their recorded policy dates. Their old AVAILABLE-credit, day-1/N−3 and paid-invalid Stage-3-hold assertions are superseded by D-16 and are not certification of this new build. Current wallet-payment, C(k+3), recovery-window and paid-invalid behavior is exercised by `RefundWalletQueue.t.sol` and the capped loopback receipts. No historical receipt is rewritten.
 
 ## 14. Sources inspected and execution disclosure
 
@@ -1129,7 +1118,7 @@ Final owner-Reply static recheck: **PASS** — 14 release documents; relative li
 
 ## 22. Gas-bounded redesign addendum (December 7, 2026)
 
-This addendum supersedes conflicting older text above. Historical measurements remain historical. Under the December 7 follow-up amendment, the candidate acceptance ceiling is **8,000,000 gas for each contract/library CREATE transaction** and **3,000,000 gas for every post-creation whole transaction**, including initialization, bootstrap configuration, ordinary actions and maintenance. All stricter operation ceilings in `docs/spec/GAS-REDESIGN-DESIGN.md` and all code-size limits remain unchanged. Creation requires capped loopback receipts and a total deployment-gas report; caller-side `gasleft()` measurements are diagnostic, not receipt-level passes.
+This addendum supersedes conflicting older text above. Historical measurements remain historical. Under the December 8 owner correction, the candidate acceptance ceiling is **8,000,000 gas for each contract/library CREATE transaction** and **4,000,000 gas for every post-creation whole transaction**, including initialization, bootstrap configuration, ordinary actions and maintenance. This supersedes the earlier 3M post-creation ceiling; stricter operation budgets remain non-blocking targets. All stricter operation ceilings in `docs/spec/GAS-REDESIGN-DESIGN.md` and all code-size limits remain unchanged. Creation requires capped loopback receipts and a total deployment-gas report; caller-side `gasleft()` measurements are diagnostic, not receipt-level passes.
 
 Canonical interface deltas:
 

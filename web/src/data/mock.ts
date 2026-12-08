@@ -65,7 +65,7 @@ export function createMockSnapshot(): CommunitySnapshot {
     memberStatus: 'ACTIVE', covered: true, pledge: true, subgroupId: 1,
     savings: '240000000', premiumRequired: '200000000', premiumBase: '200000000', premiumSavings: '0',
     premiumObligationPeriodId: periodId + 1, premiumObligationKind: 'ORDINARY', premiumObligationDeadline: iso(32), premiumWindowOpen: false,
-    premiumPaid: false, allowance: '500000000', refundCredit: '0',
+    premiumPaid: false, allowance: '500000000', refundCredit: '0', refundSweep: { cursor: 1, due: false, active: false },
     secretary: people[1], advocate: people[2], successors: [people[4], people[8], people[5]],
     members: people,
     subgroups: [

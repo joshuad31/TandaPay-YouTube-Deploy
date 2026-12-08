@@ -92,6 +92,10 @@ export class MockAdapter implements Adapter {
       s.injectionThisPeriod = (BigInt(s.injectionThisPeriod) + BigInt(plan.amount || '0')).toString();
       s.overlay = 'NONE';
     }
+    if (id === 'A19-SWEEP') {
+      s.refunds.filter(r => r.status === 'AVAILABLE' || (s.baseState !== 'FRACTURED' && r.status === 'QUEUED')).forEach(r => { r.status = 'PAID'; });
+      s.refundSweep = { cursor: 1, due: false, active: false };
+    }
     if (id === 'A19') {
       s.refunds.filter(r => r.memberId === s.currentMemberId && r.status === 'AVAILABLE').forEach(r => { r.status = 'PAID'; });
     }
@@ -105,10 +109,6 @@ export class MockAdapter implements Adapter {
     if (id === 'A01-PAGES') { s.bootstrap.nextPage += (plan.args[1] as unknown[]).length; }
     if (id === 'A01-ACTIVATE') { s.bootstrap.phase = 'ACTIVATED'; s.baseState = 'INITIALIZED'; s.canInitialize = false; }
     if (id === 'A02') s.subgroups.push({ id: s.subgroups.length + 1, name: `Circle ${s.subgroups.length + 1}`, leaderMemberId: Number(plan.args[0]), memberIds: [], paidCount: 0, valid: false, effectivePeriodId: Number(plan.args[2]) });
-    if (id === 'A27') {
-      const member = s.members.find(m => m.id === s.currentMemberId);
-      if (member) member.address = String(plan.args[1]) as typeof member.address;
-    }
     if (id === 'A28') s.advocate = s.members.find(m => m.address.toLowerCase() === String(plan.args[0]).toLowerCase()) || s.advocate;
     if (id === 'A30' || id === 'A14' || id === 'A15') { s.pendingMaterialization = false; s.dueTransitions = []; s.lastMaterializedAt = new Date().toISOString(); }
     if (id === 'A31') { s.baseState = 'TERMINATED'; s.terminationReason = 'Uncured shortfall at the emergency deadline'; }

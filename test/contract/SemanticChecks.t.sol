@@ -67,6 +67,7 @@ contract SemanticHarness {
         ds.baseState = terminal ? TandaPay.BaseState.TERMINATED : TandaPay.BaseState.INITIALIZED;
         ds.memberCount = uint32(count); ds.currentPeriodId = 2; ds.nextPeriodId = 3; ds.lastMonthPeriodId = 1;
         ds._periodIds.push(1); ds._periodIds.push(2); ds._periods[1].id = 1; ds._periods[2].id = 2;
+        ds._periods[1].monthIndex = 1; ds._monthById[4].stage3End = 1; // C(k+3) fixture month is provisioned.
         for (uint256 id = 1; id <= count; ++id) { ds._members[id].status = TandaPay.MemberStatus.ACTIVE; ds._contributions[1][id].base = 1; }
         TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
         j.kind = TandaPay.JobKind.NO_CLAIM_RETURN; j.phase = 1; j.periodId = 1; j.cursor = 1; j.secondaryCursor = 1;
@@ -75,6 +76,7 @@ contract SemanticHarness {
     }
     function terminalCredit(uint256 id) external view returns (uint256) { return _ds()._terminalMemberCredit[id]; }
     function aggregateRefund(uint256 id) external view returns (uint256) { return _ds()._memberAggregateRefundTotal[id]; }
+    function refundAmount(uint256 id) external view returns (uint256) { return _ds()._memberRefundTotals[id][TandaPay.RefundStatus.AVAILABLE]; }
     function pendingReturns() external view returns (uint256) { return _ds().totalPendingReturns; }
 
     function seedTerminalReserve() external {
@@ -144,7 +146,8 @@ contract SemanticChecksTest is BaseTest {
     }
     function testLiveReturnResidueMovesOnceToNextPrimary() public {
         SemanticHarness h = _newHarness(); h.seedReturn(100, 3, false); h.advance(1);
-        _eq(h.aggregateRefund(1), 33, "first live share"); _eq(h.aggregateRefund(2), 33, "second live share"); _eq(h.aggregateRefund(3), 33, "third live share");
+        _eq(h.refundAmount(1), 33, "first live share"); _eq(h.refundAmount(2), 33, "second live share"); _eq(h.refundAmount(3), 33, "third live share");
+        _eq(h.aggregateRefund(1), 0, "new returns are source records, not aggregate credit");
         _eq(h.periodBalance(2), 1, "live residue belongs to next primary"); _eq(h.pendingReturns(), 0, "in-transit liability cleared");
         (bool ok,,,,,,,,) = h.auditLedger(); _check(ok, "live return ledger invariant");
     }
