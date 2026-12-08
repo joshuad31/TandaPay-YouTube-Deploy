@@ -42,7 +42,7 @@ C-25 companion mapping: this document implements C-01 (settled D-01/D-02/D-03), 
 - Underpayment transfers entirely into refund credit and leaves member unpaid. Overpayment applies required amount and credits excess.
 - Equal shortfall allocations floor to minor units; residue to lowest eligible member ID, then secretary. Claim awards: floor each, residue to lowest claimant ID.
 - Defectors receive all their own funds by credit and same-tx push. No defector payout is reduced by another defector. A13 allocates no savings; all shortfalls are tallied at the two close checks only (GP-08).
-- Claim payout is full CR once, equal among unique whitelisted claimants, atomic all-or-nothing. Whitelisting closes at the end of Stage 2A (day 15); filing remains open through Stage 2A and Stage 2B. At the Stage 2A close, freeze each incident period's whitelisted `claimIds[]` and each covered member's identical frozen list for that period. A12/A13 submit one outcome for the member/period across all IDs in that list, atomically; no member can finalize one claim and defect against another in the same period.
+- Claim payout is full CR once, equal among unique whitelisted claimants, atomic all-or-nothing. Whitelisting closes at the end of Stage 2A (day 15); filing remains open through Stage 2A and Stage 2B. At the Stage 2A close, freeze each funding period's whitelisted `claimIds[]` and each covered member's identical frozen list for that period. A12/A13 submit one outcome for the member/period across all IDs in that list, atomically; no member can finalize one claim and defect against another in the same period.
 - Refunds are credits; **A19** pulls. Defection is the same-tx push exception.
 - Fracture is `>=12%`; numerator is unique defectors against claims in the period, denominator is members covered for the claim's period at that period's premium close (D-01 settled, GP-03). Queue age is period `N-3`, independent of recovery reset.
 - Graceful exit preserves final-period coverage/claim rights, creates no shortfall, no recovery reset.
@@ -126,7 +126,7 @@ The state badge MUST render base and overlay separately, for example `FRACTURED 
 | R03 | Member ID, key, status, subgroup, paid periods, coverage, savings, refunds, joining-pledge flag, nonces, graceful-exit state | Contract member snapshot | Member actions, coverage, balances |
 | R04 | Immutable period/escrow: period ID/kind, CR, balance, eligible balance, contributions, obligations, shortfalls, funded/settled | Contract period/escrow snapshot | Payment, settlement, conservation |
 | R05 | Subgroups: roster, leader, paid count, validity, invalid reason, pending assignments, leader inactivity | Contract subgroup snapshot | S04; leader authority/inactivity |
-| R06 | Claims: incident period, evidence hash/version, status, claimant set, whitelist commitment, frozen per-period `claimIds[]`, per-member/period outcome, awards, responses, defections, paid amount, reserved entitlement | Contract claim/period snapshot | S07/S10; eligibility and settlement |
+| R06 | Claims: incident period/time, funding period, evidence hash/version, status, claimant set, whitelist commitment, frozen per-period `claimIds[]`, per-member/period outcome, awards, responses, defections, paid amount, reserved entitlement | Contract claim/period snapshot | S07/S10; eligibility and settlement |
 | R07 | Shortfalls: cause, escrow, amount, allocations, residual, deadline, status, priority | Contract shortfall snapshot | S11/S12; cure and termination |
 | R08 | Refunds: owner, source period, class, amount, queue time, eligibility time, status, hold reason | Contract refund snapshot | S13/S18; availability |
 | R09 | Roles: secretary, Advocate, subgroup leaders, successors, handovers, nominations, deadlines, role nonces, leader inactivity | Contract role snapshot | S16; all signer authority checks |
@@ -198,7 +198,7 @@ UI hiding is convenience. Contract checks cover money, deadlines, coverage and s
 
 - Persist community/chain/action IDs, period/claim/member, calldata hash, from address, nonce when known, transaction and approval hashes, UTC timestamp.
 - On restart, reconstruct status from wallet history and RPC before showing Retry. Local pending flags are never authoritative.
-- Multi-device safety is contractual where it concerns money, deadlines, coverage or structure: one initialization; one invitation/admission; one joining pledge per member; one assignment response; one premium per member/period; one finalize/defect outcome per member/period across the frozen `claimIds[]`; one payout per incident period; one withdrawal per credit. Browser reminder setting is local to each device and sends no stored authorization.
+- Multi-device safety is contractual where it concerns money, deadlines, coverage or structure: one initialization; one invitation/admission; one joining pledge per member; one assignment response; one premium per member/period; one finalize/defect outcome per member/period across the frozen `claimIds[]`; one payout per funding period; one withdrawal per credit. Browser reminder setting is local to each device and sends no stored authorization.
 - If another device completed the action, show its receipt/state; do not resubmit.
 - A14/A15/A30/A31/A32 are idempotent materializers. Repeats MUST NOT duplicate events, debits, refunds, or payouts; UI may show `NOTHING_TO_SYNC`.
 - Signed actions include chain/domain, community, action type, nonce or period/claim binding, expiry where applicable, and IDs. The A08 joining pledge is irrevocable and is never a period-specific execution authorization.
@@ -277,7 +277,7 @@ Due transitions sort by `(effectiveAt, priority, id)` in exactly this order:
 2. `T-ME` month-end/escrow rename.
 3. `T-S1-close` / A14 Stage 1 close.
 4. `T-S2A` Stage 2A opening.
-5. `T-S2B` Stage 2B opening: freeze each incident period's whitelisted `claimIds[]` and each covered member/period list; emit `Stage2BOpened` and `WhitelistFrozen`.
+5. `T-S2B` Stage 2B opening: freeze each funding period's whitelisted `claimIds[]` and each covered member/period list; emit `Stage2BOpened` and `WhitelistFrozen`.
 6. `T-S3-close` / A15 Stage 3 close.
 7. Non-expiring freeze/halt cure-end materialization.
 8. `T-day4` refund maturity.
@@ -290,7 +290,7 @@ Within each trigger, sort period and shortfall IDs for subgroup-tier traversal, 
 
 ### 4.4 D-01: settled fracture denominator
 
-D-01 is **SETTLED** (GP-03/C-01), not configurable. For each claim, `denominator` is the members covered for the claim's incident period, fixed at that period's premium-window close: members of valid subgroups whose premiums funded that escrow. `numerator` counts each member who defected against a claim in the period once, across all claims. Fracture begins when `defectorCount * 100 >= denominator * 12`. Finalized members, including paid-invalid and unpaid-invalid finalizers, never enter the numerator. A13/A15/A30/A32 display these settled inputs and the result. D-02 uses `SPLIT_PERIOD_CR`; D-03 requires three valid subgroups.
+D-01 is **SETTLED** (GP-03/C-01), not configurable. For each claim, `denominator` is the members covered for the claim's funding period, fixed at that period's premium-window close: members of valid subgroups whose premiums funded that escrow. `numerator` counts each member who defected against a claim in the period once, across all claims. Fracture begins when `defectorCount * 100 >= denominator * 12`. Finalized members, including paid-invalid and unpaid-invalid finalizers, never enter the numerator. A13/A15/A30/A32 display these settled inputs and the result. D-02 uses `SPLIT_PERIOD_CR`; D-03 requires three valid subgroups.
 
 ## 5. Accounting and preview model
 
@@ -552,47 +552,47 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Example.** Member 13 completes A04/A05 admission, opens S03 “Record joining pledge,” then signs standalone A08 `recordJoiningPledge(admissionId,pledgeHash,nonce)`. Closing the browser or losing the key in April does not revoke the pledge: if covered for a March claim, silence finalizes at April's Stage 3 close.
 
-### A10 fileClaimCommitment — F-A10
+### A10 fileClaimCommitment / amendClaim — F-A10
 
-**Purpose/authority.** Commit an off-chain filed claim/evidence version without publishing sensitive evidence. [OD] §8, §10; [A1] 36-day rule; [A2]; [S1] filing. Historical [S9] `submitClaim()` lacked evidence fields and is superseded.
+**Purpose/authority.** Commit the original claim and preserve every pre-whitelist evidence version. Direct owner clarification December 5, 2026; GP-16; C-12 as amended.
 
-**Actors/target.** Eligible claimant signs/calls; no assets.
+**Actors/target.** Eligible claimant files; only the original filer amends. No assets.
 
-**Proposed call.** `fileClaimCommitment(uint256 incidentPeriodId, uint64 incidentAt, address[] coClaimants, bytes32 evidenceHash, uint32 evidenceVersion, bytes32 filingHash, uint256 nonce)`.
+**Calls.** `fileClaimCommitment(FileClaimInput)` and `amendClaim(claimId,expectedVersion,newEvidenceHash,newEvidenceVersion,newFilingHash,nonce)`.
 
-**Off-chain filing.** S08 collects incident date/time/timezone, charter category, narrative, witnesses, encrypted evidence, confidentiality/consent, co-claimants, contact preference. The storage adapter exports encrypted evidence and a manifest, computes evidence hash/version and filing hash locally, and publishes the community-selected URL. No TandaPay-operated evidence service exists. Initial status `FILED_OFFCHAIN`; A10 makes it `COMMITTED`.
+**Off-chain filing.** S08 requires actual incident date/time, narrative, encrypted evidence, co-claimants and consent. Filing time is recorded separately. The storage adapter retains version 1 and each amendment as distinct encrypted objects/manifests; it never overwrites an earlier object. The app derives incident period in the community timezone and displays the target funding/whitelisting period: the present period during Stage 2A, otherwise the next period.
 
-**Availability/validation.** Claimant covered for incident period, including graceful-exit final period; not terminated; no overlay. Filing is allowed in both Stage 2A and Stage 2B; whitelisting remains restricted to days 1–15 (Stage 2A). Incident days 1–3 use that month's whitelist window; later incidents use next month days 1–15. A Stage 2B filing MUST show that the current days 1–15 whitelist window is closed and the claim cannot be whitelisted in that window. Verify unique claimants, incident in period, hashes/version, one active claim per claimant/incident period, nonce. The 36-day incident-to-whitelist limit is a **charter/app norm**: the app warns and may block routine submission, but the contract checks coverage and the Stage 2A/2B filing window, not the 36-day limit. A manually signed stale claim filed while whitelisting is open remains whitelistable and visible; members may defect (GP-16/C-12).
+**Availability/validation.** Filing is open in Stage 2 of the present calendar period. A Stage 2A filing targets the present funding period; a post-day-15 filing targets the next period. An unwhitelisted present-period filing rolls once to the next period at the day-15 freeze, preserving claim ID and complete history. The incident may be earlier, but every claimant must have completed admission by the declared incident time. Present-period coverage is checked at filing only when the present period is the target; target-period coverage is always checked at whitelist. One active claim exists per claimant/target funding period. The 36-day incident-to-whitelisting maximum is a charter/app norm: the app flags it and does not add a contract rejection. Amendments require FILED status, the original filer, the current target period or its first pending rollover, and the exact next version.
 
-**Reads/fields.** R02/R03/R06 plus UI-only U11; incident period/window, member coverage/status, existing claims, evidence manifest/hash/version. U11 never proves on-chain eligibility.
+**Reads/fields.** R02/R03/R06 plus `claimMetadata`, `claimRevisionCount`, `claimRevision` and `admittedAt`; incident/filing/funding times, admission, coverage, version history and commitments.
 
-**Preview/signing.** Public period/timestamp/claimants/hash/version; hidden evidence; deadline; no payout promise; secretary discretion; gas. One signature.
+**Preview/signing.** Show incident and funding periods, claimant set, version, evidence/filing hashes, 36-day warning and no-funds consequence. One signature per filing or amendment.
 
-**Transition/events.** Create claim ID `FILED/COMMITTED`; emit `ClaimFiled`. A pre-whitelist revision calls A10 with claim ID/next version and emits `ClaimFiled` carrying the new version/hash; post-whitelist immutable.
+**Transition/events.** Filing emits `ClaimFiled` and `ClaimFundingPeriodAssigned`. Amendment emits `ClaimAmended`; version 1 and intermediate hashes remain on-chain and retrievable through the versioned storage/UI history.
 
-**Errors/resume.** Ineligible, late, duplicate, invalid hash/period/state. Off-chain filing may survive dropped A10; restart matches filing hash before recommitment.
+**Errors/resume.** Ineligible, future/pre-admission incident, late, duplicate, unauthorized amendment, stale version/nonce. Restart matches filing hash/version before recommitment.
 
-**Example.** March 20 incident → whitelist by April 15 community-time end; evidence v1 committed; secretary sees hash, authorized reviewers see encrypted files.
+**Example.** March 20 incident filed April 2 is funded by April if admission and April coverage are valid. Versions 1→2→3 remain separately viewable before whitelisting.
 
 ### A11 whitelistClaim — F-A11
 
-**Purpose/authority.** Secretary-only whitelist after charter review/write-up. [GP] GP-16/GP-17; [C] C-12/C-13; [OD] §8, §12; [A1]/[A2]; [A3]. Historical [S9] `whitelistClaim(uint256)`.
+**Purpose/authority.** Secretary-only exact-version whitelist after charter review/write-up. GP-16/GP-17; direct owner amendment clarification; C-13.
 
 **Actors/target.** Secretary signs/calls; no assets.
 
-**Proposed call.** `whitelistClaim(uint256 claimId, bytes32 reviewHash, bytes32 writeupHash, bytes32 leaderReviewHash)`.
+**Call.** `whitelistClaim(claimId,expectedEvidenceVersion,expectedEvidenceHash,expectedFilingHash,reviewHash,writeupHash,leaderReviewHash,nonce)`.
 
-**Availability.** S09; applicable Stage 2A; `DEFAULT/FRACTURED`; overlay `NONE`; committed claim, not already whitelisted/rejected.
+**Availability.** S09; Stage 2A of the current target funding period; DEFAULT/FRACTURED; overlay NONE; claim FILED with target period current; claimants covered in that period.
 
-**Reads/fields/validation.** R02/R03/R06/R09/U11; review packet, evidence version, eligibility snapshot, write-up, off-chain leader consultation. Validate secretary/window/hash/claimants and covered incident period. The 36-day limit and consultation are charter/app norms, not contract preconditions; voting is never on-chain. Only the review/consultation hashes are recorded.
+**Reads/fields/validation.** R02/R03/R06/R09 plus metadata/revisions. Show original and every amendment, the exact final version/hash/filing hash, admission/coverage and the 36-day charter warning. A stale reviewed version reverts `StaleClaimVersion`.
 
-**Preview/signing.** Claimants, incident/whitelist periods, evidence hash/version, review hashes, settled D-02 `SPLIT_PERIOD_CR` aggregate formula, secretary accountability. If the secretary is a claimant, explicitly warn “Secretary is whitelisting their own claim”; the contract permits it, the charter should require consultation with other subgroup leaders, and members may defect. Show a non-blocking stale-claim warning when the app's 36-day norm is exceeded. One signature.
+**Preview/signing.** Show exact frozen version, incident and funding periods, review hashes, self-claim warning and leader-consultation norm. One signature.
 
-**Transition/events.** Set `WHITELISTED`; freeze claimant/evidence set and covered-member eligibility; do not snapshot authorization. At the end of Stage 2A (day 15), lazy sync freezes the incident period's `claimIds[]` and the identical list assigned to every member covered for that period, emitting `WhitelistFrozen` with `Stage2BOpened`. A12/A13 use this frozen list for their single member/period outcome; no claim can join an already frozen period. A11 itself emits `ClaimWhitelisted` with secretary/hashes/claimants/time. No funds move.
+**Transition/events.** Set WHITELISTED; freeze exact reviewed commitments; add to funding-period set; emit `ClaimVersionFrozen` and `ClaimWhitelisted`. No content amendment is available afterward; payout/finalization/defection continue normally.
 
-**Errors/repeat.** Wrong role/window/state, invalid evidence, already whitelisted. Repeat shows receipt. Missing secretary blocks A11, not filing/reminders/permissionless time.
+**Errors/repeat.** Wrong role/window/state, invalid or stale version/hash, already whitelisted. Repeat shows receipt.
 
-**Example.** Claim 7 for March with two claimants; CR `2,200,000,000` gives provisional `1,100,000,000` each.
+**Example.** Version 3 is explicitly reviewed and frozen; versions 1 and 2 remain viewable. A version-2 whitelist attempt after version 3 reverts.
 
 ### A12 finalizeClaim — F-A12
 
@@ -600,7 +600,7 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Actors/target.** Eligible member signs/calls; no immediate asset transfer.
 
-**Proposed call.** `finalizePeriodClaims(uint256 incidentPeriodId, uint256[] claimIds, uint256 nonce)`. `claimIds` MUST exactly equal the member's frozen list for that period; omission, addition, reordering or substitution reverts.
+**Proposed call.** `finalizeClaim(uint256 fundingPeriodId, uint256[] claimIds, uint256 nonce)`. `claimIds` MUST exactly equal the member's frozen list for that period; omission, addition, reordering or substitution reverts.
 
 **Availability.** S10; Stage 3 only; member covered for the claim period, including paid-invalid and unpaid-invalid finalizers; nonempty frozen `claimIds[]`; no prior member/period outcome; overlay `NONE`. There is no post-close A12 path: silence already finalized the whole frozen set at close, and defection is also closed.
 
@@ -620,7 +620,7 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Actors/target.** Member signs/calls; community pushes tokens to registered member key in the same transaction. If this member is secretary, the top-ranked successor becomes secretary as the exit takes effect, in the same transaction.
 
-**Proposed call.** `defectFromPeriodClaims(uint256 incidentPeriodId, uint256[] claimIds, uint256 nonce)`. `claimIds` MUST exactly equal the member's frozen list for that period; omission, addition, reordering or substitution reverts.
+**Proposed call.** `defect(uint256 fundingPeriodId, uint256[] claimIds, uint256 nonce)`. `claimIds` MUST exactly equal the member's frozen list for that period; omission, addition, reordering or substitution reverts.
 
 **Availability.** S10; Stage 3 only, never before/after and never as an overlay exit substitute; member covered for the claim period, including affected paid-invalid members; nonempty frozen `claimIds[]`; no prior member/period outcome; overlay `NONE`; default/fractured. No warning/leader acknowledgment on-chain.
 
@@ -664,7 +664,7 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Actors/target.** Any wallet/keeper signs/calls; may trigger outbound payout through the same atomic settlement engine.
 
-**Proposed call.** `closeStage3(uint256 incidentPeriodId)`.
+**Proposed call.** `closeStage3(uint256 fundingPeriodId)`.
 
 **Availability.** S17; due and unprocessed Stage 3 close. A30/any call may already have processed it.
 
@@ -766,21 +766,21 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 ### A20 claimPayout — F-A20
 
-**Purpose/authority.** Permissionless atomic payout of a funded incident period's full CR to all unique whitelisted claimants. [OD] §7–§8; [A1]/[A2]; [D2]. Historical [S9] `withdrawClaimFund(bool)` allowed partial/deficit payout and is superseded.
+**Purpose/authority.** Permissionless atomic payout of a funded funding period's full CR to all unique whitelisted claimants. [OD] §7–§8; [A1]/[A2]; [D2]. Historical [S9] `withdrawClaimFund(bool)` allowed partial/deficit payout and is superseded.
 
 **Actors/target.** Claimant or any keeper signs/calls; community is asset sender; recipients are all unique claimants. No approval.
 
-**Proposed call.** `claimPayout(uint256 incidentPeriodId)`.
+**Proposed call.** `claimPayout(uint256 fundingPeriodId)`.
 
 **Availability.** S07/S18; in an active community, claim set finalized, applicable full CR funded/reserved, no unresolved shortfall, and no prior payout. In `CLAIM_HALT`, allowed only once A16 or savings allocation makes CR fully funded. In `TERMINATED`, only the exact reserved entitlement created by A31 is payable; A31 creates no new full-CR award.
 
-**Reads/validation.** R02/R04/R06/R07/R10; incident period, frozen claimant set, applicable CR or termination reserve, escrow/entitlement, shortfalls, prior payout. For an active full-CR payout compute `award=floor(CR/claimantCount)`; residue `CR-award*count` goes to the lowest claimant ID. Validate exact conservation and nonzero claimant set.
+**Reads/validation.** R02/R04/R06/R07/R10; funding period, frozen claimant set, applicable CR or termination reserve, escrow/entitlement, shortfalls, prior payout. For an active full-CR payout compute `award=floor(CR/claimantCount)`; residue `CR-award*count` goes to the lowest claimant ID. Validate exact conservation and nonzero claimant set.
 
 **Preview/signing.** Full CR, every claimant ID/address/award, residue recipient, escrow debit, atomic all-or-nothing warning, gas, no claimant signature required. Anyone may execute; funds always go to claimants, never caller.
 
 **Transition/external calls.** Mark payout in progress; debit CR from named escrow; for each claimant ascending ID, zero/create entitlement then exact-transfer award; verify each recipient delta; mark all claims `PAID` only after every transfer succeeds. Emit `ClaimPaid` per claimant; settlement completion is derived from R04/R06 and the receipt, not a separate settlement event. Any transfer failure reverts all debits/marks/events; no partial payment.
 
-**Errors/repeat.** Not funded, unresolved shortfall, already paid, transfer failure. Repeat shows settlement receipt. Dropped tx reconciled by incident period/payout ID.
+**Errors/repeat.** Not funded, unresolved shortfall, already paid, transfer failure. Repeat shows settlement receipt. Dropped tx reconciled by funding period/payout ID.
 
 **Example.** CR `2,200,000,000`, three claimants IDs 2, 8, 11: floor award `733,333,333`; residue `1` to ID 2 → `733,333,334`, others `733,333,333`.
 
@@ -1262,7 +1262,7 @@ Archived code is evidence, not authority. “Superseded” means the UI flow imp
 
 | ID | Status | Affected interactions | Settled rule |
 |---|---|---|---|
-| D-01 | **SETTLED** | A01, A13, A14, A15, A30, A31, A32 | Numerator: unique members defecting against claims in the period, once each across claims. Denominator: members covered for the claim's incident period at premium-window close, including later defectors. Fracture at `>=12%`; finalizers never count. |
+| D-01 | **SETTLED** | A01, A13, A14, A15, A30, A31, A32 | Numerator: unique members defecting against claims in the period, once each across claims. Denominator: members covered for the claim's funding period at premium-window close, including later defectors. Fracture at `>=12%`; finalizers never count. |
 | D-02 | **SETTLED** | A01, A11, A12, A13, A15, A20, A31 | One period CR is split among all frozen whitelisted claimants (`SPLIT_PERIOD_CR`), floor equal awards with residue to lowest claimant IDs; no full CR per claim. Stage 3 uses each member/period's frozen `claimIds[]` for one outcome across all claims. |
 | D-03 | **SETTLED** | A01, A14, A15, A31 | At least three valid 4–7-member subgroups (minimum 12 members) at start and continuously; fewer at Stage 1 close terminates immediately. |
 
@@ -1406,4 +1406,14 @@ The UI implementation is acceptable only when all of the following are demonstra
 - [x] **A09 / F-A09 retired** — no revoke/abstain/authorization epoch/late-consent path. Replacement explanation: irrevocable A08 joining pledge and silence finalization.
 - [x] **A22 / F-A22 retired** — no cancel call, control, availability/mapping row or `CANCELLED_BY_SECRETARY` outcome. Replacement: A21 timing plus fracture-only stop at effect.
 - [x] Retired events are absent from active indexes; `CRChangeCancelled` is fracture-only.
+
+
+## December 7 gas-bounded UI delta
+
+1. **Maintenance preflight.** Read `pendingSteps()` and `maintenanceProgress()`. If work is due, show the canonical next `advance(uint256)` transaction, native-gas payer and bounded pending estimate. Do not silently execute it as part of a member action.
+2. **Separate authorization and rebuild.** Wait for the maintenance receipt, refresh snapshot/member nonce/token allowance/quote, invalidate stale previews, then rebuild the member transaction. The Viem adapter selects one canonical ABI signature and encodes a one-function ABI before sending.
+3. **Premium review.** Display base, savings top-up, required gross/maxAmount guard, automatic AVAILABLE credit, external token pull and native fee separately. Approval/balance checks use external pull only. Zero external pull still requires the member's protocol signature.
+4. **Private claim review.** Keep original and every amendment as separate encrypted local records. Explicitly select/review a retained version and private random salt. Whitelist freezes the resulting bundle commitment. Export/import encrypted packets for authorized handoff; document that localStorage is not available on another device and no hosted service is assumed.
+5. **Verified retrieval.** For a frozen final bundle, decrypt bytes and canonical manifest, recompute the domain-bound bundle commitment and compare only with the trusted on-chain frozen hash. Local expected hashes are not authoritative. Original/intermediate versions remain downloadable under existing permissions when bytes exist.
+6. **Claim awards.** Show only the connected member's remaining claimant award. Only that member can submit `claimPayout`; a different wallet is rejected. Unclaimed awards do not expire.
 

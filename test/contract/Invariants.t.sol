@@ -8,7 +8,7 @@ contract LedgerInvariantHandler {
     TandaPay private immutable tp;
     TestToken private immutable token;
     constructor(TandaPay tp_, TestToken token_) { tp = tp_; token = token_; }
-    function step() external { tp.syncTime(64); }
+    function step() external { tp.advance(4); }
     function randomizedStep(uint256 actorRaw, uint256 actionRaw, uint256 value) external {
         uint256 actor = actorRaw % 12 + 1;
         uint256 action = actionRaw % 6;
@@ -21,7 +21,7 @@ contract LedgerInvariantHandler {
                 TandaPay.Contribution memory contribution = tp.contribution(periodId, actor);
                 if (!contribution.paid) {
                     try token.approve(address(tp), required) {} catch {}
-                    try tp.payPremium(periodId, required, member.nonce + 1, new uint256[](0), false) {} catch {}
+                    try tp.payPremium(periodId, required, member.nonce + 1, false) {} catch {}
                 }
             } catch {}
             return;
@@ -73,7 +73,7 @@ contract InvariantsTest is BaseTest {
 
     function _payAtNonce(uint256 i, uint256 periodId_, uint256 nonce) internal returns (uint256 amount) {
         amount = _quote(i, periodId_); _approve(people[i], amount);
-        vm.prank(people[i]); tp.payPremium(periodId_, amount, nonce, new uint256[](0), false);
+        vm.prank(people[i]); tp.payPremium(periodId_, amount, nonce, false);
     }
 
     function testFuzz_PremiumQuoteRoundsUp(uint96 rawCR) public {
@@ -98,18 +98,18 @@ contract InvariantsTest is BaseTest {
         _initCustom(cr, 5);
         vm.warp(APR_START - 2 days);
         for (uint256 i; i < 12; ++i) _pay(i, PID_APRIL, 2);
-        vm.warp(APR_START); tp.syncTime();
+        vm.warp(APR_START); _drain();
 
         vm.warp(APR_START + 1 days);
         address[] memory none = new address[](0);
         vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), none, keccak256("e0"), 1, keccak256("f0"), 3));
         vm.prank(people[1]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), none, keccak256("e1"), 1, keccak256("f1"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("r0"), keccak256("w0"), keccak256("l0"), 4);
-        vm.prank(people[0]); tp.whitelistClaim(2, keccak256("r1"), keccak256("w1"), keccak256("l1"), 5);
+        _whitelistClaim(1, keccak256("r0"), keccak256("w0"), keccak256("l0"), 4);
+        _whitelistClaim(2, keccak256("r1"), keccak256("w1"), keccak256("l1"), 5);
 
         vm.warp(MAY_START - 1 days);
         for (uint256 i; i < 12; ++i) _payAtNonce(i, PID_MAY, i == 0 ? 6 : i == 1 ? 4 : 3);
-        vm.warp(MAY_START + 2 days); tp.syncTime();
+        vm.warp(MAY_START + 2 days); _drain();
         TandaPay.Claim memory c0 = tp.claimInfo(1); TandaPay.Claim memory c1 = tp.claimInfo(2);
         _eq(c0.awards.length, 1, "first claimant award"); _eq(c1.awards.length, 1, "second claimant award");
         _eq(c0.awards[0] + c1.awards[0], cr, "awards conserve CR");
@@ -126,9 +126,9 @@ contract InvariantsTest is BaseTest {
         for (uint256 i; i < 16; ++i) {
             if (i == skipped) continue;
             uint256 amount = _quote(i, PID_MAY) + extra;
-            _approve(people[i], amount); vm.prank(people[i]); tp.payPremium(PID_MAY, amount, 3, new uint256[](0), false);
+            _approve(people[i], amount); vm.prank(people[i]); tp.payPremium(PID_MAY, amount, 3, false);
         }
-        vm.warp(MAY_START); tp.syncTime();
+        vm.warp(MAY_START); _drain();
         _check(tp.shortfallCount() >= 1, "shortfall was created for the missed member and invalid subgroup refunds");
         _check(tp.refundCount() >= 3, "paid-invalid premiums were refunded");
         _assertAccounting();
@@ -142,7 +142,7 @@ contract InvariantsTest is BaseTest {
         _check(handler.audit(), "audit after premium");
         handler.step(); _check(handler.audit(), "audit after bounded time step");
         for (uint256 i = 1; i < 12; ++i) _pay(i, PID_APRIL, 2);
-        vm.warp(APR_START); handler.step(); _claim(0); handler.step();
+        vm.warp(APR_START); _drain(); _claim(0); handler.step();
         _check(handler.audit(), "audit after claim and catch-up");
         vm.warp(MAY_START - 1 days); for (uint256 i; i < 12; ++i) _payAtNonce(i, PID_MAY, i == 0 ? 5 : 3);
         handler.step(); _check(handler.audit(), "audit after next-period payments");
@@ -156,7 +156,8 @@ contract InvariantsTest is BaseTest {
         for (uint256 month = 1; month < 10; ++month) {
             vm.warp(calendar[month].start - 2 days);
             for (uint256 i; i < 12; ++i) _payAtNonce(i, PID_MARCH + month, month + 1);
-            vm.warp(calendar[month].start); tp.syncTime(64);
+            vm.warp(calendar[month].start); _drain();
+            vm.warp(calendar[month].start + 4 days); _drain();
         }
         vm.warp(calendar[10].start + 9 days);
         bool complete = tp.syncTime(1);

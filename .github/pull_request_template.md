@@ -1,5 +1,11 @@
 ## Problem and resulting behavior
 
+## Specification identity
+
+- Spec IDs / FIND IDs:
+- Baseline or working-tree identity:
+- Authority for any intended-rule change:
+
 ## Validation actually performed
 
 Identify commands, results and environment. Distinguish local tests from public-testnet, real-wallet and HTTPS acceptance. State anything not checked.

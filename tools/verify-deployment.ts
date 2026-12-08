@@ -50,9 +50,11 @@ async function main() {
     client.readContract({ address: record.communityAddress, abi, functionName: 'MAX_SUBGROUPS' }),
   ]);
   assertCommunityLimits(config, Number(maxMembers), Number(maxSubgroups));
-  const cap = 16_777_216;
-  for (const tx of record.transactions || []) if (Number(tx.gasLimit) > cap) throw new Error(`Transaction ${tx.hash} exceeds Base gas cap`);
-  for (const tx of record.tokenDistribution || []) if (Number(tx.gasLimit) > cap) throw new Error(`Token distribution ${tx.hash} exceeds Base gas cap`);
+  const postCreationCap = 3_000_000;
+  const creationCap = 8_000_000;
+  const isCreate = (tx: any) => tx?.transactionType === 'CREATE' || (tx?.contractName === 'DeployerFactory' && tx?.function === 'create') || /CREATE/i.test(`${tx?.contractName || ''} ${tx?.function || ''}`);
+  for (const tx of record.transactions || []) if (Number(tx.gasLimit) > (isCreate(tx) ? creationCap : postCreationCap)) throw new Error(`Transaction ${tx.hash} exceeds ${isCreate(tx) ? 'creation' : 'post-creation'} gas cap`);
+  for (const tx of record.tokenDistribution || []) if (Number(tx.gasLimit) > postCreationCap) throw new Error(`Token distribution ${tx.hash} exceeds post-creation gas cap`);
   if (Number(bootstrap.foundersLoaded) !== config.initialMembers.length || Number(bootstrap.subgroupsLoaded) !== config.initialSubgroups.length || Number(bootstrap.successorsLoaded) !== config.successorMemberIds.length || Number(bootstrap.calendarMonthsLoaded) < 24) throw new Error('Bootstrap progress does not match the committed configuration');
   if (String(token).toLowerCase() !== record.tokenAddress.toLowerCase() || String(communityId).toLowerCase() !== config.communityId.toLowerCase() || String(charterHash).toLowerCase() !== config.charterHash.toLowerCase()) throw new Error('Immutable identity mismatch');
   if (Number(monthCount) < 24 || Number(monthsRemaining) < 2 || Number(baseState) === 0 || Number(bootstrap.phase) !== 3) throw new Error('Bootstrap activation/calendar verification failed');

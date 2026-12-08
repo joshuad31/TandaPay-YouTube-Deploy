@@ -83,6 +83,8 @@ The deployer must record a pass/fail and evidence for every check:
 
 A01 is now authenticated bounded bootstrap: the deployer commits one complete, validated configuration; anyone relays precommitted calendar, subgroup, founder and successor pages in order; permissionless activation starts the community exactly once. The legacy atomic `initialize(cfg)` reverts with `UseBoundedBootstrap`. A02–A05 cannot construct the founding roster after activation. A page relay may resume after interruption from the exact persisted `bootstrapConfig`; it may not regenerate the calendar or replace the committed configuration.
 
+The FIND-02/03/04 claim-fix working tree changes the contract ABI and runtime. It has not been deployed. A future deployment must compile and link the new source, regenerate the ABI, run the full suites, and create a new manifest/receipt set; the baseline `Local-Bootstrap-70` evidence does not transfer.
+
 
 ## 5. Build and test gates
 

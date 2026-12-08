@@ -5,7 +5,7 @@ import {TandaPay} from "../../contracts/TandaPay.sol";
 
 contract BootstrapTest is BaseTest {
     event log_named_uint(string key, uint256 value);
-    uint256 internal constant BASE_TX_GAS_CAP = 16_777_216;
+    uint256 internal constant BASE_TX_GAS_CAP = 3_000_000;
 
     function _config(uint256 founders) internal returns (TandaPay.InitializeConfig memory cfg, TandaPay.BootstrapPage[] memory pages) {
         uint256 groupSize = founders >= 20 ? 5 : 4;
@@ -37,8 +37,8 @@ contract BootstrapTest is BaseTest {
         TandaPay.BootstrapPage[] memory pages;
         (cfg, pages) = _config(70);
         digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
         }
@@ -53,7 +53,7 @@ contract BootstrapTest is BaseTest {
         TandaPay.BootstrapStatus memory status = tp.bootstrapStatus();
         _eq(uint256(status.phase), uint256(TandaPay.BootstrapPhase.LOADING), "loading phase");
         _eq(status.nextPage, 0, "no pages yet"); _eq(status.totalPages, pages.length, "page total");
-        vm.expectRevert(abi.encodeWithSelector(TandaPay.NotInitialized.selector)); tp.syncTime();
+        vm.expectRevert(abi.encodeWithSelector(TandaPay.NotInitialized.selector)); tp.advance(4);
         vm.expectRevert(abi.encodeWithSelector(TandaPay.NotInitialized.selector)); tp.memberInfo(1);
 
         TandaPay.BootstrapPage[] memory first = new TandaPay.BootstrapPage[](1); first[0] = pages[0];
@@ -62,14 +62,14 @@ contract BootstrapTest is BaseTest {
         vm.prank(people[1]); tp.applyBootstrapPages(digest, first);
         _eq(tp.bootstrapStatus().nextPage, 1, "verified replay is a no-op");
         vm.prank(people[2]); vm.expectRevert(abi.encodeWithSelector(TandaPay.WrongBootstrapDigest.selector)); tp.applyBootstrapPages(keccak256("wrong"), first);
-        for (uint256 i = 1; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4);
+        for (uint256 i = 1; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3);
             TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[i % 3]); tp.applyBootstrapPages(digest, batch);
         }
         _eq(uint256(tp.bootstrapStatus().phase), uint256(TandaPay.BootstrapPhase.READY), "ready phase");
-        vm.expectRevert(abi.encodeWithSelector(TandaPay.NotInitialized.selector)); tp.payPremium(PID_MARCH, 110, 1, new uint256[](0), false);
+        vm.expectRevert(abi.encodeWithSelector(TandaPay.NotInitialized.selector)); tp.payPremium(PID_MARCH, 110, 1, false);
         vm.prank(people[2]); tp.activateBootstrap(digest);
         _eq(uint256(tp.bootstrapStatus().phase), uint256(TandaPay.BootstrapPhase.ACTIVATED), "activated phase");
         _eq(uint256(tp.baseState()), uint256(TandaPay.BaseState.INITIALIZED), "live state");
@@ -112,8 +112,8 @@ contract BootstrapTest is BaseTest {
         uint256 beginGas = before - gasleft(); emit log_named_uint("beginBootstrap gas", beginGas);
         _le(beginGas, BASE_TX_GAS_CAP, "begin exceeds Base transaction cap");
         uint256 maxPageGas;
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3);
             TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             before = gasleft(); vm.prank(people[i % 3]); tp.applyBootstrapPages(digest, batch);
@@ -162,8 +162,8 @@ contract BootstrapTest is BaseTest {
         cfg.members[0].key = oldKey; cfg.secretary = oldKey; cfg.advocate = oldKey;
         TandaPay.BootstrapPage[] memory pages = _bootstrapPages(cfg);
         bytes32 digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
         }
@@ -186,7 +186,7 @@ contract BootstrapTest is BaseTest {
         (TandaPay.InitializeConfig memory cfg, TandaPay.BootstrapPage[] memory pages) = _config(70);
         bytes32 digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
         uint256 snap = vm.snapshot();
-        uint256[4] memory sizes = [uint256(4), 8, 12, 16];
+        uint256[3] memory sizes = [uint256(4), 8, 12];
         for (uint256 s; s < sizes.length; ++s) {
             uint256 pagesPerTx = sizes[s] / 4; uint256 maxGas;
             for (uint256 i; i < pages.length; i += pagesPerTx) {
@@ -196,7 +196,7 @@ contract BootstrapTest is BaseTest {
                 uint256 used = before - gasleft(); if (used > maxGas) maxGas = used;
             }
             emit log_named_uint("founders per transaction", sizes[s]); emit log_named_uint("max batch gas", maxGas);
-            _le(maxGas, BASE_TX_GAS_CAP, "batch exceeds Base cap"); _le(maxGas, 5_000_000, "batch exceeds 5M target");
+            _le(maxGas, BASE_TX_GAS_CAP, "batch exceeds Base cap"); _le(maxGas, 3_000_000, "batch exceeds 3M owner ceiling");
             _check(vm.revertTo(snap), "snapshot restore");
         }
     }
@@ -217,10 +217,10 @@ contract BootstrapTest is BaseTest {
         TandaPay.FileClaimInput memory claim = TandaPay.FileClaimInput(1, 0, emptyAddresses, bytes32(0), 0, bytes32(0), 1);
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.appendCalendarMonths.selector, new TandaPay.MonthConfig[](0)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.appendNextCalendarMonths.selector, uint256(1)));
-        _expectNotInitialized(abi.encodeWithSelector(bytes4(keccak256("syncTime()"))));
+        _expectNotInitialized(abi.encodeWithSelector(TandaPay.advance.selector, uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(bytes4(keccak256("syncTime(uint256)")), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.syncThrough.selector, uint256(1)));
-        _expectNotInitialized(abi.encodeWithSelector(TandaPay.payPremium.selector, uint256(1), uint256(1), uint256(1), emptyIds, false));
+        _expectNotInitialized(abi.encodeWithSelector(TandaPay.payPremium.selector, uint256(1), uint256(1), uint256(1), false));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.createSubgroup.selector, uint256(1), bytes32(0), uint256(1), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.inviteMember.selector, address(1), uint256(1), bytes32(0), uint256(1), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.approveAssignment.selector, uint256(1), uint256(1), uint256(1), true, uint256(1), uint256(1), uint256(1), bytes("")));
@@ -228,7 +228,7 @@ contract BootstrapTest is BaseTest {
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.recordJoiningPledge.selector, uint256(1), bytes32(0), uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.withdrawRefund.selector, emptyIds, uint256(0)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.fileClaimCommitment.selector, claim));
-        _expectNotInitialized(abi.encodeWithSelector(TandaPay.whitelistClaim.selector, uint256(1), bytes32(0), bytes32(0), bytes32(0), uint256(1)));
+        _expectNotInitialized(abi.encodeWithSelector(TandaPay.whitelistClaim.selector, uint256(1), uint32(1), bytes32(0), bytes32(0), bytes32(0), bytes32(0), uint256(1), uint64(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.finalizeClaim.selector, uint256(1), emptyIds, uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.defect.selector, uint256(1), emptyIds, uint256(1)));
         _expectNotInitialized(abi.encodeWithSelector(TandaPay.injectShortfall.selector, uint256(1), uint256(1), uint256(1)));
@@ -257,8 +257,8 @@ contract BootstrapTest is BaseTest {
         for (uint256 i; i < 14; ++i) cfg.subgroups[i].leaderMemberId = i < 7 ? i * 4 + 1 : 29 + (i - 7) * 6;
         TandaPay.BootstrapPage[] memory pages = _bootstrapPages(cfg);
         bytes32 digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
         }
@@ -266,12 +266,20 @@ contract BootstrapTest is BaseTest {
         _eq(tp.memberCount(), 70, "mixed layout population"); _eq(tp.subgroupCount(), 14, "mixed layout groups"); _assertAccounting();
     }
 
+    function testLifetimeCapDoesNotReuseDepartureSlot() public {
+        (TandaPay.InitializeConfig memory cfg,) = _activate70();
+        vm.prank(cfg.members[69].key); tp.quit(PID_MARCH, 1);
+        _eq(tp.memberCount(), 70, "departure preserves lifetime counter");
+        vm.prank(cfg.members[0].key); vm.expectRevert(abi.encodeWithSelector(TandaPay.CommunityFull.selector)); tp.inviteMember(address(0xbeef), 1, keccak256("consent"), 1, block.timestamp + 1 days);
+        _eq(tp.memberCount(), 70, "no member 71 after departure");
+    }
+
     function testActivationCannotMoveOutsideCommittedWindow() public {
         _deploy(); vm.warp(1_806_537_600 - 31 days + 10 days);
         (TandaPay.InitializeConfig memory cfg, TandaPay.BootstrapPage[] memory pages) = _config(12);
         bytes32 digest = tp.computeBootstrapDigest(cfg); vm.prank(deployer); tp.beginBootstrap(cfg, digest);
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3); TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
         }

@@ -19,18 +19,19 @@ describe('web/contract ABI parity', () => {
 
   it('does not expose retired actions', () => {
     const names = new Set<string>(tandaPayAbi.filter(item => item.type === 'function').map(item => item.name));
-    for (const retired of ['authorizeAutopay', 'revokeAutoFinalize', 'cancelCRChange', 'closePremiumWindow', 'emergencySecretaryHandoff']) {
+    for (const retired of ['authorizeAutopay', 'revokeAutoFinalize', 'cancelCRChange', 'closePremiumWindow', 'emergencySecretaryHandoff', 'amendClaim']) {
       expect(names.has(retired)).toBe(false);
     }
   });
 });
 
 describe('web transaction plans', () => {
-  it('builds the actual five-argument premium call', () => {
+  it('builds the canonical exact-or-revert four-argument premium call', () => {
     const snapshot = createMockSnapshot();
     const plan = premiumPlan(snapshot);
     expect(plan.functionName).toBe('payPremium');
-    expect(plan.args).toEqual([snapshot.premiumObligationPeriodId, snapshot.premiumRequired, snapshot.memberNonce + 1, [], false]);
+    expect(plan.functionSignature).toBe('payPremium(uint256,uint256,uint256,bool)');
+    expect(plan.args).toEqual([snapshot.premiumObligationPeriodId, snapshot.premiumRequired, snapshot.memberNonce + 1, false]);
   });
 
   it('keeps approval separate from payment', () => {
@@ -54,20 +55,21 @@ describe('web transaction plans', () => {
   it('uses actual sync, recovery and termination arguments', () => {
     const snapshot = createMockSnapshot();
     snapshot.lastMonthPeriodId = 202603;
-    expect(defaultPlan(snapshot, 'sync').args).toEqual([]);
-    expect(defaultPlan(snapshot, 'close-premium').functionName).toBe('syncTime');
+    expect(defaultPlan(snapshot, 'sync').args).toEqual([4]);
+    expect(defaultPlan(snapshot, 'close-premium').functionName).toBe('advance');
     expect(defaultPlan(snapshot, 'recover').args).toEqual([202603]);
     expect(defaultPlan(snapshot, 'terminate').args).toHaveLength(1);
   });
 
-  it('uses one human-text to minor-unit conversion for approval and payment', () => {
+  it('uses exact-or-revert gross guard and external-pull approval', () => {
     const snapshot = createMockSnapshot();
     expect(formatAmountInput(snapshot.premiumRequired)).toBe('200');
-    expect(premiumAmountReview(snapshot.premiumRequired, '200')).toEqual({ minorUnits: '200000000', classification: 'exact payment', refund: '0' });
-    expect(premiumAmountReview(snapshot.premiumRequired, '199')).toEqual({ minorUnits: '199000000', classification: 'underpayment', refund: '199000000' });
-    expect(premiumAmountReview(snapshot.premiumRequired, '200.25')).toEqual({ minorUnits: '200250000', classification: 'overpayment', refund: '250000' });
-    expect(approvalPlan(snapshot, premiumAmountReview(snapshot.premiumRequired, '200.25').minorUnits).amount).toBe('200250000');
-    expect(premiumPlan(snapshot, '200250000').args[1]).toBe('200250000');
+    expect(premiumAmountReview(snapshot.premiumRequired, '200')).toEqual({ minorUnits: '200000000', classification: 'exact-or-revert', refund: '0' });
+    expect(() => premiumAmountReview(snapshot.premiumRequired, '199')).toThrow(/maxAmount/);
+    expect(approvalPlan(snapshot).amount).toBe(snapshot.premiumRequired);
+    snapshot.refundCredit = '50000000';
+    expect(approvalPlan(snapshot).amount).toBe('150000000');
+    expect(premiumPlan(snapshot).args[1]).toBe(snapshot.premiumRequired);
   });
 
   it('binds the full filing payload with a real digest', () => {

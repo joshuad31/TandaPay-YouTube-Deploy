@@ -265,3 +265,13 @@ Validation:
 - Resume against the activated record: **PASS** using the persisted configuration.
 
 No measured write exceeds Base's 16,777,216-gas transaction cap. Two measured writes exceed the 5M engineering target and have documented exceptions: mature premium (13,414,093 gas) and Stage 3 catch-up (5,253,110 gas). Base Sepolia remains blocked by the missing dedicated test key/address; explorer, Docker/HTTPS and real-wallet acceptance remain unperformed.
+
+## December 5, 2026 — specification integration and claim lifecycle fix
+
+- Archived the exact pre-integration spec package under `docs/Archive/Pre-Spec-Integration-2026-12-05/` with SHA-256 provenance.
+- Added `docs/spec/` baseline, authority, findings, pilot/full ABI traceability, intended-vs-built, troubleshooting, expectations, glossary, scenarios and AI guidance.
+- Added structural trace CI covering 118 functions, 46 errors and 58 events.
+- Implemented FIND-02/03/04: separate incident/funding/filing/whitelist times; completed-admission history; prior-period incidents; append-only pre-whitelist amendments; exact-version freeze; post-whitelist content rejection; versioned encrypted UI archive.
+- Added Communities protocol/charter sidecars without changing adopted charter/pledge bytes or the 101-file legacy runtime snapshot.
+- Validation: Forge 57 passed; npm 72 passed; typecheck/build passed; Communities 64 tests, doctor and sidecar checks passed.
+- Claim-fix runtime is 22,422 bytes. No measured write exceeds 16,777,216 gas. The build is not deployed; no commit, push or runtime migration was performed.

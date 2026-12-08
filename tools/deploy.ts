@@ -48,13 +48,17 @@ function parseArgs(argv: string[]): Args {
   }
   return args;
 }
-const BASE_TX_GAS_CAP = 16_777_216n;
-function assertTransactionGasLimit(gas: bigint | string | number | undefined, label: string) {
+const CREATE_TX_GAS_CAP = 8_000_000n;
+const BASE_TX_GAS_CAP = 3_000_000n;
+function isCreationTransaction(tx: any) {
+  return tx?.transactionType === 'CREATE' || (tx?.contractName === 'DeployerFactory' && tx?.function === 'create') || /CREATE/i.test(`${tx?.contractName || ''} ${tx?.function || ''}`);
+}
+function assertTransactionGasLimit(gas: bigint | string | number | undefined, label: string, cap = BASE_TX_GAS_CAP) {
   const limit = gas === undefined ? 0n : BigInt(gas);
-  if (limit === 0n || limit > BASE_TX_GAS_CAP) throw new Error(`${label} gas limit ${limit} exceeds Base transaction cap ${BASE_TX_GAS_CAP}`);
+  if (limit === 0n || limit > cap) throw new Error(`${label} gas limit ${limit} exceeds cap ${cap}`);
 }
 function assertBroadcastGasLimits(broadcast: any) {
-  for (const tx of broadcast.transactions || []) assertTransactionGasLimit(tx.transaction?.gas, `${tx.contractName || 'transaction'} ${tx.function || ''}`.trim());
+  for (const tx of broadcast.transactions || []) assertTransactionGasLimit(tx.transaction?.gas, `${tx.contractName || 'transaction'} ${tx.function || ''}`.trim(), isCreationTransaction(tx) ? CREATE_TX_GAS_CAP : BASE_TX_GAS_CAP);
 }
 function run(command: string, args: string[], env: NodeJS.ProcessEnv = process.env) {
   const result = spawnSync(command, args, { cwd: process.cwd(), env, encoding: 'utf8' });
@@ -224,7 +228,7 @@ async function verifyAndRecord(config: any, client: ReturnType<typeof createPubl
   if (String(token).toLowerCase() !== config.tokenAddress.toLowerCase() || String(communityId).toLowerCase() !== config.communityId.toLowerCase() || String(charterHash).toLowerCase() !== config.charterHash.toLowerCase()) throw new Error('Deployed immutable identity mismatch');
   if (Number(baseState) === 0 || Number(monthCount) < 24 || Number(monthsRemaining) < 24 || Number(bootstrap.phase) !== 3) throw new Error('Bootstrap activation/calendar verification failed');
   if (Number(bootstrap.foundersLoaded) !== config.initialMembers.length || Number(bootstrap.subgroupsLoaded) !== config.initialSubgroups.length || Number(bootstrap.successorsLoaded) !== config.successorMemberIds.length || Number(bootstrap.calendarMonthsLoaded) !== bootstrapConfig.calendar.length) throw new Error('Bootstrap progress does not match the committed configuration');
-  const txs: Array<{ hash?: string; contractName: string | null; contractAddress: string | null; block: number | null; gasUsed?: number; gasLimit?: number; status?: string }> = (broadcast.transactions || []).map((tx: any) => ({ hash: tx.hash, contractName: tx.contractName || null, contractAddress: tx.contractAddress || null, block: null, gasLimit: tx.transaction?.gas ? Number(BigInt(tx.transaction.gas)) : undefined }));
+  const txs: Array<{ hash?: string; contractName: string | null; contractAddress: string | null; transactionType?: string | null; function?: string | null; block: number | null; gasUsed?: number; gasLimit?: number; status?: string }> = (broadcast.transactions || []).map((tx: any) => ({ hash: tx.hash, contractName: tx.contractName || null, contractAddress: tx.contractAddress || null, transactionType: tx.transactionType || null, function: tx.function || null, block: null, gasLimit: tx.transaction?.gas ? Number(BigInt(tx.transaction.gas)) : undefined }));
   for (const tx of txs) if (tx.hash) {
     try { const transaction = await client.getTransaction({ hash: tx.hash as `0x${string}` }); const receipt = await client.getTransactionReceipt({ hash: tx.hash as `0x${string}` }); tx.block = Number(receipt.blockNumber); tx.gasUsed = Number(receipt.gasUsed); tx.gasLimit = Number(transaction.gas); tx.status = receipt.status; } catch { /* retained as unverified */ }
   }
@@ -245,7 +249,7 @@ async function verifyAndRecord(config: any, client: ReturnType<typeof createPubl
     bytecodeHashes: { community: keccak256(communityCode), ...Object.fromEntries(await Promise.all(Object.entries(libraries).map(async ([name, address]) => [name, keccak256((await client.getCode({ address: address as Address }))!)]))) },
     transactions: txs, deploymentBlock, explorer, calendarMonths: Number(monthCount), confirmations: config.confirmations,
     networkGasLimit: Number((await client.getBlock({ blockTag: 'latest' })).gasLimit), tokenDistribution,
-    transactionGasCap: 16_777_216, transactionCapEnforced: true,
+    creationGasCap: 8_000_000, transactionGasCap: 3_000_000, creationCapEnforced: true, transactionCapEnforced: true,
     maxMembers: Number(maxMembers), maxSubgroups: Number(maxSubgroups),
     bootstrap: { digest: bootstrap.digest, phase: Number(bootstrap.phase), nextPage: Number(bootstrap.nextPage), totalPages: Number(bootstrap.totalPages), foundersLoaded: Number(bootstrap.foundersLoaded), subgroupsLoaded: Number(bootstrap.subgroupsLoaded), successorsLoaded: Number(bootstrap.successorsLoaded), calendarMonthsLoaded: Number(bootstrap.calendarMonthsLoaded) },
     signingMode, calendarAuthority: 'Permissionless deterministic append using the immutable A01 timezone rule; caller-chosen or inexact timestamps revert.',

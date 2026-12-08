@@ -1,0 +1,139 @@
+- id: A01
+  title: authenticated bounded bootstrap
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a01-bounded-bootstrap
+    authority: [LOG:D-14, GP-22]
+    release_profile: v1.0-70
+  observed:
+    summary: Deployer commits one validated config and page hashes; anyone relays ordered pages; permissionless activation starts once; legacy initialize reverts.
+    abi: [beginBootstrap, applyBootstrapPages, activateBootstrap, initialize]
+  tests:
+    - name: BootstrapTest
+      asserts: 70 founders activate; 71 revert CommunityFull; replay/order/digest/window and every pre-activation mutator.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: deployments/31337/Local-Bootstrap-70.manifest.json, evidence: local}
+  conformance: NOT_REVIEWED
+  coverage: ASSERTED
+  findings: [FIND-06, FIND-07]
+
+- id: A06
+  title: payPremium
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a06-paypremium
+    authority: [GP-05, GP-07, ACC-02, ACC-03]
+    release_profile: v1.0-70
+  observed:
+    summary: Exact-or-revert gross with maxAmount guard, automatic AVAILABLE refund credit, external-only pull and immutable window-open base snapshot.
+    abi: [payPremium, premiumQuote, basePremiumFor, availableRefund]
+  tests:
+    - name: GasTest
+      asserts: 70 active members across 36 months; every measured write under transaction cap.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: deployments/31337/Local-Bootstrap-70.manifest.json, evidence: local}
+  conformance: NOT_REVIEWED
+  coverage: PARTIAL
+  findings: [FIND-10, FIND-13]
+
+- id: A10
+  title: fileClaimCommitment and amendClaim
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a10-fileclaimcommitment-and-amendclaim
+    authority: [GP-16, OWNER:2026-12-05-CLAIM-TIMING, OWNER:2026-12-05-AMENDMENT]
+    release_profile: claim-fix-working-tree
+  observed:
+    summary: Immutable original filing; private encrypted amendments only; future eligible whitelist windows without one-roll expiry.
+    abi: [fileClaimCommitment, claimMetadata, admittedAt]
+  tests:
+    - name: ClaimLifecycleTest
+      asserts: Prior-period incident uses current funding; pre-admission rejects; v1-v2-v3 retained; exact freeze and stale/unauthorized rejection.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: null, evidence: none}
+  conformance: NOT_REVIEWED
+  coverage: ASSERTED
+  findings: [FIND-02, FIND-03, FIND-04]
+
+- id: A11
+  title: whitelistClaim
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a11-whitelistclaim
+    authority: [GP-16, GP-17, OWNER:2026-12-05-AMENDMENT]
+    release_profile: claim-fix-working-tree
+  observed:
+    summary: Freezes explicit private reviewed bundle/version and deadline; three unique claimants maximum; 36-day age remains app/charter only.
+    abi: [whitelistClaim]
+  tests:
+    - name: ClaimLifecycleTest
+      asserts: Stale version reverts; v3 freezes; post-whitelist amendment reverts.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: null, evidence: none}
+  conformance: NOT_REVIEWED
+  coverage: ASSERTED
+  findings: [FIND-03, FIND-04]
+
+- id: A13
+  title: defect
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a13-defect
+    authority: [GP-02, GP-08, GP-10, GP-20]
+    release_profile: claim-fix-working-tree
+  observed:
+    summary: Working tree validates claim funding period; financial behavior otherwise unchanged.
+    abi: [defect]
+  tests:
+    - name: FullCommunityTest
+      asserts: 70-member fracture and recovery; accounting conserved.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: null, evidence: none}
+  conformance: NOT_REVIEWED
+  coverage: PARTIAL
+  findings: [FIND-03]
+
+- id: A15
+  title: closeStage3
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a15-closestage3
+    authority: [GP-01, GP-06, GP-08, GP-21]
+    release_profile: claim-fix-working-tree
+  observed:
+    summary: Funding-period claim set drives finalization; awards become claimant-only pull liabilities; bounded maintenance remains available.
+    abi: [closeStage3, advance, syncTime]
+  tests:
+    - name: GasTest
+      asserts: 70-member Stage 3 paths are measured against the new 3M whole-transaction policy; stricter 800k close ceiling remains a reported acceptance check.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: null, evidence: none}
+  conformance: NOT_REVIEWED
+  coverage: PARTIAL
+  findings: [FIND-03, FIND-13]
+
+- id: A30
+  title: advance bounded maintenance
+  intended:
+    rule: docs/TANDAPAY-COMPLETE-SPECIFICATION.md#a30-synctime
+    authority: [GP-06, GP-08, GP-21, DEPLOY:D-8]
+    release_profile: v1.0-70
+  observed:
+    summary: advance(maxSteps), truthful pending/progress views, monotonic terminal job and compatibility syncTime(uint256); no no-arg overload.
+    abi: [advance, syncTime, syncThrough, pendingSteps, maintenanceProgress]
+  tests:
+    - name: InvariantsTest
+      asserts: Bounded catch-up leaves remaining transitions pending; late/timely convergence regressions.
+  last_run: 2026-12-07
+  run: RUN-2026-12-07-GAS-BOUNDED
+  source_profile: gas-redesign-working-tree
+  deployment: {manifest: deployments/31337/Local-Bootstrap-70.manifest.json, evidence: local}
+  conformance: NOT_REVIEWED
+  coverage: ASSERTED
+  findings: [FIND-09, FIND-14, FIND-15]

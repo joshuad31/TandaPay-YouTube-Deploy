@@ -136,8 +136,8 @@ abstract contract BaseTest {
         bytes32 digest = tp.computeBootstrapDigest(cfg);
         vm.prank(deployer); tp.beginBootstrap(cfg, digest);
         TandaPay.BootstrapPage[] memory pages = _bootstrapPages(cfg);
-        for (uint256 i; i < pages.length; i += 4) {
-            uint256 count = _minBootstrap(pages.length - i, 4);
+        for (uint256 i; i < pages.length; i += 3) {
+            uint256 count = _minBootstrap(pages.length - i, 3);
             TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
             for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
             vm.prank(people[0]); tp.applyBootstrapPages(digest, batch);
@@ -164,35 +164,46 @@ abstract contract BaseTest {
     }
     function _ordinary16() internal {
         vm.warp(APR_START - 2 days); for (uint256 i; i < 16; ++i) _pay(i, PID_APRIL, 2);
-        vm.warp(APR_START); tp.syncTime();
+        vm.warp(APR_START); _drain();
     }
     function _approve(address who, uint256 amount) internal { vm.prank(who); token.approve(address(tp), amount); }
     function _payInit(uint256 i) internal { _payInitAt(i, PID_MARCH); }
     function _payInitAt(uint256 i, uint256 periodId) internal {
         uint256 amount = tp.firstInitPayment();
         _approve(people[i], amount);
-        vm.prank(people[i]); tp.payPremium(periodId, amount, 1, new uint256[](0), false);
+        vm.prank(people[i]); tp.payPremium(periodId, amount, 1, false);
     }
     function _quote(uint256 i, uint256 periodId) internal view returns (uint256) {
         (,, uint256 required,) = tp.premiumQuote(i + 1, periodId); return required;
     }
     function _pay(uint256 i, uint256 periodId, uint256 nonce) internal returns (uint256 amount) {
         amount = _quote(i, periodId); _approve(people[i], amount);
-        vm.prank(people[i]); tp.payPremium(periodId, amount, nonce, new uint256[](0), true);
+        vm.prank(people[i]); tp.payPremium(periodId, amount, nonce, true);
     }
     function _ordinaryPremiums() internal {
         vm.warp(APR_START - 2 days);
         for (uint256 i; i < 12; ++i) _pay(i, PID_APRIL, 2);
-        vm.warp(APR_START); tp.syncTime();
+        vm.warp(APR_START); _drain();
     }
     function _claimInput(uint256 periodId, uint64 incidentAt, address[] memory co, bytes32 evidence, uint32 version, bytes32 filing, uint256 nonce) internal pure returns (TandaPay.FileClaimInput memory q) {
         q.incidentPeriodId = periodId; q.incidentAt = incidentAt; q.coClaimants = co; q.evidenceHash = evidence;
         q.evidenceVersion = version; q.filingHash = filing; q.nonce = nonce;
     }
+    function _whitelistClaim(uint256 claimId, bytes32 reviewHash, bytes32 writeupHash, bytes32 leaderReviewHash, uint256 nonce) internal {
+        TandaPay.ClaimMetadata memory metadata = tp.claimMetadata(claimId);
+        vm.prank(people[0]); tp.whitelistClaim(claimId, metadata.currentVersion, metadata.currentEvidenceHash, reviewHash, writeupHash, leaderReviewHash, nonce, uint64(2_000_000_000));
+    }
     function _claim(uint256 claimant) internal {
         vm.warp(APR_START + 2 days);
         vm.prank(people[claimant]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("evidence"), 1, keccak256("filing"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("review"), keccak256("writeup"), keccak256("leader"), 4);
+        _whitelistClaim(1, keccak256("review"), keccak256("writeup"), keccak256("leader"), 4);
+    }
+    function _drain() internal {
+        for (uint256 step; step < 512; ++step) {
+            (bool done,) = tp.advance(4);
+            if (done) return;
+        }
+        revert("bounded maintenance did not drain");
     }
     function _assertAccounting() internal view {
         (uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) = tp.accounting();

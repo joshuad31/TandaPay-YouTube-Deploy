@@ -110,8 +110,8 @@ contract Deploy is Script {
             c.broadcast();
             community.beginBootstrap(cfg, digest);
             TandaPay.BootstrapPage[] memory pages = _bootstrapPages(cfg);
-            for (uint256 i; i < pages.length; i += 4) {
-                uint256 count = _minBootstrap(pages.length - i, 4);
+            for (uint256 i; i < pages.length; i += 3) {
+                uint256 count = _minBootstrap(pages.length - i, 3);
                 TandaPay.BootstrapPage[] memory batch = new TandaPay.BootstrapPage[](count);
                 for (uint256 j; j < count; ++j) batch[j] = pages[i + j];
                 c.broadcast();

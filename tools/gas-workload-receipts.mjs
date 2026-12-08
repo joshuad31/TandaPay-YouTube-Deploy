@@ -1,0 +1,440 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createPublicClient, createWalletClient, defineChain, encodeAbiParameters, getCreateAddress, http, keccak256, stringToHex } from 'viem';
+import { mnemonicToAccount } from 'viem/accounts';
+
+const rpcUrl = process.env.RPC_URL || 'http://127.0.0.1:8545';
+const output = process.env.OUTPUT || 'gas-workload-receipts.json';
+const CREATE_GAS = 8_000_000n;
+const POST_GAS = 3_000_000n;
+const MNEMONIC = 'test test test test test test test test test test test junk';
+const chain = defineChain({ id: 31337, name: 'Anvil', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
+const publicClient = createPublicClient({ chain, transport: http(rpcUrl, { timeout: 120_000, retryCount: 2 }) });
+const deployer = mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: 0 });
+const accounts = Array.from({ length: 70 }, (_, index) => mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: index }));
+const wallets = new Map();
+const artifact = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const tandaPayAbi = artifact('out/TandaPay.sol/TandaPay.json').abi;
+const tokenAbi = artifact('out/TestToken.sol/TestToken.json').abi;
+const factoryAbi = [{ type: 'function', name: 'create', stateMutability: 'nonpayable', inputs: [{ type: 'bytes' }], outputs: [{ type: 'address' }] }];
+const report = { rpcUrl, chainId: 31337, createGasCap: Number(CREATE_GAS), postCreationGasCap: Number(POST_GAS), configurations: [] };
+let current = null;
+
+function walletFor(account) {
+  if (!wallets.has(account.address)) wallets.set(account.address, createWalletClient({ account, chain, transport: http(rpcUrl, { timeout: 120_000, retryCount: 2 }) }));
+  return wallets.get(account.address);
+}
+async function setTime(timestamp) {
+  await publicClient.request({ method: 'evm_setTime', params: [Number(timestamp)] });
+  await publicClient.request({ method: 'evm_setNextBlockTimestamp', params: [Number(timestamp)] });
+}
+async function snapshot() { return publicClient.request({ method: 'evm_snapshot' }); }
+async function revertSnapshot(id) { const ok = await publicClient.request({ method: 'evm_revert', params: [id] }); if (!ok) throw new Error(`Failed to revert snapshot ${id}`); }
+async function read(functionName, args = []) { return publicClient.readContract({ address: current.community, abi: tandaPayAbi, functionName, args }); }
+async function send(label, account, address, abi, functionName, args = [], options = {}) {
+  const phase = options.phase || current.phase;
+  const scenario = options.scenario || current.scenario;
+  const gas = options.gas || POST_GAS;
+  const expected = options.expected || 'success';
+  let hash;
+  try { hash = await walletFor(account).writeContract({ address, abi, functionName, args, gas }); }
+  catch (error) {
+    current.receipts.push({ phase, scenario, label, status: 'SUBMISSION_FAILED', expected, payer: account.address, to: address, functionName, gasLimit: Number(gas), error: String(error).slice(0, 1000) });
+    throw error;
+  }
+  const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+  const tx = await publicClient.getTransaction({ hash });
+  const row = { phase, scenario, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected, payer: tx.from, to: tx.to, functionName, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2 };
+  current.receipts.push(row);
+  if (receipt.status !== expected) throw new Error(`${label}: expected ${expected}, got ${receipt.status} (${hash})`);
+  return row;
+}
+async function protocol(label, account, functionName, args = [], options = {}) { return send(label, account, current.community, tandaPayAbi, functionName, args, options); }
+async function approve(account, amount, label = 'approve') { return send(label, account, current.token, tokenAbi, 'approve', [current.community, amount]); }
+async function nextNonce(memberId) { return Number((await read('memberInfo', [memberId])).nonce) + 1; }
+async function secretary() { const key = await read('secretary'); const id = Number(await read('memberIdByKey', [key])); return { key, id, account: accounts[id - 1] }; }
+async function drain(label, caller = accounts[0], maxSteps = Number(process.env.ADVANCE_STEPS || 4)) {
+  for (let calls = 0; calls < 512; ++calls) {
+    const before = await read('maintenanceProgress');
+    const row = await protocol(`${label}:advance-${calls + 1}`, caller, 'advance', [maxSteps]);
+    const after = await read('maintenanceProgress');
+    row.jobBefore = { kind: Number(before[1]), phase: Number(before[2]), cursor: String(before[3]), pending: Number(before[4]), active: before[5] };
+    row.jobAfter = { kind: Number(after[1]), phase: Number(after[2]), cursor: String(after[3]), pending: Number(after[4]), active: after[5] };
+    const pending = Number(await read('pendingSteps'));
+    const timePending = await read('pendingTime');
+    if (pending === 0 && !timePending) return calls + 1;
+  }
+  throw new Error(`${label}: maintenance did not drain`);
+}
+async function pay(memberId, periodId, label = 'premium') {
+  const account = accounts[memberId - 1];
+  const quote = await read('premiumQuote', [memberId, periodId]);
+  await approve(account, quote[2], `${label}:${memberId}:approve`);
+  await protocol(`${label}:${memberId}`, account, 'payPremium', [periodId, quote[2], await nextNonce(memberId), false]);
+  return quote;
+}
+async function payActive(periodId, label = 'premium') {
+  for (let id = 1; id <= current.members; ++id) {
+    const status = (await read('memberInfo', [id])).status;
+    if ([2, 3, 4].includes(Number(status))) await pay(id, periodId, label);
+  }
+}
+function linkInitcode(object, name, libraries) {
+  let linked = object;
+  for (const [library, address] of Object.entries(libraries)) {
+    const marker = `__$${keccak256(stringToHex(`contracts/TandaPay.sol:${library}`)).slice(2, 36)}$__`;
+    linked = linked.split(marker).join(address.slice(2).toLowerCase());
+  }
+  if (linked.includes('__$')) throw new Error(`Unlinked placeholder remains in ${name}`);
+  return linked;
+}
+
+async function deployCreation(label, abi, bytecode, args = []) {
+  const hash = await walletFor(deployer).deployContract({ abi, bytecode, args, gas: CREATE_GAS });
+  const receipt = await publicClient.waitForTransactionReceipt({ hash });
+  const tx = await publicClient.getTransaction({ hash });
+  const row = { phase: 'creation', scenario: label, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected: 'success', payer: tx.from, to: null, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2, contractAddress: receipt.contractAddress };
+  current.receipts.push(row);
+  if (receipt.status !== 'success') throw new Error(`${label} CREATE failed`);
+  return receipt.contractAddress;
+}
+async function deployComponents(label) {
+  const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
+  const token = await deployCreation(`${label}:TestToken CREATE`, tokenArtifact.abi, tokenArtifact.bytecode.object);
+  const nonce = await publicClient.getTransactionCount({ address: deployer.address, blockTag: 'pending' });
+  const factoryAddress = getCreateAddress({ from: deployer.address, nonce });
+  const names = ['TandaPayLifecycleLib', 'TandaPayMemberLib', 'TandaPayClaimLib', 'TandaPaySettlementLib', 'TandaPayRoleLib', 'TandaPayViewLib', 'TandaPayBootstrapLib'];
+  const libraries = Object.fromEntries(names.map((name, index) => [name, getCreateAddress({ from: factoryAddress, nonce: BigInt(index + 1) })]));
+  const factoryArtifact = artifact('out/Deploy.s.sol/DeployerFactory.json');
+  const factory = await deployCreation(`${label}:DeployerFactory CREATE`, factoryArtifact.abi, factoryArtifact.bytecode.object);
+  for (const name of names) {
+    const lib = artifact(`out/TandaPay.sol/${name}.json`);
+    await send(`${label}:${name} CREATE`, deployer, factory, factoryAbi, 'create', [linkInitcode(lib.bytecode.object, name, libraries)], { phase: 'creation', scenario: label, gas: CREATE_GAS });
+  }
+  const communityArtifact = artifact('out/TandaPay.sol/TandaPay.json');
+  const args = encodeAbiParameters([{ type: 'address' }, { type: 'address' }, { type: 'string' }, { type: 'bytes32' }, { type: 'bytes32' }], [token, deployer.address, 'UTC', '0x' + '11'.repeat(32), '0x' + '22'.repeat(32)]);
+  const predictedCommunity = getCreateAddress({ from: factory, nonce: 8n });
+  await send(`${label}:TandaPay CREATE`, deployer, factory, factoryAbi, 'create', [linkInitcode(communityArtifact.bytecode.object, 'TandaPay', libraries) + args.slice(2)], { phase: 'creation', scenario: label, gas: CREATE_GAS });
+  return { token, factory, libraries, community: predictedCommunity };
+}
+function calendarConfig(count = 18) {
+  const calendar = [];
+  let year = 2027; let month = 1; let start = Date.UTC(year, month - 1, 1) / 1000;
+  for (let i = 0; i < count; ++i) {
+    const next = Date.UTC(year, month, 1) / 1000;
+    calendar.push({ year, month, stage1Start: start - 3 * 86400, start, end: next, stage3End: next + 3 * 86400 });
+    start = next; ++month; if (month === 13) { month = 1; ++year; }
+  }
+  return calendar;
+}
+function rosterConfig(members, groups) {
+  const keys = accounts.slice(0, members).map((account) => account.address);
+  const base = Math.floor(members / groups); const extra = members % groups;
+  const memberGroups = []; const subgroupConfigs = [];
+  let id = 1;
+  for (let g = 1; g <= groups; ++g) {
+    const size = base + (g <= extra ? 1 : 0);
+    subgroupConfigs.push({ leaderMemberId: id, metadataHash: keccak256(stringToHex(`group-${g}`)) });
+    for (let j = 0; j < size; ++j) memberGroups.push(g);
+    id += size;
+  }
+  const memberConfigs = keys.map((key, index) => ({ key, subgroupId: memberGroups[index], joiningPledgeHash: keccak256(stringToHex(`pledge-${index}`)) }));
+  return { memberConfigs, subgroupConfigs, memberGroups };
+}
+
+function bootstrapPages(cfg) {
+  const pages = [];
+  const push = (section, records) => pages.push({ section, globalPageIndex: pages.length, records });
+  const calComponents = [{ name: 'year', type: 'uint16' }, { name: 'month', type: 'uint8' }, { name: 'stage1Start', type: 'uint64' }, { name: 'start', type: 'uint64' }, { name: 'end', type: 'uint64' }, { name: 'stage3End', type: 'uint64' }];
+  const groupComponents = [{ name: 'leaderMemberId', type: 'uint256' }, { name: 'metadataHash', type: 'bytes32' }];
+  const memberComponents = [{ name: 'key', type: 'address' }, { name: 'subgroupId', type: 'uint256' }, { name: 'joiningPledgeHash', type: 'bytes32' }];
+  for (let i = 0; i < cfg.calendar.length; i += 4) push(0, encodeAbiParameters([{ type: 'tuple[]', components: calComponents }], [cfg.calendar.slice(i, i + 4)]));
+  for (let i = 0; i < cfg.subgroups.length; i += 4) push(1, encodeAbiParameters([{ type: 'tuple[]', components: groupComponents }], [cfg.subgroups.slice(i, i + 4)]));
+  for (let i = 0; i < cfg.members.length; i += 4) push(2, encodeAbiParameters([{ type: 'tuple[]', components: memberComponents }], [cfg.members.slice(i, i + 4)]));
+  for (let i = 0; i < cfg.successors.length; i += 8) push(3, encodeAbiParameters([{ type: 'uint256[]' }], [cfg.successors.slice(i, i + 8)]));
+  return pages;
+}
+async function setupConfiguration(label, members, groups) {
+  current = { label, members, groups, receipts: [], scenarios: {}, phase: 'setup', scenario: 'setup' };
+  const deployed = await deployComponents(label);
+  Object.assign(current, deployed);
+  report.configurations.push(current);
+  const calendar = calendarConfig(18);
+  const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups);
+  current.memberGroups = memberGroups;
+  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR: 1_200_000_000n, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: 2027 * 12, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
+  current.calendar = calendar; current.initialId = cfg.initialMonthIndex + 1;
+  await setTime(calendar[0].start + 10 * 86400);
+  const digest = await read('computeBootstrapDigest', [cfg]);
+  await protocol('beginBootstrap', deployer, 'beginBootstrap', [cfg, digest]);
+  const pages = bootstrapPages(cfg);
+  const pageV1 = keccak256(stringToHex('TANDAPAY_BOOTSTRAP_PAGE_V1'));
+  const sectionStarts = [0, Math.ceil(cfg.calendar.length / 4), Math.ceil(cfg.calendar.length / 4) + Math.ceil(cfg.subgroups.length / 4), Math.ceil(cfg.calendar.length / 4) + Math.ceil(cfg.subgroups.length / 4) + Math.ceil(cfg.members.length / 4)];
+  const sectionSizes = [4, 4, 4, 8];
+  const sectionCounts = [cfg.calendar.length, cfg.subgroups.length, cfg.members.length, cfg.successors.length];
+  for (const page of pages) {
+    const section = page.section; const localIndex = page.globalPageIndex - sectionStarts[section]; const first = localIndex * sectionSizes[section]; const count = Math.min(sectionSizes[section], sectionCounts[section] - first);
+    const localHash = keccak256(encodeAbiParameters([{ type: 'bytes32' }, { type: 'bytes32' }, { type: 'uint8' }, { type: 'uint32' }, { type: 'uint32' }, { type: 'uint32' }, { type: 'bytes32' }], [pageV1, digest, section, page.globalPageIndex, first, count, keccak256(page.records)]));
+    const chainHash = await read('bootstrapPageHash', [page.globalPageIndex]);
+    if (localHash !== chainHash) throw new Error(`Bootstrap page ${page.globalPageIndex} hash mismatch`);
+  }
+  for (let i = 0; i < pages.length; i += 3) await protocol(`applyBootstrapPages:${i}`, accounts[0], 'applyBootstrapPages', [digest, pages.slice(i, i + 3)]);
+  await protocol('activateBootstrap', accounts[0], 'activateBootstrap', [digest]);
+  for (let id = 1; id <= members; ++id) await send(`mint:${id}`, deployer, current.token, tokenAbi, 'mint', [accounts[id - 1].address, 1_000_000_000_000n]);
+  const initAmount = await read('firstInitPayment');
+  for (let id = 1; id <= members; ++id) {
+    await approve(accounts[id - 1], initAmount, `init:${id}:approve`);
+    await protocol(`init:${id}`, accounts[id - 1], 'payPremium', [current.initialId, initAmount, 1, false]);
+  }
+  const audit = await read('auditLedger');
+  if (!audit[0]) throw new Error(`${label}: setup audit failed`);
+  current.baselineSnapshot = await snapshot();
+  current.creationTotalGas = current.receipts.filter((row) => row.phase === 'creation').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  current.setupTotalGas = current.receipts.filter((row) => row.phase === 'setup').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  return current;
+}
+
+async function beginScenario(name) {
+  await revertSnapshot(current.baselineSnapshot);
+  current.baselineSnapshot = await snapshot();
+  current.phase = 'workload'; current.scenario = name; current.scenarioStart = current.receipts.length;
+  current.scenarios[name] = { advances: 0, maxGasUsed: 0, failures: [] };
+}
+async function noteAdvance(count) { current.scenarios[current.scenario].advances += count; }
+async function endScenario(name, extra = {}) {
+  const rows = current.receipts.slice(current.scenarioStart);
+  const summary = current.scenarios[name];
+  summary.transactions = rows.length;
+  summary.totalGasUsed = rows.reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  summary.maxGasUsed = rows.reduce((max, row) => Math.max(max, Number(row.gasUsed || 0)), 0);
+  summary.maintenanceCalls = rows.filter((row) => row.functionName === 'advance').length;
+  summary.maintenanceGasUsed = rows.filter((row) => row.functionName === 'advance').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  let consecutive = 0; summary.maxConsecutiveMaintenanceCalls = 0;
+  for (const row of rows) { if (row.functionName === 'advance') { ++consecutive; summary.maxConsecutiveMaintenanceCalls = Math.max(summary.maxConsecutiveMaintenanceCalls, consecutive); } else consecutive = 0; }
+  summary.payers = [...new Set(rows.map((row) => row.payer).filter(Boolean))];
+  summary.failures = rows.filter((row) => row.status !== 'success').map((row) => ({ label: row.label, status: row.status, expected: row.expected, gasUsed: row.gasUsed }));
+  summary.audit = (await read('auditLedger'))[0];
+  summary.baseState = Number(await read('baseState'));
+  summary.currentPeriodId = Number(await read('currentPeriodId'));
+  summary.lastMonthPeriodId = Number(await read('lastMonthPeriodId'));
+  summary.overlay = Number(await read('overlay'));
+  summary.shortfallCount = Number(await read('shortfallCount'));
+  Object.assign(summary, extra);
+  if (!summary.audit) throw new Error(`${current.label}/${name}: audit failed`);
+  return summary;
+}
+async function fileClaims(periodId, demand) {
+  const ids = [];
+  const period = await read('periodInfo', [periodId]);
+  const month = await read('monthConfig', [period.monthIndex]);
+  await setTime(Number(month[1]) + 86400);
+  for (let i = 0; i < demand; ++i) {
+    const memberId = i + 1;
+    const claimId = Number(await read('nextClaimId'));
+    const input = { incidentPeriodId: periodId, incidentAt: month[1], coClaimants: [], evidenceHash: keccak256(stringToHex(`evidence-${current.label}-${current.scenario}-${claimId}`)), evidenceVersion: 1, filingHash: keccak256(stringToHex(`filing-${current.label}-${current.scenario}-${claimId}`)), nonce: await nextNonce(memberId) };
+    await protocol(`fileClaim:${claimId}`, accounts[memberId - 1], 'fileClaimCommitment', [input]);
+    ids.push(claimId);
+  }
+  return ids;
+}
+async function whitelistClaims(claimIds) {
+  const sec = await secretary();
+  for (let i = 0; i < claimIds.length; ++i) {
+    const claimId = claimIds[i];
+    const metadata = await read('claimMetadata', [claimId]);
+    const expected = i < 3 ? 'success' : 'reverted';
+    await protocol(`whitelist:${claimId}`, sec.account, 'whitelistClaim', [claimId, metadata.currentVersion, metadata.currentEvidenceHash, keccak256(stringToHex(`review-${claimId}`)), keccak256(stringToHex(`writeup-${claimId}`)), keccak256(stringToHex(`leader-${claimId}`)), await nextNonce(sec.id), 2_000_000_000], { expected });
+  }
+}
+async function injectOpenShortfalls(label = 'inject') {
+  const sec = await secretary();
+  const count = Number(await read('shortfallCount'));
+  for (let id = 1; id <= count; ++id) {
+    const shortfall = await read('shortfallInfo', [id]);
+    if (shortfall.open && shortfall.residual > 0n) {
+      await approve(sec.account, shortfall.residual, `${label}:${id}:approve`);
+      await protocol(`${label}:${id}`, sec.account, 'injectShortfall', [id, shortfall.residual, await nextNonce(sec.id)]);
+    }
+  }
+}
+async function prepareClaimPeriod(monthIndex, filingDemand, closeStage3 = true) {
+  const periodId = current.initialId + monthIndex;
+  const nextPeriodId = periodId + 1;
+  await setTime(current.calendar[monthIndex].start - 2 * 86400);
+  noteAdvance(await drain(`${current.scenario}:pre-pay-${monthIndex}`));
+  for (let id = 1; id <= current.members; ++id) await pay(id, periodId, `pay-${monthIndex}`);
+  await setTime(current.calendar[monthIndex].start); noteAdvance(await drain(`${current.scenario}:open-${monthIndex}`));
+  const claimIds = await fileClaims(periodId, filingDemand);
+  await whitelistClaims(claimIds);
+  await setTime(current.calendar[monthIndex + 1].start - 2 * 86400); noteAdvance(await drain(`${current.scenario}:next-pre-pay-${monthIndex}`));
+  for (let id = 1; id <= current.members; ++id) await pay(id, nextPeriodId, `pay-${monthIndex + 1}`);
+  await setTime(current.calendar[monthIndex + 1].start); noteAdvance(await drain(`${current.scenario}:next-open-${monthIndex}`));
+  if (closeStage3) { await setTime(current.calendar[monthIndex].stage3End); noteAdvance(await drain(`${current.scenario}:stage3-${monthIndex}`)); }
+  return { periodId, nextPeriodId, claimIds };
+}
+function spreadDefectIndices(count) {
+  const byGroup = Array.from({ length: current.groups + 1 }, () => []);
+  current.memberGroups.forEach((group, index) => byGroup[group].push(index + 1));
+  const selected = [];
+  for (let i = 0; selected.length < count; ++i) {
+    const group = (i % current.groups) + 1;
+    const members = byGroup[group];
+    const candidate = members[members.length - 1 - Math.floor(i / current.groups)];
+    if (candidate && candidate !== 1 && !selected.includes(candidate)) selected.push(candidate);
+  }
+  return selected.slice(0, count);
+}
+
+async function scenarioSteady() {
+  const name = 'steady'; await beginScenario(name);
+  for (let month = 1; month <= 2; ++month) {
+    await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
+    for (let id = 1; id <= current.members; ++id) await pay(id, current.initialId + month, `steady-${month}`);
+    await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:open-${month}`));
+  }
+  await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3-1`));
+  return endScenario(name);
+}
+async function scenarioClaimants() {
+  const name = 'claimants-1-3'; await beginScenario(name);
+  const demand = Math.max(4, Math.ceil(current.members / 3));
+  const { periodId, claimIds } = await prepareClaimPeriod(1, demand);
+  for (const claimId of claimIds.slice(0, 3)) await protocol(`claimPayout:${claimId}`, accounts[claimId - 1], 'claimPayout', [periodId]);
+  return endScenario(name, { filingDemand: demand, whitelisted: 3, fourthUniqueExpectedRevert: demand > 3 });
+}
+async function scenarioDefections() {
+  const name = 'defections-1-4'; await beginScenario(name);
+  const { periodId, nextPeriodId, claimIds } = await prepareClaimPeriod(1, 1, false);
+  await setTime(current.calendar[2].start + 86400);
+  const count = Math.floor(current.members / 4);
+  const indices = spreadDefectIndices(count);
+  for (const memberId of indices) await protocol(`defect:${memberId}`, accounts[memberId - 1], 'defect', [periodId, claimIds, await nextNonce(memberId)]);
+  const duplicate = indices[0];
+  await protocol(`defect-duplicate:${duplicate}`, accounts[duplicate - 1], 'defect', [periodId, claimIds, await nextNonce(duplicate)], { expected: 'reverted' });
+  await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3`));
+  return endScenario(name, { intendedDefections: count, actualDefections: indices.length, nextPeriodId });
+}
+async function scenarioUnpaidCure() {
+  const name = 'unpaid-cure'; await beginScenario(name);
+  const periodId = current.initialId + 1;
+  const unpaid = spreadDefectIndices(Math.floor(current.members / 4));
+  await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre`));
+  for (let id = 1; id <= current.members; ++id) if (!unpaid.includes(id)) await pay(id, periodId, name);
+  await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:close`));
+  if (Number(await read('baseState')) !== 4) await injectOpenShortfalls(`${name}:inject`);
+  await setTime(current.calendar[1].start + 2 * 86400); noteAdvance(await drain(`${name}:post-cure`));
+  return endScenario(name, { unpaid });
+}
+async function scenarioFractureRecovery() {
+  const name = 'fracture-recovery'; await beginScenario(name);
+  const { periodId, claimIds } = await prepareClaimPeriod(1, 1, false);
+  await setTime(current.calendar[2].start + 86400);
+  const count = Math.ceil(current.members * 0.12);
+  const indices = spreadDefectIndices(count);
+  for (const memberId of indices) await protocol(`fracture-defect:${memberId}`, accounts[memberId - 1], 'defect', [periodId, claimIds, await nextNonce(memberId)]);
+  await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3`));
+  let processed = 0;
+  for (let month = 3; month <= 6 && Number(await read('baseState')) === 3; ++month) {
+    await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
+    await payActive(current.initialId + month, `${name}-${month}`);
+    await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:open-${month}`));
+    await setTime(current.calendar[month].stage3End); noteAdvance(await drain(`${name}:close-${month}`));
+    ++processed;
+  }
+  if (Number(await read('baseState')) === 3 && Number(await read('stablePeriodCount')) >= 3) {
+    const stablePeriodId = Number(await read('lastMonthPeriodId'));
+    await protocol('recoverFracture', accounts[0], 'recoverFracture', [stablePeriodId]);
+  }
+  return endScenario(name, { intendedDefections: count, actualDefections: indices.length, recoveryMonthsProcessed: processed });
+}
+
+async function scenarioCrDecrease() {
+  const name = 'cr-decrease'; await beginScenario(name);
+  const periodId = current.initialId + 1;
+  await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre`));
+  for (let id = 1; id <= current.members; ++id) await pay(id, periodId, `${name}-1`);
+  await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:open`));
+  const oldCR = await read('coverageRequirement');
+  const newCR = (oldCR * 3n) / 4n;
+  const sec = await secretary();
+  await setTime(current.calendar[1].start + 16 * 86400);
+  noteAdvance(await drain(`${name}:pre-schedule`));
+  await protocol('scheduleCRChange', sec.account, 'scheduleCRChange', [newCR, await nextNonce(sec.id)]);
+  await setTime(current.calendar[2].start - 2 * 86400); noteAdvance(await drain(`${name}:effective`));
+  const effectiveCR = (await read('periodInfo', [current.initialId + 2])).cr;
+  for (let id = 1; id <= current.members; ++id) await pay(id, current.initialId + 2, `${name}-2`);
+  await setTime(current.calendar[2].start); noteAdvance(await drain(`${name}:open-2`));
+  return endScenario(name, { oldCR: String(oldCR), newCR: String(newCR), effectiveCR: String(effectiveCR) });
+}
+async function scenarioDepletedSavings() {
+  const name = 'depleted-savings'; await beginScenario(name);
+  const unpaid = spreadDefectIndices(Math.max(1, Math.floor(current.members / 4)));
+  for (let month = 1; month <= 3; ++month) {
+    await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
+    for (let id = 1; id <= current.members; ++id) if (!unpaid.includes(id)) await pay(id, current.initialId + month, `${name}-${month}`);
+    await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:close-${month}`));
+    if (Number(await read('baseState')) === 4) break;
+    await injectOpenShortfalls(`${name}:inject-${month}`);
+  }
+  const savings = [];
+  for (let id = 1; id <= current.members; ++id) savings.push(String((await read('memberInfo', [id])).savings));
+  const topUps = [];
+  if (Number(await read('baseState')) !== 4) {
+    const month = 4; const periodId = current.initialId + month;
+    await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:topup-pre`));
+    for (let id = 1; id <= current.members; ++id) {
+      const status = (await read('memberInfo', [id])).status;
+      if ([2, 3, 4].includes(Number(status))) topUps.push(String((await pay(id, periodId, `${name}-topup`))[1]));
+    }
+  }
+  return endScenario(name, { unpaid, savings, topUps });
+}
+async function scenarioLongIdle() {
+  const name = 'long-idle'; await beginScenario(name);
+  let timelyMonths = 0;
+  for (let month = 1; month <= 13; ++month) {
+    await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:timely-${month}`));
+    await setTime(current.calendar[month].stage3End); noteAdvance(await drain(`${name}:timely-close-${month}`));
+    ++timelyMonths;
+    if (Number(await read('baseState')) === 4 && Number(await read('pendingSteps')) === 0) break;
+  }
+  const timelyState = Number(await read('baseState'));
+  const timely = await endScenario(name, { timelyState });
+  await beginScenario('long-idle-delayed');
+  await setTime(current.calendar[13].start + 10 * 86400); noteAdvance(await drain('long-idle-delayed:drain'));
+  const periodId = current.initialId + 1;
+  const amount = (await read('premiumQuote', [1, periodId]))[2];
+  await protocol('long-idle-delayed:stale-premium', accounts[0], 'payPremium', [periodId, amount, 2, false], { expected: 'reverted' });
+  const delayedState = Number(await read('baseState'));
+  await endScenario('long-idle-delayed', { delayedState });
+  timely.delayedState = delayedState;
+  return timely;
+}
+async function runConfiguration(label, members, groups, scenarios) {
+  for (let id = 0; id < members; ++id) await publicClient.request({ method: 'anvil_setBalance', params: [accounts[id].address, '0x3635c9adc5dea00000'] });
+  await setupConfiguration(label, members, groups);
+  for (const scenario of scenarios) {
+    console.error(`RUN ${label} ${scenario}`);
+    if (!scenarioMap[scenario]) throw new Error(`Unknown scenario ${scenario}`);
+    await scenarioMap[scenario]();
+  }
+  current.totalDeploymentGas = report.configurations.reduce((sum, cfg) => sum + cfg.creationTotalGas, 0);
+  current.totalWorkloadGas = current.receipts.filter((row) => row.phase === 'workload').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  current.maxPostCreationGas = current.receipts.filter((row) => row.phase !== 'creation').reduce((max, row) => Math.max(max, Number(row.gasUsed || 0)), 0);
+}
+const selectedSizes = (process.env.SIZES || '12,35,70').split(',').map((value) => value.trim());
+const selectedScenarios = (process.env.SCENARIOS || 'steady,claimants,defections,unpaid,fracture,cr,depleted,longidle').split(',').map((value) => value.trim());
+const scenarioMap = { steady: scenarioSteady, claimants: scenarioClaimants, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
+try {
+  for (const size of selectedSizes) {
+    if (size === '12') await runConfiguration('12x3', 12, 3, selectedScenarios);
+    else if (size === '35') await runConfiguration('35x7', 35, 7, selectedScenarios);
+    else if (size === '70') await runConfiguration('70x14', 70, 14, selectedScenarios);
+    else if (size === '70x17') await runConfiguration('70x17', 70, 17, selectedScenarios);
+    else throw new Error(`Unknown size ${size}`);
+  }
+} finally {
+  report.totalDeploymentGas = report.configurations.reduce((sum, cfg) => sum + cfg.creationTotalGas, 0);
+  report.totalWorkloadGas = report.configurations.reduce((sum, cfg) => sum + (cfg.receipts.filter((row) => row.phase === 'workload').reduce((sub, row) => sub + Number(row.gasUsed || 0), 0)), 0);
+  writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
+}
+console.log(JSON.stringify({ output, configurations: report.configurations.map((cfg) => ({ label: cfg.label, creationTotalGas: cfg.creationTotalGas, setupTotalGas: cfg.setupTotalGas, scenarios: cfg.scenarios })), totalDeploymentGas: report.totalDeploymentGas, totalWorkloadGas: report.totalWorkloadGas }, null, 2));

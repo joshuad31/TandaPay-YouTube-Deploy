@@ -42,17 +42,17 @@ async function main() {
   const receipts: Array<{ action: string; hash: string; block: number; gasUsed: number; gasLimit: string }> = [];
   const send = async (action: string, functionName: 'beginBootstrap' | 'applyBootstrapPages' | 'activateBootstrap', args: readonly unknown[]) => {
     const { request } = await publicClient.simulateContract({ address: community, abi: bootstrapAbi, functionName, args: args as any, account });
-    const hash = await wallet.writeContract({ ...request, gas: 16_777_216n });
+    const hash = await wallet.writeContract({ ...request, gas: 3_000_000n });
     const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: config.confirmations || 1 });
     if (receipt.status !== 'success') throw new Error(`${action} reverted: ${hash}`);
-    receipts.push({ action, hash, block: Number(receipt.blockNumber), gasUsed: Number(receipt.gasUsed), gasLimit: '16777216' });
+    receipts.push({ action, hash, block: Number(receipt.blockNumber), gasUsed: Number(receipt.gasUsed), gasLimit: '3000000' });
     console.log(JSON.stringify(receipts.at(-1)));
   };
   let status = await publicClient.readContract({ address: community, abi: bootstrapAbi, functionName: 'bootstrapStatus' });
   if (Number(status.phase) === 0) await send('beginBootstrap', 'beginBootstrap', [abiCfg, digest]);
   status = await publicClient.readContract({ address: community, abi: bootstrapAbi, functionName: 'bootstrapStatus' });
   if (String(status.digest).toLowerCase() !== digest.toLowerCase()) throw new Error('On-chain commitment differs from config');
-  for (let next = Number(status.nextPage); next < Number(status.totalPages); next += 4) await send(`applyBootstrapPages:${next}`, 'applyBootstrapPages', [digest, pages.slice(next, next + 4)]);
+  for (let next = Number(status.nextPage); next < Number(status.totalPages); next += 3) await send(`applyBootstrapPages:${next}`, 'applyBootstrapPages', [digest, pages.slice(next, next + 3)]);
   status = await publicClient.readContract({ address: community, abi: bootstrapAbi, functionName: 'bootstrapStatus' });
   if (Number(status.phase) === 2) await send('activateBootstrap', 'activateBootstrap', [digest]);
   const output = path.resolve(`review/bootstrap-resume-${record.chainId}-${Date.now()}.json`);

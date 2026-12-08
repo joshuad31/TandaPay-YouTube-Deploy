@@ -1,37 +1,40 @@
 # TandaPay acceptance report — implementation checkpoint
 
-**Date:** December 5, 2026  
-**Workspace:** `/home/sandbox/workspaces/TandaPay All/tandapay-core`  
-**Overall status:** **Local 70-member bounded-bootstrap implementation, contract tests, tooling, UI controls and Anvil receipts PASS. Base Sepolia deployment remains blocked by the missing TandaPay-dedicated test key/address. Explorer, Docker/HTTPS and real Rabby/MetaMask acceptance remain unperformed.**
+**Date:** December 5, 2026
+**Workspace:** `/home/sandbox/workspaces/TandaPay YouTube Deploy`
+**Overall status:** **Local 70-member bounded-bootstrap baseline and the authorized FIND-02/03/04 claim-fix working tree pass contract, TypeScript, build, structural-trace and Communities sidecar checks. The claim-fix build is not deployed. Base Sepolia remains blocked by the missing dedicated test key/address; explorer, Docker/HTTPS and real-wallet acceptance remain unperformed.**
 
-## 0. December 5 owner update — 70-member maximum and bounded bootstrap
+## 0. December 5 claim-fix and specification-integration update
 
-Joshua authorized a version 1.0 maximum of **70 members** after the 110-member intermediate decision. The contract now defines `MAX_MEMBERS = 70` and `MAX_SUBGROUPS = 17` once; schema, deployer, verifier, UI and tests use those limits. A 71-founder commitment reverts with `CommunityFull()`, an invite at 70 reverts with `CommunityFull()`, and key replacement at 70 preserves the population.
+Authorized scope completed in the working trees: stages 1–5 and 7 documentation/evidence, concrete claim design, and FIND-02/03/04 contract/UI fixes. No Communities runtime migration, commit, push or deployment was performed.
 
 Validation actually run:
 
-- `forge test --gas-report` — **52 passed, 0 failed** across 10 suites, including the randomized invariant (256 runs / 128,000 calls, zero handler reverts).
-- `npm test` — **69 passed, 0 failed** across 8 files.
-- `npm run typecheck` — **passed**.
-- `npm run build` — **passed** for web and simulator.
-- `forge build --sizes` — **passed**; TandaPay runtime 20,867 bytes, initcode 21,950 bytes.
-- `git diff --check` — **passed**.
-- `npm run deploy:local -- --config review/local-bootstrap-70-config.json` — **PASS**.
-- `npm run verify:deployment -- --record deployments/31337/Local-Bootstrap-70.json --rpc-only` — **PASS**.
-- `npm run resume:bootstrap` against the activated record — **PASS**, with no replacement configuration or calendar regeneration.
+- `forge test --gas-report`: **59 passed, 0 failed** across 11 suites.
+- `npm test`: **74 passed, 0 failed** across 10 files.
+- `npm run typecheck`: **passed**.
+- `npm run build`: **passed**.
+- `forge build --sizes`: **passed**; TandaPay runtime **22,422 bytes**, initcode **23,505 bytes**.
+- `npx vite-node tools/spec-trace-check.ts`: **passed** for 7 pilot records, 118 functions, 46 errors and 58 events.
+- Communities: **64 unit tests passed**, charter doctor passed, sidecar check passed with **101 unchanged runtime files**.
+- `git diff --check`: passed in both repositories.
+
+Claim-fix behavior separates incident time/period from the present funding period, records completed admission time, permits prior-period incidents without a contractual 36-day rejection, retains version 1 plus sequential pre-whitelist amendments, freezes the exact reviewed version at whitelist, and rejects post-whitelist content amendment. The 36-day rule remains an app/charter warning. The UI stores versioned encrypted evidence locally and verifies committed hashes.
 
 Evidence:
 
-- `review/GAS-REPORT-70.md`
-- `review/bootstrap-receipts-70.json`
-- `review/full-forge-gas-report-70.txt`
-- `review/build-sizes-70.txt`
-- `deployments/31337/Local-Bootstrap-70.json`
-- `review/bootstrap-resume-31337-1796437641634.json`
+- `review/full-forge-gas-report-claim-fix.txt`
+- `review/build-sizes-claim-fix.txt`
+- `review/GAS-REPORT-70.md` — claim-fix section
+- `docs/spec/BASELINE.md`, `AUTHORITY.md`, `FINDINGS.md`, `TRACEABILITY.md`
+- `deployments/31337/Local-Bootstrap-70.manifest.json` — baseline only
+- Communities `docs/PROTOCOL-REFERENCE.md`, `docs/CHARTER-SPEC-CROSSWALK.md`, `tools/check_sidecars.py`
 
-Interface/protocol changes: `MAX_SUBGROUPS()`, `CommunityFull()`, `keyRotationDigest(uint256,address,uint256,uint256)`, bounded-bootstrap functions/events/status, activation guards on every ordinary mutator, and legacy `initialize(cfg)` reverting with `UseBoundedBootstrap`. No public-testnet or wallet claim is made.
+No measured claim-fix write exceeds 16,777,216 gas. Mature premium (**13,414,159**) and Stage 3 catch-up (**5,253,979**) retain documented 14M/6M target exceptions.
 
-Not separately isolated at 70 members: every held/queued/released refund state and a formal on-time-versus-late `syncTime` differential. Existing regressions still cover those mechanics at smaller sizes; the 70-member suite covers normal refunds, delayed synchronization during fracture/recovery, claims/co-claimants, shortfalls, succession and termination.
+Not separately isolated at 70 members: every held/queued/released refund state and a formal 70-member on-time-versus-late `syncTime` differential. Existing smaller-community regressions remain intact.
+
+Remaining implementation boundary: the versioned evidence archive is client-side (`localStorage`) plus optional community URLs with hash verification. No hosted/shared evidence service or cross-device retrieval adapter was implemented; communities must provide authorized storage and access distribution. The contract preserves commitments and version history, not document bodies.
 
 
 Sections 1–4 preserve the December 4 checkpoint for audit history. Where they conflict with Section 0, Section 0 supersedes them.
@@ -66,11 +69,11 @@ The web bundle emits Vite's advisory that the main chunk exceeds 500 kB; this is
 ## 3. Contract validation
 
 - `forge test --gas-report` — **36 passed, 0 failed** across 7 suites.
-- Full output: `review/full-forge-gas-report.txt`  
+- Full output: `review/full-forge-gas-report.txt`
   SHA-256: `98c8d9d620a0e2a2025d721d6c4235b619be32ae6b6342f63ac21451c23c5e2a`
-- EIP-170/EIP-3860 size check: `review/build-sizes.txt`. All listed runtime and initcode sizes pass. TandaPay runtime is 17,711 bytes; Lifecycle library runtime is 22,803 bytes.  
+- EIP-170/EIP-3860 size check: `review/build-sizes.txt`. All listed runtime and initcode sizes pass. TandaPay runtime is 17,711 bytes; Lifecycle library runtime is 22,803 bytes.
   SHA-256: `1d1a58bf1d567f30188fba5f972aad1a15d81bbcfa9f9e29289d00fecc20dcc2`
-- Mature-community suite: `review/mature-community-gas-report.txt`  
+- Mature-community suite: `review/mature-community-gas-report.txt`
   SHA-256: `efff95786a8a2c4e10b52924c073fffd46270015bc9d9ce7045d3ad63332f623`
 
 Measured mature writes in the 256-member, 48-month, 20-claim fixture:

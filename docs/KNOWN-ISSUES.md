@@ -2,6 +2,14 @@
 
 Current checkpoint: **70 members / 17 subgroups with authenticated bounded bootstrap**. The earlier 256-member monolithic initialization is historical; its gas defect is not the current setup path.
 
+## Lifetime capacity limitation (FIND-01)
+
+`memberCount` and `subgroupCount` count records ever created and are not decremented when members leave. Version 1.0 therefore permits **70 member records and 17 subgroup records over the community lifetime**, not 70 simultaneously active members. Departures do not free a slot. This is a documented v1.0 limitation, not a hidden active-member guarantee. The Communities legacy runtime is a separate 256-member historical profile and must not be described as enforcing this Deploy-70 lifetime limit.
+
+## Claim lifecycle working-tree change (FIND-02/03/04)
+
+The reviewed baseline predates the authorized claim fix. The working tree separates incident time/period from the present funding period, records completed admission time, adds append-only pre-whitelist evidence versions and freezes the exact reviewed version at whitelist. It is not deployed; new source/ABI/test/deployment identity is required. The 36-day limit remains a charter/app warning, not a contract rejection.
+
 ## Local evidence and gas budgets
 
 The current [gas report](../review/GAS-REPORT-70.md) and [acceptance report](../review/ACCEPTANCE-REPORT.md) describe the latest VM source. All 22 recorded setup transactions were independently checked against the running local Anvil node during Windows synchronization. Their submitted limits fit the Base cap; the largest was 7,216,561 gas. Setup commitment/page/activation gas used was 2,036,842 / 3,286,346 maximum / 791,098.

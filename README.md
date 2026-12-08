@@ -4,7 +4,7 @@ YouTube creators can face copyright claims, strikes, demonetization and appeals 
 
 This repository contains the **smart contracts, browser console, simulator and deployment tools** for those communities. Each community chooses and adopts its own charter, evidence standard and privacy arrangements. The runtime executes the protocol's financial and governance rules; it does not decide whether a grievance is true.
 
-**Development checkpoint — 70-member bounded bootstrap. Open for review and contributions.** The current contract enforces **70 members and 17 subgroups**, uses authenticated resumable bootstrap and has local setup receipts. Public-testnet deployment, real browser-wallet acceptance and Docker/HTTPS acceptance remain pending. See [known issues](docs/KNOWN-ISSUES.md), the [70-member gas report](review/GAS-REPORT-70.md), and the [Windows sync report](review/WINDOWS-SYNC-70-2026-12-04.md).
+**Development checkpoint — 70-member bounded bootstrap. Open for review and contributions.** The current contract enforces **70 member records and 17 subgroup records over the community lifetime** (departures do not free slots), uses authenticated resumable bootstrap and has local setup receipts. Public-testnet deployment, real browser-wallet acceptance and Docker/HTTPS acceptance remain pending. See [known issues](docs/KNOWN-ISSUES.md), the [specification reading path](docs/spec/README.md), the [70-member gas report](review/GAS-REPORT-70.md), and the [Windows sync report](review/WINDOWS-SYNC-70-2026-12-04.md).
 
 ## How the community and deployment projects fit together
 

@@ -37,6 +37,7 @@ export interface Member {
   refunds: string;
   role?: string;
   inactiveDays?: number;
+  admittedAt?: string;
 }
 
 export interface Subgroup {
@@ -49,16 +50,36 @@ export interface Subgroup {
   effectivePeriodId: number;
 }
 
+export interface ClaimRevision {
+  version: number;
+  evidenceHash: string;
+  filingHash: string;
+  amendedBy: Address;
+  amendedAt: string;
+}
+
 export interface Claim {
   id: number;
   incidentPeriodId: number;
+  fundingPeriodId: number;
+  incidentAt: string;
+  filedAt: string;
+  whitelistedAt?: string;
+  filerMemberId: number;
   title: string;
   summary: string;
   claimantIds: number[];
   status: 'FILED' | 'WHITELISTED' | 'FINALIZING' | 'PAID' | 'BLOCKED';
-  filedAt: string;
   evidenceHash: string;
   evidenceVersion: number;
+  currentEvidenceHash: string;
+  currentEvidenceVersion: number;
+  currentFilingHash: string;
+  frozenEvidenceHash?: string;
+  frozenEvidenceVersion?: number;
+  frozenFilingHash?: string;
+  frozenBundleHash?: string;
+  revisions: ClaimRevision[];
   evidenceUrls: { label: string; url: string; encrypted?: boolean }[];
   award: string;
   funded: string;
@@ -168,6 +189,10 @@ export interface CommunitySnapshot {
   premiumRequired: string;
   premiumBase: string;
   premiumSavings: string;
+  premiumCredit?: string;
+  premiumExternal?: string;
+  pendingSteps?: number;
+  maintenance?: { jobId: number; kind: number; phase: number; cursor: number; pending: number; active: boolean };
   premiumObligationPeriodId: number;
   premiumObligationKind: 'INITIALIZATION' | 'ORDINARY';
   premiumObligationDeadline: string;
@@ -175,6 +200,7 @@ export interface CommunitySnapshot {
   premiumPaid: boolean;
   allowance: string;
   refundCredit: string;
+  terminalCredit?: string;
   secretary: Member;
   advocate: Member;
   successors: Member[];
@@ -201,6 +227,7 @@ export interface TransactionPlan {
   actionId: string;
   label: string;
   functionName: string;
+  functionSignature?: string;
   args: unknown[];
   amount?: string;
   funding?: 'TOKEN' | 'NONE';
@@ -208,6 +235,7 @@ export interface TransactionPlan {
   irreversible: string[];
   consequences: string[];
   buckets: { label: string; amount: string }[];
+  metadata?: Record<string, unknown>;
 }
 
 export interface TxPreview {

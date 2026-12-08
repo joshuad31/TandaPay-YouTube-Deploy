@@ -7,6 +7,12 @@ labels: bug
 
 ## Expected and actual behavior
 
+## Specification identity
+
+- Spec IDs / FIND IDs:
+- Baseline or working-tree identity:
+- Intended rule, observed behavior and evidence:
+
 ## Reproduction
 
 Include commands/UI steps, configuration with secrets removed, and source commit if available.

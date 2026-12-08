@@ -37,34 +37,37 @@ contract TandaPayTest is BaseTest {
         vm.warp(APR_START - 2 days);
         (,, uint256 required,) = tp.premiumQuote(1, PID_APRIL); _eq(required, 92, "base84 + topup8");
         for (uint256 i; i < 12; ++i) _pay(i, PID_APRIL, 2);
-        vm.warp(APR_START); tp.syncTime();
+        vm.warp(APR_START); _drain();
         _eq(tp.periodInfo(PID_APRIL).validN, 12, "valid N"); _eq(tp.periodInfo(PID_APRIL).balance, 1008, "ceil excess");
         _check(tp.isCovered(PID_APRIL, 1), "coverage"); _assertAccounting();
     }
-    function testUnderpayRefundCreditAndOverpayRefund() public {
+    function testExactOrRevertRejectsLowMaxWithoutPaymentState() public {
         _initAndPay(); vm.warp(APR_START - 2 days); uint256 required = _quote(0, PID_APRIL);
-        _approve(people[0], required - 1); vm.prank(people[0]); tp.payPremium(PID_APRIL, required - 1, 2, new uint256[](0), false);
-        _eq(tp.refundInfo(1).amount, required - 1, "underpay refund");
-        _eq(uint256(tp.refundInfo(1).status), uint256(TandaPay.RefundStatus.AVAILABLE), "available");
+        _approve(people[0], required);
+        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.MaxAmountExceeded.selector));
+        tp.payPremium(PID_APRIL, required - 1, 2, false);
+        _eq(tp.memberInfo(1).nonce, 1, "nonce not consumed");
         _check(!tp.contribution(PID_APRIL, 1).paid, "not paid");
-        uint256[] memory ids = new uint256[](1); ids[0] = 1;
-        _approve(people[0], required + 50); vm.prank(people[0]); tp.payPremium(PID_APRIL, required + 50, 3, ids, false);
-        _eq(tp.refundInfo(2).amount, 50, "overpay refund"); _check(tp.contribution(PID_APRIL, 1).paid, "paid");
-        ids[0] = 2; vm.prank(people[0]); tp.withdrawRefund(ids, 50); _assertAccounting();
+        _eq(tp.refundCount(), 0, "no underpayment record");
+        vm.prank(people[0]); tp.payPremium(PID_APRIL, required, 2, false);
+        _check(tp.contribution(PID_APRIL, 1).paid, "exact payment paid");
+        _eq(token.balanceOf(people[0]), 1_000_000 - 110 - required, "exact pull only");
+        _assertAccounting();
     }
     function testFalseReturnAndFeeOnTransferRevertWithoutCredit() public {
         _initAndPay(); vm.warp(APR_START - 2 days); uint256 amount = _quote(0, PID_APRIL);
         _approve(people[0], amount); token.setMode(1, address(0));
-        vm.prank(people[0]); vm.expectRevert(); tp.payPremium(PID_APRIL, amount, 2, new uint256[](0), false);
+        vm.prank(people[0]); vm.expectRevert(); tp.payPremium(PID_APRIL, amount, 2, false);
         _check(!tp.contribution(PID_APRIL, 1).paid, "no paid mark"); token.setMode(2, address(0));
-        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.TransferFailed.selector)); tp.payPremium(PID_APRIL, amount, 2, new uint256[](0), false);
+        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.TransferFailed.selector)); tp.payPremium(PID_APRIL, amount, 2, false);
         _assertAccounting();
     }
     function testClaimPayoutAndSilentFinalization() public {
         _initAndPay(); _ordinaryPremiums(); _claim(0); vm.warp(MAY_START - 1 days);
         for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 5 : 3);
-        vm.warp(MAY_START); tp.syncTime(); vm.warp(MAY_START + 3 days); tp.syncTime();
-        _eq(token.balanceOf(people[0]), 1_000_000 - 110 - 110 - 100 + 1200, "claim paid");
+        vm.warp(MAY_START); _drain(); vm.warp(MAY_START + 3 days); _drain();
+        vm.prank(people[0]); tp.claimPayout(PID_APRIL);
+        _eq(token.balanceOf(people[0]), 1_000_000 - 110 - 110 - 100 + 1200, "claim paid by entitled claimant");
         _check(tp.contribution(PID_APRIL, 11).finalized, "offline finalized");
         _check(tp.periodInfo(PID_APRIL).claimSettled, "settled"); _assertAccounting();
     }
@@ -72,7 +75,8 @@ contract TandaPayTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); _claim(0); vm.warp(MAY_START - 1 days);
         for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 5 : 3);
         token.setReentryTarget(address(tp)); token.setMode(4, address(0));
-        vm.warp(MAY_START + 3 days); tp.syncTime();
+        vm.warp(MAY_START + 3 days); _drain();
+        vm.prank(people[0]); tp.claimPayout(PID_APRIL);
         _check(!token.reentrySucceeded(), "reentrancy guard");
         _check(tp.periodInfo(PID_APRIL).claimSettled, "outer payout succeeds"); _assertAccounting();
     }
@@ -80,9 +84,9 @@ contract TandaPayTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); vm.warp(APR_START + 2 days);
         address[] memory co = new address[](1); co[0] = people[1];
         vm.prank(people[0]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), co, keccak256("e"), 1, keccak256("f"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(1, keccak256("r"), keccak256("w"), keccak256("l"), 4);
+        _whitelistClaim(1, keccak256("r"), keccak256("w"), keccak256("l"), 4);
         vm.warp(MAY_START - 1 days); for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 5 : 3);
-        vm.warp(MAY_START + 3 days); tp.syncTime();
+        vm.warp(MAY_START + 3 days); _drain();
         TandaPay.Claim memory c = tp.claimInfo(1);
         _eq(c.awards[0] + c.awards[1], 1200, "one shared CR"); _eq(c.awards[0], 600, "equal split");
         _assertAccounting();
@@ -90,11 +94,11 @@ contract TandaPayTest is BaseTest {
     function testExplicitFinalizeBlocksLaterDefect() public {
         _initAndPay(); _ordinaryPremiums(); _claim(0); vm.warp(MAY_START - 1 days);
         for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 5 : 3);
-        vm.warp(MAY_START); tp.syncTime();
+        vm.warp(MAY_START); _drain();
         uint256[] memory ids = new uint256[](1); ids[0] = 1;
         vm.prank(people[1]); tp.finalizeClaim(PID_APRIL, ids, 4);
         vm.prank(people[1]); vm.expectRevert(abi.encodeWithSelector(TandaPay.AlreadyFinalized.selector)); tp.defect(PID_APRIL, ids, 6);
-        vm.warp(MAY_START + 3 days); tp.syncTime();
+        vm.warp(MAY_START + 3 days); _drain();
         _check(tp.periodInfo(PID_APRIL).claimSettled, "settled after explicit"); _assertAccounting();
     }
     function testNativeAndUnknownCallsRejected() public {

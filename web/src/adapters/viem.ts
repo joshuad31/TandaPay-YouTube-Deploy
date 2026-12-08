@@ -1,9 +1,10 @@
-import { createPublicClient, createWalletClient, custom, defineChain, getAddress, http, type Address as ViemAddress } from 'viem';
+import { createPublicClient, createWalletClient, custom, defineChain, encodeFunctionData, getAddress, http, type Address as ViemAddress } from 'viem';
 import { anvil, base, polygon, baseSepolia, polygonAmoy } from 'viem/chains';
 import { erc20Abi, tandaPayAbi, tandaPayEvents } from '../abi';
 import { CHAINS, getRuntimeConfig, isAddress } from '../config';
 import { injectedFallback, subscribeWallets, walletError, type Eip1193Provider, type WalletInfo } from '../lib/wallets';
 import { loadHistoryCache, saveHistoryCache } from '../lib/history-cache';
+import { loadEvidenceVersions } from '../lib/evidence';
 import type { Address, Adapter, CommunitySnapshot, Member, TransactionPlan, TxRecord } from '../types';
 
 const viemChains = [anvil, base, polygon, baseSepolia, polygonAmoy];
@@ -297,7 +298,7 @@ export class ViemAdapter implements Adapter {
     const scalarNames = ['baseState', 'overlay', 'timeZone', 'charterHash', 'coverageRequirement', 'originalPremium', 'savingsTarget',
       'membershipAtCRSet', 'currentPeriodId', 'lastMonthPeriodId', 'memberCount', 'subgroupCount', 'nextPeriodId', 'nextClaimId',
       'refundCount', 'shortfallCount', 'nextAssignmentId', 'accounting', 'premiumFreezeDeadline', 'claimHaltDeadline', 'lastSyncedAt',
-      'pendingTime', 'stablePeriodCount', 'secretary', 'advocate', 'successorCount', 'pendingCRChangeId', 'pendingHandoverId',
+      'pendingTime', 'pendingSteps', 'maintenanceProgress', 'stablePeriodCount', 'secretary', 'advocate', 'successorCount', 'pendingCRChangeId', 'pendingHandoverId',
       'pendingEmergencyId', 'terminationReason', 'monthCount', 'calendarMonthsRemaining', 'firstInitPayment', 'totalInflows', 'totalOutflows', 'strandedX', 'communityId', 'deployerAgent'];
     const raw = await Promise.all(scalarNames.map(name => read(name)));
     const v = Object.fromEntries(scalarNames.map((name, index) => [name, raw[index]])) as Record<string, any>;
@@ -308,7 +309,7 @@ export class ViemAdapter implements Adapter {
     const nextPeriodId = Number(v.nextPeriodId);
     const periodInfo = await read('periodInfo', [periodId]);
     const lastPeriodInfo = lastMonthPeriodId ? await read('periodInfo', [lastMonthPeriodId]) : undefined;
-    const [members, subgroups, claims, refunds, shortfalls, successorIds, quote] = await Promise.all([
+    const [members, subgroups, claims, refunds, shortfalls, successorIds, quote, admissions, position] = await Promise.all([
       this.multicallRead(communityAddress, 'memberInfo', ids(Number(v.memberCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'subgroupInfo', ids(Number(v.subgroupCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'claimInfo', ids(Number(v.nextClaimId) - 1).map(id => [id]), at),
@@ -316,6 +317,8 @@ export class ViemAdapter implements Adapter {
       this.multicallRead(communityAddress, 'shortfallInfo', ids(Number(v.shortfallCount)).map(id => [id]), at),
       this.multicallRead(communityAddress, 'successorAt', ids(Number(v.successorCount)).map(id => [id - 1n]), at),
       memberId ? read('premiumQuote', [memberId, periodId]).catch(() => [0n, 0n, 0n, false]) : Promise.resolve([0n, 0n, 0n, false]),
+      this.multicallRead(communityAddress, 'admittedAt', ids(Number(v.memberCount)).map(id => [id]), at),
+      memberId ? read('memberPosition', [memberId]) : Promise.resolve(null),
     ]);
     const readMonth = async (monthIndex: number | bigint) => {
       const value = await read('monthConfig', [monthIndex]);
@@ -351,6 +354,7 @@ export class ViemAdapter implements Adapter {
       id, address: getAddress(m.key) as Address, name: `Member #${id}`, subgroupId: Number(m.subgroupId),
       status: MEMBER_STATUSES[Number(m.status)] as Member['status'] || 'ACTIVE', covered: false,
       pledge: Boolean(m.pledgeRecorded), savings: String(m.savings), refunds: '0',
+      admittedAt: Number(admissions[id - 1]) ? iso(admissions[id - 1]) : undefined,
       role: String(m.key).toLowerCase() === secretaryAddress ? 'Secretary' : String(m.key).toLowerCase() === advocateAddress ? 'Advocate' : undefined,
       inactiveDays: Number(m.inactiveSince) ? Math.max(0, Math.floor((Number(block.timestamp) - Number(m.inactiveSince)) / 86400)) : undefined,
     });
@@ -359,13 +363,14 @@ export class ViemAdapter implements Adapter {
     mappedMembers.forEach((m, i) => { m.covered = Boolean(coveredFlags[i]); });
     const successorMembers = successorIds.map((id: bigint) => mappedMembers[Number(id) - 1]).filter(Boolean);
     const emptyMember = (address: unknown): Member => ({ id: 0, address: String(address) as Address, name: 'Unassigned', subgroupId: 0, status: 'NONE' as Member['status'], covered: false, pledge: false, savings: '0', refunds: '0' });
+    const claimMetadata = await Promise.all(claims.map((_: any, index: number) => read('claimMetadata', [index + 1])));
     const finalizedBy = new Map<number, Set<number>>();
     const defectedBy = new Map<number, Set<number>>();
     // Reconstruct member/period decisions from the same public logs used by History.
     for (const log of history.logs) {
       if (log.eventName === 'ClaimFinalized' || log.eventName === 'MemberDefected') {
-        const period = Number(log.args.incidentPeriodId);
-        for (const [index, claim] of claims.entries()) if (Number(claim.incidentPeriodId) === period && (log.args.claimIds.length === 0 || log.args.claimIds.some((id: bigint) => id === BigInt(index + 1)))) {
+        const period = Number(log.args.fundingPeriodId);
+        for (const [index] of claims.entries()) if (Number(claimMetadata[index].fundingPeriodId) === period && (log.args.claimIds.length === 0 || log.args.claimIds.some((id: bigint) => id === BigInt(index + 1)))) {
           const target = log.eventName === 'ClaimFinalized' ? finalizedBy : defectedBy;
           if (!target.has(index + 1)) target.set(index + 1, new Set());
           target.get(index + 1)!.add(Number(log.args.memberId));
@@ -380,14 +385,23 @@ export class ViemAdapter implements Adapter {
     }
     const mappedClaims = claims.map((c: any, i: number) => {
       const award = (c.awards as bigint[]).reduce((sum, value) => sum + value, 0n);
-      const paid = BigInt(c.paid);
-      const status = paid >= award && award > 0n ? 'PAID' : Number(c.status) === 2 ? periodInfo.whitelistFrozen || periodInfo.s3Closed ? 'FINALIZING' : 'WHITELISTED' : 'FILED';
+      const metadata = claimMetadata[i];
+      const archive = loadEvidenceVersions(chainId, communityAddress, i + 1);
+      const localLatest = archive.filter(item => Number(c.status) === 1).at(-1);
+      const revisions = archive.length ? archive.map(item => ({ version: item.version, evidenceHash: item.evidenceHash, filingHash: item.filingHash, amendedBy: item.amendedBy as Address, amendedAt: item.amendedAt })) : [{ version: Number(c.evidenceVersion), evidenceHash: c.evidenceHash, filingHash: c.filingHash, amendedBy: metadata.filer as Address, amendedAt: iso(metadata.filedAt) }];
+      const currentVersion = localLatest?.version || Number(metadata.currentVersion);
+      const currentEvidenceHash = localLatest?.evidenceHash || metadata.currentEvidenceHash;
+      const currentFilingHash = localLatest?.filingHash || metadata.currentFilingHash;
+      const status = Number(c.status) === 2 ? periodInfo.whitelistFrozen || periodInfo.s3Closed ? 'FINALIZING' : 'WHITELISTED' : 'FILED';
       return {
-        id: i + 1, incidentPeriodId: Number(c.incidentPeriodId), title: `Claim #${i + 1}`,
+        id: i + 1, incidentPeriodId: Number(c.incidentPeriodId), fundingPeriodId: Number(metadata.fundingPeriodId), incidentAt: iso(c.incidentAt), filedAt: iso(metadata.filedAt), whitelistedAt: Number(metadata.whitelistedAt) ? iso(metadata.whitelistedAt) : undefined,
+        filerMemberId: mappedMembers.find(member => member.address.toLowerCase() === String(metadata.filer).toLowerCase())?.id || 0, title: `Claim #${i + 1}`,
         summary: 'Narrative and evidence links are off-chain. Verify the filing commitment and evidence hash before relying on this record.',
         claimantIds: (c.claimants as bigint[]).map(Number), status,
-        filedAt: iso(c.incidentAt), evidenceHash: c.evidenceHash, evidenceVersion: Number(c.evidenceVersion), evidenceUrls: [],
-        award: String(award), funded: String(paid), finalizedBy: [...(finalizedBy.get(i + 1) || [])], defectedBy: [...(defectedBy.get(i + 1) || [])],
+        evidenceHash: c.evidenceHash, evidenceVersion: Number(c.evidenceVersion), currentEvidenceHash, currentEvidenceVersion: currentVersion, currentFilingHash,
+        frozenEvidenceHash: Number(metadata.frozenVersion) ? metadata.frozenEvidenceHash : undefined, frozenEvidenceVersion: Number(metadata.frozenVersion) ? Number(metadata.frozenVersion) : undefined, frozenFilingHash: Number(metadata.frozenVersion) ? metadata.frozenFilingHash : undefined, frozenBundleHash: Number(metadata.frozenVersion) ? metadata.frozenBundleHash : undefined,
+        revisions, evidenceUrls: [],
+        award: String(award), funded: '0', finalizedBy: [...(finalizedBy.get(i + 1) || [])], defectedBy: [...(defectedBy.get(i + 1) || [])],
       } as CommunitySnapshot['claims'][number];
     });
     const mappedRefunds = refunds.map((r: any, i: number) => ({
@@ -430,8 +444,10 @@ export class ViemAdapter implements Adapter {
     if (Number(v.premiumFreezeDeadline) && now >= Number(v.premiumFreezeDeadline)) dueTransitions.push('Premium cure expiry');
     if (Number(v.claimHaltDeadline) && now >= Number(v.claimHaltDeadline)) dueTransitions.push('Claim cure expiry');
     const currentMember = mappedMembers[Number(memberId) - 1] || emptyMember(this.account || ZERO_ADDRESS);
-    const availableRefunds = mappedRefunds.filter(r => r.memberId === currentMember.id && r.status === 'AVAILABLE').reduce((sum, r) => sum + BigInt(r.amount), 0n);
+    const availableRefunds = BigInt(position?.available || 0);
     const memberRefunds = mappedRefunds.filter(r => r.memberId === currentMember.id && r.status !== 'PAID').reduce((sum, r) => sum + BigInt(r.amount), 0n);
+    const obligationCredit = availableRefunds < BigInt(obligationQuote[2]) ? availableRefunds : BigInt(obligationQuote[2]);
+    const obligationExternal = BigInt(obligationQuote[2]) - obligationCredit;
     const injections = history.logs.filter(log => log.eventName === 'SecretaryInjected');
     const warnings = ['Claim titles, narratives, evidence links and subgroup names are not stored on chain. Verify public commitments and event history.'];
     if (Number(v.calendarMonthsRemaining) < 6) warnings.push(`Calendar provisioning is low: ${Number(v.calendarMonthsRemaining)} month(s) remain. The secretary/deployer should append contiguous future months before the community stops advancing.`);
@@ -466,8 +482,10 @@ export class ViemAdapter implements Adapter {
       currentMemberId: Number(memberId), memberAddress: (this.account || ZERO_ADDRESS) as Address,
       memberStatus: currentMember.status, covered: currentMember.covered, pledge: currentMember.pledge, subgroupId: currentMember.subgroupId,
       savings: String(memberInfo.savings || 0), premiumRequired: String(obligationQuote[2]), premiumBase: String(obligationQuote[0]), premiumSavings: String(obligationQuote[1]),
+      premiumCredit: obligationCredit.toString(), premiumExternal: obligationExternal.toString(), pendingSteps: Number(v.pendingSteps),
+      maintenance: { jobId: Number(v.maintenanceProgress[0]), kind: Number(v.maintenanceProgress[1]), phase: Number(v.maintenanceProgress[2]), cursor: Number(v.maintenanceProgress[3]), pending: Number(v.maintenanceProgress[4]), active: Boolean(v.maintenanceProgress[5]) },
       premiumObligationPeriodId: obligationPeriodId, premiumObligationKind: initializationObligation ? 'INITIALIZATION' : 'ORDINARY',
-      premiumObligationDeadline: iso(initializationObligation ? (nextMonth?.stage1Start || 0) : (obligationMonth?.start || 0)), premiumWindowOpen, premiumPaid, allowance: String(allowance), refundCredit: String(availableRefunds),
+      premiumObligationDeadline: iso(initializationObligation ? (nextMonth?.stage1Start || 0) : (obligationMonth?.start || 0)), premiumWindowOpen, premiumPaid, allowance: String(allowance), refundCredit: String(availableRefunds), terminalCredit: String(position?.terminalCredit || 0),
       secretary: mappedMembers.find(m => m.address.toLowerCase() === secretaryAddress) || emptyMember(v.secretary),
       advocate: mappedMembers.find(m => m.address.toLowerCase() === advocateAddress) || emptyMember(v.advocate),
       successors: successorMembers, members: mappedMembers, subgroups: mappedSubgroups, claims: mappedClaims, refunds: mappedRefunds, shortfalls: mappedShortfalls, events: history.events,
@@ -513,23 +531,31 @@ export class ViemAdapter implements Adapter {
     if (receipt.status !== 'success') throw new Error('E_TX_REVERTED: Token approval reverted');
     return hash;
   }
+  private abiSignature(fn: any): string {
+    const type = (input: any): string => input.type === 'tuple' ? `(${(input.components || []).map(type).join(',')})${input.type.slice(5)}` : input.type;
+    return `${fn.name}(${fn.inputs.map(type).join(',')})`;
+  }
   async execute(plan: TransactionPlan): Promise<string> {
     if (!this.walletClient || !this.publicClient || !this.account) throw new Error('E_WALLET_DISCONNECTED');
     const { communityAddress } = this.config();
-    const fn = this.abi.find((item: any) => item.type === 'function' && item.name === plan.functionName);
-    if (!fn) throw new Error(`E_BAD_CALLDATA: ${plan.functionName} is not in the TandaPay ABI`);
-    if (fn.inputs.length !== plan.args.length) throw new Error(`E_BAD_CALLDATA: ${plan.functionName} expects ${fn.inputs.length} arguments, received ${plan.args.length}`);
+    const candidates = this.abi.filter((item: any) => item.type === 'function' && item.name === plan.functionName);
+    if (!candidates.length) throw new Error(`E_BAD_CALLDATA: ${plan.functionName} is not in the TandaPay ABI`);
+    let matching = plan.functionSignature ? candidates.filter((item: any) => this.abiSignature(item) === plan.functionSignature) : candidates.filter((item: any) => item.inputs.length === plan.args.length);
+    if (matching.length !== 1) throw new Error(`E_BAD_CALLDATA: ${plan.functionSignature || plan.functionName} is ambiguous or absent (${matching.length} matches)`);
+    const fn = matching[0];
     const args = fn.inputs.map((input: any, index: number) => this.encodeArg(input, plan.args[index]));
     const nonceIndex = fn.inputs.findIndex((input: any) => input.name === 'nonce');
     if (nonceIndex >= 0) {
       // Key rotation may be submitted by the new key, which is not a member yet.
       const memberId = plan.functionName === 'replaceMemberKey' ? BigInt(args[0]) : BigInt(await this.read(communityAddress, 'memberIdByKey', [this.account]));
       if (!memberId) throw new Error('E_NOT_MEMBER: The connected key is not a community member');
-      // Protocol nonces are member authorizations, not wallet transaction nonces.
       const member = await this.read(communityAddress, 'memberInfo', [memberId]);
       args[nonceIndex] = BigInt(member.nonce) + 1n;
     }
-    return this.walletClient.writeContract({ address: communityAddress, abi: this.abi, functionName: plan.functionName, args, account: this.account, chain: this.chain() });
+    // Encode with a one-function ABI so Viem cannot resolve a different overload.
+    const singleAbi = [fn];
+    const data = encodeFunctionData({ abi: singleAbi as any, functionName: plan.functionName, args } as any);
+    return this.walletClient.sendTransaction({ to: communityAddress, data, account: this.account, chain: this.chain() });
   }
   async reconcile(tx: TxRecord): Promise<TxRecord> {
     if (!this.publicClient || !tx.hash) return tx;

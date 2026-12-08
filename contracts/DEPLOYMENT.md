@@ -25,14 +25,14 @@ and EIP-3860, and the Foundry profile uses the default code-size limit.
 
 | Contract | Runtime (bytes) | Initcode (bytes) |
 | --- | ---: | ---: |
-| TandaPay | 20,867 | 21,950 |
-| TandaPayLifecycleLib | 20,443 | 20,477 |
-| TandaPayMemberLib | 21,593 | 21,627 |
-| TandaPayClaimLib | 23,897 | 23,932 |
+| TandaPay | 22,422 | 23,505 |
+| TandaPayLifecycleLib | 20,536 | 20,570 |
+| TandaPayMemberLib | 21,633 | 21,667 |
+| TandaPayClaimLib | 25,888 | 25,923 |
 | TandaPaySettlementLib | 18,540 | 18,574 |
 | TandaPayRoleLib | 12,261 | 12,295 |
-| TandaPayViewLib | 7,738 | 7,772 |
-| TandaPayBootstrapLib | 13,363 | 13,397 |
+| TandaPayViewLib | 8,667 | 8,701 |
+| TandaPayBootstrapLib | 13,476 | 13,510 |
 
 `contracts/script/Deploy.s.sol` deploys a small factory and all linked logic
 libraries, size-checks each deployment, links the community initcode, deploys

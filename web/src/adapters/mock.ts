@@ -1,6 +1,7 @@
 import type { Adapter, CommunitySnapshot, TransactionPlan, TxRecord } from '../types';
 import { createMockSnapshot, mockClaims, mockRefunds, mockShortfalls } from '../data/mock';
 import { MOCK_ADDRESS } from '../lib/format';
+import { claimFundingPeriodForFiling } from '../lib/claims';
 
 const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const txHash = () => `0x${crypto.getRandomValues(new Uint8Array(32)).reduce((s, b) => s + b.toString(16).padStart(2, '0'), '')}`;
@@ -59,17 +60,17 @@ export class MockAdapter implements Adapter {
       const args = plan.args;
       const claim = clone(mockClaims[0]);
       claim.id = Math.max(...s.claims.map(c => c.id), 100) + 1;
-      const filing = args[0] as { incidentPeriodId: number; evidenceHash: string; evidenceVersion: number };
-      claim.incidentPeriodId = Number(filing.incidentPeriodId);
+      const filing = args[0] as { incidentPeriodId: number; incidentAt: number; evidenceHash: string; evidenceVersion: number; filingHash: string };
+      claim.incidentPeriodId = Number(filing.incidentPeriodId); claim.fundingPeriodId = claimFundingPeriodForFiling(s.stage, s.currentPeriodId); claim.incidentAt = new Date(Number(filing.incidentAt) * 1000).toISOString(); claim.filedAt = new Date().toISOString(); claim.filerMemberId = s.currentMemberId;
       claim.evidenceHash = String(filing.evidenceHash);
-      claim.evidenceVersion = Number(filing.evidenceVersion);
-      claim.filedAt = new Date().toISOString();
+      claim.evidenceVersion = Number(filing.evidenceVersion); claim.currentEvidenceHash = String(filing.evidenceHash); claim.currentEvidenceVersion = Number(filing.evidenceVersion); claim.currentFilingHash = String(filing.filingHash);
+      claim.revisions = [{ version: Number(filing.evidenceVersion), evidenceHash: String(filing.evidenceHash), filingHash: String(filing.filingHash), amendedBy: s.memberAddress, amendedAt: claim.filedAt }];
       claim.status = 'FILED'; claim.finalizedBy = []; claim.defectedBy = [];
       s.claims.unshift(claim);
     }
     if (id === 'A11') {
       const claim = s.claims.find(c => c.id === Number(plan.args[0]));
-      if (claim) claim.status = 'WHITELISTED';
+      if (claim) { claim.status = 'WHITELISTED'; claim.whitelistedAt = new Date().toISOString(); claim.frozenEvidenceVersion = Number(plan.args[1]); claim.frozenEvidenceHash = String(plan.args[2]); claim.frozenBundleHash = String(plan.args[2]); }
     }
     if (id === 'A12') {
       for (const claimId of plan.args[1] as number[]) {
@@ -92,12 +93,11 @@ export class MockAdapter implements Adapter {
       s.overlay = 'NONE';
     }
     if (id === 'A19') {
-      const ids = new Set((plan.args[0] as number[]).map(Number));
-      s.refunds.filter(r => ids.has(r.id)).forEach(r => { r.status = 'PAID'; });
+      s.refunds.filter(r => r.memberId === s.currentMemberId && r.status === 'AVAILABLE').forEach(r => { r.status = 'PAID'; });
     }
     if (id === 'A20') {
       const incidentPeriodId = Number(plan.args[0]);
-      s.claims.filter(c => c.incidentPeriodId === incidentPeriodId).forEach(c => { c.status = 'PAID'; });
+      s.claims.filter(c => c.fundingPeriodId === incidentPeriodId && c.claimantIds.includes(s.currentMemberId)).forEach(c => { c.status = 'PAID'; });
     }
     if (id === 'A17' || id === 'A18') s.memberStatus = id === 'A17' ? 'EXITING' : 'QUIT';
     if (id === 'A21') s.pendingCRChange = { newCR: String(plan.args[0]), effectiveAt: new Date(Date.now() + 18 * 86400000).toISOString() };

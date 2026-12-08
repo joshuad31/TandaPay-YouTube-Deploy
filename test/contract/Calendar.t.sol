@@ -23,12 +23,12 @@ contract CalendarTest is BaseTest {
         uint256 s1 = cal[1].stage1Start; uint256 start = cal[1].start;
         vm.warp(s1 + 3 days - 1);
         for (uint256 i; i < 12; ++i) _pay(i, nov + 1, 2);
-        vm.warp(start); tp.syncTime();
+        vm.warp(start); _drain();
         _eq(tp.currentPeriodId(), nov + 1, "permissionless advance");
         _eq(tp.calendarMonthsRemaining(), 2, "calendar months remaining after advance");
         _eq(tp.periodInfo(nov + 1).coveredN, 12, "covered");
         // Stage 3 incident is October (savings-only), and has a 73-hour window.
-        vm.warp(cal[0].stage3End); tp.syncTime();
+        vm.warp(cal[0].stage3End); _drain();
         _check(tp.periodInfo(oct + 1).s3Closed, "savings-only settled");
         vm.prank(people[5]); tp.appendNextCalendarMonths(2);
         uint256 janStart = decStart + 31 days; uint256 febStart = janStart + 31 days;
@@ -68,10 +68,11 @@ contract CalendarTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); _claim(0);
         vm.warp(APR_START + 14 days);
         vm.prank(people[1]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("e2"), 1, keccak256("f2"), 3));
-        vm.prank(people[0]); tp.whitelistClaim(2, keccak256("r2"), keccak256("w2"), keccak256("l2"), 5);
+        _whitelistClaim(2, keccak256("r2"), keccak256("w2"), keccak256("l2"), 5);
         _eq(uint256(tp.claimInfo(2).status), uint256(TandaPay.ClaimStatus.WHITELISTED), "day15 accepted");
-        vm.warp(APR_START + 15 days);
+        vm.warp(APR_START + 15 days); _drain();
         vm.prank(people[2]); tp.fileClaimCommitment(_claimInput(PID_APRIL, uint64(APR_START + 1 days), new address[](0), keccak256("e3"), 1, keccak256("f3"), 3));
-        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.WindowClosed.selector)); tp.whitelistClaim(3, keccak256("r3"), keccak256("w3"), keccak256("l3"), 6);
+        TandaPay.ClaimMetadata memory metadata = tp.claimMetadata(3);
+        vm.prank(people[0]); vm.expectRevert(abi.encodeWithSelector(TandaPay.WindowClosed.selector)); tp.whitelistClaim(3, metadata.currentVersion, metadata.currentEvidenceHash, keccak256("r3"), keccak256("w3"), keccak256("l3"), 6, uint64(2_000_000_000));
     }
 }

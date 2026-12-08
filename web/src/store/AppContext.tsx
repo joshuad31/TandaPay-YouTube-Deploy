@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { getAdapter } from '../adapters';
 import { getRuntimeConfig, loadRuntimeConfig } from '../config';
 import { subscribeWallets, walletError, type WalletInfo } from '../lib/wallets';
+import { saveEvidenceVersion, type StoredEvidenceVersion } from '../lib/evidence';
+import { validateWhitelistPlanAgainstSnapshot } from '../lib/claim-review';
 import type { Adapter, CommunitySnapshot, TransactionPlan, TxPreview, TxRecord } from '../types';
 
 interface AppContextValue {
@@ -196,6 +198,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const fresh = await refresh();
       if (fresh.version !== s.version) { updateTx({ ...tx, state: 'STALE_QUOTE', error: 'The confirmed block changed. Refresh the preview before signing.' }); releaseLock(plan.actionId); setToast('Quote is stale. Review the refreshed state and try again.'); return false; }
+      const reviewedError = validateWhitelistPlanAgainstSnapshot(plan, fresh);
+      if (reviewedError) { updateTx({ ...tx, state: 'STALE_QUOTE', error: reviewedError }); releaseLock(plan.actionId); setToast(reviewedError); return false; }
       if (plan.funding === 'TOKEN' && BigInt(fresh.allowance) < BigInt(plan.amount || '0')) { updateTx({ ...tx, state: 'DRAFT', error: 'E_INSUFFICIENT_ALLOWANCE' }); setToast('Approve the exact token amount first.'); return false; }
       updateTx({ ...tx, state: 'QUOTE_VALID', quoteVersion: fresh.version, updatedAt: new Date().toISOString() });
       const hash = await adapter.execute(plan);
@@ -210,6 +214,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (next.state === 'SUCCESS') {
         next = { ...next, state: 'CONFIRMED', updatedAt: new Date().toISOString() }; updateTx(next);
         await refresh(); next = { ...next, state: 'SUCCESS', updatedAt: new Date().toISOString() };
+        const stored = plan.metadata?.evidenceVersion as StoredEvidenceVersion | undefined;
+        if (stored) {
+          const confirmedSnapshot = snapshotRef.current;
+          const claimId = stored.claimId || confirmedSnapshot?.claims.find(claim => claim.currentFilingHash.toLowerCase() === stored.filingHash.toLowerCase() || claim.revisions.some(revision => revision.filingHash.toLowerCase() === stored.filingHash.toLowerCase()))?.id;
+          if (claimId && confirmedSnapshot) saveEvidenceVersion(confirmedSnapshot.chainId, confirmedSnapshot.communityAddress, { ...stored, claimId });
+        }
         channel.current?.postMessage({ type: 'complete', actionId: plan.actionId, tabId });
         notify('Transaction confirmed', plan.label); setToast('Confirmed on chain and reconciled with direct reads.');
       } else if (next.state === 'PENDING_CONFIRMATION') {

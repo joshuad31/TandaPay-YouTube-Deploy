@@ -38,12 +38,12 @@ contract RolesTest is BaseTest {
         _initAndPay(); _ordinaryPremiums(); _claim(0); vm.warp(APR_START + 16 days);
         vm.prank(people[0]); tp.scheduleCRChange(2400, 5);
         vm.warp(MAY_START - 1 days); for (uint256 i; i < 12; ++i) _pay(i, PID_MAY, i == 0 ? 6 : 3);
-        vm.warp(MAY_START); tp.syncTime(); vm.warp(MAY_START + 1 days);
+        vm.warp(MAY_START); _drain(); vm.warp(MAY_START + 1 days);
         uint256[] memory ids = new uint256[](1); ids[0] = 1;
         vm.prank(people[0]); tp.defect(PID_APRIL, ids, 7);
         vm.prank(people[1]); tp.defect(PID_APRIL, ids, 4);
-        vm.warp(MAY_START + 3 days); tp.syncTime();
-        vm.warp(JUNE_START - 2 days); tp.syncTime();
+        vm.warp(MAY_START + 3 days); _drain();
+        vm.warp(JUNE_START - 2 days); _drain();
         _eq(tp.coverageRequirement(), 1200, "fracture cancels pending change");
         vm.prank(people[1]); vm.expectRevert(abi.encodeWithSelector(TandaPay.StateForbidden.selector)); tp.scheduleCRChange(3000, 2);
     }

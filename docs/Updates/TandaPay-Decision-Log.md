@@ -297,3 +297,13 @@ Sources: `TandaPay_secretary_successor.md` (newer) and `Official_TandaPay_Smart_
 **Open conflicts with the principles**
 - ~~Manual collapse and its cancellation.~~ **Dropped (P16).**
 - ~~Grace during a fracture.~~ **No grace (P17).**
+
+## 2026-12-07 — Gas-bounded redesign owner amendments
+
+Source: `Gas-Redesign-2026-12-07/STEPFUN-INSTRUCTION-GAS-BOUNDED-REDESIGN.md`, section 1; detailed provenance in `docs/spec/authorities/OWNER-GAS-BOUNDED-2026-12-07.md`.
+
+- Joshua confirmed **“Yes, I approved all of those”** for at most three unique claimants per funding period, upward savings-debit rounding with escrow-held excess, and exact-or-revert premiums with automatic available-refund credit.
+- Joshua selected **“Only the claimant may trigger their own payment”**. Claimant-only pull replaces permissionless atomic all-awards payout; entitlement does not expire.
+- Joshua clarified **“the primary escrows MUST NEVER fall below target because of a rounding error”** and **“There is no penalty for a savings acct to fall below target, that shortfall to savings is simply added to next month's premiums.”** Both-escrow safety overrides upward rounding at the boundary; exact deterministic allocation is the fallback.
+- Retained: 70/17 lifetime limits; 36-day app/charter norm without on-chain age rejection or one-roll-only expiry; private amendments and immutable final reviewed bundle; silence finalization; Stage 3 defection and same-transaction own-fund payout; frozen fracture denominator; two savings checks; claim-primary priority; 24h/72h cures; subgroup validity; effective-period structure; succession; no manual collapse.
+- Technical implementation decisions (bounded jobs, terminal aggregate credits, canonical adapter matching) are implementation choices, not separately attributed owner quotations.

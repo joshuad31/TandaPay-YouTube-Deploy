@@ -31,29 +31,44 @@ export function parseAmount(value: string) {
   const [whole, fraction = ''] = value.trim().split('.');
   return (BigInt(whole) * 1_000_000n + BigInt(fraction.padEnd(6, '0'))).toString();
 }
+export function premiumBreakdown(s: CommunitySnapshot) {
+  const required = BigInt(s.premiumRequired);
+  const credit = BigInt(s.refundCredit || '0') < required ? BigInt(s.refundCredit || '0') : required;
+  const external = required - credit;
+  return { required, credit, external };
+}
 export function premiumAmountReview(required: string, value: string) {
-  const minorUnits = parseAmount(value); const requiredUnits = BigInt(required); const paid = BigInt(minorUnits);
-  const classification = paid < requiredUnits ? 'underpayment' : paid > requiredUnits ? 'overpayment' : 'exact payment';
-  return { minorUnits, classification, refund: paid < requiredUnits ? minorUnits : paid > requiredUnits ? (paid - requiredUnits).toString() : '0' } as const;
+  const minorUnits = parseAmount(value); const requiredUnits = BigInt(required);
+  if (BigInt(minorUnits) < requiredUnits) throw new Error('maxAmount cannot be below the exact required gross amount.');
+  return { minorUnits, classification: 'exact-or-revert' as const, refund: '0' };
 }
 export function simplePlan(actionId: string, label: string, functionName: string, args: unknown[], consequences: string[], irreversible: string[], extra: Partial<TransactionPlan> = {}): TransactionPlan {
   return { actionId, label, functionName, args, consequences, irreversible, buckets: [], ...extra };
 }
 export const nextNonce = (s: CommunitySnapshot) => s.memberNonce + 1;
-export function approvalPlan(s: CommunitySnapshot, amount = s.premiumRequired): TransactionPlan {
-  return simplePlan('A06-APPROVAL', 'Approve exact token allowance', 'approve', [], [
+export function approvalPlan(s: CommunitySnapshot, amount = premiumBreakdown(s).external.toString()): TransactionPlan {
+  if (BigInt(amount) === 0n) throw new Error('Available refund credit covers the full gross requirement; no token approval is needed.');
+  return simplePlan('A06-APPROVAL', 'Approve exact external token pull', 'approve', [], [
     `Authorize TandaPay to pull at most ${amount} minor units for the separately reviewed protocol transaction.`,
     'Approval moves no premium and creates no coverage. It can remain if the later payment fails.',
-  ], ['Token approval is a separate wallet signature and is not a claim decision.'], { amount, funding: 'TOKEN', buckets: [{ label: 'Wallet allowance → TandaPay spender', amount }] });
+  ], ['Token approval is a separate wallet signature and is not a claim decision.'], { amount, funding: 'TOKEN', functionSignature: 'approve(address,uint256)', buckets: [{ label: 'Wallet allowance → TandaPay spender', amount }] });
 }
-export function premiumPlan(s: CommunitySnapshot, amount = s.premiumRequired): TransactionPlan {
-  return simplePlan('A06', 'Pay exact premium', 'payPremium', [s.premiumObligationPeriodId, amount, nextNonce(s), [], false], [
-    `Base share ${s.premiumBase} and savings replenishment ${s.premiumSavings} are applied exactly.`,
+export function premiumPlan(s: CommunitySnapshot, maxAmount = s.premiumRequired): TransactionPlan {
+  const { required, credit, external } = premiumBreakdown(s);
+  if (BigInt(maxAmount) < required) throw new Error('maxAmount cannot be below the exact required gross amount.');
+  return simplePlan('A06', 'Pay exact premium', 'payPremium', [s.premiumObligationPeriodId, maxAmount, nextNonce(s), false], [
+    `Base share ${s.premiumBase} and savings replenishment ${s.premiumSavings} form required gross ${required}.`,
+    `Available refund credit ${credit} is applied automatically; external token pull is ${external}.`,
     'Coverage is provisional until the premium window closes with at least three valid paid subgroups and full funding.',
     'A browser reminder is not a mandate: if you do not sign, the payment is missed.',
-  ], ['A confirmed payment cannot be undone by this app. Underpayment is refunded and gives no coverage.'], {
-    amount, funding: 'TOKEN',
-    buckets: [{ label: 'Current → Next escrow (base premium)', amount: s.premiumBase }, { label: 'Wallet → individual savings', amount: s.premiumSavings }],
+  ], ['A confirmed payment cannot be undone. A low maxAmount, failed transfer or insufficient external balance/allowance reverts atomically.'], {
+    amount: external.toString(), funding: external === 0n ? 'NONE' : 'TOKEN', functionSignature: 'payPremium(uint256,uint256,uint256,bool)',
+    buckets: [
+      { label: 'Available refund credit → required gross', amount: credit.toString() },
+      ...(external === 0n ? [] : [{ label: 'Wallet → required gross remainder', amount: external.toString() }]),
+      { label: 'Required gross → Next escrow (base)', amount: s.premiumBase },
+      ...(BigInt(s.premiumSavings) === 0n ? [] : [{ label: 'Required gross → individual savings', amount: s.premiumSavings }]),
+    ],
   });
 }
 export function finalizePlan(s: CommunitySnapshot, claimIds: number[]): TransactionPlan {
@@ -70,8 +85,8 @@ export function defectPlan(s: CommunitySnapshot, claimIds: number[]): Transactio
     'If you are secretary, the top-ranked successor takes over in this same transaction.',
   ], ['Defection permanently removes your membership and cannot be reversed.'], { buckets: [{ label: 'All own funds → your wallet', amount: total }] });
 }
-export function refundPlan(ids: number[], total: string): TransactionPlan {
-  return simplePlan('A19', 'Withdraw selected refunds', 'withdrawRefund', [ids, total], ['Only AVAILABLE credits can be withdrawn. Queued and held credits are excluded.'], ['A successful withdrawal marks each credit PAID and cannot be selected again.'], { buckets: [{ label: 'Refund liability → your wallet', amount: total }] });
+export function refundPlan(_ids: number[], total: string): TransactionPlan {
+  return simplePlan('A19', 'Withdraw all available member credits', 'withdraw', [], ['All AVAILABLE refunds and materialized terminal credits are settled together; held/queued credits are excluded until eligible.'], ['A successful withdrawal marks the settled credits PAID and cannot be repeated.'], { functionSignature: 'withdraw()', buckets: [{ label: 'Available member liabilities → your wallet', amount: total }] });
 }
 export function injectionPlan(s: CommunitySnapshot, shortfallId: number, amount: string): TransactionPlan {
   return simplePlan('A16', 'Inject exact shortfall residual', 'injectShortfall', [shortfallId, amount, nextNonce(s)], [
@@ -81,13 +96,13 @@ export function injectionPlan(s: CommunitySnapshot, shortfallId: number, amount:
 }
 export function defaultPlan(s: CommunitySnapshot, action: 'sync' | 'close-premium' | 'close-stage3' | 'terminate' | 'recover' | 'append-calendar'): TransactionPlan {
   const config = {
-    sync: ['A30', 'Process due transitions', 'syncTime', [], ['Apply every due calendar transition in canonical chronological order. Idempotent repeats emit nothing.']],
-    'close-premium': ['A14', 'Process Stage 1 close', 'syncTime', [], ['Check Next escrow only. Fewer than three valid subgroups terminates immediately with no emergency window.']],
+    sync: ['A30', 'Advance bounded maintenance', 'advance', [4], ['Apply up to four canonical bounded steps; heavy units remain isolated. Repeat until advance reports done; maintenance is permissionless and caller-paid.']],
+    'close-premium': ['A14', 'Advance bounded maintenance', 'advance', [4], ['Apply up to four canonical bounded steps; heavy units remain isolated. Repeat until the premium close/terminal checkpoint is complete; fewer than three valid subgroups terminates with no emergency window.']],
     'close-stage3': ['A15', 'Process Stage 3 close', 'closeStage3', [s.lastMonthPeriodId || s.periodId], ['Finalize every covered non-defector by silence. Check claim escrow first, then Next.']],
     terminate: ['A31', 'Materialize termination', 'terminate', [s.deadlines.find(d => d.label === 'Claim cure expires' && new Date(d.at) <= new Date()) ? 1 : 2], ['Termination is permanent and available only after a governing trigger. Reserved claim entitlement is protected before refunds.']],
     recover: ['A32', 'Materialize fracture recovery', 'recoverFracture', [s.lastMonthPeriodId || s.periodId], ['Requires three consecutive stable periods with no defections or quits. Only QUEUED refunds become AVAILABLE.']],
     'append-calendar': ['A30-CALENDAR', 'Append 24 deterministic calendar months', 'appendNextCalendarMonths', [24], ['Any caller may append future months. The contract derives every timestamp from the immutable timezone rule.', 'Existing months are immutable and no caller can choose dates or deadlines.']],
   } as const;
   const [actionId, label, functionName, args, consequences] = config[action];
-  return simplePlan(actionId, label, functionName, [...args], [...consequences], [action === 'terminate' ? 'No new premiums, claims or membership actions will ever be accepted.' : 'Materialization is idempotent and does not duplicate debits or payouts.'], { spender: ZERO });
+  return simplePlan(actionId, label, functionName, [...args], [...consequences], [action === 'terminate' ? 'No new premiums, claims or membership actions will ever be accepted.' : 'Materialization is idempotent and does not duplicate debits or payouts.'], { spender: ZERO, functionSignature: functionName === 'advance' ? 'advance(uint256)' : undefined });
 }
