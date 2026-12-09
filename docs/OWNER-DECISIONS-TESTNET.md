@@ -3,6 +3,8 @@
 **Effective:** December 4, 2026  
 **Authority:** owner message agreeing the testnet checkpoint with ChatGPT. This record supersedes conflicting D-1–D-13 recommendations. Blockers apply only to the stage that needs them.
 
+**December 8, 2026 addendum — DAI profile:** Joshua selected DAI for the new build: “Just use DAI so we don't have to constantly keep going over and over and over this.” The new payment profile is DAI with 18 decimals. The historical `TestToken`/tUSD six-decimal checkpoint above remains evidence only; it is not migrated or reinterpreted. Local verification uses the labelled 18-decimal `DaiTestToken`/tDAI fixture. No verified public-testnet DAI address is asserted by this addendum.
+
 ## Decisions
 
 1. **Network:** Base Sepolia, chain ID **84532**. Production network remains deferred.

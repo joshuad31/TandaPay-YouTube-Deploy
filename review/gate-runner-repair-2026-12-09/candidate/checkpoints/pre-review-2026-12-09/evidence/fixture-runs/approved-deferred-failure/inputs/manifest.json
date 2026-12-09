@@ -1,0 +1,57 @@
+{
+  "gates": {
+    "gate-0": {
+      "mustPass": [
+        "Fixture::test01",
+        "Fixture::test02",
+        "Fixture::test03",
+        "Fixture::test04",
+        "Fixture::test05",
+        "Fixture::test06",
+        "Fixture::test07",
+        "Fixture::test08",
+        "Fixture::test09",
+        "Fixture::test10",
+        "Fixture::test11",
+        "Fixture::test12",
+        "Fixture::test13",
+        "Fixture::test14",
+        "Fixture::test15",
+        "Fixture::test16",
+        "Fixture::test17",
+        "Fixture::test18",
+        "Fixture::test19",
+        "Fixture::test20",
+        "Fixture::test21",
+        "Fixture::test22",
+        "Fixture::test23"
+      ]
+    },
+    "gate-1": {
+      "mustPass": []
+    },
+    "gate-2": {
+      "mustPass": []
+    },
+    "gate-3": {
+      "mustPass": []
+    },
+    "gate-4": {
+      "mustPass": []
+    }
+  },
+  "assignedLayer": {
+    "Fixture::test24": "gate-4"
+  },
+  "protectedFiles": {
+    "tools/check-lock.mjs": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a"
+  },
+  "fuzzSeed": "0x1",
+  "deferredFailures": [
+    {
+      "test": "Fixture::test24",
+      "reason": "approved fixture deferral",
+      "throughGate": "gate-4"
+    }
+  ]
+}

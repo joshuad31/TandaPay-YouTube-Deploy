@@ -48,8 +48,8 @@ function linkInitcode(object, name, libraries) {
   return linked;
 }
 
-const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
-await deploy('TestToken CREATE', tokenArtifact.abi, tokenArtifact.bytecode.object);
+const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
+await deploy('DaiTestToken CREATE', tokenArtifact.abi, tokenArtifact.bytecode.object);
 const nonce = await publicClient.getTransactionCount({ address: account.address, blockTag: 'pending' });
 const factoryAddress = getCreateAddress({ from: account.address, nonce });
 const names = ['TandaPayLifecycleLib', 'TandaPayMemberLib', 'TandaPayClaimLib', 'TandaPaySettlementLib', 'TandaPayRoleLib', 'TandaPayViewLib', 'TandaPayBootstrapLib'];
@@ -63,11 +63,11 @@ if (factory) {
     await callFactory(`${name} CREATE via factory`, factory, factoryAbi, linkInitcode(lib.bytecode.object, name, libraries));
   }
   const community = artifact('out/TandaPay.sol/TandaPay.json');
-  const tokenAddress = records.find((row) => row.label === 'TestToken CREATE')?.contractAddress;
-  if (!tokenAddress) throw new Error('TestToken deployment failed');
+  const tokenAddress = records.find((row) => row.label === 'DaiTestToken CREATE')?.contractAddress;
+  if (!tokenAddress) throw new Error('DaiTestToken deployment failed');
   const args = encodeAbiParameters([{ type: 'address' }, { type: 'address' }, { type: 'string' }, { type: 'bytes32' }, { type: 'bytes32' }], [tokenAddress, account.address, 'UTC', '0x' + '11'.repeat(32), '0x' + '22'.repeat(32)]);
   await callFactory('TandaPay CREATE via factory', factory, factoryAbi, linkInitcode(community.bytecode.object, 'TandaPay', libraries) + args.slice(2));
 }
 const totalDeploymentGas = records.reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
-writeFileSync(output, JSON.stringify({ rpcUrl, gasCap: Number(gasCap), totalDeploymentGas, records }, null, 2) + '\n');
+writeFileSync(output, JSON.stringify({ rpcUrl, tokenProfile: 'DAI_18', oneDaiRaw: (10n ** 18n).toString(), gasCap: Number(gasCap), totalDeploymentGas, records }, null, 2) + '\n');
 console.log(JSON.stringify(records, null, 2));

@@ -253,7 +253,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toPreview = useCallback((plan: TransactionPlan): TxPreview => {
     const s = snapshotRef.current; const amount = plan.amount || '0';
     return {
-      title: plan.label, amount, tokenSymbol: s?.tokenSymbol || 'USDC', functionName: plan.functionName,
+      title: plan.label, amount, tokenSymbol: s?.tokenSymbol || 'DAI', functionName: plan.functionName,
       buckets: plan.buckets, consequences: plan.consequences,
       deadlines: s ? [`${s.nextDeadline.label}: ${new Date(s.nextDeadline.at).toLocaleString('en-US', { timeZone: s.timeZone })} (${s.timeZone})`, `UTC: ${new Date(s.nextDeadline.at).toISOString()}`] : [],
       irreversible: plan.irreversible,

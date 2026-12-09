@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// @notice Test-only conventional ERC-20 and adversarial transfer profiles.
+/// @notice Historical six-decimal test ERC-20 and adversarial transfer profiles.
+/// @dev Retained for identifiable legacy evidence; the active DAI profile uses DaiTestToken.
 contract TestToken {
     string public constant name = "TandaPay Test USD";
     string public constant symbol = "tUSD";

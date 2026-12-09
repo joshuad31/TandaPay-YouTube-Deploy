@@ -1,0 +1,129 @@
+{
+  "rpcUrl": "http://127.0.0.1:8546",
+  "tokenProfile": "DAI_18",
+  "oneDaiRaw": "1000000000000000000",
+  "gasCap": 8000000,
+  "totalDeploymentGas": 36413076,
+  "records": [
+    {
+      "label": "DaiTestToken CREATE",
+      "hash": "0x0a5bb11a4f1db526b67294d43cc4e87604ea19d91a13941e476675c10e3d39ad",
+      "blockNumber": 1,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": null,
+      "gasLimit": 8000000,
+      "gasUsed": 533609,
+      "calldataBytes": 2250,
+      "contractAddress": "0x5fbdb2315678afecb367f032d93f642f64180aa3"
+    },
+    {
+      "label": "DeployerFactory CREATE",
+      "hash": "0x661c13dbd2ae974fcb3ce3ea5ecc96aa69c1736cf4d7d44bb266c83b373d24ee",
+      "blockNumber": 2,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": null,
+      "gasLimit": 8000000,
+      "gasUsed": 166539,
+      "calldataBytes": 573,
+      "contractAddress": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512"
+    },
+    {
+      "label": "TandaPayLifecycleLib CREATE via factory",
+      "hash": "0x987d8217eff2e1b02c03b46fc1d2434e2681d2b8451ba4c96aff8e237efa2465",
+      "blockNumber": 3,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 5363084,
+      "calldataBytes": 24644,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPayMemberLib CREATE via factory",
+      "hash": "0xe8ed4c7e31f0bf86ca783e90ec8f3a825174f5b3accd3e6e545845ae4b49d72d",
+      "blockNumber": 4,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 5144246,
+      "calldataBytes": 23620,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPayClaimLib CREATE via factory",
+      "hash": "0x18f987e5e0a1173f58fe34cbfc02193f415c0c80d7efb2ab6826d21a2a65beea",
+      "blockNumber": 5,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 5137866,
+      "calldataBytes": 23620,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPaySettlementLib CREATE via factory",
+      "hash": "0xd859bf7e58099eda7a35b37797ae2822d6e0634dfa0a6a25a625c5cd17d903d1",
+      "blockNumber": 6,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 5351216,
+      "calldataBytes": 24612,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPayRoleLib CREATE via factory",
+      "hash": "0x89a605f1695a9e47e25109c0acce292d8a76326cfa6a94a5fef7b27d2be398e8",
+      "blockNumber": 7,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 3435875,
+      "calldataBytes": 15748,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPayViewLib CREATE via factory",
+      "hash": "0xfbb9e25d7a6462733ffdcb6e3a900f5083b626d989e685f51106a102e95cbf6e",
+      "blockNumber": 8,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 2834354,
+      "calldataBytes": 12964,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPayBootstrapLib CREATE via factory",
+      "hash": "0xc15915f38f65eeefe4d63d42be3aedd233cb60aae18d0d47445a175b827193d1",
+      "blockNumber": 9,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 2970796,
+      "calldataBytes": 13604,
+      "contractAddress": null
+    },
+    {
+      "label": "TandaPay CREATE via factory",
+      "hash": "0x61055747e56c3808447ae45fe95b249c4a2329786c80b3724c380f1dd40381f6",
+      "blockNumber": 10,
+      "status": "success",
+      "payer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "gasLimit": 8000000,
+      "gasUsed": 5475491,
+      "calldataBytes": 24996,
+      "contractAddress": null
+    }
+  ]
+}

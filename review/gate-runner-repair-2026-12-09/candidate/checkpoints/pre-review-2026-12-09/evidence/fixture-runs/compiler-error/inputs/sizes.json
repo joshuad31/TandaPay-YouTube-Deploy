@@ -1,0 +1,12 @@
+{
+  "buildId": "build-fixture",
+  "sourceTreeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contractSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "artifacts": [
+    {
+      "name": "TandaPay",
+      "runtimeBytes": 23000,
+      "initcodeBytes": 24000
+    }
+  ]
+}

@@ -15,6 +15,8 @@ function run(args: string[]) {
 }
 const rpc = arg('rpc-url') || 'https://sepolia.base.org';
 const token = arg('token') || '0x0000000000000000000000000000000000000000';
+const expectedSymbol = arg('token-symbol') || 'DAI';
+const TEST_TOKEN_FUNDING = 1_000_000n * 10n ** 18n;
 const keyFile = arg('private-key-file');
 const generateOnly = process.argv.includes('--generate-only');
 const fundExisting = process.argv.includes('--fund-existing');
@@ -59,6 +61,17 @@ if (community) {
   ]);
   assertCommunityLimits({ initialMembers: roster, initialSubgroups: [1, 2, 3] }, Number(maxMembers), Number(maxSubgroups));
 }
+if (token !== '0x0000000000000000000000000000000000000000') {
+  const profileAbi = [
+    { type: 'function', name: 'decimals', stateMutability: 'view', inputs: [], outputs: [{ type: 'uint8' }] },
+    { type: 'function', name: 'symbol', stateMutability: 'view', inputs: [], outputs: [{ type: 'string' }] },
+  ] as const;
+  const [decimals, symbol] = await Promise.all([
+    publicClient.readContract({ address: token as Address, abi: profileAbi, functionName: 'decimals' }),
+    publicClient.readContract({ address: token as Address, abi: profileAbi, functionName: 'symbol' }),
+  ]);
+  if (Number(decimals) !== 18 || String(symbol) !== expectedSymbol) throw new Error(`Token profile mismatch: expected DAI_18/${expectedSymbol}, got ${decimals}/${symbol}`);
+}
 if (!generateOnly) {
   if (!wallet || !deployer) throw new Error('Test signer unavailable');
   console.log(`TEST-ONLY deployer ${deployer.address}`);
@@ -67,7 +80,7 @@ if (!generateOnly) {
     const ethHash = await wallet.sendTransaction({ to: founder.address as Address, value: 10_000_000_000_000_000n });
     const ethReceipt = await publicClient.waitForTransactionReceipt({ hash: ethHash, confirmations: 2 });
     if (ethReceipt.status !== 'success') throw new Error(`Founder ETH funding failed: ${ethHash}`);
-    const tokenHash = await wallet.writeContract({ address: token as Address, abi: erc20, functionName: 'transfer', args: [founder.address as Address, 1_000_000_000_000n] });
+    const tokenHash = await wallet.writeContract({ address: token as Address, abi: erc20, functionName: 'transfer', args: [founder.address as Address, TEST_TOKEN_FUNDING] });
     const tokenReceipt = await publicClient.waitForTransactionReceipt({ hash: tokenHash, confirmations: 2 });
     if (tokenReceipt.status !== 'success') throw new Error(`Founder token funding failed: ${tokenHash}`);
     founder.ethFundingTx = ethHash; founder.tokenFundingTx = tokenHash;
@@ -78,8 +91,8 @@ const configOut = arg('config-out');
 if (configOut) {
   const config = {
     communityName: arg('community-name') || 'TandaPay-Base-Sepolia-Test', chain: 'testnet', chainId: 84532,
-    rpcUrl: rpc, explorerUrl: 'https://sepolia.basescan.org', tokenAddress: token, tokenDecimals: 6, tokenSymbol: 'tUSD',
-    timeZone: arg('time-zone') || 'America/Chicago', communityId: digest(), charterHash: digest(), initialCR: '1200000000',
+    rpcUrl: rpc, explorerUrl: 'https://sepolia.basescan.org', tokenAddress: token, tokenDecimals: 18, tokenProfile: 'DAI_18', tokenSymbol: token === '0x0000000000000000000000000000000000000000' ? 'tDAI' : expectedSymbol,
+    timeZone: arg('time-zone') || 'America/Chicago', communityId: digest(), charterHash: digest(), initialCR: '1200000000000000000000',
     secretary: roster[0].address, advocate: roster[0].address, successorMemberIds: [2, 3],
     initialMembers: roster.map(founder => ({ key: founder.address, subgroupId: founder.subgroupId, joiningPledgeHash: digest() })),
     initialSubgroups: [1, 2, 3].map(id => ({ leaderMemberId: (id - 1) * 4 + 1, metadataHash: digest() })),

@@ -1,0 +1,49 @@
+{
+  "label": "CANDIDATE EVIDENCE — NOT RELEASE APPROVAL",
+  "mode": "audit",
+  "gate": "gate-0",
+  "repo": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Gate-Runner-Repair-2026-12-09/work/evidence/fixture-runs/stale-import/repo",
+  "out": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Gate-Runner-Repair-2026-12-09/work/evidence/fixture-runs/stale-import/output",
+  "commands": [],
+  "results": {
+    "integrity": {
+      "status": "PASS",
+      "errors": []
+    },
+    "audit": {
+      "status": "AUDIT_ONLY_FAIL",
+      "errors": [
+        "imported campaign identity mismatch"
+      ],
+      "releaseApproval": false
+    }
+  },
+  "errors": [],
+  "manifestSha256": "5941d2515ec7b6a2438238ece042b97d1796dfdc780fb412440e434ca8679977",
+  "inventorySha256": "8677b50663fb443d3eb27c11cbf687e9a5bf1ecb50a8c798e300645493cc7e70",
+  "sourceIdentity": {
+    "treeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contractSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "files": 25
+  },
+  "protectedInputs": [
+    {
+      "file": "tools/check-lock.mjs",
+      "rawSha256": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a",
+      "normalizedLfSha256": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a",
+      "expectedNormalizedLfSha256": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a"
+    }
+  ],
+  "toolchain": {
+    "node": "v22.14.0",
+    "forge": "1.10.1",
+    "solc": "0.8.24"
+  },
+  "effectiveConfiguration": {
+    "fuzzSeed": "0x1",
+    "foundrySha256": "a3bc2d331c24eb54ac526f8ca181fce95d64639639013fef097d52ce6766192a",
+    "gasCapPerTransaction": 4000000
+  },
+  "campaignId": "ea54239046903d427cadb6da67c343e4127f2667af2375667c0c7a570f9a3790",
+  "overall": "AUDIT_ONLY_FAIL"
+}

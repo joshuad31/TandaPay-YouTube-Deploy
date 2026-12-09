@@ -33,14 +33,14 @@ C-25 companion mapping: this document implements C-01 (settled D-01/D-02/D-03), 
 ### 1.2 Settled shared policy
 
 - Base state: `INITIALIZED`, `DEFAULT`, `FRACTURED`, `TERMINATED`; `UNINITIALIZED` only before A01. Overlay: `NONE`, `PREMIUM_FREEZE`, `CLAIM_HALT`; it never replaces base state. There is no PTD state, overlay or cure timer.
-- ERC20 has **6 decimals**. Calldata/events/storage use integer minor-unit strings; formatting is render-only.
+- The approved ERC20 profile is **DAI with 18 decimals**. Calldata/events/storage use integer raw-unit strings; formatting is render-only.
 - Premiums/injections use exact `transferFrom` with before/after balance-delta equality. Approval is separate. False return, revert, fee-on-transfer behavior, or delta mismatch reverts.
 - Automatic behavior is permissionless materialization via **A30** and lazy sync on every state-changing call. Contracts do not originate transactions. Browser payment assistance is a local reminder/prefill setting, not a stored mandate or automatic execution; Stage 1 payment requires the member to review, sign and send A06 through the injected browser wallet. Events occur only on materialization.
 - Catch-up is chronological. Without a transaction, stored state may be stale; UI shows effective preview and last materialized boundary, not a fictitious receipt.
 - `basePremium=ceil(CR/validN)`; `originalPremium=ceil(CR/memberAtCRSet)`; `savingsTarget=ceil(6*originalPremium/5)`; `requiredPayment=basePremium+max(0,savingsTarget-savings)`. Required funding divisions round up (C-04); excess stays in the receiving escrow and is returned with it. Refund/award shares may floor with lowest-ID residue.
 - First initialization payment and a newcomer's optional savings-only first payment are `ceil(11*originalPremium/10)`, all savings, with no coverage for that period (**Settled E-4**: keep the 1.1× reading, with the division rounded up). The 1.2× savings target is `ceil(6*originalPremium/5)`; a full newcomer payment is `basePremium+savingsTarget`. The second initialization payment is `basePremium+max(0,savingsTarget-savings)`. Never substitute `basePremium` for `originalPremium`.
 - Underpayment transfers entirely into refund credit and leaves member unpaid. Overpayment applies required amount and credits excess.
-- Equal shortfall allocations floor to minor units; residue to lowest eligible member ID, then secretary. Claim awards: floor each, residue to lowest claimant ID.
+- Equal shortfall allocations floor to raw DAI units; residue to lowest eligible member ID, then secretary. Claim awards: floor each, residue to lowest claimant ID.
 - Defectors receive all their own funds by credit and same-tx push. No defector payout is reduced by another defector. A13 allocates no savings; all shortfalls are tallied at the two close checks only (GP-08).
 - Claim payout is full CR once, equal among unique whitelisted claimants, atomic all-or-nothing. Whitelisting closes at the end of Stage 2A (day 15); filing remains open through Stage 2A and Stage 2B. At the Stage 2A close, freeze each funding period's whitelisted `claimIds[]` and each covered member's identical frozen list for that period. A12/A13 submit one outcome for the member/period across all IDs in that list, atomically; no member can finalize one claim and defect against another in the same period.
 - Refunds are credits; **A19** pulls. Defection is the same-tx push exception.
@@ -115,7 +115,7 @@ Retired event names `AutopayAuthorized`, `AutoFinalizeAuthorized`, `AutoFinalize
 +--------------------------------------------------------------+
 ```
 
-The state badge MUST render base and overlay separately, for example `FRACTURED / CLAIM_HALT`, never a single ambiguous “halted” state. Money widgets always show token symbol and six decimals; raw minor units are available in a details drawer.
+The state badge MUST render base and overlay separately, for example `FRACTURED / CLAIM_HALT`, never a single ambiguous “halted” state. Money widgets always show token symbol and 18 decimals; raw DAI units are available in a details drawer.
 
 ### 2.3 Read sources and truth hierarchy
 
@@ -183,7 +183,7 @@ DRAFT -> QUOTE_VALID -> AWAITING_SIGNATURE -> SIGNED -> SUBMITTED
 
 ### 3.2 Mandatory pre-sign sequence
 
-1. Verify chain ID, community address, token address, and `decimals()==6`.
+1. Verify chain ID, community address, precise token address, `tokenProfile="DAI_18"`, and `decimals()==18`.
 2. Refresh relevant R01–R10 reads at a single block.
 3. Run lazy-sync simulation (`eth_call`) to expose due transitions and resulting quote.
 4. Validate role, base state, overlay, member/claim status, window, nonce, and amount.
@@ -322,7 +322,7 @@ Secretary injection is an inflow already included in the receiving escrow; it is
 
 ### 5.2 Premium quote example
 
-CR `2,200,000,000` minor units, 22 members at CR set, 16 currently valid:
+CR `2,200,000,000` raw units in this abstract fixture, 22 members at CR set, 16 currently valid:
 
 ```text
 originalPremium = ceil(2,200,000,000 / 22) = 100,000,000
@@ -352,7 +352,7 @@ A newcomer may choose the savings-only first month (1.1× `originalPremium`, no 
 
 Every money-affecting preview shows:
 
-- token, six-decimal amount, raw minor units, wallet balance, allowance, and gas estimate;
+- token, exact 18-decimal DAI amount, raw DAI units, wallet balance, allowance, and gas estimate;
 - exact debit/credit by bucket and beneficial owner;
 - separate “refund credit” versus “token transferred now” rows;
 - coverage gained/lost and affected period/subgroup;
@@ -414,7 +414,7 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Availability.** S02 founding snapshot only; base `UNINITIALIZED`; deployer agent; token configured with 6 decimals. Overlay is not yet applicable. A02 is unavailable until this complete snapshot succeeds.
 
-**Proposed call.** `initialize(bytes32 charterHash, string ianaTimeZone, uint256 initialCR, address token, address secretary, address communityAdvocate, address deployerAgent, address[] successors, MemberConfig[] roster, SubgroupConfig[] initialSubgroups)`. CR is minor units. The deployer agent supplies all preconditions; there are no D-01/D-03/claim-funding configuration flags.
+**Proposed call.** `initialize(bytes32 charterHash, string ianaTimeZone, uint256 initialCR, address token, address secretary, address communityAdvocate, address deployerAgent, address[] successors, MemberConfig[] roster, SubgroupConfig[] initialSubgroups)`. CR is raw DAI units. The deployer agent supplies all preconditions; there are no D-01/D-03/claim-funding configuration flags.
 
 **Screen/fields.** S02: charter hash, community name (off-chain), IANA timezone, CR, token, deployer agent, secretary/Advocate, read-only settled D-01 denominator, D-02 `SPLIT_PERIOD_CR` rule, D-03 three-subgroup minimum, ordered successors (at least two), the **complete founding roster**, and all initial subgroups with member IDs/leaders. R01/R02/R05/R09/R10 confirm uninitialized state, configuration, roster/roles, and 6 decimals. There is no empty-roster initialization mode and no A02 step in this founding-snapshot screen.
 
@@ -514,13 +514,13 @@ Each flow uses the shared transaction state machine, preview blocks, reads, erro
 
 **Actors/target.** Member reviews, signs and calls through the injected browser wallet; community is target; member wallet is asset sender via token `transferFrom`. Browser reminder/prefill uses this same A06 path and never signs or sends automatically; no pre-signed mandate or third-party executor exists.
 
-**Proposed call.** `payPremium(uint256 periodId, uint256 amount, uint256 nonce, uint256[] applyRefundIds)`; `amount` is the positive total funding amount in minor units and `applyRefundIds` selects same-member `AVAILABLE` credits. The contract applies validated credit first and pulls only `externalRemainder = amount - appliedCredit`; token value is zero and approval is separate.
+**Proposed call.** `payPremium(uint256 periodId, uint256 amount, uint256 nonce, uint256[] applyRefundIds)`; `amount` is the positive total funding amount in raw DAI units and `applyRefundIds` selects same-member `AVAILABLE` credits. The contract applies validated credit first and pulls only `externalRemainder = amount - appliedCredit`; token value is zero and approval is separate.
 
 **Browser reminder/prefill setting (no contract action).** S05 stores a local on/off preference. When enabled and the browser is open in Stage 1, it may show the exact quote, a browser notification and prefilled A06 calldata. The member must review, sign and send in the injected wallet. The app never signs or sends automatically and never pre-signs. Disabling the reminder is local with no on-chain effect. A closed browser, dismissed reminder, rejected signature, insufficient funds or no confirmed payment means nonpayment at close.
 
 **Availability.** S05; Stage 1 for period; member active/assigned or eligible unpaid-invalid return; overlay `NONE`; not already paid. `INITIALIZED` uses first/second rules; `DEFAULT/FRACTURED` normal rules. Exact Stage 1 end is expired.
 
-**Reads/fields.** R02/R03/R04/R08/R10; period, same-member `AVAILABLE` credits, balance, allowance, savings, validN, base/original/target, newcomer/initialization payment count. Editor accepts integer minor units and defaults to exact Q; the preview separately shows applied credit and wallet remainder and labels whether Q is full newcomer, savings-only 1.1×, second initialization, or ordinary.
+**Reads/fields.** R02/R03/R04/R08/R10; period, same-member `AVAILABLE` credits, balance, allowance, savings, validN, base/original/target, newcomer/initialization payment count. Editor accepts exact decimal DAI input, converts once to integer raw units, and defaults to exact Q; the preview separately shows applied credit and wallet remainder and labels whether Q is full newcomer, savings-only 1.1×, second initialization, or ordinary.
 
 **Validation/order.** Sync; member/window/state; unpaid; quote Q. Q is `ceil(11*originalPremium/10)` for first initialization or a chosen newcomer savings-only month, `basePremium+max(0,savingsTarget-savings)` for second initialization/after a savings-only month, `basePremium+savingsTarget` for a full newcomer, and `basePremium+max(0,savingsTarget-savings)` otherwise. Then require amount > 0; every applied credit belongs to the member and is `AVAILABLE`, with applied credit ≤ amount; compute `externalRemainder = amount - appliedCredit`; validate balance/allowance for that remainder; if the remainder is positive, exact `transferFrom` of only the remainder and community balance delta == external remainder (zero remainder performs no token call). Fee-on-transfer tokens unsupported.
 
@@ -1091,7 +1091,7 @@ Notifications contain no sensitive evidence. Only optional browser notifications
 
 - Conform to WCAG 2.2 AA: semantic headings/landmarks, labeled inputs, programmatic error summary, visible focus, keyboard-only operation, 44×44 CSS-pixel targets, text contrast ≥4.5:1, non-text contrast ≥3:1.
 - Never communicate state by color alone. Render `DEFAULT / CLAIM_HALT`, icons plus text, and timestamp text. Defect uses a persistent irreversible-action warning, not red alone.
-- Money fields accept exact integer minor units and localized display; screen readers announce token, six-decimal value, raw units, and whether value is wallet, credit, queued, or entitlement.
+- Money fields accept exact decimal DAI input and localized raw-unit display; screen readers announce token, 18-decimal DAI value, raw units, and whether value is wallet, credit, queued, or entitlement.
 - Deadline components expose local time, timezone, UTC, and duration; avoid live countdowns that constantly interrupt screen readers. Provide a static “time remaining” summary and optional announcement at meaningful thresholds.
 - Transaction status uses `aria-live="polite"` for progress and `assertive` for failure/critical deadlines; success includes receipt link and postcondition.
 - Modals trap focus, return focus to invoking control, and support Escape only before signing/submission. Irreversible confirmation requires explicit typed phrase for A13/A18/A31 where applicable.
@@ -1302,7 +1302,7 @@ The owner Reply settles E-1–E-4 and RD-1–RD-4 as written. The UI applies the
 The UI implementation is acceptable only when all of the following are demonstrated:
 
 1. Every active A01–A32 ID in §13 has a reachable screen/control or documented permissionless path; retired A07/A09/A22 have none. No enabled control bypasses contract money/deadline/structure checks.
-2. Every money preview reconciles to §5 buckets, including stranded `X`, and uses six-decimal integer minor units; no float arithmetic reaches calldata.
+2. Every money preview reconciles to §5 buckets, including stranded `X`, and uses exact 18-decimal DAI raw units; no float arithmetic reaches calldata.
 3. Approval and TandaPay transactions are separate and independently recoverable.
 4. Required funding divisions round up; underpayment is fully refunded/unpaid, overpayment credits excess, and rounding never creates a shortfall.
 5. First/second initialization payments and no-first-period coverage render correctly; savings-only `ceil(11*originalPremium/10)` is marked Settled E-4.

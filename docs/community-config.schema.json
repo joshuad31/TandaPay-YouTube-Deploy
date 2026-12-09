@@ -3,7 +3,7 @@
   "title": "TandaPay community deployment config",
   "type": "object",
   "additionalProperties": false,
-  "required": ["communityName", "chain", "chainId", "rpcUrl", "explorerUrl", "tokenAddress", "tokenDecimals", "tokenSymbol", "timeZone", "communityId", "charterHash", "initialCR", "secretary", "advocate", "successorMemberIds", "initialMembers", "initialSubgroups", "confirmations"],
+  "required": ["communityName", "chain", "chainId", "rpcUrl", "explorerUrl", "tokenAddress", "tokenDecimals", "tokenProfile", "tokenSymbol", "timeZone", "communityId", "charterHash", "initialCR", "secretary", "advocate", "successorMemberIds", "initialMembers", "initialSubgroups", "confirmations"],
   "properties": {
     "communityName": { "type": "string", "minLength": 1 },
     "chain": { "enum": ["local", "testnet", "base", "polygon"] },
@@ -11,7 +11,8 @@
     "rpcUrl": { "type": "string", "pattern": "^https?://" },
     "explorerUrl": { "type": "string", "pattern": "^https?://" },
     "tokenAddress": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
-    "tokenDecimals": { "const": 6 },
+    "tokenDecimals": { "const": 18 },
+    "tokenProfile": { "const": "DAI_18" },
     "tokenSymbol": { "type": "string", "minLength": 1 },
     "timeZone": { "type": "string", "minLength": 1 },
     "communityId": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },

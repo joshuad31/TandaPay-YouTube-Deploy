@@ -154,7 +154,7 @@ export function ClaimReview() {
           <div className="button-row"><Button variant="secondary" onClick={markReviewed}>Mark v{selectedVersion} reviewed</Button><Button disabled={!reviewedTuple || reviewStale || !whitelistPeriodReady} onClick={whitelist}>Whitelist reviewed v{reviewedTuple?.version || selectedVersion}</Button></div>
           <p className="muted">Local-only boundary: another device needs the encrypted packet and review salt through an authorized handoff. The chain cannot identify the latest private draft or reconstruct missing bytes.</p>
         </Card>}
-        <Card title="Settled protocol rules"><ul className="check-list"><li>At most three unique claimants per funding period; one CR is split across that set.</li><li>Floor equal awards; residual minor units go to lowest claimant IDs.</li><li>Only the entitled connected claimant may pull their award, once, with no expiry.</li><li>Fracture threshold is 12% of the fixed covered denominator.</li><li>A member has one outcome per funding period, not one per claim.</li><li>Amendments are private encrypted records; whitelisting freezes the final reviewed bundle.</li></ul></Card>
+        <Card title="Settled protocol rules"><ul className="check-list"><li>At most three unique claimants per funding period; one CR is split across that set.</li><li>Floor equal awards; residual raw DAI units go to lowest claimant IDs.</li><li>Only the entitled connected claimant may pull their award, once, with no expiry.</li><li>Fracture threshold is 12% of the fixed covered denominator.</li><li>A member has one outcome per funding period, not one per claim.</li><li>Amendments are private encrypted records; whitelisting freezes the final reviewed bundle.</li></ul></Card>
       </div>
     </div>
   </>;

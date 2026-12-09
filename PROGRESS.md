@@ -161,7 +161,7 @@ Implemented the approved open-source, community-deployed build described in `doc
 
 - Added the complete `contracts/TandaPay.sol` state machine and linked libraries for lifecycle, members, claims, settlement, roles and views.
 - Preserved the canonical external ABI while splitting runtime code. Final TandaPay runtime is 16,383 bytes and initcode 17,466 bytes, within EIP-170/EIP-3860.
-- Added `contracts/script/Deploy.s.sol`, restricted factory, calendar configuration, safe six-decimal token handling and deployment documentation.
+- Added `contracts/script/Deploy.s.sol`, restricted factory, calendar configuration, safe token handling and deployment documentation. The December 8 DAI compatibility update moves the new-build profile to 18 decimals; the original six-decimal line above is retained as historical progress evidence.
 - Added 25 Foundry tests covering initialization, ceiling premiums, pledge, claims, silent finalization, order-independent defection, refunds, role sharing, succession, CR changes, DST/leap calendars, termination, reentrancy and stranded tokens.
 - The deployment script successfully deployed and initialized a community on Anvil during validation.
 

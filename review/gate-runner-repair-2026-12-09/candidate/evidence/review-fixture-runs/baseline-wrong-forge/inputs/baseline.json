@@ -1,0 +1,84 @@
+{
+  "managerBaseline": true,
+  "status": "ACCEPTED",
+  "gate": "gate-0",
+  "stage": "gate-0",
+  "sourceIdentity": {
+    "treeSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "contractSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "campaignId": "original-baseline",
+  "modes": {
+    "plain": {
+      "greens": [
+        "Fixture::test01",
+        "Fixture::test02",
+        "Fixture::test03",
+        "Fixture::test04",
+        "Fixture::test05",
+        "Fixture::test06",
+        "Fixture::test07",
+        "Fixture::test08",
+        "Fixture::test09",
+        "Fixture::test10",
+        "Fixture::test11",
+        "Fixture::test12",
+        "Fixture::test13",
+        "Fixture::test14",
+        "Fixture::test15",
+        "Fixture::test16",
+        "Fixture::test17",
+        "Fixture::test18",
+        "Fixture::test19",
+        "Fixture::test20",
+        "Fixture::test21",
+        "Fixture::test22",
+        "Fixture::test23"
+      ]
+    },
+    "isolated": {
+      "greens": [
+        "Fixture::test01",
+        "Fixture::test02",
+        "Fixture::test03",
+        "Fixture::test04",
+        "Fixture::test05",
+        "Fixture::test06",
+        "Fixture::test07",
+        "Fixture::test08",
+        "Fixture::test09",
+        "Fixture::test10",
+        "Fixture::test11",
+        "Fixture::test12",
+        "Fixture::test13",
+        "Fixture::test14",
+        "Fixture::test15",
+        "Fixture::test16",
+        "Fixture::test17",
+        "Fixture::test18",
+        "Fixture::test19",
+        "Fixture::test20",
+        "Fixture::test21",
+        "Fixture::test22",
+        "Fixture::test23"
+      ]
+    }
+  },
+  "compatibility": {
+    "forge": "1.7.1",
+    "solc": "0.8.24",
+    "fuzzSeed": "0x1",
+    "lockSha256": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a",
+    "inventorySha256": "8677b50663fb443d3eb27c11cbf687e9a5bf1ecb50a8c798e300645493cc7e70",
+    "protectedInputs": {
+      "tools/check-lock.mjs": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a"
+    },
+    "foundryConfig": {
+      "optimizer": true,
+      "optimizer_runs": 1,
+      "via_ir": true,
+      "evm_version": "paris",
+      "bytecode_hash": "none"
+    }
+  }
+}

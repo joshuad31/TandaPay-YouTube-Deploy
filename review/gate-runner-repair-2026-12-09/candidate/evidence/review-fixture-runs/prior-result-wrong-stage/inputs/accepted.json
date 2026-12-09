@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "status": "ACCEPTED",
+  "gate": "gate-1",
+  "stage": "gate-1",
+  "sourceIdentity": {
+    "treeSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "contractSha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "campaignId": "prior",
+  "modes": {
+    "plain": {
+      "greens": [
+        "Fixture::test24"
+      ]
+    },
+    "isolated": {
+      "greens": [
+        "Fixture::test24"
+      ]
+    }
+  },
+  "compatibility": {
+    "forge": "1.10.1",
+    "solc": "0.8.24",
+    "fuzzSeed": "0x1",
+    "lockSha256": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a",
+    "inventorySha256": "8677b50663fb443d3eb27c11cbf687e9a5bf1ecb50a8c798e300645493cc7e70",
+    "protectedInputs": {
+      "tools/check-lock.mjs": "acee43018c27b5be2cbc4f47da54669caac9af9e86d06369868ba97b967b361a"
+    },
+    "foundryConfig": {
+      "optimizer": true,
+      "optimizer_runs": 1,
+      "via_ir": true,
+      "evm_version": "paris",
+      "bytecode_hash": "none"
+    }
+  }
+}

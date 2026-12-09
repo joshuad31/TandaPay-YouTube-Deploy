@@ -13,7 +13,8 @@ export function Dashboard() {
     else if (activeClaims.length) app.openClaim(activeClaims[0].id);
     else app.setPage('premiums');
   };
-  const savingsPct = Math.min(100, Number((BigInt(s.savings) * 10000n) / BigInt(s.savingsTarget || '1')) / 100);
+  const savingsBps = BigInt(s.savingsTarget || '1') === 0n ? 0n : BigInt(s.savings) * 10000n / BigInt(s.savingsTarget || '1');
+  const savingsPct = Math.min(100, Number(savingsBps) / 100);
   return <>
     <PageHeader eyebrow={`${s.periodName} · Period ${s.periodId}`} title="Good to see you." description="Your community’s shared commitments, current obligations, and the one action that needs you now." actions={<Button variant="secondary" onClick={() => downloadCalendar(s.deadlines, s.timeZone)}>↓ Export deadlines (.ics)</Button>} />
     <section className="action-hero">

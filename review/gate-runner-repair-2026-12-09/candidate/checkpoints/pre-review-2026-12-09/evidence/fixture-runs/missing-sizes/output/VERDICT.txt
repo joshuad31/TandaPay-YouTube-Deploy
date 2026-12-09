@@ -1,0 +1,2 @@
+NON-PROTOCOL-RESULT: synthetic fixture
+INCOMPLETE gate-0

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 import {TandaPay} from "../TandaPay.sol";
-import {TestToken} from "../test/TestToken.sol";
+import {DaiTestToken} from "../test/DaiTestToken.sol";
 
 interface Cheats {
         function parseUint(string calldata) external returns (uint256);
@@ -42,7 +42,7 @@ abstract contract Script {
     function _addr(uint256 key) internal returns (address a) { (bool ok, bytes memory r) = vm.call(abi.encodeWithSignature("addr(uint256)", key)); if (!ok) revert("addr"); a = abi.decode(r, (address)); }
 }
 
-/// @notice Agentic deployment. Anvil deploys a mock six-decimal token by
+/// @notice Agentic deployment. Anvil deploys a labelled 18-decimal tDAI token by
 /// default. Testnet requires TOKEN_ADDRESS/RPC_URL/PRIVATE_KEY. INITIALIZE=true
 /// uses accounts #1-#12 on anvil, otherwise supply INIT_FILE JSON.
 contract Deploy is Script {
@@ -53,7 +53,7 @@ contract Deploy is Script {
         bool deployTestToken = (block.chainid == 31337 && keccak256(bytes(c.envOr("TOKEN_ADDRESS", ""))) == keccak256("")) || keccak256(bytes(c.envOr("DEPLOY_TEST_TOKEN", "false"))) == keccak256("true");
         if (deployTestToken) {
             if (block.chainid != 31337 && block.chainid != 84532) revert("TestToken deployment restricted to Anvil/Base Sepolia");
-            TestToken t = new TestToken(); tokenAddress = address(t);
+            DaiTestToken t = new DaiTestToken(); tokenAddress = address(t);
         } else {
             tokenAddress = c.envAddress("TOKEN_ADDRESS");
             if (tokenAddress == address(0)) revert("TOKEN_ADDRESS required");
@@ -65,7 +65,7 @@ contract Deploy is Script {
         community = _deployCommunity(c, tokenAddress, zone, deployer, communityId, charterHash);
         if (keccak256(bytes(c.envOr("INITIALIZE", "false"))) == keccak256("true")) {
             TandaPay.MonthConfig[] memory calendar = _defaultCalendar();
-            uint256 cr = 1200e6;
+            uint256 cr = 1_200e18;
             address secretary = _addr(1); address advocate = secretary;
             uint256[] memory successors = new uint256[](2); successors[0] = 2; successors[1] = 3;
             TandaPay.MemberConfig[] memory members;

@@ -21,11 +21,11 @@ Node 20+ is required. `web/` is self-contained source; `web/dist/` is the deploy
 `src/adapters/index.ts` chooses the adapter after `runtime-config.json` loads.
 
 - **Mock (explicit development/demo configuration):** copy `config.demo.example.json` over `public/runtime-config.json` for local exploration. A built mock requires the explicit `?demo=1` URL. Restore the checked-in template before committing. The app simulates actions locally and labels mock data “Interactive demo”; it is never chain truth.
-- **viem:** set `"mode":"viem"`, `chainId`, `rpcUrl`, `communityAddress`, and `tokenAddress`. On every load/connect the adapter verifies the wallet chain, non-empty community contract code, the contract's `token()` value, token `decimals() === 6`, and token symbol. Zero addresses are hard errors. Wrong-network signing is blocked; switching adds an unknown chain on `4902` and retries. Wallets are discovered through EIP-6963 with a picker; `window.ethereum` is used only when no wallet announces.
+- **viem:** set `"mode":"viem"`, `chainId`, `rpcUrl`, `communityAddress`, and `tokenAddress`. On every load/connect the adapter verifies the wallet chain, non-empty community contract code, the contract's `token()` value, token `decimals() === 18`, `tokenProfile: "DAI_18"`, and token symbol. Zero addresses are hard errors. Wrong-network signing is blocked; switching adds an unknown chain on `4902` and retries. Wallets are discovered through EIP-6963 with a picker; `window.ethereum` is used only when no wallet announces.
 
 Environment equivalents: `VITE_ADAPTER_MODE`, `VITE_CHAIN_ID`, `VITE_RPC_URL`, `VITE_COMMUNITY_ADDRESS`, `VITE_TOKEN_ADDRESS`, `VITE_TOKEN_SYMBOL`, `VITE_COMMUNITY_NAME`, `VITE_EXPLORER_URL`, `VITE_EVIDENCE_BASE_URL`, `VITE_CORPUS_URL`, `VITE_DEPLOYMENT_BLOCK`, `VITE_LOG_CHUNK_SIZE`, `VITE_CONFIRMATIONS`, `VITE_ABI_URL`.
 
-Base (`8453`) and Polygon (`137`) are built in, with Base Sepolia (`84532`) and Polygon Amoy (`80002`) for testnets. A community chooses its own chain and conventional six-decimal stablecoin. Update `CHAINS` in `src/config.ts` for another EVM L2.
+Base (`8453`) and Polygon (`137`) are built in, with Base Sepolia (`84532`) and Polygon Amoy (`80002`) for testnets. The approved payment profile is DAI with 18 decimals; a community chooses its own chain and must pin the precise token address. Update `CHAINS` in `src/config.ts` for another EVM L2.
 
 ### ABI and direct reads
 
@@ -68,7 +68,7 @@ Claim review shows a redacted member view. The claimant and secretary may see th
 
 ## Transaction safety
 
-- Every signature preview shows exact six-decimal amounts, bucket movements, coverage consequences, deadlines, and irreversible effects.
+- Every signature preview shows exact 18-decimal DAI amounts, bucket movements, coverage consequences, deadlines, and irreversible effects.
 - ERC-20 approval is a separate exact-amount transaction. Approval success is not payment success.
 - Quotes are bound to a confirmed block/state version and refreshed immediately before broadcast. A changed version becomes `STALE_QUOTE`.
 - The runtime tracks `DRAFT`, `QUOTE_VALID`, `AWAITING_SIGNATURE`, `SIGNATURE_REJECTED`, `SUBMITTED`, `PENDING_CONFIRMATION`, `DROPPED`, `REPLACED`, `REVERTED`, `CONFIRMED`, `SUCCESS`, `STALE_QUOTE`, and `DISCONNECTED`. Receipts are reconciled against direct reads before success.

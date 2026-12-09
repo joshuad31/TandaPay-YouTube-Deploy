@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "label": "NON-PROTOCOL-RESULT: independent-review regression fixtures",
+  "createdBeforeRepair": true,
+  "cases": [
+    {"id":"gate0-baseline-only-green-red","expected":"FAIL","reason":"required failure: Fixture::test25","commands":2},
+    {"id":"gate0-baseline-only-green-red-campaign-mode","expected":"FAIL","reason":"required failure: Fixture::test25","commands":2},
+    {"id":"baseline-green-protected-at-later-gate","expected":"FAIL","reason":"required failure: Fixture::test25","commands":2},
+    {"id":"baseline-missing-plain-mode","expected":"FAIL","reason":"baseline mode evidence incomplete","commands":0},
+    {"id":"baseline-missing-isolated-mode","expected":"FAIL","reason":"baseline mode evidence incomplete","commands":0},
+    {"id":"prior-result-not-accepted","expected":"FAIL","reason":"prior accepted result is not accepted","commands":0},
+    {"id":"prior-result-failed","expected":"FAIL","reason":"prior accepted result is not accepted","commands":0},
+    {"id":"prior-result-wrong-stage","expected":"FAIL","reason":"prior accepted result stage mismatch","commands":0},
+    {"id":"baseline-wrong-forge","expected":"FAIL","reason":"baseline compatibility mismatch: forge","commands":0},
+    {"id":"baseline-wrong-compiler","expected":"FAIL","reason":"baseline compatibility mismatch: solc","commands":0},
+    {"id":"baseline-wrong-seed","expected":"FAIL","reason":"baseline compatibility mismatch: fuzzSeed","commands":0},
+    {"id":"baseline-wrong-lock","expected":"FAIL","reason":"baseline compatibility mismatch: lockSha256","commands":0},
+    {"id":"baseline-wrong-inventory","expected":"FAIL","reason":"baseline compatibility mismatch: inventorySha256","commands":0},
+    {"id":"baseline-wrong-protected-config","expected":"FAIL","reason":"baseline compatibility mismatch: protectedInputs","commands":0},
+    {"id":"baseline-wrong-foundry-config","expected":"FAIL","reason":"baseline compatibility mismatch: foundryConfig","commands":0},
+    {"id":"compatible-different-source","expected":"PASS","reason":"all mandatory evidence complete","commands":2},
+    {"id":"failed-version-probe","expected":"FAIL","reason":"version probe failed: forge","commands":0},
+    {"id":"actual-version-values","expected":"PASS","reason":"all mandatory evidence complete","commands":2},
+    {"id":"real-child-stream-complete","expected":"PASS","reason":"all mandatory evidence complete","commands":2}
+  ]
+}

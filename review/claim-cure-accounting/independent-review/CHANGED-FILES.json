@@ -1,0 +1,234 @@
+[
+  {
+    "file": "contracts/TandaPay.sol",
+    "change": "modified"
+  },
+  {
+    "file": "docs/spec/ERRORS.md",
+    "change": "modified"
+  },
+  {
+    "file": "docs/spec/SOURCE-IDENTITY.json",
+    "change": "modified"
+  },
+  {
+    "file": "docs/spec/TRACEABILITY.md",
+    "change": "modified"
+  },
+  {
+    "file": "docs/spec/traceability/abi-inventory.json",
+    "change": "modified"
+  },
+  {
+    "file": "review/claim-cure-accounting/ASSIGNMENT.md",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/COMPLETION.md",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/HANDOFF.md",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/baseline.txt",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/anvil.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/anvil.pid",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-44-combined.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-44-combined.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-diagnostic.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-diagnostic.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-trace.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/baseline-trace.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/build-sizes.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/build-sizes.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/final-verification.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/fixed-primary.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/fixed-primary.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/focused-current.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/focused-current.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/focused-suite.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/focused-suite.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-full-final.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-full-final.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-full.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-full.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-isolate-final.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-isolate-final.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-isolate.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/forge-isolate.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/last-two-trace.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/last-two-trace.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/npm-test.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/npm-test.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/receipts-debug.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/receipts.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/receipts.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability-final.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability-final.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability-write.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability-write.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/traceability.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/typecheck.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/typecheck.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/variant-trace.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/variant-trace.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/web-build.exit",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/logs/web-build.log",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/receipts-44-70.json",
+    "change": "added"
+  },
+  {
+    "file": "review/claim-cure-accounting/receipts-debug.json",
+    "change": "added"
+  },
+  {
+    "file": "review/dai-compatibility/UNRESOLVED-PREEXISTING.md",
+    "change": "modified"
+  },
+  {
+    "file": "test/contract/ClaimCureAccounting.t.sol",
+    "change": "added"
+  },
+  {
+    "file": "tools/gas-workload-receipts.mjs",
+    "change": "modified"
+  }
+]

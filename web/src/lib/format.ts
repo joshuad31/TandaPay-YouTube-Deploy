@@ -5,13 +5,15 @@ export const MOCK_ADDRESS: Address = '0x71C7656EC7ab88b098defB751B7401B5f6d8976F
 export const SECRETARY_ADDRESS: Address = '0x8Ba1f109551bD432803012645Ac136ddd64DBA72';
 export const ADVOCATE_ADDRESS: Address = '0x9735A0E2B9d8E4F1a6D98e50A68b4c4a2B43f62';
 
-/** Token amounts are six-decimal integer minor-unit strings throughout. */
-export function money(amount: string | bigint | undefined, symbol = 'USDC') {
+/** The approved payment profile is DAI with 18 decimals. Raw amounts stay bigint/string. */
+export const TOKEN_DECIMALS = 18;
+export const ONE_DAI = 10n ** 18n;
+export function money(amount: string | bigint | undefined, symbol = 'DAI') {
   const value = typeof amount === 'bigint' ? amount : BigInt(amount || '0');
   const negative = value < 0n;
   const abs = negative ? -value : value;
-  const whole = abs / 1_000_000n;
-  const fraction = (abs % 1_000_000n).toString().padStart(6, '0');
+  const whole = abs / ONE_DAI;
+  const fraction = (abs % ONE_DAI).toString().padStart(TOKEN_DECIMALS, '0');
   return `${negative ? '−' : ''}${whole.toLocaleString('en-US')}.${fraction} ${symbol}`;
 }
 export function tokenAmount(amount: string | bigint | undefined) { return money(amount, '').trim(); }
@@ -42,7 +44,8 @@ export function countdown(value: string) {
 export function percent(part: string | bigint, whole: string | bigint) {
   const p = BigInt(part || '0'); const w = BigInt(whole || '0');
   if (w === 0n) return '0.0%';
-  return `${(Number(p) / Number(w) * 100).toFixed(1)}%`;
+  const tenths = p * 1000n / w;
+  return `${tenths / 10n}.${tenths % 10n}%`;
 }
 export function csvCell(value: unknown) {
   const text = String(value ?? '');

@@ -1,6 +1,8 @@
 import { keccak256, stringToHex } from 'viem';
 import type { CommunitySnapshot, TransactionPlan } from '../types';
-import { ZERO } from './format';
+import { ONE_DAI, TOKEN_DECIMALS, ZERO } from './format';
+
+const UINT256_MAX = (1n << 256n) - 1n;
 
 const canonicalize = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(canonicalize);
@@ -21,15 +23,20 @@ export const normalizeDigest = (value: string, label: string) => {
   if (trimmed.startsWith('0x')) throw new Error(`${label} must be a 32-byte 0x-prefixed hex digest.`);
   return filingCommitment({ [label]: trimmed });
 };
-export const formatAmountInput = (minorUnits: string) => {
-  const value = BigInt(minorUnits);
-  const whole = value / 1_000_000n; const fraction = (value % 1_000_000n).toString().padStart(6, '0').replace(/0+$/, '');
+export const formatAmountInput = (rawUnits: string) => {
+  const value = BigInt(rawUnits);
+  if (value < 0n || value > UINT256_MAX) throw new Error('Raw token amount must be an unsigned uint256.');
+  const whole = value / ONE_DAI;
+  const fraction = (value % ONE_DAI).toString().padStart(TOKEN_DECIMALS, '0').replace(/0+$/, '');
   return fraction ? `${whole}.${fraction}` : whole.toString();
 };
 export function parseAmount(value: string) {
-  if (!/^\d+(\.\d{0,6})?$/.test(value.trim())) throw new Error('Enter a positive amount with at most six decimals.');
-  const [whole, fraction = ''] = value.trim().split('.');
-  return (BigInt(whole) * 1_000_000n + BigInt(fraction.padEnd(6, '0'))).toString();
+  const trimmed = value.trim();
+  if (!/^\d+(\.\d{0,18})?$/.test(trimmed)) throw new Error('Enter a non-negative amount with at most 18 decimals.');
+  const [whole, fraction = ''] = trimmed.split('.');
+  const raw = BigInt(whole) * ONE_DAI + BigInt(fraction.padEnd(TOKEN_DECIMALS, '0'));
+  if (raw > UINT256_MAX) throw new Error('Amount exceeds the uint256 token limit.');
+  return raw.toString();
 }
 export function premiumBreakdown(s: CommunitySnapshot) {
   const required = BigInt(s.premiumRequired);
@@ -49,7 +56,7 @@ export const nextNonce = (s: CommunitySnapshot) => s.memberNonce + 1;
 export function approvalPlan(s: CommunitySnapshot, amount = premiumBreakdown(s).external.toString()): TransactionPlan {
   if (BigInt(amount) === 0n) throw new Error('Available refund credit covers the full gross requirement; no token approval is needed.');
   return simplePlan('A06-APPROVAL', 'Approve exact external token pull', 'approve', [], [
-    `Authorize TandaPay to pull at most ${amount} minor units for the separately reviewed protocol transaction.`,
+    `Authorize TandaPay to pull at most ${amount} raw DAI units (10^-18 DAI) for the separately reviewed protocol transaction.`,
     'Approval moves no premium and creates no coverage. It can remain if the later payment fails.',
   ], ['Token approval is a separate wallet signature and is not a claim decision.'], { amount, funding: 'TOKEN', functionSignature: 'approve(address,uint256)', buckets: [{ label: 'Wallet allowance → TandaPay spender', amount }] });
 }

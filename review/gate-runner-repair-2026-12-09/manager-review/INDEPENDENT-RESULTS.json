@@ -1,0 +1,25 @@
+{
+  "checkpoint-review": {
+    "exit": 1,
+    "passed": 3,
+    "failed": 16
+  },
+  "original": {
+    "exit": 0,
+    "passed": 30,
+    "failed": 0
+  },
+  "review": {
+    "exit": 0,
+    "passed": 19,
+    "failed": 0
+  },
+  "sourceHashes": {
+    "check-gate-candidate.mjs": "b0090bca7ef29a8c8698e7c8e162d90008b881abe6407087f91174bb82aff7b4",
+    "gate-lib.mjs": "ca8ad2535273c0969fee78a7348e2d605b454961429aedba5e31e04b518c434d",
+    "fixtures/run-fixtures.mjs": "2df76cd5589d594a2280aafc81a3e1aa24f455ca59837452e5779c5074a9e97e",
+    "fixtures/EXPECTATIONS.json": "df25e379e29de1a3c3897e743df17d2ebf19d04ce33e48e6a79a46c9562e3a32",
+    "fixtures/REVIEW-EXPECTATIONS.json": "51fca1287c89e49603e861633704f6adcf7ff90cf9bbd0c16f1f4ef3a56e394e"
+  },
+  "savedProtocolInventoryUnchanged": true
+}

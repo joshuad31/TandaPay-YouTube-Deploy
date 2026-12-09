@@ -1,20 +1,20 @@
 {
-  "profile": "gas-redesign-working-tree",
+  "profile": "dai-compatibility-working-tree",
   "kind": "uncommitted-working-tree",
   "head": "93fc108e5df1d1a973a13c661fdbdc69906ecb66",
   "origin": "https://github.com/joshuad31/TandaPay-YouTube-Deploy.git",
   "dirty": true,
   "abiArtifact": "out/TandaPay.sol/TandaPay.json",
   "abiSha256": "4bd2640fe675a84bf5f0ee4b68100caad3df11610ccfbc6cb3b531cc1ed04e23",
-  "treeSha256": "8c983fbf32a1f9e9370ebaf519691ee1b158642a46d08550f77e0b4136cc7e32",
+  "treeSha256": "459e4c8738afa4f27ade6fd523a7e5f5c7ddb326524eff254c912b7362f51033",
   "files": [
     {
       "path": "contracts/TandaPay.sol",
-      "sha256": "19615b5e0ca0b07385ec96f84cd11b73334d99813d40a2aa2e65b0d139c0b9ef"
+      "sha256": "7291d1ed572ccfb01723db6ef3442cb314da30c8a7208450d7714222dfd3fa3b"
     },
     {
       "path": "docs/TANDAPAY-COMPLETE-SPECIFICATION.md",
-      "sha256": "cee8284253ea22af3a47733e6ffdf1ec82d4326caefc6610101ac86b56a8c1bb"
+      "sha256": "e61854d0ad148991414a84ca76cd4a141a6dc1e271b977e3014d986a4d1110be"
     },
     {
       "path": "docs/spec/AUTHORITY.md",
@@ -98,7 +98,7 @@
     },
     {
       "path": "test/contract/BaseTest.sol",
-      "sha256": "fe8816e2a58d6fdc68649cdfbe2b69e536da584ed7df2b7f79adfca0838f3199"
+      "sha256": "381601795fe0bf34ec45c3d2e4c5872aea7743bca8eaa1d9ad8b4bd88c71fa3d"
     },
     {
       "path": "test/contract/Bootstrap.t.sol",
@@ -109,8 +109,16 @@
       "sha256": "b0abaf1bc3e78bffc3697d9ba3774dbf8d813395d88d9704e9cec67b7d8876e1"
     },
     {
+      "path": "test/contract/ClaimCureAccounting.t.sol",
+      "sha256": "2695214e6145e5caaa82b59648657931ec3a7c3db9c9f6cc6d07e064f8146317"
+    },
+    {
       "path": "test/contract/ClaimLifecycle.t.sol",
       "sha256": "ced1b3569c43f9df757430ce723fcd2ea3c8ba1ea8e0e043dc6b83c3f8c40e18"
+    },
+    {
+      "path": "test/contract/DaiCompatibility.t.sol",
+      "sha256": "0aae7a5a54c7988a98600a194a003bc669612522b084a20eba254285aa6a0f43"
     },
     {
       "path": "test/contract/DeadlineAntiGriefing.t.sol",
@@ -138,7 +146,7 @@
     },
     {
       "path": "test/contract/Invariants.t.sol",
-      "sha256": "739ffc4aa672e6b09c3e7e95ced57597ff958eefb7756ae0fdbe7a3dd38651fa"
+      "sha256": "b793f34c6ff138a6f66ebb9afb093da01f3603819b85cc972c6b1f79c0a0818b"
     },
     {
       "path": "test/contract/RefundWalletQueue.t.sol",
@@ -146,7 +154,7 @@
     },
     {
       "path": "test/contract/ReviewDefectionRefund.t.sol",
-      "sha256": "bd086df426dc32f7e01338e363bd9eef512ed5e1fc7bb97afbe8d175a7028129"
+      "sha256": "3d09793c341e0d8ed1868e4a2163e2c6c998d54ebbcc6623431ea0e6255b18c8"
     },
     {
       "path": "test/contract/Roles.t.sol",
@@ -154,7 +162,7 @@
     },
     {
       "path": "test/contract/SemanticChecks.t.sol",
-      "sha256": "45ad5e246ea4d3305835645ef6ca7eb8288093f9985035d72663ed4e63ed5f2d"
+      "sha256": "35b66e98e394d330f305fce3eecb87b138078de3642459795552e5897da751c9"
     },
     {
       "path": "test/contract/Settlement.t.sol",
@@ -174,7 +182,7 @@
     },
     {
       "path": "test/p03/deploy.test.ts",
-      "sha256": "1a6d5fc7dfcf0c42625330bd49ce25d865af7cf73055f5dea5cbc35e552acbc5"
+      "sha256": "9aaf6c91340f270cbe65aeb8746edf1ab72f9442c1ea029367be1779cd322a0c"
     },
     {
       "path": "test/p03/engine.test.ts",
@@ -190,7 +198,7 @@
     },
     {
       "path": "test/p03/web.test.ts",
-      "sha256": "7345f03972ddcb1865dd6ca9651419c1c38853c1800fce765f647e34d3034961"
+      "sha256": "d63c6d8efc2da2472d2d864813e07559eab8ef9139928503f23bcf938cb9928f"
     },
     {
       "path": "test/reference/gas-redesign-model.test.ts",
@@ -206,7 +214,7 @@
     },
     {
       "path": "tools/spec-trace-check.ts",
-      "sha256": "abcabfd9b9ba7bfffb2307142e4651266a75aab3dceddfb34ae0f9335ad3d82a"
+      "sha256": "fa24a41527b45fba757a02be8e0d230a8532f84260c35fcded5d17fb16e987d5"
     },
     {
       "path": "web/src/App.tsx",
@@ -222,35 +230,35 @@
     },
     {
       "path": "web/src/adapters/mock.ts",
-      "sha256": "02761682406a704052643bdc3051bafef73fdf5ce767d01bd093431e3cde1ff0"
+      "sha256": "f01074b69dbbaa11afb1cba559f89754d7b407156632a758febc258c2d8ba221"
     },
     {
       "path": "web/src/adapters/viem.test.ts",
-      "sha256": "fc493e55949d67a6e2ec485b81f965e882d930d880ab6e5a8d4fdac41e1581c1"
+      "sha256": "7403a194f30f999672b4a8c3facd1ea6a454380e83ca99814eb3861f8e0d016a"
     },
     {
       "path": "web/src/adapters/viem.ts",
-      "sha256": "dc04c4307effbd88d60a15232650606158b902709563778b10db3993d5560162"
+      "sha256": "9c11c81e06f780113ccba815cf8f8e2f828000d22c8e8518958b000f5bda3881"
     },
     {
       "path": "web/src/components/Layout.tsx",
-      "sha256": "ed1c43681a08ad600dfa9cad711f2932ce3903a44cd187014949f9dac9a6d111"
+      "sha256": "4983c80706b6b5ec8f99317513b5eafecf1a26374c6d286442ed98dc3fb260dd"
     },
     {
       "path": "web/src/components/TransactionDialog.tsx",
-      "sha256": "75ce29b6e7a979277a2c6ccb8ad8f0f85ad97b77254dad78f005e9d42c32d231"
+      "sha256": "827e18c9f12aad3efbd66014c706332bce9de83547b2ef4c0baa35d612eb3ad1"
     },
     {
       "path": "web/src/components/common.tsx",
-      "sha256": "936d6b5ca8864e32192f6ab6f8c5b6d988dd08b454f85a87f7a33aa83d87ac9f"
+      "sha256": "aa8568ee40ddc1cfaafce0c7118482332f65c3cb4f7ff44d60a878de96f216a7"
     },
     {
       "path": "web/src/config.ts",
-      "sha256": "a55df548289bfa6159804a259723fa88297d92332bf4648388c103f27f77d8b8"
+      "sha256": "b3ed02fa434384a662bb5536f809f80049c4d427c19ce32f9f3723be5860c319"
     },
     {
       "path": "web/src/data/mock.ts",
-      "sha256": "db1711e7ad356f78cd34de808953b1e6e1c4a9d4ab3147a9a410b8ca1d402f09"
+      "sha256": "5b478204b7c911970b0249d7d0c729dac21b684ff8996fe3dfbcb90aa8d17522"
     },
     {
       "path": "web/src/lib/bootstrap.ts",
@@ -282,7 +290,7 @@
     },
     {
       "path": "web/src/lib/format.ts",
-      "sha256": "8a81ff114d48720106adc02ed8647b98ec737197cefa5fd2533e02315fc14a87"
+      "sha256": "c25d0cc7fc2a773e34055da4ef9217d94c0355b8b9543f061b24a636f0179d55"
     },
     {
       "path": "web/src/lib/history-cache.ts",
@@ -298,11 +306,11 @@
     },
     {
       "path": "web/src/lib/plans.test.ts",
-      "sha256": "e1415e8407adb852988fd4f305f2690f226dfeb8f240f1b6ec89637a5974ee8a"
+      "sha256": "cf649aa7814b4c4ed66010007b131bf8580d4b0f059259753308104546b88e73"
     },
     {
       "path": "web/src/lib/plans.ts",
-      "sha256": "ad43c6fae9c3bf73703735da3da518b1b31381b250bd271d1f1c7f7ec221accc"
+      "sha256": "a36c747933a2e42b5a5f036856650e0f5c822dcdca9301d3dae9968a723c3a20"
     },
     {
       "path": "web/src/lib/retired-actions.test.ts",
@@ -326,15 +334,15 @@
     },
     {
       "path": "web/src/pages/ClaimReview.tsx",
-      "sha256": "7e657969e940f79ec37bf8574503fdf14bbe9c560a906768f49ceec4b3a94055"
+      "sha256": "2c9174121d5aa5a89d6d9c2e75eeeab8b1b2aacc05402c88dd0ef05a9384672a"
     },
     {
       "path": "web/src/pages/Claims.tsx",
-      "sha256": "5c46cbda04fbb4e4e6084da41792ed1cb4a3cdb42619c0073df6938b9c36d36c"
+      "sha256": "25f6c29580729e355c3e1b43fbbfdaa1d764649a219e008cd874bd317db8f565"
     },
     {
       "path": "web/src/pages/Dashboard.tsx",
-      "sha256": "3264847a81511028e0e4ba428d1681cb29272122adde5b49596061f71a46510c"
+      "sha256": "d4ee71bb12b6e6ebad22203e0b8e5ad364f088b34c565245ec3e8712fac6f0f4"
     },
     {
       "path": "web/src/pages/Exits.tsx",
@@ -346,7 +354,7 @@
     },
     {
       "path": "web/src/pages/Premiums.tsx",
-      "sha256": "ed4f39b12df63fc88e8318f68772921a03e40f40c9ced96a41d0f9abcf70f37a"
+      "sha256": "d8f0bd450dcb403a221ec5e1d57ff129a594ba408dcfc7b841cba785fa916486"
     },
     {
       "path": "web/src/pages/Refunds.tsx",
@@ -354,11 +362,11 @@
     },
     {
       "path": "web/src/pages/Roles.tsx",
-      "sha256": "cb6af30e7468e2ad815de7cd0d1d0afaa34bafc9da4470af78c7e4c62df5cae1"
+      "sha256": "efbec9e035af5ca58b22bb6b0862e92c06fe2705c12cfd3f7ee8e3346121fa9a"
     },
     {
       "path": "web/src/pages/Savings.tsx",
-      "sha256": "fd835abd8ec5f0156e0cfb6711b0f0aa9d9b6c1504eb7cca0275ca8980b3fa08"
+      "sha256": "20262c8ddd96cb6459761343cf24a2e57eb4792bbf13eb95dfea68b5d2cfd25b"
     },
     {
       "path": "web/src/pages/Stage3.tsx",
@@ -374,7 +382,7 @@
     },
     {
       "path": "web/src/store/AppContext.tsx",
-      "sha256": "902e93538f82b96b3bc6270a307fff08af950cc0332e3eb604c78636ed86ff17"
+      "sha256": "33d01f0b67780dea2a960228b7c78d6318fed156d2712cceeae4f04cd9fcd08f"
     },
     {
       "path": "web/src/styles.css",

@@ -1,0 +1,37 @@
+{
+  "chainId": 1,
+  "buildId": "build-fixture",
+  "sourceTreeSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contractSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "tokenDecimals": 18,
+  "configurations": [
+    {
+      "label": "44x9",
+      "members": 44,
+      "groups": 9,
+      "receipts": [
+        {
+          "label": "claim-payout",
+          "hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "blockNumber": 1,
+          "status": "success",
+          "gasLimit": 4000000,
+          "gasUsed": 100
+        }
+      ],
+      "workflows": [
+        {
+          "name": "combined",
+          "walletCompletion": {
+            "claimant": {
+              "actual": 1760
+            }
+          },
+          "stateAssertions": {
+            "paid": true
+          }
+        }
+      ]
+    }
+  ]
+}

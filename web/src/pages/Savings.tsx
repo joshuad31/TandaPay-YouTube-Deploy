@@ -29,8 +29,8 @@ export function Savings() {
         { key: 'id', label: 'ID', render: item => `#${item.id}`, sortValue: item => item.id },
         { key: 'cause', label: 'Cause', render: item => <Badge tone={item.cause === 'DEFECTOR' ? 'red' : 'amber'}>{item.cause.replaceAll('_', ' ')}</Badge>, sortValue: item => item.cause },
         { key: 'escrow', label: 'Escrow', render: item => item.escrow, sortValue: item => item.escrow },
-        { key: 'amount', label: 'Original', render: item => money(item.amount, s.tokenSymbol), sortValue: item => Number(BigInt(item.amount)) },
-        { key: 'residual', label: 'Residual', render: item => <strong>{money(item.residual, s.tokenSymbol)}</strong>, sortValue: item => Number(BigInt(item.residual)) },
+        { key: 'amount', label: 'Original', render: item => money(item.amount, s.tokenSymbol), sortValue: item => BigInt(item.amount) },
+        { key: 'residual', label: 'Residual', render: item => <strong>{money(item.residual, s.tokenSymbol)}</strong>, sortValue: item => BigInt(item.residual) },
         { key: 'deadline', label: 'Deadline', render: item => <div>{localInZone(item.deadline, s.timeZone)}<small>{utcDateTime(item.deadline)} · {countdown(item.deadline)}</small></div>, sortValue: item => item.deadline },
         { key: 'status', label: 'Status', render: item => <Badge tone={item.status === 'OPEN' ? 'amber' : 'green'}>{item.status}</Badge>, sortValue: item => item.status },
       ]} />
@@ -38,7 +38,7 @@ export function Savings() {
     <div className="two-column">
       <Card title="Allocation detail" subtitle="Savings are capped at zero; rounding residue falls to the secretary.">{shortfall ? <><div className="hash-box"><span>Shortfall #{shortfall.id} · {shortfall.escrow} escrow</span><strong>{money(shortfall.residual, s.tokenSymbol)} residual</strong></div><DataTable rows={shortfall.allocations} getRowId={a => a.memberId} columns={[
         { key: 'member', label: 'Member', render: a => s.members.find(m => m.id === a.memberId)?.name || `Member ${a.memberId}`, sortValue: a => a.memberId },
-        { key: 'amount', label: 'Savings debit', render: a => money(a.amount, s.tokenSymbol), sortValue: a => Number(BigInt(a.amount)) },
+        { key: 'amount', label: 'Savings debit', render: a => money(a.amount, s.tokenSymbol), sortValue: a => BigInt(a.amount) },
       ]} /><p className="muted">Residual: {money(shortfall.residual, s.tokenSymbol)}. Secretary: {s.secretary.name}. Deadline does not move after injection.</p></> : <p className="muted">Select an open shortfall to inspect its allocation.</p>}</Card>
       <Card title="Secretary injection" subtitle="Exact residual only · claim escrow first · non-refundable gift">{isSecretary ? <><Field label="Open shortfall"><select value={selected || ''} onChange={e => { const id = Number(e.target.value); setSelected(id); setAmount(s.shortfalls.find(item => item.id === id)?.residual || '0'); }}>{open.map(item => <option key={item.id} value={item.id}>#{item.id} · {item.escrow} · {money(item.residual, s.tokenSymbol)}</option>)}</select></Field><Field label="Exact injection amount"><input inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} /></Field>{error && <p className="form-error" role="alert">{error}</p>}<Button onClick={inject} disabled={!shortfall || shortfall.status !== 'OPEN'}>Review exact injection</Button><p className="muted">Only the secretary can inject. Funds may be raised outside the protocol. Injection cannot repair an invalid subgroup structure.</p></> : <InlineNote tone="info" title="Secretary-only action">Current secretary: {s.secretary.name}. The app will enable exact-residual injection when the connected key holds that role.</InlineNote>}</Card>
     </div>

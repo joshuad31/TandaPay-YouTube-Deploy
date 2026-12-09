@@ -2,12 +2,12 @@
 pragma solidity 0.8.24;
 import {BaseTest} from "./BaseTest.sol";
 import {TandaPay} from "../../contracts/TandaPay.sol";
-import {TestToken} from "../../contracts/test/TestToken.sol";
+import {DaiTestToken} from "../../contracts/test/DaiTestToken.sol";
 
 contract LedgerInvariantHandler {
     TandaPay private immutable tp;
-    TestToken private immutable token;
-    constructor(TandaPay tp_, TestToken token_) { tp = tp_; token = token_; }
+    DaiTestToken private immutable token;
+    constructor(TandaPay tp_, DaiTestToken token_) { tp = tp_; token = token_; }
     function step() external { tp.advance(4); }
     function randomizedStep(uint256 actorRaw, uint256 actionRaw, uint256 value) external {
         uint256 actor = actorRaw % 12 + 1;

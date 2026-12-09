@@ -42,10 +42,10 @@ async function main() {
   const receipts: Array<{ action: string; hash: string; block: number; gasUsed: number; gasLimit: string }> = [];
   const send = async (action: string, functionName: 'beginBootstrap' | 'applyBootstrapPages' | 'activateBootstrap', args: readonly unknown[]) => {
     const { request } = await publicClient.simulateContract({ address: community, abi: bootstrapAbi, functionName, args: args as any, account });
-    const hash = await wallet.writeContract({ ...request, gas: 3_000_000n });
+    const hash = await wallet.writeContract({ ...request, gas: 4_000_000n });
     const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: config.confirmations || 1 });
     if (receipt.status !== 'success') throw new Error(`${action} reverted: ${hash}`);
-    receipts.push({ action, hash, block: Number(receipt.blockNumber), gasUsed: Number(receipt.gasUsed), gasLimit: '3000000' });
+    receipts.push({ action, hash, block: Number(receipt.blockNumber), gasUsed: Number(receipt.gasUsed), gasLimit: '4000000' });
     console.log(JSON.stringify(receipts.at(-1)));
   };
   let status = await publicClient.readContract({ address: community, abi: bootstrapAbi, functionName: 'bootstrapStatus' });

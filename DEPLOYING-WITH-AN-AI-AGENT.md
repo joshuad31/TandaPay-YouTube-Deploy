@@ -32,13 +32,14 @@ Create a community-approved JSON file outside secrets storage. Required fields:
   "chainId": 0,
   "rpcUrl": "[RPC]",
   "explorerUrl": "[explorer]",
-  "tokenAddress": "[conventional six-decimal ERC-20]",
-  "tokenDecimals": 6,
-  "tokenSymbol": "[symbol]",
+  "tokenAddress": "[verified DAI address on the selected chain]",
+  "tokenDecimals": 18,
+  "tokenProfile": "DAI_18",
+  "tokenSymbol": "DAI",
   "timeZone": "[IANA zone]",
   "charterFile": "[path]",
   "charterHash": "[SHA-256]",
-  "initialCR": "[integer minor units]",
+  "initialCR": "[integer raw DAI units; 1 DAI = 1000000000000000000]",
   "deployerAgent": "[address]",
   "secretary": "[address]",
   "advocate": "[address]",
@@ -61,7 +62,7 @@ Produce a checklist with evidence for each item:
 
 1. **Charter:** final text has no unresolved placeholders; recompute `charterHash` from canonical bytes; record algorithm/version.
 2. **Time zone:** valid IANA identifier; show sample Stage 1/3 boundaries in local time and UTC, including DST if relevant.
-3. **Chain/token:** expected chain ID; RPC reachable; token address has code; `decimals()==6`; conventional non-rebasing/non-fee behavior; explorer matches chain.
+3. **Chain/token:** expected chain ID; RPC reachable; precise token address has code; `decimals()==18`; `tokenProfile="DAI_18"`; conventional non-rebasing/non-fee behavior; explorer matches chain.
 4. **CR:** positive integer minor units; community understands it is modest commitment, not a loss calculation.
 5. **Founding roster:** 12–70 unique founders; every key nonzero/unique; exactly one subgroup each. Reject 71 before any transaction.
 6. **Subgroups:** three to 17; each 4–7 founders; each has an active member leader; IDs and metadata unique.
@@ -129,7 +130,7 @@ Any mismatch is a stop condition before funding.
 
 ## 7. Testnet deployment
 
-Use a public testnet and conventional six-decimal test token. Never reuse mainnet keys or call test funds real funds.
+Use a public testnet and a verified 18-decimal DAI-profile token, or the clearly labelled tDAI fixture where test-token deployment is explicitly approved. Never reuse mainnet keys or call test funds real funds.
 
 ```bash
 npm run deploy:testnet -- --config <community-config.json>

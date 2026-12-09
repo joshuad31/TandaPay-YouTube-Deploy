@@ -1,0 +1,34 @@
+{
+  "buildId": "build-fixture",
+  "chainId": 31337,
+  "requiredArtifacts": [
+    "TandaPay"
+  ],
+  "configurations": [
+    {
+      "label": "44x9",
+      "members": 44,
+      "groups": 9,
+      "workflows": [
+        {
+          "name": "combined",
+          "operations": [
+            "claim-payout"
+          ],
+          "walletCompletion": [
+            {
+              "key": "claimant",
+              "expected": 1760
+            }
+          ],
+          "stateAssertions": [
+            {
+              "key": "paid",
+              "expected": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

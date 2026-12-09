@@ -1,0 +1,1990 @@
+{
+  "repo": "/home/sandbox/workspaces/TandaPay YouTube Deploy",
+  "head": "93fc108e5df1d1a973a13c661fdbdc69906ecb66",
+  "status": "## main...origin/main\n M .github/ISSUE_TEMPLATE/bug_report.md\n M .github/pull_request_template.md\n M .github/workflows/ci.yml\n M CONTRIBUTING.md\n M DEPLOYING-WITH-AN-AI-AGENT.md\n M PROGRESS.md\n M README.md\n M contracts/DEPLOYMENT.md\n M contracts/TandaPay.sol\n M contracts/script/Deploy.s.sol\n M contracts/test/TestToken.sol\n M docs/BUILD-INPUTS.md\n M docs/DEPLOYMENT.md\n M docs/KNOWN-ISSUES.md\n M docs/OWNER-DECISIONS-TESTNET.md\n M docs/TANDAPAY-COMPLETE-SPECIFICATION.md\n M docs/TANDAPAY-SPECIFICATION-BASELINE-R1.md\n M docs/TANDAPAY-TRANSACTION-MATRIX.md\n M docs/TANDAPAY-UI-TRANSACTION-FLOWS.md\n M docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md\n M docs/TP-P0.2.md\n M docs/Updates/TandaPay-Decision-Log.md\n M docs/community-config.schema.json\n M review/ACCEPTANCE-REPORT.md\n M review/GAS-REPORT-70.md\n M src/kernel.ts\n M test/contract/BaseTest.sol\n M test/contract/Bootstrap.t.sol\n M test/contract/Calendar.t.sol\n M test/contract/FullCommunity.t.sol\n M test/contract/Gas.t.sol\n M test/contract/IndependentAudit.t.sol\n M test/contract/Invariants.t.sol\n M test/contract/Roles.t.sol\n M test/contract/Settlement.t.sol\n M test/contract/TandaPay.t.sol\n M test/kernel.test.ts\n M test/p03/deploy.test.ts\n M test/p03/web.test.ts\n M tools/deploy.ts\n M tools/resume-bootstrap.ts\n M tools/testnet-roster.ts\n M tools/verify-deployment.ts\n M web/README.md\n M web/config.example.json\n M web/public/runtime-config.json\n M web/src/abi.ts\n M web/src/adapters/mock.ts\n M web/src/adapters/viem.ts\n M web/src/components/Layout.tsx\n M web/src/components/TransactionDialog.tsx\n M web/src/components/common.tsx\n M web/src/config.ts\n M web/src/data/mock.ts\n M web/src/lib/evidence.ts\n M web/src/lib/format.ts\n M web/src/lib/plans.ts\n M web/src/pages/ClaimReview.tsx\n M web/src/pages/Claims.tsx\n M web/src/pages/Dashboard.tsx\n M web/src/pages/Premiums.tsx\n M web/src/pages/Refunds.tsx\n M web/src/pages/Roles.tsx\n M web/src/pages/Savings.tsx\n M web/src/pages/Stage3.tsx\n M web/src/pages/Termination.tsx\n M web/src/pages/Time.tsx\n M web/src/store/AppContext.tsx\n M web/src/types.ts\n?? contracts/test/DaiTestToken.sol\n?? deployments/31337/Local-Bootstrap-70.manifest.json\n?? docs/Archive/Pre-Spec-Integration-2026-12-05/\n?? docs/spec/\n?? review/GAS-REPORT-REDESIGN.md\n?? review/build-sizes-claim-fix.txt\n?? review/claim-cure-accounting/\n?? review/dai-compatibility/\n?? review/defector-refund-fix/\n?? review/full-forge-gas-report-claim-fix.txt\n?? review/key-identity-fix/\n?? review/key-refund-upgrade/\n?? review/refund-queue-paidinvalid-fix/\n?? test/contract/ClaimCureAccounting.t.sol\n?? test/contract/ClaimLifecycle.t.sol\n?? test/contract/DaiCompatibility.t.sol\n?? test/contract/DeadlineAntiGriefing.t.sol\n?? test/contract/GasBoundedFeatures.t.sol\n?? test/contract/IndependentSync.t.sol\n?? test/contract/RefundWalletQueue.t.sol\n?? test/contract/ReviewDefectionRefund.t.sol\n?? test/contract/SemanticChecks.t.sol\n?? test/reference/\n?? tools/gas-create-receipts.mjs\n?? tools/gas-workload-receipts.mjs\n?? tools/spec-trace-check.ts\n?? tools/sweep-refunds.ts\n?? web/src/adapters/viem.test.ts\n?? web/src/lib/claim-review.test.ts\n?? web/src/lib/claim-review.ts\n?? web/src/lib/claims.test.ts\n?? web/src/lib/claims.ts\n?? web/src/lib/evidence.test.ts\n?? web/src/lib/plans.test.ts\n?? web/src/lib/retired-actions.test.ts\n?? web/src/lib/retired-actions.ts\n?? web/src/pages/ClaimReview.test.tsx",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 183,
+      "sha256": "93ba6c0bcf9dcfbd4232d8aedf0f9fe27238d094c6578b67b776da6ae3974072"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 361,
+      "sha256": "5d1d652baaa85eda0add14cc67f590c1514493ccab63bd8ae1e27947d0323db3"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 91,
+      "sha256": "75ffafccb2f5f2127ed845c4b4020f0c930d7db4e04e3cf0ef4505972782eb2f"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "bytes": 640,
+      "sha256": "a110a374797c2fe514abc6fad2b1ecb2cdf88f68eaf0eb8a22b4cfd61a820b40"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "bytes": 553,
+      "sha256": "9df1511da03023924e87d49b295323be45c249344555cf33963ad67d4162de8f"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1540,
+      "sha256": "4c6860faa261ca27a0487e9e93be9efc9825d74d8113075e954112a6969d1918"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 403,
+      "sha256": "ac9c5dce2203ef8930d6ed1a87609258402aed03ecc1c88d83417b97e3dc5c4e"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2965,
+      "sha256": "0f9d6378d7e83891dfd1a4872a07ad48cdd123c12b5d54e7c620dd21246a4f07"
+    },
+    {
+      "path": "DEPLOYING-WITH-AN-AI-AGENT.md",
+      "bytes": 9462,
+      "sha256": "a4a8f3077676c026a16353bd437d6e753a28adc38de88eedf23c5421f35495c8"
+    },
+    {
+      "path": "HANDOFF-BOUNDED-BOOTSTRAP.md",
+      "bytes": 6228,
+      "sha256": "22ad6de4bd664f0ad4bd667bdfab546dfecf4805bfb2395a440c7df4c1841ceb"
+    },
+    {
+      "path": "HANDOFF-NEXT-CONTEXT.md",
+      "bytes": 16613,
+      "sha256": "09ef8941ebfcb6f42d692c6fd3a515ef79fc28f9ec70fb048e6243a60dc33183"
+    },
+    {
+      "path": "HANDOFF-OUTSIDE-VM.md",
+      "bytes": 7944,
+      "sha256": "f8f6ded6330a2db265d53f1db06e8a211726aa8b43d7068e79e68c39f04a285b"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 14515,
+      "sha256": "d1256a43cf9d75f1b55f10486c36a156f1270046d21e8c791a2ffcd24692b188"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "PROGRESS.md",
+      "bytes": 24808,
+      "sha256": "79584e66da8fef02b0e8d9a72bee3676f1746ef90d11db581be170aae77af3bd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9249,
+      "sha256": "637c92e813e13fed5a49b602f32d5aeee8e951df008237b3b2f591ebc909bb09"
+    },
+    {
+      "path": "START-HERE.md",
+      "bytes": 1128,
+      "sha256": "b1bc60ed2ae6e1f043251ba9fc8b5cefda15b6e63c3150f4f84e58f8952a0505"
+    },
+    {
+      "path": "STEPFUN-NEXT-CONTEXT-PROMPT.md",
+      "bytes": 1169,
+      "sha256": "cde32f7895d1901b4b3db48f4ee3613735b8cb8742d4b577224eaaf5134bd0e0"
+    },
+    {
+      "path": "STEPFun-INITIAL-PROMPT.md",
+      "bytes": 2461,
+      "sha256": "453622fad216aae88c70ada4bf799935bb94cd87a667e240bc20a91316b8d444"
+    },
+    {
+      "path": "contracts/CALENDAR.md",
+      "bytes": 2003,
+      "sha256": "abe8c77bbe0be2c70cd2e29788b1e029d1fbaa8a728b33a93ffcb6c1be6acc43"
+    },
+    {
+      "path": "contracts/DEPLOYMENT.md",
+      "bytes": 2855,
+      "sha256": "9c5c1eccdb2638f8768c07ffb8ce8a9bc663a0d6819002b9df521122db38ee16"
+    },
+    {
+      "path": "contracts/TandaPay.sol",
+      "bytes": 244573,
+      "sha256": "7291d1ed572ccfb01723db6ef3442cb314da30c8a7208450d7714222dfd3fa3b"
+    },
+    {
+      "path": "contracts/lib/SafeERC20.sol",
+      "bytes": 1626,
+      "sha256": "93054451062f798169b710e741a1e3a381cd4853679d665764909da8ac68e99f"
+    },
+    {
+      "path": "contracts/script/Deploy.s.sol",
+      "bytes": 20556,
+      "sha256": "801293016ca09f4a0541e768a4d6bbc10a5ba4526b6e4590f0a57d97d2d47829"
+    },
+    {
+      "path": "contracts/test/DaiTestToken.sol",
+      "bytes": 2504,
+      "sha256": "f6ecf0d5e14e0c8889517091a152c4b5b7b6bd4bbfc29bd67d4c33691866244a"
+    },
+    {
+      "path": "contracts/test/TestToken.sol",
+      "bytes": 2488,
+      "sha256": "3e42a7acf7f75e3756bc24f915f962506877ee0c387c3aa2d8f96eb9bfa50214"
+    },
+    {
+      "path": "deploy/Caddyfile",
+      "bytes": 1121,
+      "sha256": "694d6bfb05d502988a0a334b044bf31766bf0da53d3b8806b294f339fd5f4b09"
+    },
+    {
+      "path": "deploy/Dockerfile",
+      "bytes": 316,
+      "sha256": "7981f2226a6eca42fac3c986cbef979af376f29e277525be3aac043e4ac74d12"
+    },
+    {
+      "path": "deploy/SERVER.md",
+      "bytes": 3261,
+      "sha256": "3b24f6da45f2ab8968bb964ccdf688d39b1ad6f862dbbb9497c23076c0559e5f"
+    },
+    {
+      "path": "deploy/docker-compose.yml",
+      "bytes": 810,
+      "sha256": "bbed09cfbc21751518004b5e720fa1a64f60d37a7614a580b028f896da92e0db"
+    },
+    {
+      "path": "deploy/github-actions-deploy.example.yml",
+      "bytes": 1210,
+      "sha256": "37db83bb5e7591f48750ef0acf502dd70e6aed5df54a9c578771e4266c6c1797"
+    },
+    {
+      "path": "deploy/rpc-proxy.Dockerfile",
+      "bytes": 121,
+      "sha256": "1a22c207527b2ad19b9cc33fcb9fb4da417eca33c1d84170ee4ea9348d9ad92f"
+    },
+    {
+      "path": "deploy/rpc-proxy.mjs",
+      "bytes": 2276,
+      "sha256": "2c10d5cb020b17d1f77c978bbe571f620c7a73ff9eb73e166285889f8cc9a817"
+    },
+    {
+      "path": "deploy/smoke.mjs",
+      "bytes": 1210,
+      "sha256": "10726507885f908f88e04c38ea067d16b6d406cceb04f508f8efb7840b0a8708"
+    },
+    {
+      "path": "deploy/tandapay-keeper.service",
+      "bytes": 744,
+      "sha256": "ca88c7c9e6ad4b5030df96d936d687e37568b192bd0036a73bc6c6af01931c51"
+    },
+    {
+      "path": "deployments/31337/Local-Acceptance.json",
+      "bytes": 7502,
+      "sha256": "a9afe252a8518ea5fc27bf0fa640e7c664fc894df093985a6ec5dcd25244f870"
+    },
+    {
+      "path": "deployments/31337/Local-Bootstrap-256.json",
+      "bytes": 131732,
+      "sha256": "858a1ac81463e48ef91659d6afd02adcd3bac928d779fa91a9a3c855618feeb9"
+    },
+    {
+      "path": "deployments/31337/Local-Bootstrap-70.json",
+      "bytes": 78267,
+      "sha256": "cdbd23dd2b3db4751babcbadbf6d89f236d91b14eba612ad5bc47af00c5f790e"
+    },
+    {
+      "path": "deployments/31337/Local-Bootstrap-70.manifest.json",
+      "bytes": 55376,
+      "sha256": "e520c5c9eeb4b28774404216e0d61f514de35f551c9dbdab569868ed13cb45f0"
+    },
+    {
+      "path": "deployments/31337/Local-Calendar-Acceptance.json",
+      "bytes": 13116,
+      "sha256": "5272da9eccce84ae2e281cf94204df265a63e53481442d0e505f4ab157b5c47a"
+    },
+    {
+      "path": "docs/Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-COMPLETE-SPECIFICATION.md",
+      "bytes": 177286,
+      "sha256": "44cb13fa32e2574390571f3710a3b5365c20cf3407ea21ac441833bbc4c75cb1"
+    },
+    {
+      "path": "docs/Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-DECISIONS-AND-COVERAGE.md",
+      "bytes": 47555,
+      "sha256": "f1918870489d0e2ece6f5a7952c4daef63d38f4f3696e3dc1626cb13a41baa0c"
+    },
+    {
+      "path": "docs/Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-TRANSACTION-MATRIX.md",
+      "bytes": 53088,
+      "sha256": "c4eff5d70f4495a7dde35a960e053b22b84ddd1ac7f2e9e68ccc974211cd421a"
+    },
+    {
+      "path": "docs/Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-UI-TRANSACTION-FLOWS.md",
+      "bytes": 140818,
+      "sha256": "8dcd208587cb6c59b1dfd1ca8d5c9c293c016c4b07b3f75f49deb4d219de27ef"
+    },
+    {
+      "path": "docs/Archive/Pre-Governing-Principles-2026-12-03/TANDAPAY-WORKED-TRANSACTION-TRACES.md",
+      "bytes": 81084,
+      "sha256": "9c8a6eb13be1ae2c89b0d9168a31c1ace06e47515dd59a1b17d4bd583bf3e264"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/KNOWN-ISSUES.md",
+      "bytes": 3448,
+      "sha256": "ed3168933d66ca405b620013054e54cf3e8256012e0ce47e1089e964aca26de0"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/Reply-to-StepFun-Build-Inputs.md",
+      "bytes": 10442,
+      "sha256": "fe04d99d9034691d71536cd3b7e26fbee74b7de5ac5a8858f68d3076029817a4"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/SHA256SUMS",
+      "bytes": 980,
+      "sha256": "73e521865aad227dc25acfd8a7d92c51d3cc9891d386a66f67190510d113ac09"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TANDAPAY-COMPLETE-SPECIFICATION.md",
+      "bytes": 156204,
+      "sha256": "f14ffc26cc65688e1a733f097d3cc4f11d23c428befad31f76ec1edeeefe288c"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TANDAPAY-DECISIONS-AND-COVERAGE.md",
+      "bytes": 43012,
+      "sha256": "48c261c6d32a8c1b31f31d01cd133d94bea699f27f1196ffcbcf502893df4253"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TANDAPAY-TRANSACTION-MATRIX.md",
+      "bytes": 59549,
+      "sha256": "991bf52914b2ba9095f582412e52e5c244657676de4fbc4eca8ba34e197e3ff7"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TANDAPAY-UI-TRANSACTION-FLOWS.md",
+      "bytes": 155741,
+      "sha256": "4b089ad3f3a9509aeefe56168e116e8d17ff937288370bcdfe15ff04ea9e7c83"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TANDAPAY-WORKED-TRANSACTION-TRACES.md",
+      "bytes": 58988,
+      "sha256": "89dec66157f768f973ddc54390193688055a44b1d23252e669eed1b3a20c5d76"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TandaPay-Decision-Log.md",
+      "bytes": 25453,
+      "sha256": "99c158115b726c54f1e5357d5607f9512d1c1862863aa031e70ebb2ca166b4a9"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TandaPay-Governing-Principles.md",
+      "bytes": 17247,
+      "sha256": "591cb84c3946917822d9c30255e4b24d38b48bb2d41f665061d17711c8efa6e7"
+    },
+    {
+      "path": "docs/Archive/Pre-Spec-Integration-2026-12-05/TandaPay-Spec-Corrections-for-StepFun.md",
+      "bytes": 20104,
+      "sha256": "61e5fe12ee2c1d2507a923acd7eaeb5f75732d52c2390b9dd5b90923f34b2234"
+    },
+    {
+      "path": "docs/BUILD-INPUTS.md",
+      "bytes": 7502,
+      "sha256": "c934ef4f59271c24472847ce3880afe0b1d18558f502bbf4856e7a911215df3a"
+    },
+    {
+      "path": "docs/CLAIM-PROCEDURE.md",
+      "bytes": 7214,
+      "sha256": "03e98d2f47329242e6c0d5dc5a5ff98f4aa02c3b054281fb18474c25b13b0180"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "bytes": 12282,
+      "sha256": "45256dbf7fa6d73098fbef16f3825f5774c2a27a65a6e25284a4ed907c06e6b3"
+    },
+    {
+      "path": "docs/DRIVE-RESEARCH-QUERY.md",
+      "bytes": 5877,
+      "sha256": "3b0aeb4ca1019345ca58ef2e39b6879c043d4c15ea4614731a28876f2171669d"
+    },
+    {
+      "path": "docs/EVIDENCE-STORAGE.md",
+      "bytes": 5863,
+      "sha256": "508a28cb554653991efdbd803a98bff1cb2981c654c72d7638d0667449953450"
+    },
+    {
+      "path": "docs/KNOWN-ISSUES.md",
+      "bytes": 4470,
+      "sha256": "8a78f4f60af796074d9719ad8085d50a2ccd646e609e8ef11317d93839fd9a4c"
+    },
+    {
+      "path": "docs/OWNER-DECISIONS-TESTNET.md",
+      "bytes": 4123,
+      "sha256": "e533b6d8a0ee4d974abfdc0d610ff7c02ea1446e33563ff7b06c09948030c7a4"
+    },
+    {
+      "path": "docs/PLEDGE.md",
+      "bytes": 3204,
+      "sha256": "1348a1ed412d682d7fcba96b184d7ffddc7c6e6272462281f4ec9618b5d1bc37"
+    },
+    {
+      "path": "docs/TANDAPAY-COMPLETE-SPECIFICATION.md",
+      "bytes": 158560,
+      "sha256": "e61854d0ad148991414a84ca76cd4a141a6dc1e271b977e3014d986a4d1110be"
+    },
+    {
+      "path": "docs/TANDAPAY-DECISIONS-AND-COVERAGE.md",
+      "bytes": 43012,
+      "sha256": "48c261c6d32a8c1b31f31d01cd133d94bea699f27f1196ffcbcf502893df4253"
+    },
+    {
+      "path": "docs/TANDAPAY-SPECIFICATION-BASELINE-R1.md",
+      "bytes": 56121,
+      "sha256": "ae9fa45ee9265e900d9d9a740f894f9ba986132b23639cdde3a1eed13f75ba24"
+    },
+    {
+      "path": "docs/TANDAPAY-SPECIFICATION-INSTRUCTIONS.md",
+      "bytes": 16421,
+      "sha256": "b1eba55fb6571e09fbd00108f1184307c0e25041b9674e76339dbe956516bd8c"
+    },
+    {
+      "path": "docs/TANDAPAY-TRANSACTION-MATRIX.md",
+      "bytes": 61210,
+      "sha256": "cb2c5d6510747ecf7aee75bc413ff87116ed3171f90d38172b12af36b207c69b"
+    },
+    {
+      "path": "docs/TANDAPAY-UI-TRANSACTION-FLOWS.md",
+      "bytes": 156291,
+      "sha256": "c58e08b361043b2ec1ac01e38bb7d6d4241c40170297d8158cb3b7f21c184f2e"
+    },
+    {
+      "path": "docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md",
+      "bytes": 60382,
+      "sha256": "77ec5ab8502617d30bdae9b3a54e5fd9c23cfe0ceba3af2ab998041124714676"
+    },
+    {
+      "path": "docs/TP-P0.2.md",
+      "bytes": 3041,
+      "sha256": "ea7c5710fb320a17c33e48058e58cbede5726b9489d94bc9cbce73add5bea605"
+    },
+    {
+      "path": "docs/TP-P0.3-ARCHITECTURE-R1.md",
+      "bytes": 16889,
+      "sha256": "85ab59eef4e7e321d054df79d3bff00d96aedb6df08828277b2ed4f865047816"
+    },
+    {
+      "path": "docs/TP-P0.3-ARCHITECTURE.md",
+      "bytes": 21548,
+      "sha256": "64f1c35811cb446a740a54017207d797fc461c2034f64c677d5a9f273efd7c5d"
+    },
+    {
+      "path": "docs/Updates/Reply-to-StepFun-Build-Inputs.md",
+      "bytes": 10442,
+      "sha256": "fe04d99d9034691d71536cd3b7e26fbee74b7de5ac5a8858f68d3076029817a4"
+    },
+    {
+      "path": "docs/Updates/STEPFUN-COMPLETION-BRIEF.md",
+      "bytes": 22504,
+      "sha256": "98b8dec3764188030b9b177148151fa6dee0b018707144a539b76f29350ac22a"
+    },
+    {
+      "path": "docs/Updates/TandaPay-Architecture-Answers-StepFun.md",
+      "bytes": 68394,
+      "sha256": "af7bb7664e42eff05ff61cef31f841a5798abade7a604be5f6978a6934298bcb"
+    },
+    {
+      "path": "docs/Updates/TandaPay-Decision-Log.md",
+      "bytes": 30236,
+      "sha256": "90cb7bb20f162fb00a9983d61ee5c9f1435c1bafe17074e01ac6da3d1a352a16"
+    },
+    {
+      "path": "docs/Updates/TandaPay-Governing-Principles.md",
+      "bytes": 17247,
+      "sha256": "591cb84c3946917822d9c30255e4b24d38b48bb2d41f665061d17711c8efa6e7"
+    },
+    {
+      "path": "docs/Updates/TandaPay-Spec-Corrections-for-StepFun.md",
+      "bytes": 20104,
+      "sha256": "61e5fe12ee2c1d2507a923acd7eaeb5f75732d52c2390b9dd5b90923f34b2234"
+    },
+    {
+      "path": "docs/YOUTUBE-CHARTER-TEMPLATE.md",
+      "bytes": 7247,
+      "sha256": "829f52d38b38a07114aeb892e90b90df0fcad7ee076a4cc2666832e50902fab8"
+    },
+    {
+      "path": "docs/community-config.schema.json",
+      "bytes": 2823,
+      "sha256": "706b738c9a75c39ca09963c3a311d9a5d9e45db1687e3fcef3beccb3f08a8fc8"
+    },
+    {
+      "path": "docs/spec/AUTHORITY.md",
+      "bytes": 3140,
+      "sha256": "c1bc5747cf60eaf5fa207903baf14ffba846cdb0d7df4824ecc3dd0b65a705ff"
+    },
+    {
+      "path": "docs/spec/BASELINE.md",
+      "bytes": 1395,
+      "sha256": "d28efb6fa1887b10b23c95787665e2f8aea9ad7966c8c30d9f0bd3af879f1d45"
+    },
+    {
+      "path": "docs/spec/ERRORS.md",
+      "bytes": 18494,
+      "sha256": "632036011ae8d14ec80ebb6470ecc9cfe22b185295eb67ab9d94b42706086330"
+    },
+    {
+      "path": "docs/spec/EXPECTATIONS-VS-PROTOCOL.md",
+      "bytes": 2185,
+      "sha256": "2dda08a5ea680924372de099032e855eb7024ea0dbae887ab4ccab5b6f350727"
+    },
+    {
+      "path": "docs/spec/FINDINGS.md",
+      "bytes": 3764,
+      "sha256": "40754165e217184c09aea1951256930575ffe951320185ed2030dd06fd8f596a"
+    },
+    {
+      "path": "docs/spec/FOR-AI-ASSISTANTS.md",
+      "bytes": 1124,
+      "sha256": "14f0d6eb83fb63a5c2e9f3fa6db301ff9ca9babe126ee0ab208759cc2b01bf4c"
+    },
+    {
+      "path": "docs/spec/GAS-REDESIGN-DESIGN.md",
+      "bytes": 14552,
+      "sha256": "230af12e7cc29a9b6d9a583e837e195852997ec8f326b9206099394b3b28e851"
+    },
+    {
+      "path": "docs/spec/GLOSSARY.md",
+      "bytes": 1220,
+      "sha256": "a049807f2730553171f264eaa7069e255f9623d3ec29ec1400b757541d7befc4"
+    },
+    {
+      "path": "docs/spec/INTENDED-VS-BUILT.md",
+      "bytes": 26356,
+      "sha256": "2c87f04ea08c502032c8190eb660dfb1ea58998be1df7548d438e8dd069a0de7"
+    },
+    {
+      "path": "docs/spec/README.md",
+      "bytes": 1387,
+      "sha256": "972f404678173e6c4bddde07f572bb8955840bc6ebb60cea0d4334cdb289c6c7"
+    },
+    {
+      "path": "docs/spec/SOURCE-IDENTITY.json",
+      "bytes": 14152,
+      "sha256": "a0cebaeebd4380d29577721c6bbea14bf01fa30558b606ddc89298fda9ea0b16"
+    },
+    {
+      "path": "docs/spec/TRACEABILITY.md",
+      "bytes": 20647,
+      "sha256": "db4b1f1783ddc4ea055d883f046a2fa380acbd216303c7ddf802d94ce362f9df"
+    },
+    {
+      "path": "docs/spec/TROUBLESHOOTING.md",
+      "bytes": 3027,
+      "sha256": "33981fd6d82dda5cc43420e0be1d5ea514ba453693f4fefe323330a302ca6ed1"
+    },
+    {
+      "path": "docs/spec/WORKED-SCENARIOS.md",
+      "bytes": 1400,
+      "sha256": "04c2a44e9b59379177b767d006930c20481f95c8f63323a8c9df8233b1277ffa"
+    },
+    {
+      "path": "docs/spec/authorities/OWNER-CLAIM-AMENDMENT.md",
+      "bytes": 650,
+      "sha256": "0ca25273124da64db1a6f1a45da9106aa5ac10224b59e3b0e4f392406673a4ec"
+    },
+    {
+      "path": "docs/spec/authorities/OWNER-CLAIM-TIMING.md",
+      "bytes": 665,
+      "sha256": "6060753701470227a975e2c94d338033d0061e172b9a848bc58ee2771bf8e0d0"
+    },
+    {
+      "path": "docs/spec/authorities/OWNER-GAS-BOUNDED-2026-12-07.md",
+      "bytes": 2586,
+      "sha256": "fc154ff436b5ba5bf5b5e6fe521058417c4425c15c60ce8f6b6a6a0488a7745e"
+    },
+    {
+      "path": "docs/spec/authorities/OWNER-REFUNDS-2026-12-08.md",
+      "bytes": 898,
+      "sha256": "69fd379e3c817a2a41b19f3ff27363458c2cccbff8b3b854a25c88b84a249226"
+    },
+    {
+      "path": "docs/spec/traceability/abi-inventory.json",
+      "bytes": 261197,
+      "sha256": "a3344741c6d3ee845eece5db3c6fd091a9e7c5df2006448ee02c784ca4ab2015"
+    },
+    {
+      "path": "docs/spec/traceability/abi-inventory.yaml",
+      "bytes": 34234,
+      "sha256": "327d1b002ac09a6083bb52c5b12442856d1587d87976fdf06e7293612b6a7a13"
+    },
+    {
+      "path": "docs/spec/traceability/pilot.yaml",
+      "bytes": 5680,
+      "sha256": "a4da2cd05a83e6dd23207f17639eb162a791fd05f485ce5cf60b014250d55223"
+    },
+    {
+      "path": "docs/spec/traceability/runs.json",
+      "bytes": 11226,
+      "sha256": "2a2b8ce1190bf879ea5332bb2385240749ca5200057aa69852d6ffb2721d42cc"
+    },
+    {
+      "path": "foundry.toml",
+      "bytes": 382,
+      "sha256": "75c1b9aa5aaa3c0f4eedb49692c350584b5e0f052ab9c3425fd19991175867e9"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 111916,
+      "sha256": "3da8b228da30235c0785bafb4b19103cd30f165a8de87ffe91f3dfce916992e9"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1422,
+      "sha256": "81084533e49ad2328fe015a6d462ee0d685663c4705b201a1255a2a47fe26248"
+    },
+    {
+      "path": "review/ACCEPTANCE-REPORT.md",
+      "bytes": 12163,
+      "sha256": "f41b042dbc12dad1ebfce208f8cff19873345258b0b9d2dff9ce2bfbddf4729e"
+    },
+    {
+      "path": "review/CHATGPT-BOUNDED-BOOTSTRAP-REQUEST.md",
+      "bytes": 4044,
+      "sha256": "a8cf1dca30146b16eee71ca0b319c210dbdc63aebc4385b46bdfbf42c5b5c8e5"
+    },
+    {
+      "path": "review/GAS-REPORT-70.md",
+      "bytes": 6533,
+      "sha256": "4a4935b5e76dce1afccb3144e0ad57a5d80a48128748fa4e03d38868329a3df7"
+    },
+    {
+      "path": "review/GAS-REPORT-REDESIGN.md",
+      "bytes": 13239,
+      "sha256": "71a26e10f556d2fad7a352c60573ff7fe5eb0671014e7efdc274a028698d1e71"
+    },
+    {
+      "path": "review/INDEPENDENT-IMPLEMENTATION-REVIEW.md",
+      "bytes": 17129,
+      "sha256": "9dd4a5e5f350cc78b9363fbbc460f9c6d0c3ce5a1aa992aebfee612c263bb3f1"
+    },
+    {
+      "path": "review/IndependentAudit.t.sol",
+      "bytes": 2856,
+      "sha256": "0ab4d38f1075b09b597c6d56720f750e0c12a82bd1a0ae5c6f36aa60b9fa12b2"
+    },
+    {
+      "path": "review/PUBLICATION-READINESS.md",
+      "bytes": 6009,
+      "sha256": "8e1d99f4b96d18c6a82f87a065492f487e0721e96dad2bca640e4ed6feabad07"
+    },
+    {
+      "path": "review/REPOSITORY-MIGRATION-2026-12-04.json",
+      "bytes": 54379,
+      "sha256": "324a8a73e11ccf3df8d16aee9f38cf4ae61a0e79eea95cf9fe1e707d7c727720"
+    },
+    {
+      "path": "review/REVIEW-HANDOFF.md",
+      "bytes": 5961,
+      "sha256": "52d1d3327e26b43b7c0313b0922504e1cdbfe970ac18671dfaaaa604b8cc6514"
+    },
+    {
+      "path": "review/TRANSFER-RECEIPT-2026-12-04.json",
+      "bytes": 2717,
+      "sha256": "a21106ffc9cd122fcb2445babd3e5636805bccbfe40553d69402ffe43a1590a1"
+    },
+    {
+      "path": "review/WINDOWS-SYNC-70-2026-12-04.json",
+      "bytes": 64650,
+      "sha256": "4e587065c69b58f9ef0c912c492c2bfe33f80d8e62af4981f44b244e02c1f281"
+    },
+    {
+      "path": "review/WINDOWS-SYNC-70-2026-12-04.md",
+      "bytes": 4230,
+      "sha256": "964b59cf25400fe2f2e4b0be95de50eaec0f6168f989c65b4a438080d321fa79"
+    },
+    {
+      "path": "review/audit-ui.ts",
+      "bytes": 752,
+      "sha256": "c7a63b1e4abb9d8c9bf02fdb291c7d0fc183d378168aeb92f3e4261d9e54ad4d"
+    },
+    {
+      "path": "review/base-limits-official.txt",
+      "bytes": 1315,
+      "sha256": "f5fc83d7b9e1aab677cfe3b597cf5b92920f88ab5f2a3dc07b0a29f14ca9b0fe"
+    },
+    {
+      "path": "review/base-sepolia-preflight.json",
+      "bytes": 705,
+      "sha256": "a916e68174b6eccf747b392ee9ba7e039d9bd6e5211528625843a4613b2c08d6"
+    },
+    {
+      "path": "review/bootstrap-receipts-70.json",
+      "bytes": 22826,
+      "sha256": "85ad14ddba2add30152832eeca847e8c7d407c6ec67495797799adcb19f25e34"
+    },
+    {
+      "path": "review/bootstrap-resume-31337-1796434139679.json",
+      "bytes": 210,
+      "sha256": "6c0e12b921ed514c3799bf9fa426cbf6a60ef0860c49ecca1d2bb5c76e611224"
+    },
+    {
+      "path": "review/bootstrap-resume-31337-1796437641634.json",
+      "bytes": 210,
+      "sha256": "e1040a22a62fa04e637e1b54b9031fdbf2d6fc3a767ae06cd566e93780924872"
+    },
+    {
+      "path": "review/build-sizes-70.txt",
+      "bytes": 222028,
+      "sha256": "087b22e64a202ea66ea818db5888e2614538b267d1e792ba77551b878a9a4b3c"
+    },
+    {
+      "path": "review/build-sizes-claim-fix.txt",
+      "bytes": 230825,
+      "sha256": "8b225dd5a13c550443c002bd1c8570b41aa57d3d29c24e2a40633e668bc2b6f4"
+    },
+    {
+      "path": "review/build-sizes.txt",
+      "bytes": 191424,
+      "sha256": "1d1a58bf1d567f30188fba5f972aad1a15d81bbcfa9f9e29289d00fecc20dcc2"
+    },
+    {
+      "path": "review/claim-cure-accounting/ASSIGNMENT.md",
+      "bytes": 14578,
+      "sha256": "7c579201e1efb6d66f28954fab65148f4073dad8aed4f69f246577228c77bff2"
+    },
+    {
+      "path": "review/claim-cure-accounting/COMPLETION.md",
+      "bytes": 10389,
+      "sha256": "479f1f52af5bca568f5744512bc1323add5876ec70e4f58e8627cf7c26f22f59"
+    },
+    {
+      "path": "review/claim-cure-accounting/HANDOFF.md",
+      "bytes": 21436,
+      "sha256": "a743d38fc5a9298b0f3c18fb3afefa0bb72a0ef468983cf828f1cce32bb54058"
+    },
+    {
+      "path": "review/claim-cure-accounting/baseline.txt",
+      "bytes": 4013,
+      "sha256": "7b22a93f82f14a334acffa9136c83cc8b198dc7cdb7f6e6416b9061be7f7503e"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/anvil.pid",
+      "bytes": 7,
+      "sha256": "48c6c6832d89beecfb4e6c0559350c04c6516232196ea30f5f101cb7d390906d"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/baseline-44-combined.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/baseline-diagnostic.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/baseline-trace.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/build-sizes.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/final-verification.exit",
+      "bytes": 5,
+      "sha256": "d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/fixed-primary.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/focused-current.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/focused-suite.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/forge-full-final.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/forge-full.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/forge-isolate-final.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/forge-isolate.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/last-two-trace.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/npm-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/receipts.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/traceability-final.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/traceability-write.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/traceability.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/typecheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/variant-trace.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/claim-cure-accounting/logs/web-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/claim-cure-accounting/receipts-44-70.json",
+      "bytes": 862863,
+      "sha256": "e76a8b57d40594f0f4659fcb2b4942dadb5ad11793e3f33238e31cd95aa1f271"
+    },
+    {
+      "path": "review/claim-cure-accounting/receipts-debug.json",
+      "bytes": 11772,
+      "sha256": "5d2734c6c888662e2922fd81e9005c435c4cdfb612337b893413baa0b4267bde"
+    },
+    {
+      "path": "review/dai-compatibility/ARITHMETIC-AUDIT.md",
+      "bytes": 5038,
+      "sha256": "bbc42c5578e85097cd7ffe28113483b2dc7b31af0bc9dcab5a05a9056274f599"
+    },
+    {
+      "path": "review/dai-compatibility/ASSIGNMENT.md",
+      "bytes": 13563,
+      "sha256": "8fc4bb257bea3066c626285e8438ca3ca7e5010e63916ca2ff2535d0bc8d5bea"
+    },
+    {
+      "path": "review/dai-compatibility/COMPLETION.md",
+      "bytes": 6694,
+      "sha256": "ef516cdc5d9f0c80ecef45c920a85d3a600fdde174080821c695c7c4218cd2ad"
+    },
+    {
+      "path": "review/dai-compatibility/GAS-COMPARISON.md",
+      "bytes": 3142,
+      "sha256": "46d678e42e97356b71da00b345aa0e1a133daf6aaf63c85e456117096c9e9151"
+    },
+    {
+      "path": "review/dai-compatibility/RUN-LOG.md",
+      "bytes": 2531,
+      "sha256": "fb5ac72f47124f12f26acc00fad67f4192dc99152fb464da14eb1e5d2df4fdd3"
+    },
+    {
+      "path": "review/dai-compatibility/UNRESOLVED-PREEXISTING.md",
+      "bytes": 2247,
+      "sha256": "bff37363f6b002cc3a523a3ce599f5f37dc0cdcc8dd0f7181af44673d019b576"
+    },
+    {
+      "path": "review/dai-compatibility/baseline-sixdecimal-receipts-70.json",
+      "bytes": 776659,
+      "sha256": "647dafde0485aefd50459f5075a8f581d3702520064b691f9d38ed3b5e10f708"
+    },
+    {
+      "path": "review/dai-compatibility/baseline.txt",
+      "bytes": 3535,
+      "sha256": "a4a7e52f3b837a604f7bf80d2fd9a2cd4e99f3023e20190d133ec3b1a8d731bc"
+    },
+    {
+      "path": "review/dai-compatibility/capped-receipts-70.json",
+      "bytes": 1805569,
+      "sha256": "ed6ce8ca2cde0c6ac8278a94d46a78d3f303fe932ac5cd897cf1f79d0de39b4e"
+    },
+    {
+      "path": "review/dai-compatibility/capped-refund-defection-12.json",
+      "bytes": 166675,
+      "sha256": "aae148cf0114f028e664bc680eb2de961e5a946a9d8a12ecaabfe4464c339b45"
+    },
+    {
+      "path": "review/dai-compatibility/compare-gas.py",
+      "bytes": 3532,
+      "sha256": "3be170a61e8599b4830d77866da1f00537ba8e42bc9bbefe52d83a994c478536"
+    },
+    {
+      "path": "review/dai-compatibility/dai-receipts-12-defection.json",
+      "bytes": 166675,
+      "sha256": "aae148cf0114f028e664bc680eb2de961e5a946a9d8a12ecaabfe4464c339b45"
+    },
+    {
+      "path": "review/dai-compatibility/dai-receipts-70-advance4-failed.json",
+      "bytes": 1089069,
+      "sha256": "1c97a387e9eb95f6b661769b037680446f0694a2c471fd46fdd1714f4f555b47"
+    },
+    {
+      "path": "review/dai-compatibility/dai-receipts-70.json",
+      "bytes": 1805569,
+      "sha256": "9c326b906d080f9fdf701d8f781303e3c349c2e7ef6930ce22694887aa6c386e"
+    },
+    {
+      "path": "review/dai-compatibility/final-hashes.txt",
+      "bytes": 2130,
+      "sha256": "891feec5f93107dc22f86e180e08f093bae9ba87c2ed7aac8c6807d408856a8c"
+    },
+    {
+      "path": "review/dai-compatibility/final-status.txt",
+      "bytes": 3273,
+      "sha256": "2e27161c50c27812fa8e251a99ed256b70ea319af48c38bb3a0ff24b63f734ab"
+    },
+    {
+      "path": "review/dai-compatibility/fracture-advance4-failure.json",
+      "bytes": 286,
+      "sha256": "09a29a7edaa74f077a8a73c09c654507da4978ae16fcefd882860621fb81ddb4"
+    },
+    {
+      "path": "review/dai-compatibility/gas-comparison.json",
+      "bytes": 2330,
+      "sha256": "f89bf77b26723e676d0dc75492fbff14e6da5ec7883f393982fa8e59dd2e83da"
+    },
+    {
+      "path": "review/dai-compatibility/gas-create-receipts.json",
+      "bytes": 4491,
+      "sha256": "a396e5c75c75105cc4467fab3438ef2daf316f1001e94a1a4913a1a844ffbf67"
+    },
+    {
+      "path": "review/dai-compatibility/logs/anvil-8546.pid",
+      "bytes": 7,
+      "sha256": "c216db0efc68d7cc4f8619c61af8c6cac6aa7f6cacac4378a829fafd93f250b6"
+    },
+    {
+      "path": "review/dai-compatibility/logs/anvil-8547.pid",
+      "bytes": 7,
+      "sha256": "c4e9c708f87186a15f69f0f2a598edc7a90ba7490bfacb70e95c18d15f89a13d"
+    },
+    {
+      "path": "review/dai-compatibility/logs/anvil-8548.pid",
+      "bytes": 7,
+      "sha256": "6b6f2c2db2f83a803573037d9d2af5c294e5499f7376d0a07e82434139cb16d2"
+    },
+    {
+      "path": "review/dai-compatibility/logs/anvil-final.pid",
+      "bytes": 7,
+      "sha256": "f64ad1429eac076ca355dbf3b6dcfdff56f5794ecf7918a6abbbab215674472f"
+    },
+    {
+      "path": "review/dai-compatibility/logs/anvil.pid",
+      "bytes": 7,
+      "sha256": "6f064fd497bf50f3f4b0cf80e53161d210b9ee7ecaaaa3fb6db2735b584f7b06"
+    },
+    {
+      "path": "review/dai-compatibility/logs/baseline-18decimal-rejection.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/capped-receipts-70-fresh.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/capped-receipts-70.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/capped-refund-defection-12.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/cure-debug.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/dai-receipts-12-defection.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/dai-receipts-70-advance4-failed.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/dai-compatibility/logs/dai-receipts-70.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/defection-debug.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/dai-compatibility/logs/focused-dai.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/full-forge-isolate.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/full-forge-plain.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/gas-create.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/git-diff-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/npm-focused-dai.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/npm-test-final.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/npm-test-initial.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/npm-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/paidinvalid-debug.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/dai-compatibility/logs/production-sizes-force.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/production-sizes.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/rebuild.out.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/residue-debug.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/dai-compatibility/logs/spec-trace-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/spec-trace-write.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/typecheck-final.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/typecheck-initial.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/typecheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/web-build-final.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/web-build-initial.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/logs/web-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/dai-compatibility/production-artifact-sizes.txt",
+      "bytes": 469,
+      "sha256": "00d8734fd045431c99fbb87d456c7fcd8c568ec34fab064281d36cf70a370eb5"
+    },
+    {
+      "path": "review/dai-compatibility/source-hashes.txt",
+      "bytes": 2262,
+      "sha256": "8a51efd3254ea375db2a3118c046549b82e888f9c8587847a96474e5625c884c"
+    },
+    {
+      "path": "review/defector-refund-fix/ASSIGNMENT.md",
+      "bytes": 6974,
+      "sha256": "dcab0a0fe9562c7e3e21920899c461bf5482b3748f88742f47ff10b973bdddae"
+    },
+    {
+      "path": "review/defector-refund-fix/COMPLETION-2026-12-08.md",
+      "bytes": 7385,
+      "sha256": "6021a96ee18c3e6ad9b866763db4a02aa312be1be85eee600938c2068e6f05bf"
+    },
+    {
+      "path": "review/defector-refund-fix/HANDOFF.md",
+      "bytes": 10145,
+      "sha256": "78f0d35703c2254e11e432005e07f2312a6c98aaa6c44805d8ae09262fbcf87f"
+    },
+    {
+      "path": "review/defector-refund-fix/RESUME-VERIFICATION-2026-12-08.md",
+      "bytes": 2726,
+      "sha256": "ed880bf71762ba7dde71902f9683786f3f6e3efcf1173d8b2fa137ffbc04d2d6"
+    },
+    {
+      "path": "review/defector-refund-fix/baseline-status.txt",
+      "bytes": 2297,
+      "sha256": "ca359c9ed9f3c932f882573200bbd751da470a2a74312fec0633e4d24ba87e74"
+    },
+    {
+      "path": "review/defector-refund-fix/capped-refund-defection-receipt.json",
+      "bytes": 103748,
+      "sha256": "bb23dad89addba065f05c9b5e762be0053acd3bb70cebde7c096f74548e3f625"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/anvil.pid",
+      "bytes": 7,
+      "sha256": "7054262c719f6de1c57137856e088442617bffaf3650bf07c4cfc1318034105d"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/capped-refund-defection-receipt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/focused-coverage.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/full-forge.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/production-artifact-sizes.txt",
+      "bytes": 405,
+      "sha256": "32e59ca72ca72062de2f8b6b06e2afdd1212d8612928d18a6a660ad4664e4b51"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/production-sizes.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/defector-refund-fix/logs/relevant-existing.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/defector-refund-fix/original-regressions/ReviewIndependent.t.sol",
+      "bytes": 11053,
+      "sha256": "11f0a38a03d99595b40f8f7d1ec4305a762ed5b7d2172a52a8be89df9ad20f15"
+    },
+    {
+      "path": "review/full-forge-gas-report-70.txt",
+      "bytes": 38768,
+      "sha256": "10307db1951fa542aafbddd7283346a74879fe776730c7e840f99a56e30a3bd2"
+    },
+    {
+      "path": "review/full-forge-gas-report-claim-fix.txt",
+      "bytes": 41263,
+      "sha256": "774eb21e91c43afeaf964ac79e46d3d654b647ac4d74a605e85e8cca1b599404"
+    },
+    {
+      "path": "review/full-forge-gas-report.txt",
+      "bytes": 29759,
+      "sha256": "98c8d9d620a0e2a2025d721d6c4235b619be32ae6b6342f63ac21451c23c5e2a"
+    },
+    {
+      "path": "review/independent-audit-tests.log",
+      "bytes": 2390,
+      "sha256": "55f6a2fd587feb349e8a3b1e6b11ece18a38b06b1da81a15ef2651cda3e7cb01"
+    },
+    {
+      "path": "review/key-identity-fix/ASSIGNMENT.md",
+      "bytes": 7967,
+      "sha256": "b7e0cb37c5447c32f4a92afccbd37c80386dfebc0c2751c7840378ea1912d1e0"
+    },
+    {
+      "path": "review/key-identity-fix/CHECKPOINT-SHA256.txt",
+      "bytes": 670,
+      "sha256": "94e6172f6fd1554c7fc32c8e38eee6da58b8c0af67a39e0d6ee9c1a1d8b8ba43"
+    },
+    {
+      "path": "review/key-identity-fix/COMPLETION.md",
+      "bytes": 3241,
+      "sha256": "9a8aaa7754a8da6c16fff525ba749769d08c1ab8e0d957b202615a799db86920"
+    },
+    {
+      "path": "review/key-identity-fix/identity-claims-receipt.json",
+      "bytes": 58769,
+      "sha256": "71c8ad51c6bf3a6870fbd3689e61b0803c507c79948569be2225636a87d5c21a"
+    },
+    {
+      "path": "review/key-identity-fix/logs/anvil.pid",
+      "bytes": 7,
+      "sha256": "3f13d39699d142cde4dff1ab65d5cce634f74e14fde1f964055f79b4f9cd0014"
+    },
+    {
+      "path": "review/key-identity-fix/logs/focused-phase1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/full-forge-phase1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/identity-claims-receipt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/npm-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/production-sizes-phase1.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/spec-trace-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/spec-trace.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/typecheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-identity-fix/logs/web-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/key-refund-upgrade/01-KEY-IDENTITY.md",
+      "bytes": 8408,
+      "sha256": "95bb6cbb2fa0068cb75b324ec10a42bad21603b7941853d1386d9d6c128417e9"
+    },
+    {
+      "path": "review/key-refund-upgrade/02-REFUNDS-QUEUE-PAIDINVALID.md",
+      "bytes": 14222,
+      "sha256": "26e8a5db97260fa1502d3f06419b306348d3a57b9f3b615874dff178258daa55"
+    },
+    {
+      "path": "review/key-refund-upgrade/COMPLETION.md",
+      "bytes": 1935,
+      "sha256": "24d1507cba7fa90c76a999592009da06fab912b2d7c0ef3dbb82f82a5037b0d8"
+    },
+    {
+      "path": "review/key-refund-upgrade/OWNER-GAS-ADDENDUM-4M-2026-12-08.md",
+      "bytes": 4571,
+      "sha256": "37ae7667f22a93e3109a9348aefbe43b9985d019e194b42f56c666a2092d836b"
+    },
+    {
+      "path": "review/key-refund-upgrade/START-HERE.md",
+      "bytes": 5416,
+      "sha256": "59d8a4fd7cd0f89642ac7411a095cd61c90611eb345ec57852242e875289d5de"
+    },
+    {
+      "path": "review/key-refund-upgrade/baseline-hashes.txt",
+      "bytes": 650,
+      "sha256": "0a19b79e3057887c9251c2d173f79d1b9210c1d71ea3ba73d4088253deeb2496"
+    },
+    {
+      "path": "review/key-refund-upgrade/baseline-status.txt",
+      "bytes": 2471,
+      "sha256": "8dbe95ca1eebc7bc7bd095958625430d51ee81221794195dad33c052ab8abe88"
+    },
+    {
+      "path": "review/local-bootstrap-70-config.json",
+      "bytes": 16674,
+      "sha256": "3b296a675ebc753ae925fec5590c0a365cb114173eb8fe707a55a3d7aee90429"
+    },
+    {
+      "path": "review/local-evm-journey.json",
+      "bytes": 986,
+      "sha256": "81e679bc21c5f709057f2b11b8d041ec1e8959c758a47418630e6d76322627bd"
+    },
+    {
+      "path": "review/local-ui-calendar-appended.png",
+      "bytes": 244587,
+      "sha256": "7709b7e1855b148a272469a858d2e20aced479b7fcf5cdd685669e4154bf4b1e"
+    },
+    {
+      "path": "review/local-ui-dashboard.png",
+      "bytes": 317596,
+      "sha256": "decb190db79fa2bf363a77ff6c94213b287962f4e172eba9b27284399db56bb2"
+    },
+    {
+      "path": "review/local-ui-journey.json",
+      "bytes": 2035,
+      "sha256": "ef730afb247af6ce028480eb6c0536abfcb88b7bce53d565c650ad175dbe95cb"
+    },
+    {
+      "path": "review/local-ui-premium-paid.png",
+      "bytes": 219288,
+      "sha256": "5495a47071f6a88a94bde004556cec38354ccda5de388302b9dd029ec40c6a69"
+    },
+    {
+      "path": "review/mature-community-gas-report.txt",
+      "bytes": 2571,
+      "sha256": "efff95786a8a2c4e10b52924c073fffd46270015bc9d9ce7045d3ad63332f623"
+    },
+    {
+      "path": "review/publication-clean-export-tests.log",
+      "bytes": 198039,
+      "sha256": "91af4b0209548450d3c8fbc949c8ecf68913267cf39d01f0ab66299c5431bb43"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/ASSIGNMENT.md",
+      "bytes": 14222,
+      "sha256": "26e8a5db97260fa1502d3f06419b306348d3a57b9f3b615874dff178258daa55"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/CHECKPOINT-SHA256.txt",
+      "bytes": 923,
+      "sha256": "fda70954faade39dec4d9105f207ec59a08bfd10ad4e1ee6b0ee0fbb1ff4ce95"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/COMPLETION.md",
+      "bytes": 5381,
+      "sha256": "5af203bdad2855722562db7fc9bedbeb99c001280093ddceeb68d83d22eb73ed"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/OWNER-GAS-ADDENDUM-4M-2026-12-08.md",
+      "bytes": 4571,
+      "sha256": "37ae7667f22a93e3109a9348aefbe43b9985d019e194b42f56c666a2092d836b"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/capped-receipts-70.json",
+      "bytes": 776659,
+      "sha256": "647dafde0485aefd50459f5075a8f581d3702520064b691f9d38ed3b5e10f708"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/fracture-receipt-70.json",
+      "bytes": 1157997,
+      "sha256": "0c771756c6ddee98406a30b0bca32b9edc10871b6627ce9919974777c41880b4"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/anvil.pid",
+      "bytes": 7,
+      "sha256": "50f5e0faaac61479d35c60a8f91a15d8d617cba17556d364ec8bd3ca82963e99"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/calendar-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/capped-receipts-70.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/compile-defector.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/fracture-receipt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/full-forge.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/npm-test.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/production-artifact-sizes.txt",
+      "bytes": 402,
+      "sha256": "70cd7dc02100983284d8c9dbc7323da7813683cda7d3638715bad3b768cf319f"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/production-sizes.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/refund-defection-receipt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/spec-trace-check.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/spec-trace.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/sweep-paidinvalid-receipt.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/targeted-fixes.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/typecheck.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/logs/web-build.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/refund-defection-receipt-70.json",
+      "bytes": 619205,
+      "sha256": "92cb5faa4b576b399ac506f621f7b9cde8da4cce636c342295bcabd2758ab87c"
+    },
+    {
+      "path": "review/refund-queue-paidinvalid-fix/sweep-paidinvalid-receipts-70.json",
+      "bytes": 613477,
+      "sha256": "73ace283f13b8e4d83e214874adc60117acc5c44d3e378ed5b461d624bf040bc"
+    },
+    {
+      "path": "review/server-component-smoke.json",
+      "bytes": 720,
+      "sha256": "b203f0e5df8f83a3ace42d1933d3a932b9b6eccac5c6e61dbed47c7f408e6015"
+    },
+    {
+      "path": "review/windows-70-build-sizes.log",
+      "bytes": 222028,
+      "sha256": "14b2450cebd34f2677267fabcf242bf8593408376ded5916c374cf497f770ab5"
+    },
+    {
+      "path": "review/windows-70-clean-check.log",
+      "bytes": 262668,
+      "sha256": "36e9d73a24d01b7063f3dfd49af54bc49bd6c1c76df9882b7b2df97d9c24f859"
+    },
+    {
+      "path": "review/windows-70-rpc-verification.log",
+      "bytes": 619,
+      "sha256": "29d1e60b4a7f264f0da62bf694bd78cb90919755d975ba39b0a4fa7f07788cd4"
+    },
+    {
+      "path": "simulator/README.md",
+      "bytes": 6065,
+      "sha256": "39d1c11e2a6dba1413cef87f8f60b690451c7b55739afca9b0e23702e5b6e6c5"
+    },
+    {
+      "path": "simulator/index.html",
+      "bytes": 421,
+      "sha256": "01437fd2011f65d376a8af06ae8638f6e9819c6bb478a05200661b7db0fbeb02"
+    },
+    {
+      "path": "simulator/src/App.tsx",
+      "bytes": 7346,
+      "sha256": "5009477a406bee568dd7165a17702854e89ecb53e446045020d0d59062b8c202"
+    },
+    {
+      "path": "simulator/src/cli.ts",
+      "bytes": 2279,
+      "sha256": "f65b2141aac4d6b99f83fcf7f2343d9e6bf542e1625f4531d0d975886f26992b"
+    },
+    {
+      "path": "simulator/src/engine.ts",
+      "bytes": 59557,
+      "sha256": "12ca93c7da3ce6c28e3b2182e5349851edbb06d4502348f1b59cbfdead891525"
+    },
+    {
+      "path": "simulator/src/index.ts",
+      "bytes": 7863,
+      "sha256": "da8ffb160c83799c3eb750cc84650aca567c9293e06add7f2196ef610ce2a529"
+    },
+    {
+      "path": "simulator/src/main.tsx",
+      "bytes": 196,
+      "sha256": "88cf8d18a5df23f222fb84c80f5b53e5858db634bd5c0400a932cf4226855a0a"
+    },
+    {
+      "path": "simulator/src/styles.css",
+      "bytes": 3041,
+      "sha256": "a3ec66e50e90d3f511a58884682f708a94dd5343602ee72760430708d819b9ab"
+    },
+    {
+      "path": "simulator/tsconfig.json",
+      "bytes": 312,
+      "sha256": "27b26a49f0288e24e8f214746b0c6cc0cac4349b3c6457459775bcf194507550"
+    },
+    {
+      "path": "simulator/vite.config.ts",
+      "bytes": 294,
+      "sha256": "8f36902561f5282552bedda24220fb5c836d9219851aa31ef276f660c26bf5ee"
+    },
+    {
+      "path": "src/index.ts",
+      "bytes": 77,
+      "sha256": "aaacb4a101f48045cd40e4a9cd3dfeb50b5ba6df805d54dbc3a2c4fb9d9adf9d"
+    },
+    {
+      "path": "src/kernel.ts",
+      "bytes": 27949,
+      "sha256": "f900c1f004f77e5b1dfd4fe208ecfcdf9807a6b37f6ec6c82793ad9217ce18e8"
+    },
+    {
+      "path": "src/ledger.ts",
+      "bytes": 1529,
+      "sha256": "33b4a26ad90d7ee40f6557dba417df973ea39eec4eec04783bddedbe98639f95"
+    },
+    {
+      "path": "src/types.ts",
+      "bytes": 4261,
+      "sha256": "71ce1b9c902f4661003e09d1f9eb9f09390696235b3d6454f8af4080d27b5e06"
+    },
+    {
+      "path": "test/contract/BaseTest.sol",
+      "bytes": 13568,
+      "sha256": "381601795fe0bf34ec45c3d2e4c5872aea7743bca8eaa1d9ad8b4bd88c71fa3d"
+    },
+    {
+      "path": "test/contract/Bootstrap.t.sol",
+      "bytes": 23754,
+      "sha256": "dddf9f1823a6fff792286be225da85cccc4ff84603a3b860d9d4020358908c28"
+    },
+    {
+      "path": "test/contract/Calendar.t.sol",
+      "bytes": 5644,
+      "sha256": "b0abaf1bc3e78bffc3697d9ba3774dbf8d813395d88d9704e9cec67b7d8876e1"
+    },
+    {
+      "path": "test/contract/ClaimCureAccounting.t.sol",
+      "bytes": 26429,
+      "sha256": "5b81a3f90c246dfe1a216b491f0229071c267a90a359dfc75ab3210fe2ab702c"
+    },
+    {
+      "path": "test/contract/ClaimLifecycle.t.sol",
+      "bytes": 12470,
+      "sha256": "ced1b3569c43f9df757430ce723fcd2ea3c8ba1ea8e0e043dc6b83c3f8c40e18"
+    },
+    {
+      "path": "test/contract/DaiCompatibility.t.sol",
+      "bytes": 15215,
+      "sha256": "0aae7a5a54c7988a98600a194a003bc669612522b084a20eba254285aa6a0f43"
+    },
+    {
+      "path": "test/contract/DeadlineAntiGriefing.t.sol",
+      "bytes": 32793,
+      "sha256": "c5d553af089c5c8e6d3423c8cfe4a5f5b0df53beab16df7c6b9d05e2a8685b5f"
+    },
+    {
+      "path": "test/contract/FullCommunity.t.sol",
+      "bytes": 7260,
+      "sha256": "1466792b8749e92225445e05d46a2774ccb9fc9335e11e1bb1b34222cef5edb4"
+    },
+    {
+      "path": "test/contract/Gas.t.sol",
+      "bytes": 11269,
+      "sha256": "3268169515d0b5fa79f309fefae95cfc7a66576de5989792b41b578d8ba7618c"
+    },
+    {
+      "path": "test/contract/GasBoundedFeatures.t.sol",
+      "bytes": 3709,
+      "sha256": "5a4fa33c6114332c90aa777c9a91a928c9723ba8827cc2a328a885e5c279c106"
+    },
+    {
+      "path": "test/contract/IndependentAudit.t.sol",
+      "bytes": 5702,
+      "sha256": "2864beefe267a54d819052421cae6b4766cae12febca4dc9ed58e3d41cec36e6"
+    },
+    {
+      "path": "test/contract/IndependentSync.t.sol",
+      "bytes": 2740,
+      "sha256": "4d13c252686026576f11675c57c46807304c9945ed8da882b3b25a2a6430f6d0"
+    },
+    {
+      "path": "test/contract/Invariants.t.sol",
+      "bytes": 9147,
+      "sha256": "b793f34c6ff138a6f66ebb9afb093da01f3603819b85cc972c6b1f79c0a0818b"
+    },
+    {
+      "path": "test/contract/RefundWalletQueue.t.sol",
+      "bytes": 14402,
+      "sha256": "dacb4c54c98c15c86427a3df29b3da2011c4241a106e0a3e85b7ea40d2c5c35c"
+    },
+    {
+      "path": "test/contract/ReviewDefectionRefund.t.sol",
+      "bytes": 13470,
+      "sha256": "3d09793c341e0d8ed1868e4a2163e2c6c998d54ebbcc6623431ea0e6255b18c8"
+    },
+    {
+      "path": "test/contract/Roles.t.sol",
+      "bytes": 4810,
+      "sha256": "a962f8f3f84460a02cfd2416fc1b053397d06539cfb24cd2d61ad5be9e16ae24"
+    },
+    {
+      "path": "test/contract/SemanticChecks.t.sol",
+      "bytes": 19239,
+      "sha256": "35b66e98e394d330f305fce3eecb87b138078de3642459795552e5897da751c9"
+    },
+    {
+      "path": "test/contract/Settlement.t.sol",
+      "bytes": 6183,
+      "sha256": "d0072a70faf0f9bd0ebde73894de57cd2db7416e61eeaf34dbbb3ece42588096"
+    },
+    {
+      "path": "test/contract/TandaPay.t.sol",
+      "bytes": 7106,
+      "sha256": "47ba85037118d82e88f7ed4f0ef832b34991ae819b0a5c61ab3b2a4880adfab8"
+    },
+    {
+      "path": "test/kernel.test.ts",
+      "bytes": 14998,
+      "sha256": "f656ff20b3758b5695ff5df7bad7be56ca4ebfd890ca84396c14d6d2ca2a8fd3"
+    },
+    {
+      "path": "test/p03/calendar.test.ts",
+      "bytes": 2092,
+      "sha256": "68b5b68c648f875ec5c3612ef573e73e9371f758bee03d1b585e99725ce7da5a"
+    },
+    {
+      "path": "test/p03/deploy.test.ts",
+      "bytes": 2547,
+      "sha256": "9aaf6c91340f270cbe65aeb8746edf1ab72f9442c1ea029367be1779cd322a0c"
+    },
+    {
+      "path": "test/p03/engine.test.ts",
+      "bytes": 14565,
+      "sha256": "43357c8f464f52f9b674f27a4b907fd34827598b81b9b514a5de3e3e525b99e7"
+    },
+    {
+      "path": "test/p03/signing.test.ts",
+      "bytes": 2254,
+      "sha256": "993986c0f072d5d898cd1319637fa20c3ff62d88244569aec9f6001e23ea84e1"
+    },
+    {
+      "path": "test/p03/wallets.test.ts",
+      "bytes": 2305,
+      "sha256": "cf1c6870f431279e926d81770d347bac6ec3bfed117b389e6d23bf45f1d76bf7"
+    },
+    {
+      "path": "test/p03/web.test.ts",
+      "bytes": 4934,
+      "sha256": "d63c6d8efc2da2472d2d864813e07559eab8ef9139928503f23bcf938cb9928f"
+    },
+    {
+      "path": "test/reference/gas-redesign-model.test.ts",
+      "bytes": 2008,
+      "sha256": "bb1ac6adfbcdcb73fba649bdabad1e642c5764a7bf73f66d446014d7beb5867d"
+    },
+    {
+      "path": "test/reference/gas-redesign-model.ts",
+      "bytes": 7238,
+      "sha256": "33e4e53b6c308bcce9b736001ec6f27ca095379667606673e601681fb11ab6ff"
+    },
+    {
+      "path": "test/reference/gas-redesign-semantic.test.ts",
+      "bytes": 4848,
+      "sha256": "44da043809aa6c67387f1d162d0e7ee456e4ea6f78a2721d44fc2af7e7886a49"
+    },
+    {
+      "path": "tools/bootstrap-config.ts",
+      "bytes": 1775,
+      "sha256": "9fed1dae9d1ef5dabf5ab9f0f3c424c7afc2b3cc168657dc2e3f3819a1208efd"
+    },
+    {
+      "path": "tools/calendar.ts",
+      "bytes": 6661,
+      "sha256": "f1a4d73a762ce990cf4fa8553bbe052fd886df36499ea7ca6387b8a077abbedc"
+    },
+    {
+      "path": "tools/deploy.ts",
+      "bytes": 24085,
+      "sha256": "9c50dad8f0b556edc9081032039c87f3e9ea187dcbbdf81c64a1e2574ab1a27f"
+    },
+    {
+      "path": "tools/gas-create-receipts.mjs",
+      "bytes": 4839,
+      "sha256": "26f0106c790373a2e68f1a68c02498ce7875e5ef4849ce13a7bd79eead7df4ac"
+    },
+    {
+      "path": "tools/gas-workload-receipts.mjs",
+      "bytes": 48840,
+      "sha256": "0bdb035f192642a5c5780c5e911718d9d22c46e3e84d4ac743207dcf001f6e02"
+    },
+    {
+      "path": "tools/maintain.ts",
+      "bytes": 4567,
+      "sha256": "614767c0a613db907dd7a0e9aa08253cdb843f208a54d6810fb371a01cd5a7aa"
+    },
+    {
+      "path": "tools/resume-bootstrap.ts",
+      "bytes": 6340,
+      "sha256": "99261a12be8cd818e110f2dfe97a49ec4727d82c391eaa01c1979324e955dcfa"
+    },
+    {
+      "path": "tools/schema.ts",
+      "bytes": 3304,
+      "sha256": "be8a2d3d66f17eaf1c016ee7e7b76216766ed9233a63efd9b8adea578d482a49"
+    },
+    {
+      "path": "tools/signing.ts",
+      "bytes": 3267,
+      "sha256": "b58bf4ebaf8baf9eb2807504eeb28cd0bb5809567518215dc785ac20070fb11e"
+    },
+    {
+      "path": "tools/spec-trace-check.ts",
+      "bytes": 54588,
+      "sha256": "fa24a41527b45fba757a02be8e0d230a8532f84260c35fcded5d17fb16e987d5"
+    },
+    {
+      "path": "tools/sweep-refunds.ts",
+      "bytes": 2416,
+      "sha256": "5e541c0657b722bef4495009052f0995fa52ca5563c3227066140936932e0553"
+    },
+    {
+      "path": "tools/testnet-roster.ts",
+      "bytes": 7759,
+      "sha256": "3cfeb600f56f522743b050d3b610745cf6de61e590d753951368dcb906f7329a"
+    },
+    {
+      "path": "tools/verify-deployment.ts",
+      "bytes": 9068,
+      "sha256": "e67989fc8624cc96c6a7f565ce26927e9e366d98c33f900579759efb5dc673e2"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 320,
+      "sha256": "b8408da52b37c946c2415eb94b9400b5dbda7d8044c8b827ea0f8770438b4da2"
+    },
+    {
+      "path": "web/README.md",
+      "bytes": 7916,
+      "sha256": "64e37107b88e15bcb188fc5ac58319ecf99c42cd5ccc1d66b2c5df70b8b07426"
+    },
+    {
+      "path": "web/config.demo.example.json",
+      "bytes": 89,
+      "sha256": "d5343f760be79eae314489382d120ad781b6476d606e58f2e9a08968a8868f80"
+    },
+    {
+      "path": "web/config.example.json",
+      "bytes": 568,
+      "sha256": "3dabdfb6179030ecee6b8927f0b706988387c7bf057258ceaed4887f767e97be"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 497,
+      "sha256": "56164da1cfb1296dc6ce0c9b65a2c38c4cac642082e2c280d0ab6a91a81fee89"
+    },
+    {
+      "path": "web/public/runtime-config.json",
+      "bytes": 524,
+      "sha256": "b7f8d9ecd350fefdc41c1a7bd345ad392c00f18a363c5b55814057ecf2c670b3"
+    },
+    {
+      "path": "web/src/App.tsx",
+      "bytes": 1289,
+      "sha256": "298db0721f44874b642291fe9ec2c4e9f7558f7008a83763c8d670fa623dd262"
+    },
+    {
+      "path": "web/src/abi.ts",
+      "bytes": 126467,
+      "sha256": "15585144cee9c78f719c95bb6df431876868bdb281b23e365da5882f15ee1383"
+    },
+    {
+      "path": "web/src/adapters/index.ts",
+      "bytes": 520,
+      "sha256": "7a90e62a15e30baedf1fb1d725264173b9d3bc119fa92c514cdb771ad6dee4d4"
+    },
+    {
+      "path": "web/src/adapters/mock.ts",
+      "bytes": 8374,
+      "sha256": "f01074b69dbbaa11afb1cba559f89754d7b407156632a758febc258c2d8ba221"
+    },
+    {
+      "path": "web/src/adapters/viem.test.ts",
+      "bytes": 4889,
+      "sha256": "7403a194f30f999672b4a8c3facd1ea6a454380e83ca99814eb3861f8e0d016a"
+    },
+    {
+      "path": "web/src/adapters/viem.ts",
+      "bytes": 51840,
+      "sha256": "9c11c81e06f780113ccba815cf8f8e2f828000d22c8e8518958b000f5bda3881"
+    },
+    {
+      "path": "web/src/components/Layout.tsx",
+      "bytes": 6694,
+      "sha256": "4983c80706b6b5ec8f99317513b5eafecf1a26374c6d286442ed98dc3fb260dd"
+    },
+    {
+      "path": "web/src/components/TransactionDialog.tsx",
+      "bytes": 4764,
+      "sha256": "827e18c9f12aad3efbd66014c706332bce9de83547b2ef4c0baa35d612eb3ad1"
+    },
+    {
+      "path": "web/src/components/common.tsx",
+      "bytes": 4876,
+      "sha256": "aa8568ee40ddc1cfaafce0c7118482332f65c3cb4f7ff44d60a878de96f216a7"
+    },
+    {
+      "path": "web/src/config.ts",
+      "bytes": 4515,
+      "sha256": "b3ed02fa434384a662bb5536f809f80049c4d427c19ce32f9f3723be5860c319"
+    },
+    {
+      "path": "web/src/data/mock.ts",
+      "bytes": 12341,
+      "sha256": "5b478204b7c911970b0249d7d0c729dac21b684ff8996fe3dfbcb90aa8d17522"
+    },
+    {
+      "path": "web/src/lib/bootstrap.ts",
+      "bytes": 6802,
+      "sha256": "4465a1eb9848463e863261f713bfabac989282278f9dee50e5162fe133cba8f6"
+    },
+    {
+      "path": "web/src/lib/claim-review.test.ts",
+      "bytes": 2692,
+      "sha256": "714cc3956673ecc78ff55cb20acb029cf521db5e27ec940d90243dc39a8837c7"
+    },
+    {
+      "path": "web/src/lib/claim-review.ts",
+      "bytes": 3027,
+      "sha256": "f8500ee7d827b904836e298f0f7961d59cbc85cfe06f375d01a865dfc35b1023"
+    },
+    {
+      "path": "web/src/lib/claims.test.ts",
+      "bytes": 1481,
+      "sha256": "feedf84ba0c68ea6d0627bdb2c459f62751ee0ae6f1a09098782939b48b5a9e5"
+    },
+    {
+      "path": "web/src/lib/claims.ts",
+      "bytes": 1374,
+      "sha256": "b65ab52baac7a4b11f20e14ed913bb4d86594a6170c807538f26ff32b78e638e"
+    },
+    {
+      "path": "web/src/lib/evidence.test.ts",
+      "bytes": 6417,
+      "sha256": "11cbef0c1109102f8a53ca4b601bab762a2d96d931b470e7101134d902640ec8"
+    },
+    {
+      "path": "web/src/lib/evidence.ts",
+      "bytes": 10250,
+      "sha256": "1c6a737538721a1366b764dd40e651eef5f7980596114089e2bcdd3237118e34"
+    },
+    {
+      "path": "web/src/lib/format.ts",
+      "bytes": 4726,
+      "sha256": "c25d0cc7fc2a773e34055da4ef9217d94c0355b8b9543f061b24a636f0179d55"
+    },
+    {
+      "path": "web/src/lib/history-cache.ts",
+      "bytes": 1196,
+      "sha256": "a587a02050f1e9ef2116a505e1adff8b8e6a704e411e3c161581c7c95ebe3a7d"
+    },
+    {
+      "path": "web/src/lib/membership.test.ts",
+      "bytes": 411,
+      "sha256": "4e2a4aded0b622b20674f9b78f528d1343feaa6a41beb49c52d976fa6ecf7f79"
+    },
+    {
+      "path": "web/src/lib/membership.ts",
+      "bytes": 133,
+      "sha256": "2f7f172071cf98503eff31043c6bc036712fe802dea2bf528eb81584fc79ffa9"
+    },
+    {
+      "path": "web/src/lib/plans.test.ts",
+      "bytes": 2328,
+      "sha256": "cf649aa7814b4c4ed66010007b131bf8580d4b0f059259753308104546b88e73"
+    },
+    {
+      "path": "web/src/lib/plans.ts",
+      "bytes": 11128,
+      "sha256": "a36c747933a2e42b5a5f036856650e0f5c822dcdca9301d3dae9968a723c3a20"
+    },
+    {
+      "path": "web/src/lib/retired-actions.test.ts",
+      "bytes": 758,
+      "sha256": "955c725eb61fab078f183f14845f40db41360da171cdb58a860d006fe133c42b"
+    },
+    {
+      "path": "web/src/lib/retired-actions.ts",
+      "bytes": 379,
+      "sha256": "e27d7bdb3916feaa7021245fa3c991594690513997918e0880320a4fbec70fb5"
+    },
+    {
+      "path": "web/src/lib/wallets.ts",
+      "bytes": 1926,
+      "sha256": "99094384cb6d7b007705f541ecad3c0db949351c80122497a41457bd494815a2"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "bytes": 477,
+      "sha256": "b05492b9d892002a0cf5e6306085e57c2e01bdca35085bb0c8908f68bb7fc155"
+    },
+    {
+      "path": "web/src/pages/ClaimReview.test.tsx",
+      "bytes": 2813,
+      "sha256": "c5da09b4e0abafc7bac82b9dae8405e79a2615581799bef7e3657aa2b6a95e64"
+    },
+    {
+      "path": "web/src/pages/ClaimReview.tsx",
+      "bytes": 20353,
+      "sha256": "2c9174121d5aa5a89d6d9c2e75eeeab8b1b2aacc05402c88dd0ef05a9384672a"
+    },
+    {
+      "path": "web/src/pages/Claims.tsx",
+      "bytes": 10967,
+      "sha256": "25f6c29580729e355c3e1b43fbbfdaa1d764649a219e008cd874bd317db8f565"
+    },
+    {
+      "path": "web/src/pages/Dashboard.tsx",
+      "bytes": 6103,
+      "sha256": "d4ee71bb12b6e6ebad22203e0b8e5ad364f088b34c565245ec3e8712fac6f0f4"
+    },
+    {
+      "path": "web/src/pages/Exits.tsx",
+      "bytes": 4565,
+      "sha256": "bfb0e8f8fa8599b57735b14f7a67f87c0438082068a26c8ef25f50cb6a485e5c"
+    },
+    {
+      "path": "web/src/pages/History.tsx",
+      "bytes": 5951,
+      "sha256": "d3daeddb32f011ffabca982f1e3a6fa8e088eebbd84c502593af619d35f2a23a"
+    },
+    {
+      "path": "web/src/pages/Premiums.tsx",
+      "bytes": 5612,
+      "sha256": "d8f0bd450dcb403a221ec5e1d57ff129a594ba408dcfc7b841cba785fa916486"
+    },
+    {
+      "path": "web/src/pages/Refunds.tsx",
+      "bytes": 3335,
+      "sha256": "b8ca4766112fb35f2633e9b158fc53d51f1f07962f8acd73a3cfb8e5baf42f17"
+    },
+    {
+      "path": "web/src/pages/Roles.tsx",
+      "bytes": 28600,
+      "sha256": "efbec9e035af5ca58b22bb6b0862e92c06fe2705c12cfd3f7ee8e3346121fa9a"
+    },
+    {
+      "path": "web/src/pages/Savings.tsx",
+      "bytes": 5898,
+      "sha256": "20262c8ddd96cb6459761343cf24a2e57eb4792bbf13eb95dfea68b5d2cfd25b"
+    },
+    {
+      "path": "web/src/pages/Stage3.tsx",
+      "bytes": 4759,
+      "sha256": "c8d8a72747e93d63e3688773f9cfe4321835ac3bfacbfd5220b72cfe204708ff"
+    },
+    {
+      "path": "web/src/pages/Termination.tsx",
+      "bytes": 4310,
+      "sha256": "526dd09d6a1dee270a17ed6bf3da924a2edc22634a9bab7549b16d04abb7388b"
+    },
+    {
+      "path": "web/src/pages/Time.tsx",
+      "bytes": 4732,
+      "sha256": "f84a88498d0805a679fa39cc30eb6b3e8ff73d517d0f722918eb82353d6718bf"
+    },
+    {
+      "path": "web/src/store/AppContext.tsx",
+      "bytes": 18435,
+      "sha256": "33d01f0b67780dea2a960228b7c78d6318fed156d2712cceeae4f04cd9fcd08f"
+    },
+    {
+      "path": "web/src/styles.css",
+      "bytes": 26239,
+      "sha256": "2145dddcbae3fb34162a92b9a60f08bd9b55a08f90fb705d706ab1853f356d30"
+    },
+    {
+      "path": "web/src/types.ts",
+      "bytes": 7937,
+      "sha256": "2f7b1fe926d7b0190c3851e6d2426a12bf6bd0bd3dcbd74ad07b2cd6736c599e"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "bytes": 555,
+      "sha256": "5c278eaf21bbe0ce1dc6a1c869941fd67ad49bca2f05eed1c4f581f7d98155b2"
+    },
+    {
+      "path": "web/vite.config.ts",
+      "bytes": 367,
+      "sha256": "7919cc04f54fdfca505cfcd7a9b6827b4547c070296dbb39e10f35cb5eb5387d"
+    }
+  ],
+  "treeSha256": "752bf9a7c98ae196762daec2c8c94e1e1183c642b747ed7bf9e0f445c638db15",
+  "contractSha256": "7291d1ed572ccfb01723db6ef3442cb314da30c8a7208450d7714222dfd3fa3b",
+  "cacheInvariant": []
+}

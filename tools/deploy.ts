@@ -49,7 +49,8 @@ function parseArgs(argv: string[]): Args {
   return args;
 }
 const CREATE_TX_GAS_CAP = 8_000_000n;
-const BASE_TX_GAS_CAP = 3_000_000n;
+const BASE_TX_GAS_CAP = 4_000_000n;
+const TEST_TOKEN_FUNDING = 1_000_000n * 10n ** 18n;
 function isCreationTransaction(tx: any) {
   return tx?.transactionType === 'CREATE' || (tx?.contractName === 'DeployerFactory' && tx?.function === 'create') || /CREATE/i.test(`${tx?.contractName || ''} ${tx?.function || ''}`);
 }
@@ -145,7 +146,7 @@ async function deploy() {
       client.readContract({ address: config.tokenAddress as Address, abi: erc20Abi, functionName: 'decimals' }),
       client.readContract({ address: config.tokenAddress as Address, abi: erc20Abi, functionName: 'symbol' }),
     ]);
-    if (Number(decimals) !== 6 || String(symbol) !== config.tokenSymbol) throw new Error(`Token identity mismatch: decimals=${decimals}, symbol=${symbol}`);
+    if (Number(decimals) !== 18 || String(symbol) !== config.tokenSymbol) throw new Error(`Token identity mismatch: expected DAI_18/${config.tokenSymbol}, got decimals=${decimals}, symbol=${symbol}`);
   } else if (config.deployTestToken && config.chainId !== 84532 && config.chainId !== 31337) throw new Error('Repository TestToken deployment is approved only for Base Sepolia testing');
   const init = buildInitializeConfig(config);
   const temp = mkdtempSync(path.join(tmpdir(), 'tandapay-deploy-'));
@@ -168,10 +169,10 @@ async function deploy() {
     const wallet = createWalletClient({ account, chain, transport: http(config.rpcUrl, { timeout: 20_000, retryCount: 3, retryDelay: 500 }) });
     const broadcastPath = path.resolve(`broadcast/Deploy.s.sol/${config.chainId}/run-latest.json`);
     const broadcast = JSON.parse(readFileSync(broadcastPath, 'utf8'));
-    const tokenTx = broadcast.transactions?.find((tx: any) => tx.contractName === 'TestToken' && tx.contractAddress);
-    if (!tokenTx) throw new Error('Could not locate deployed TestToken');
+    const tokenTx = broadcast.transactions?.find((tx: any) => tx.contractName === 'DaiTestToken' && tx.contractAddress);
+    if (!tokenTx) throw new Error('Could not locate deployed DaiTestToken');
     for (const recipient of [...new Set(testRecipients.map(item => item.toLowerCase()))]) {
-      const hash = await wallet.writeContract({ address: tokenTx.contractAddress as Address, abi: testTokenMintAbi, functionName: 'mint', args: [recipient as Address, 1_000_000_000_000n] });
+      const hash = await wallet.writeContract({ address: tokenTx.contractAddress as Address, abi: testTokenMintAbi, functionName: 'mint', args: [recipient as Address, TEST_TOKEN_FUNDING] });
       const sent = await client.getTransaction({ hash });
       assertTransactionGasLimit(sent.gas, `TestToken mint ${recipient}`);
       const receipt = await client.waitForTransactionReceipt({ hash, confirmations: config.confirmations });
@@ -188,15 +189,15 @@ async function verifyAndRecord(config: any, client: ReturnType<typeof createPubl
   assertBroadcastGasLimits(broadcast);
   for (const tx of tokenDistribution) assertTransactionGasLimit(tx.gasLimit, `TestToken mint ${tx.recipient}`);
   if (config.deployTestToken) {
-    const tokenTx = broadcast.transactions?.find((tx: any) => tx.contractName === 'TestToken' && tx.contractAddress);
-    if (!tokenTx) throw new Error('Could not locate deployed TestToken in broadcast record');
+    const tokenTx = broadcast.transactions?.find((tx: any) => tx.contractName === 'DaiTestToken' && tx.contractAddress);
+    if (!tokenTx) throw new Error('Could not locate deployed DaiTestToken in broadcast record');
     config = { ...config, tokenAddress: tokenTx.contractAddress };
   }
   const [decimals, symbol] = await Promise.all([
     client.readContract({ address: config.tokenAddress as Address, abi: erc20Abi, functionName: 'decimals' }),
     client.readContract({ address: config.tokenAddress as Address, abi: erc20Abi, functionName: 'symbol' }),
   ]);
-  if (Number(decimals) !== 6 || String(symbol) !== config.tokenSymbol) throw new Error(`Deployed token identity mismatch: decimals=${decimals}, symbol=${symbol}`);
+  if (Number(decimals) !== 18 || String(symbol) !== config.tokenSymbol) throw new Error(`Deployed token identity mismatch: expected DAI_18/${config.tokenSymbol}, got decimals=${decimals}, symbol=${symbol}`);
   if (config.deployTestToken) for (const member of config.initialMembers) {
     const balance = await client.readContract({ address: config.tokenAddress as Address, abi: erc20Abi, functionName: 'balanceOf', args: [member.key] });
     if (balance === 0n) throw new Error(`Test token distribution missing for ${member.key}`);
@@ -249,7 +250,7 @@ async function verifyAndRecord(config: any, client: ReturnType<typeof createPubl
     bytecodeHashes: { community: keccak256(communityCode), ...Object.fromEntries(await Promise.all(Object.entries(libraries).map(async ([name, address]) => [name, keccak256((await client.getCode({ address: address as Address }))!)]))) },
     transactions: txs, deploymentBlock, explorer, calendarMonths: Number(monthCount), confirmations: config.confirmations,
     networkGasLimit: Number((await client.getBlock({ blockTag: 'latest' })).gasLimit), tokenDistribution,
-    creationGasCap: 8_000_000, transactionGasCap: 3_000_000, creationCapEnforced: true, transactionCapEnforced: true,
+    creationGasCap: 8_000_000, transactionGasCap: 4_000_000, creationCapEnforced: true, transactionCapEnforced: true,
     maxMembers: Number(maxMembers), maxSubgroups: Number(maxSubgroups),
     bootstrap: { digest: bootstrap.digest, phase: Number(bootstrap.phase), nextPage: Number(bootstrap.nextPage), totalPages: Number(bootstrap.totalPages), foundersLoaded: Number(bootstrap.foundersLoaded), subgroupsLoaded: Number(bootstrap.subgroupsLoaded), successorsLoaded: Number(bootstrap.successorsLoaded), calendarMonthsLoaded: Number(bootstrap.calendarMonthsLoaded) },
     signingMode, calendarAuthority: 'Permissionless deterministic append using the immutable A01 timezone rule; caller-chosen or inexact timestamps revert.',
@@ -261,7 +262,7 @@ async function verifyAndRecord(config: any, client: ReturnType<typeof createPubl
   writeFileSync(runtimeFile, JSON.stringify({
     mode: 'viem', chainId: config.chainId, rpcUrl: config.rpcUrl, communityAddress, tokenAddress: config.tokenAddress,
     deployerAgent: factoryOwner, communityId: config.communityId,
-    tokenSymbol: config.tokenSymbol, communityName: config.communityName, explorerUrl: config.explorerUrl,
+    tokenSymbol: config.tokenSymbol, tokenDecimals: 18, tokenProfile: 'DAI_18', communityName: config.communityName, explorerUrl: config.explorerUrl,
     evidenceBaseUrl: config.evidenceUrl || '', corpusUrl: config.corpusUrl || '', deploymentBlock, logChunkSize: config.logChunkSize || 10_000, confirmations: config.confirmations,
   }, null, 2));
   console.log(JSON.stringify(record, null, 2));

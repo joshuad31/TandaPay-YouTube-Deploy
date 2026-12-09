@@ -1,0 +1,78 @@
+{
+  "base_post_creation_cap": 4000000,
+  "dai_post_creation_cap": 4000000,
+  "base_creation_cap": 8000000,
+  "dai_creation_cap": 8000000,
+  "base_70_creation_gas": 36413076,
+  "dai_70_creation_gas": 36413076,
+  "base_70_setup_gas": 38921202,
+  "dai_70_setup_gas": 38932170,
+  "base_12_creation_gas": 35828158,
+  "dai_12_creation_gas": 36413076,
+  "base_12_setup_gas": 8940871,
+  "dai_12_setup_gas": 8943359,
+  "rows": [
+    {
+      "scenario": "refund-sweep-70",
+      "base_transactions": 335,
+      "dai_transactions": 458,
+      "base_total_gas": 80752303,
+      "dai_total_gas": 95879329,
+      "base_max_gas": 2923083,
+      "dai_max_gas": 2823718,
+      "base_maintenance_calls": 52,
+      "dai_maintenance_calls": 175,
+      "base_maintenance_gas": 36698376,
+      "dai_maintenance_gas": 51810282,
+      "base_walletPaid_human": "1200.00006",
+      "dai_walletPaid_human": "1200.00000000000000006",
+      "base_page_gas": [
+        2823718,
+        2772425,
+        2542794
+      ],
+      "dai_page_gas": [
+        2823718,
+        2772425,
+        2542794
+      ]
+    },
+    {
+      "scenario": "paid-invalid-70",
+      "base_transactions": 159,
+      "dai_transactions": 209,
+      "base_total_gas": 24885183,
+      "dai_total_gas": 31238876,
+      "base_max_gas": 1020040,
+      "dai_max_gas": 778468,
+      "base_maintenance_calls": 23,
+      "dai_maintenance_calls": 73,
+      "base_maintenance_gas": 7166663,
+      "dai_maintenance_gas": 13512196,
+      "base_walletPaid_human": "17.142858",
+      "dai_walletPaid_human": "17.142857142857142858"
+    },
+    {
+      "scenario": "refund-defection",
+      "base_transactions": 102,
+      "dai_transactions": 154,
+      "base_total_gas": 20918587,
+      "dai_total_gas": 29303397,
+      "base_max_gas": 1084555,
+      "dai_max_gas": 2574011,
+      "base_maintenance_calls": 26,
+      "dai_maintenance_calls": 78,
+      "base_maintenance_gas": 10084913,
+      "dai_maintenance_gas": 18302347,
+      "base_expectedPush_human": "270",
+      "dai_expectedPush_human": "270",
+      "base_actualPush_human": "270",
+      "dai_actualPush_human": "270",
+      "base_refundCreditBefore_human": "50",
+      "dai_refundCreditBefore_human": "50"
+    }
+  ],
+  "non_comparable": [
+    "fracture-queue-70: preserved baseline scenario is incomplete and has no valid final summary"
+  ]
+}

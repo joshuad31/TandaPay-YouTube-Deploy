@@ -21,7 +21,7 @@ Authority is subject-specific and dated. Later explicit owner decisions amend ol
 ### 0.2 Notation and trace rule
 
 * **MUST/MUST NOT** is required. **IC-xx** is a delegated implementation choice, normative only where it does not conflict with `[GP]`/`[OD]`. **RD-x** and **E-x** retain their historical labels but are settled as written by `[REPLY]`; E-3 follows E-1.
-* Amounts are `uint256` integer minor units of the configured conventional ERC-20. Six decimals are the conventional deployment/display profile; formatting never performs arithmetic.
+* Amounts are `uint256` integer raw units of the configured conventional ERC-20. The approved new-build profile is DAI with 18 decimals: `ONE_DAI = 10^18` raw units. Human-input/display conversion happens exactly once at the app boundary; formatting never performs arithmetic.
 * Windows are half-open `[start,end)` in the configured IANA zone. A call at `end` is late. Cure timers use elapsed seconds.
 * Credit is a liability, not delivered funds. Reserve is a reclassification to claim liability, not a payout.
 * Every normative rule below traces to `[GP]` or `[OD]` through the index in §0.4 and the authority line in each active interaction. No rule traces to retired `[PTD]` behavior.
@@ -110,7 +110,7 @@ Companions: [transaction matrix](TANDAPAY-TRANSACTION-MATRIX.md) · [UI flows](T
 
 ### 1.2 Token and accounting (TOK-01; ACC-01–ACC-09)
 
-**TOK-01.** Token MUST have code, nonzero address, `decimals()==6`, and conventional non-rebasing/non-fee behavior. Native or any nonconfigured token reverts `BAD_TOKEN`. Six decimals are a deployment convention, not an ERC-20 universal. *(GP-11; OD token profile.)*
+**TOK-01.** Token MUST have code, nonzero address, `decimals()==18`, and conventional non-rebasing/non-fee behavior. Native or any nonconfigured token reverts `BAD_TOKEN`. The approved payment profile is DAI/18 decimals; symbol alone is not identity, so deployment configuration must pin and verify the precise chain/address. *(GP-11; OD token profile; D-18.)*
 
 Let `B` be actual configured-token balance; `U` unallocated escrows; `S` individual savings liabilities; `Q` all refund liabilities (HELD/QUEUED/AVAILABLE); `L` reserved unpaid claims; `X` stranded unrecognized tokens; `F` cumulative external configured-token inflows; `O` cumulative external outflows. Exactly:
 
@@ -437,7 +437,7 @@ App/charter norms, not contract guards, include the 36-day incident-to-whitelist
 
 - **Web only.** The client is a desktop-first static SPA, usable at tablet width, English-only, with no native mobile app. It reads the contract directly over RPC; an optional indexer is only a cache and RPC remains authoritative. Any community may host the static build itself, including on IPFS or GitHub Pages. Centralized hosting is optional, not required.
 - **Wallet.** Use the standard EIP-1193 injected browser provider. WalletConnect is optional; embedded/custodial wallets are excluded. On every load verify chain ID, community contract address and token address, and warn on a wrong network.
-- **Chain and token.** Build against a local EVM first and a public testnet second. A community selects one EVM L2 and one conventional six-decimal stablecoin. Base and Polygon are supported deployment examples, not mandatory chain choices; the community chooses and documents its own chain/token.
+- **Chain and token.** Build against a local EVM first and a public testnet second. The approved new-build payment profile is DAI with 18 decimals. Base remains the selected network family; Ethereum mainnet, bridging and any public token address are not authorized by this profile. Base and Polygon remain supported deployment examples, not mandatory chain choices; the community chooses and documents its own chain/token.
 - **Reminders.** Optional browser notifications and `.ics` calendar exports cover premium, finalize, emergency and reorg deadlines. No push service is required. A browser reminder/prefill never submits a premium; no member signature means nonpayment.
 - **Time and gas.** Any member or caller may execute A30 and pay that community's gas. The app shows “Process due transitions” when stored state is behind. There is no gas sponsorship or operated keeper service.
 - **Evidence.** The default adapter is a client-side encrypted local export plus a community-published URL. Storage is pluggable and selected by each deploying community; TandaPay operates no evidence service. Claimant and secretary see unredacted material; subgroup leaders see the charter-permitted subset; all covered members see the redacted claim. Every published version is hash-committed. Deletion removes access, never committed history. See [EVIDENCE-STORAGE.md](EVIDENCE-STORAGE.md).

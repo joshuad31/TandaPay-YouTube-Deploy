@@ -5,6 +5,7 @@ import { CHAINS, getRuntimeConfig, isAddress } from '../config';
 import { injectedFallback, subscribeWallets, walletError, type Eip1193Provider, type WalletInfo } from '../lib/wallets';
 import { loadHistoryCache, saveHistoryCache } from '../lib/history-cache';
 import { loadEvidenceVersions } from '../lib/evidence';
+import { TOKEN_DECIMALS } from '../lib/format';
 import type { Address, Adapter, CommunitySnapshot, Member, TransactionPlan, TxRecord } from '../types';
 
 const viemChains = [anvil, base, polygon, baseSepolia, polygonAmoy];
@@ -37,8 +38,8 @@ export class ViemAdapter implements Adapter {
   private publicClient?: any;
   private walletClient?: any;
   private abi: any = tandaPayAbi;
-  private lastSymbol = 'USDC';
-  private lastDecimals = 6;
+  private lastSymbol = 'DAI';
+  private lastDecimals = TOKEN_DECIMALS;
 
   private config() {
     const c = getRuntimeConfig();
@@ -166,7 +167,7 @@ export class ViemAdapter implements Adapter {
     if (!this.provider) throw new Error('E_WALLET_DISCONNECTED');
     const token = getAddress(await this.read(this.config().communityAddress, 'token')) as Address;
     const symbol = await this.tokenRead(token, 'symbol');
-    return Boolean(await this.provider.request({ method: 'wallet_watchAsset', params: { type: 'ERC20', options: { address: token, symbol: String(symbol), decimals: 6 } } }));
+    return Boolean(await this.provider.request({ method: 'wallet_watchAsset', params: { type: 'ERC20', options: { address: token, symbol: String(symbol), decimals: TOKEN_DECIMALS } } }));
   }
   private read(address: Address, functionName: string, args: unknown[] = [], blockNumber?: bigint): Promise<any> {
     if (!this.publicClient) throw new Error('E_RPC_NOT_READY');
@@ -197,7 +198,9 @@ export class ViemAdapter implements Adapter {
     if (getAddress(token) === ZERO_ADDRESS) throw new Error('E_TOKEN_ADDRESS_INVALID: Community has no token');
     if (tokenAddress && getAddress(tokenAddress) !== getAddress(token)) throw new Error('E_TOKEN_ADDRESS_MISMATCH: Configured token differs from token()');
     const [decimals, symbol] = await Promise.all([this.tokenRead(token, 'decimals'), this.tokenRead(token, 'symbol')]);
-    if (Number(decimals) !== 6) throw new Error('E_TOKEN_DECIMALS: Community token must use six decimals');
+    if (Number(decimals) !== TOKEN_DECIMALS) throw new Error('E_TOKEN_DECIMALS: Community token must use the approved 18-decimal DAI profile');
+    const configuredSymbol = this.config().tokenSymbol;
+    if (configuredSymbol && String(symbol) !== configuredSymbol) throw new Error('E_TOKEN_SYMBOL: Configured token symbol differs from token()');
     this.lastSymbol = String(symbol); this.lastDecimals = Number(decimals);
     return getAddress(token) as Address;
   }
@@ -259,7 +262,7 @@ export class ViemAdapter implements Adapter {
     return {
       version: `${input.chainId}-bootstrap-${String(input.bootstrap.digest)}-${Number(input.bootstrap.nextPage)}`, mode: 'viem', chainId: input.chainId,
       chainName: CHAINS[input.chainId as keyof typeof CHAINS]?.name || `Chain ${input.chainId}`,
-      communityAddress: input.communityAddress, tokenAddress: input.tokenAddress, tokenSymbol: this.config().tokenSymbol || 'tUSD', decimals: 6,
+      communityAddress: input.communityAddress, tokenAddress: input.tokenAddress, tokenSymbol: this.config().tokenSymbol || 'DAI', decimals: TOKEN_DECIMALS,
       communityName: getRuntimeConfig().communityName || 'Community bootstrap', explorerUrl: getRuntimeConfig().explorerUrl || '', corpusUrl: '', evidenceBaseUrl: '',
       timeZone: input.timeZone, baseState: BASE_STATES[input.baseState] || 'UNINITIALIZED', overlay: 'NONE', stage: 'STAGE_1', stageLabel: 'Bootstrap', periodName: 'Setup',
       nextDeadline: { label: 'Bootstrap activation', at: epoch, kind: 'REORG', description: 'Complete the committed founding configuration before live actions.' },
@@ -293,6 +296,12 @@ export class ViemAdapter implements Adapter {
     if (token === ZERO_ADDRESS) throw new Error('E_TOKEN_ADDRESS_INVALID: Community has no token');
     const configuredToken = this.config().tokenAddress;
     if (configuredToken && getAddress(configuredToken) !== token) throw new Error('E_TOKEN_ADDRESS_MISMATCH: Configured token differs from token()');
+    const [profileSymbol, profileDecimals] = await Promise.all([
+      this.tokenRead(token, 'symbol', [], at), this.tokenRead(token, 'decimals', [], at),
+    ]);
+    if (Number(profileDecimals) !== TOKEN_DECIMALS) throw new Error('E_TOKEN_DECIMALS: Community token must use the approved 18-decimal DAI profile');
+    const configuredSymbol = this.config().tokenSymbol;
+    if (configuredSymbol && String(profileSymbol) !== configuredSymbol) throw new Error('E_TOKEN_SYMBOL: Configured token symbol differs from token()');
     if (Number(rawBootstrap.phase) !== 3) return this.bootstrapSnapshot({ chainId, communityAddress, tokenAddress: token, baseState: Number(rawBaseState), timeZone: String(rawTimeZone), charterHash: String(rawCharterHash), timestamp: Number(block.timestamp), bootstrap: rawBootstrap, maxMembers: Number(rawMaxMembers), maxSubgroups: Number(rawMaxSubgroups) });
     const read = (name: string, args: unknown[] = []) => this.read(communityAddress, name, args, at);
     const scalarNames = ['baseState', 'overlay', 'timeZone', 'charterHash', 'coverageRequirement', 'originalPremium', 'savingsTarget',
@@ -336,11 +345,11 @@ export class ViemAdapter implements Adapter {
     const premiumWindowOpen = Boolean(obligationMonth && (initializationObligation
       ? now < Number(nextMonth?.stage1Start || 0)
       : now >= Number(obligationMonth.stage1Start) && now < Number(obligationMonth.start)));
-    const [tokenSymbol, decimals, allowance, contributions] = await Promise.all([
-      this.tokenRead(token, 'symbol', [], at), this.tokenRead(token, 'decimals', [], at),
+    const [allowance, contributions] = await Promise.all([
       memberId ? this.tokenRead(token, 'allowance', [this.account, communityAddress], at) : Promise.resolve(0n),
       this.multicallRead(communityAddress, 'contribution', ids(Number(v.memberCount)).map(id => [periodId, id]), at),
     ]);
+    const tokenSymbol = profileSymbol; const decimals = profileDecimals;
     const obligationContribution = initializationObligation ? { paid: false } : obligationPeriodId === periodId
       ? contributions[Number(memberId) - 1]
       : memberId ? await read('contribution', [obligationPeriodId, memberId]) : { paid: false };

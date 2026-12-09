@@ -2,7 +2,7 @@
 pragma solidity 0.8.24;
 import {BaseTest} from "./BaseTest.sol";
 import {TandaPay, TandaPayLifecycleLib, TandaPayClaimLib, TandaPaySettlementLib} from "../../contracts/TandaPay.sol";
-import {TestToken} from "../../contracts/test/TestToken.sol";
+import {DaiTestToken} from "../../contracts/test/DaiTestToken.sol";
 
 /// @dev Storage-seeded harness for the candidate's real delegatecall library
 /// functions. It does not reimplement allocation, return, or cap arithmetic.
@@ -44,7 +44,7 @@ contract SemanticHarness {
         ds._shortfallNext[1] = 2; ds._shortfallPrev[2] = 1; ds._escrowShortfallHead[1] = 1; ds._escrowShortfallTail[1] = 2;
         ds._shortfallSubgroups[1] = 1; ds._shortfallSubgroups[2] = 2;
         ds._escrowOpenShortfallResidual[1] = 3; ds.nextShortfallId = 3;
-        TestToken(ds.token).mint(address(this), 4); ds.totalInflows = 4;
+        DaiTestToken(ds.token).mint(address(this), 4); ds.totalInflows = 4;
     }
     function cure(uint256 shortfallId) external { TandaPaySettlementLib._cureEscrow(_ds(), 1, uint64(shortfallId)); }
     function startCureJob() external { TandaPaySettlementLib._startCureJob(_ds(), uint8(TandaPay.JobKind.NONE), 0, 0, 1, 0); }
@@ -72,7 +72,7 @@ contract SemanticHarness {
         TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
         j.kind = TandaPay.JobKind.NO_CLAIM_RETURN; j.phase = 1; j.periodId = 1; j.cursor = 1; j.secondaryCursor = 1;
         j.total = count; j.share = total / count; j.residue = total % count; j.mask = (1 << count) - 1; j.remaining = 1; j.active = true;
-        ds.totalPendingReturns = total; TestToken(ds.token).mint(address(this), total); ds.totalInflows = total;
+        ds.totalPendingReturns = total; DaiTestToken(ds.token).mint(address(this), total); ds.totalInflows = total;
     }
     function terminalCredit(uint256 id) external view returns (uint256) { return _ds()._terminalMemberCredit[id]; }
     function aggregateRefund(uint256 id) external view returns (uint256) { return _ds()._memberAggregateRefundTotal[id]; }
@@ -85,7 +85,7 @@ contract SemanticHarness {
         ds._periods[1].totalClaimantAwards = 100; ds._periods[1].finalizedWeight = 100; ds._whitelistedClaimIdsByPeriod[1].push(1);
         ds._periodClaimantIds[1].push(2); ds._periodClaimantIds[1].push(7); ds._periodClaimantIds[1].push(70);
         ds._periodClaimantCaps[1][2] = 34; ds._periodClaimantCaps[1][7] = 33; ds._periodClaimantCaps[1][70] = 33;
-        ds.totalUnallocated = 50; TestToken(ds.token).mint(address(this), 50); ds.totalInflows = 50;
+        ds.totalUnallocated = 50; DaiTestToken(ds.token).mint(address(this), 50); ds.totalInflows = 50;
         ds._maintenanceJob.kind = TandaPay.JobKind.TERMINATION; ds._maintenanceJob.periodId = 1; ds._maintenanceJob.cursor = 0; ds._maintenanceJob.active = true;
     }
     function processTerminationPage() external { TandaPayLifecycleLib._processTerminationJob(_ds()); }

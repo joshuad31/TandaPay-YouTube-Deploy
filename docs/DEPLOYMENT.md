@@ -13,7 +13,7 @@ TandaPay is deployed and run by each community. There is no operated pilot, mand
 4. Static web app publication and wallet/RPC smoke test.
 5. Community sign-off before any member funds the contract.
 
-Do not skip directly to an L2. Base and Polygon are supported examples; the community may choose another compatible L2. The protocol uses one configurable chain and one conventional six-decimal stablecoin.
+Do not skip directly to an L2. Base and Polygon are supported examples; the community may choose another compatible L2. The approved new-build protocol profile uses one configurable chain and DAI with 18 decimals. No existing deployment is migrated or reinterpreted.
 
 ## 2. Required tools and artifacts
 
@@ -44,12 +44,13 @@ Use a community-approved JSON file with:
   "rpcUrl": "[RPC]",
   "explorerUrl": "[explorer]",
   "tokenAddress": "[address]",
-  "tokenDecimals": 6,
-  "tokenSymbol": "[symbol]",
+  "tokenDecimals": 18,
+  "tokenProfile": "DAI_18",
+  "tokenSymbol": "DAI",
   "timeZone": "[IANA zone]",
   "charterFile": "[path]",
   "charterHash": "[SHA-256]",
-  "initialCR": "[integer minor units]",
+  "initialCR": "[integer raw DAI units; 1 DAI = 1000000000000000000]",
   "deployerAgent": "[address]",
   "secretary": "[address]",
   "advocate": "[address]",
@@ -75,8 +76,8 @@ The deployer must record a pass/fail and evidence for every check:
 1. Final charter has no unresolved bracketed fields; recompute its hash from canonical bytes.
 2. IANA zone is valid; show sample local/UTC period boundaries and DST behavior.
 3. Chain ID/RPC/explorer agree.
-4. Token has code, `decimals()==6`, and conventional non-rebasing/non-fee behavior.
-5. CR is a positive integer in minor units and understood as commitment, not a loss calculation.
+4. Token has code, the precise configured chain/address, `decimals()==18`, expected symbol, and conventional non-rebasing/non-fee behavior. Symbol/decimals alone do not prove genuine DAI identity.
+5. CR is a positive integer in raw DAI units and understood as commitment, not a loss calculation.
 6. 12–70 unique founders; every key assigned exactly once. The contract rejects a founding roster above 70 with `CommunityFull()`.
 7. Three to 17 founding subgroups, each 4–7 founders with an active member leader.
 8. One secretary and one Advocate are set; sharing is allowed at any size.
@@ -116,7 +117,7 @@ The script deploys contract/factory and submits separate A01. Record address, by
 
 ## 7. Base Sepolia test checkpoint
 
-Use Base Sepolia chain ID **84532**, RPC `https://sepolia.base.org`, ETH and explorer `https://sepolia.basescan.org`. The repository `TestToken` may be deployed with `"deployTestToken": true`, `"testOnly": true`, `tokenSymbol: "tUSD"` and the zero address as `tokenAddress`; the wrapper replaces it with the actual deployed address and verifies six decimals plus founder balances.
+Use Base Sepolia chain ID **84532**, RPC `https://sepolia.base.org`, ETH and explorer `https://sepolia.basescan.org`. The repository `DaiTestToken` may be deployed with `"deployTestToken": true`, `"testOnly": true`, `tokenSymbol: "tDAI"` and the zero address as `tokenAddress`; the wrapper replaces it with the actual deployed address and verifies 18 decimals plus founder balances. This is a labelled local/test fixture, not genuine DAI. No verified public-testnet DAI address is asserted here; public-testnet configuration remains unresolved until authoritative network/token sources and actual contract reads establish it.
 
 ```bash
 export PRIVATE_KEY_FILE=/etc/tandapay/base-sepolia-test.key # mode 600, outside repo

@@ -1,0 +1,119 @@
+93fc108e5df1d1a973a13c661fdbdc69906ecb66
+93fc108e5df1d1a973a13c661fdbdc69906ecb66
+## main...origin/main
+ M .github/ISSUE_TEMPLATE/bug_report.md
+ M .github/pull_request_template.md
+ M .github/workflows/ci.yml
+ M CONTRIBUTING.md
+ M DEPLOYING-WITH-AN-AI-AGENT.md
+ M PROGRESS.md
+ M README.md
+ M contracts/DEPLOYMENT.md
+ M contracts/TandaPay.sol
+ M contracts/script/Deploy.s.sol
+ M contracts/test/TestToken.sol
+ M docs/BUILD-INPUTS.md
+ M docs/DEPLOYMENT.md
+ M docs/KNOWN-ISSUES.md
+ M docs/OWNER-DECISIONS-TESTNET.md
+ M docs/TANDAPAY-COMPLETE-SPECIFICATION.md
+ M docs/TANDAPAY-SPECIFICATION-BASELINE-R1.md
+ M docs/TANDAPAY-TRANSACTION-MATRIX.md
+ M docs/TANDAPAY-UI-TRANSACTION-FLOWS.md
+ M docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md
+ M docs/TP-P0.2.md
+ M docs/Updates/TandaPay-Decision-Log.md
+ M docs/community-config.schema.json
+ M review/ACCEPTANCE-REPORT.md
+ M review/GAS-REPORT-70.md
+ M src/kernel.ts
+ M test/contract/BaseTest.sol
+ M test/contract/Bootstrap.t.sol
+ M test/contract/Calendar.t.sol
+ M test/contract/FullCommunity.t.sol
+ M test/contract/Gas.t.sol
+ M test/contract/IndependentAudit.t.sol
+ M test/contract/Invariants.t.sol
+ M test/contract/Roles.t.sol
+ M test/contract/Settlement.t.sol
+ M test/contract/TandaPay.t.sol
+ M test/kernel.test.ts
+ M test/p03/deploy.test.ts
+ M test/p03/web.test.ts
+ M tools/deploy.ts
+ M tools/resume-bootstrap.ts
+ M tools/testnet-roster.ts
+ M tools/verify-deployment.ts
+ M web/README.md
+ M web/config.example.json
+ M web/public/runtime-config.json
+ M web/src/abi.ts
+ M web/src/adapters/mock.ts
+ M web/src/adapters/viem.ts
+ M web/src/components/Layout.tsx
+ M web/src/components/TransactionDialog.tsx
+ M web/src/components/common.tsx
+ M web/src/config.ts
+ M web/src/data/mock.ts
+ M web/src/lib/evidence.ts
+ M web/src/lib/format.ts
+ M web/src/lib/plans.ts
+ M web/src/pages/ClaimReview.tsx
+ M web/src/pages/Claims.tsx
+ M web/src/pages/Dashboard.tsx
+ M web/src/pages/Premiums.tsx
+ M web/src/pages/Refunds.tsx
+ M web/src/pages/Roles.tsx
+ M web/src/pages/Savings.tsx
+ M web/src/pages/Stage3.tsx
+ M web/src/pages/Termination.tsx
+ M web/src/pages/Time.tsx
+ M web/src/store/AppContext.tsx
+ M web/src/types.ts
+?? contracts/test/DaiTestToken.sol
+?? deployments/31337/Local-Bootstrap-70.manifest.json
+?? docs/Archive/Pre-Spec-Integration-2026-12-05/
+?? docs/spec/
+?? review/GAS-REPORT-REDESIGN.md
+?? review/build-sizes-claim-fix.txt
+?? review/claim-cure-accounting/
+?? review/dai-compatibility/
+?? review/defector-refund-fix/
+?? review/full-forge-gas-report-claim-fix.txt
+?? review/key-identity-fix/
+?? review/key-refund-upgrade/
+?? review/refund-queue-paidinvalid-fix/
+?? test/contract/ClaimLifecycle.t.sol
+?? test/contract/DaiCompatibility.t.sol
+?? test/contract/DeadlineAntiGriefing.t.sol
+?? test/contract/GasBoundedFeatures.t.sol
+?? test/contract/IndependentSync.t.sol
+?? test/contract/RefundWalletQueue.t.sol
+?? test/contract/ReviewDefectionRefund.t.sol
+?? test/contract/SemanticChecks.t.sol
+?? test/reference/
+?? tools/gas-create-receipts.mjs
+?? tools/gas-workload-receipts.mjs
+?? tools/spec-trace-check.ts
+?? tools/sweep-refunds.ts
+?? web/src/adapters/viem.test.ts
+?? web/src/lib/claim-review.test.ts
+?? web/src/lib/claim-review.ts
+?? web/src/lib/claims.test.ts
+?? web/src/lib/claims.ts
+?? web/src/lib/evidence.test.ts
+?? web/src/lib/plans.test.ts
+?? web/src/lib/retired-actions.test.ts
+?? web/src/lib/retired-actions.ts
+?? web/src/pages/ClaimReview.test.tsx
+a302b34e6a18281a06c1ddb09a48e2f6f559049c4913c7b0b250b5dc98da2324  contracts/TandaPay.sol
+15585144cee9c78f719c95bb6df431876868bdb281b23e365da5882f15ee1383  web/src/abi.ts
+75c1b9aa5aaa3c0f4eedb49692c350584b5e0f052ab9c3425fd19991175867e9  foundry.toml
+81084533e49ad2328fe015a6d462ee0d685663c4705b201a1255a2a47fe26248  package.json
+forge=forge Version: 1.10.1
+Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+Build Profile: build
+node=v22.14.0
+npm=10.9.2
+7c579201e1efb6d66f28954fab65148f4073dad8aed4f69f246577228c77bff2  review/claim-cure-accounting/ASSIGNMENT.md

@@ -1,0 +1,30 @@
+{
+  "campaignId": "8d6e0829b594cace44a6908bacebb94c878821b11562b452ef4a7f1719a45df0",
+  "gate": "gate-0",
+  "greens": [
+    "Fixture::test01",
+    "Fixture::test02",
+    "Fixture::test03",
+    "Fixture::test04",
+    "Fixture::test05",
+    "Fixture::test06",
+    "Fixture::test07",
+    "Fixture::test08",
+    "Fixture::test09",
+    "Fixture::test10",
+    "Fixture::test11",
+    "Fixture::test12",
+    "Fixture::test13",
+    "Fixture::test14",
+    "Fixture::test15",
+    "Fixture::test16",
+    "Fixture::test17",
+    "Fixture::test18",
+    "Fixture::test19",
+    "Fixture::test20",
+    "Fixture::test21",
+    "Fixture::test22",
+    "Fixture::test23",
+    "Fixture::test25"
+  ]
+}

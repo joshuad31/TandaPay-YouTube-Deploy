@@ -1,0 +1,4 @@
+e8b41603141a342ce295129c9bf76fc5ea7a03ea2234e69b786b13d675b2e3d8  work/checkpoints/pre-review-2026-12-09/check-gate-candidate.mjs
+0c1c80f87833931f67c223729ce1c17c2df13553ec45ff196135574871386589  work/checkpoints/pre-review-2026-12-09/gate-lib.mjs
+df25e379e29de1a3c3897e743df17d2ebf19d04ce33e48e6a79a46c9562e3a32  work/checkpoints/pre-review-2026-12-09/fixtures/EXPECTATIONS.json
+d5cf36176ad206b063e6836e53934a10a3d6dd5ff22bde1331135ca48b92204a  work/checkpoints/pre-review-2026-12-09/fixtures/run-fixtures.mjs

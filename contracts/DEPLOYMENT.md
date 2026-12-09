@@ -1,10 +1,10 @@
 # Deployment
 
 ```sh
-# Local anvil: deploys TestToken and TandaPay; initializes 12 anvil founders.
+# Local anvil: deploys labelled 18-decimal tDAI and TandaPay; initializes 12 anvil founders.
 INITIALIZE=true forge script contracts/script/Deploy.s.sol:Deploy --rpc-url http://127.0.0.1:8545 --broadcast --non-interactive
 
-# Testnet: conventional six-decimal token must already exist.
+# Testnet: verified 18-decimal DAI-profile token must already exist.
 RPC_URL=https://... PRIVATE_KEY=0x... TOKEN_ADDRESS=0x... \
 TIME_ZONE=America/Chicago COMMUNITY_ID=... CHARTER_HASH=0x... \
 INITIALIZE=true INIT_FILE=script/community.json \
@@ -25,14 +25,16 @@ and EIP-3860, and the Foundry profile uses the default code-size limit.
 
 | Contract | Runtime (bytes) | Initcode (bytes) |
 | --- | ---: | ---: |
-| TandaPay | 22,422 | 23,505 |
-| TandaPayLifecycleLib | 20,536 | 20,570 |
-| TandaPayMemberLib | 21,633 | 21,667 |
-| TandaPayClaimLib | 25,888 | 25,923 |
-| TandaPaySettlementLib | 18,540 | 18,574 |
-| TandaPayRoleLib | 12,261 | 12,295 |
-| TandaPayViewLib | 8,667 | 8,701 |
+| TandaPay | 23,604 | 24,687 |
+| TandaPayLifecycleLib | 24,531 | 24,566 |
+| TandaPayMemberLib | 23,517 | 23,552 |
+| TandaPayClaimLib | 23,489 | 23,524 |
+| TandaPaySettlementLib | 24,482 | 24,517 |
+| TandaPayRoleLib | 15,628 | 15,662 |
+| TandaPayViewLib | 12,849 | 12,883 |
 | TandaPayBootstrapLib | 13,476 | 13,510 |
+
+These are the final DAI/18-decimal working-tree artifact sizes. LifecycleLib has the tightest runtime margin at 45 bytes; all runtime and initcode limits pass.
 
 `contracts/script/Deploy.s.sol` deploys a small factory and all linked logic
 libraries, size-checks each deployment, links the community initcode, deploys

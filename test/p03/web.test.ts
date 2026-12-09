@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { tandaPayAbi } from '../../web/src/abi';
 import { approvalPlan, defaultPlan, defectPlan, filingCommitment, finalizePlan, formatAmountInput, premiumAmountReview, premiumPlan, refundSweepPlan } from '../../web/src/lib/plans';
 import { createMockSnapshot } from '../../web/src/data/mock';
+import { ONE_DAI } from '../../web/src/lib/format';
 
 type AbiFunction = Extract<typeof tandaPayAbi[number], { type: 'function' }>;
 const signature = (item: AbiFunction) => `${item.name}(${item.inputs.map(input => input.type).join(',')})`;
@@ -66,11 +67,11 @@ describe('web transaction plans', () => {
   it('uses exact-or-revert gross guard and external-pull approval', () => {
     const snapshot = createMockSnapshot();
     expect(formatAmountInput(snapshot.premiumRequired)).toBe('200');
-    expect(premiumAmountReview(snapshot.premiumRequired, '200')).toEqual({ minorUnits: '200000000', classification: 'exact-or-revert', refund: '0' });
+    expect(premiumAmountReview(snapshot.premiumRequired, '200')).toEqual({ minorUnits: (200n * ONE_DAI).toString(), classification: 'exact-or-revert', refund: '0' });
     expect(() => premiumAmountReview(snapshot.premiumRequired, '199')).toThrow(/maxAmount/);
     expect(approvalPlan(snapshot).amount).toBe(snapshot.premiumRequired);
-    snapshot.refundCredit = '50000000';
-    expect(approvalPlan(snapshot).amount).toBe('150000000');
+    snapshot.refundCredit = (50n * ONE_DAI).toString();
+    expect(approvalPlan(snapshot).amount).toBe((150n * ONE_DAI).toString());
     expect(premiumPlan(snapshot).args[1]).toBe(snapshot.premiumRequired);
   });
 

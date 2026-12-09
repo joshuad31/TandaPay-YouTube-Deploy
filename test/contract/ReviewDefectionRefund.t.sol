@@ -2,7 +2,7 @@
 pragma solidity 0.8.24;
 import {BaseTest} from "./BaseTest.sol";
 import {TandaPay,TandaPayClaimLib,TandaPayMemberLib,TandaPayLifecycleLib} from "../../contracts/TandaPay.sol";
-import {TestToken} from "../../contracts/test/TestToken.sol";
+import {DaiTestToken} from "../../contracts/test/DaiTestToken.sol";
 
 /// Storage fixture calls the candidate's real linked library, not a model.
 contract ReviewDefectionMoneyHarness {
@@ -31,7 +31,7 @@ contract ReviewDefectionMoneyHarness {
             ds._memberRefundTotals[1][TandaPay.RefundStatus.AVAILABLE]=50; ds._memberAggregateRefundTotal[1]=50;
         }
         ds.totalInflows=1200+ds.totalSavings+(fracture?0:50);
-        TestToken(token_).mint(address(this),ds.totalInflows);
+        DaiTestToken(token_).mint(address(this),ds.totalInflows);
     }
     function defect(uint256 period) external {uint256[] memory ids=new uint256[](1);ids[0]=1;TandaPayClaimLib.defect(_ds(),period,ids,1);}
     function available(uint256 id) external view returns(uint256){return _ds()._memberRefundTotals[id][TandaPay.RefundStatus.AVAILABLE];}
@@ -68,7 +68,7 @@ contract ReviewDefectionCoverageHarness {
         if(queued!=0) TandaPayMemberLib._creditRefund(ds,1,PID_MAY,queued,TandaPay.Cause.DEFECTOR,TandaPay.RefundStatus.QUEUED,keccak256("queued"),uint64(JUNE_START+3 days));
         if(available!=0) TandaPayMemberLib._creditRefund(ds,1,PID_MAY,available,TandaPay.Cause.DEFECTOR,TandaPay.RefundStatus.AVAILABLE,keccak256("available"),0);
         ds.totalInflows=1200+ds.totalSavings+aggregate+held+queued+available;
-        TestToken(ds.token).mint(address(this),ds.totalInflows);
+        DaiTestToken(ds.token).mint(address(this),ds.totalInflows);
     }
     uint256 private constant PID_JUNE=24330;
     uint256 private constant PID_MAY=24329;
@@ -93,7 +93,7 @@ contract ReviewDefectionCoverageHarness {
 contract ReviewDefectionRefundTest is BaseTest {
     event log_named_uint(string name,uint256 value);
     function testDefectionPushIncludesExistingAggregateRefund() public {
-        token=new TestToken(); ReviewDefectionMoneyHarness h=new ReviewDefectionMoneyHarness();
+        token=new DaiTestToken(); ReviewDefectionMoneyHarness h=new ReviewDefectionMoneyHarness();
         vm.warp(JUNE_START+1 days);
         h.seed(address(token),PID_MAY,PID_JUNE,MAY,block.timestamp,JUNE_START,JUNE_START+3 days,AUG_START,false);
         address member=address(0x1000); uint256 before=token.balanceOf(member);
@@ -133,7 +133,7 @@ contract ReviewDefectionRefundTest is BaseTest {
         _assertAccounting();
     }
     function _coverage(uint256 aggregate,uint256 held,uint256 queued,uint256 available,uint256 expected,uint256 records) private {
-        token=new TestToken();ReviewDefectionCoverageHarness h=new ReviewDefectionCoverageHarness();
+        token=new DaiTestToken();ReviewDefectionCoverageHarness h=new ReviewDefectionCoverageHarness();
         vm.warp(JUNE_START+1 days);h.seed(address(token),aggregate,held,queued,available);h.assertLedger();
         address member=address(0x1000);uint256 before=token.balanceOf(member);uint256 contractBefore=token.balanceOf(address(h));uint256 supply=token.totalSupply();
         bytes32 beforeState=h.stateHash();
@@ -154,7 +154,7 @@ contract ReviewDefectionRefundTest is BaseTest {
     function testMixedAggregateAndRecordBackedRefundsAreIncludedOnce() public {_coverage(50,20,10,20,400,3);}
     function testZeroAggregateAndZeroRecordsStillPaysOwnFunds() public {_coverage(0,0,0,0,300,0);}
     function testTransferFailureRollsBackAggregateAndRecordCredits() public {
-        token=new TestToken();ReviewDefectionCoverageHarness h=new ReviewDefectionCoverageHarness();
+        token=new DaiTestToken();ReviewDefectionCoverageHarness h=new ReviewDefectionCoverageHarness();
         vm.warp(JUNE_START+1 days);h.seed(address(token),50,20,10,20);h.assertLedger();
         address member=address(0x1000);uint256 memberBefore=token.balanceOf(member);uint256 contractBefore=token.balanceOf(address(h));
         bytes32 stateBefore=h.stateHash();token.setMode(2,member);

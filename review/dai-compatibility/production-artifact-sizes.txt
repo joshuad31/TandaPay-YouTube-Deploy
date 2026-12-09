@@ -1,0 +1,11 @@
+contract runtime_bytes initcode_bytes runtime_margin_bytes initcode_margin_bytes
+TandaPay 23604 24687 972 24465
+TandaPayLifecycleLib 24531 24566 45 24586
+TandaPayMemberLib 23517 23552 1059 25600
+TandaPayClaimLib 23489 23524 1087 25628
+TandaPaySettlementLib 24482 24517 94 24635
+TandaPayRoleLib 15628 15662 8948 33490
+TandaPayViewLib 12849 12883 11727 36269
+TandaPayBootstrapLib 13476 13510 11100 35642
+DaiTestToken 2222 2250 22354 46902
+TestToken 2222 2250 22354 46902

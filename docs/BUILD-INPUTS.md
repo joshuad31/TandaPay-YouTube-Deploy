@@ -71,7 +71,7 @@ Never encode 50% loss, a fixed 36-day cycle or an expected collapse percentage a
 - EIP-1193 injected browser wallet; WalletConnect optional; no embedded/custodial wallet.
 - Direct RPC authoritative; optional indexer only accelerates history.
 - Verify chain ID, contract and token on every load.
-- Separate approval and payment/injection transactions; six-decimal previews; local/UTC deadlines.
+- Separate approval and payment/injection transactions; exact 18-decimal DAI previews; local/UTC deadlines.
 - Browser notifications and `.ics` only; no push service. Reminder/prefill never executes payment.
 - Persistent left navigation and `BASE / OVERLAY` status bar.
 - Implement all [UI flows](TANDAPAY-UI-TRANSACTION-FLOWS.md), cross-tab coordination, restart/replacement/revert recovery and stale-quote rejection.
@@ -81,7 +81,7 @@ Communities may host centrally or themselves on IPFS/GitHub Pages. No required b
 
 ## 7. Chain, keys and gas
 
-Build against a local EVM first, then a public testnet. Design for one configurable EVM L2 and one conventional six-decimal stablecoin. **Base and Polygon are examples, not mandatory choices.** Each community records chain ID, RPC, token, explorer, deployment hashes, charter hash, IANA zone and finality policy.
+Build against a local EVM first, then a public testnet. Use the approved DAI/18-decimal payment profile on one configurable EVM L2. **Base and Polygon are examples, not mandatory choices.** Each community records chain ID, RPC, token, explorer, deployment hashes, charter hash, IANA zone and finality policy.
 
 Reject rebasing, fee-on-transfer, ERC-777-hook, native and arbitrary-token paths.
 

@@ -1,0 +1,90 @@
+{
+  "beforeTermination": {
+    "award": [
+      "1760000000000000000000",
+      "0"
+    ],
+    "accounting": [
+      "5504000000000000000000",
+      "1760000000000000000000",
+      "1984000000000000000000",
+      "0",
+      "1760000000000000000000",
+      "0",
+      "5632000000000000000000",
+      "128000000000000000000"
+    ],
+    "period": {
+      "id": "24326",
+      "monthIndex": "24325",
+      "cr": "1760000000000000000000",
+      "balance": "0",
+      "validN": "44",
+      "validSubgroups": 9,
+      "savingsOnly": false,
+      "s1Closed": true,
+      "s3Closed": true,
+      "settled": false,
+      "whitelistFrozen": true,
+      "claimSettled": true,
+      "coveredN": 44,
+      "defectorCount": 1,
+      "recoveryReset": true,
+      "claimReserved": "40000000000000000000",
+      "paidCount": 44,
+      "baseSum": "1760000000000000000000",
+      "finalizedWeight": "1720000000000000000000",
+      "eligibleAtOpen": "44",
+      "basePremium": "40000000000000000000",
+      "baseSnapshotSet": true,
+      "claimantCount": 1,
+      "totalClaimantAwards": "1760000000000000000000",
+      "terminalProtected": "0"
+    }
+  },
+  "afterTermination": {
+    "baseState": 4,
+    "award": [
+      "0",
+      "0"
+    ],
+    "accounting": [
+      "5504000000000000000000",
+      "0",
+      "0",
+      "3744000000000000000000",
+      "1760000000000000000000",
+      "0",
+      "5632000000000000000000",
+      "128000000000000000000"
+    ],
+    "period": {
+      "id": "24326",
+      "monthIndex": "24325",
+      "cr": "1760000000000000000000",
+      "balance": "0",
+      "validN": "44",
+      "validSubgroups": 9,
+      "savingsOnly": false,
+      "s1Closed": true,
+      "s3Closed": true,
+      "settled": false,
+      "whitelistFrozen": true,
+      "claimSettled": true,
+      "coveredN": 44,
+      "defectorCount": 1,
+      "recoveryReset": true,
+      "claimReserved": "40000000000000000000",
+      "paidCount": 44,
+      "baseSum": "1760000000000000000000",
+      "finalizedWeight": "1720000000000000000000",
+      "eligibleAtOpen": "44",
+      "basePremium": "40000000000000000000",
+      "baseSnapshotSet": true,
+      "claimantCount": 1,
+      "totalClaimantAwards": "1760000000000000000000",
+      "terminalProtected": "0"
+    }
+  },
+  "simulatedPayout": "ContractFunctionExecutionError: The contract function \"claimPayout\" reverted.\n\nError: NoEntitlement()\n \nContract Call:\n  address:   0x6c8D53600C7f8F97ed32e6162867F3340dE3Ab37\n  function:  claimPayout(uint256 periodId)\n  args:                 (24326)\n  sender:    0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\n\nDocs: https://viem.sh/docs/contract/simulateContract\nDetails: execution reverted: custom error 0x9d541841\nVersion: viem@2.58.8"
+}

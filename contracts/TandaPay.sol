@@ -6,7 +6,7 @@ uint256 constant MAX_MEMBERS_LIMIT = 70;
 uint256 constant MAX_SUBGROUPS_LIMIT = 17;
 
 /// @title TandaPay — one immutable community per instance
-/// @notice TP-P0.3 GP profile, conventional six-decimal ERC-20 only.
+/// @notice TP-P0.3 GP profile, approved DAI-compatible 18-decimal ERC-20 only.
 /// @dev Calendar oracle: deployer supplies immutable contiguous local-month
 /// records with exact Unix midnights (Stage 1 start, month start/end, Stage 3
 /// end), encoding the configured IANA zone including DST. Only future months
@@ -370,10 +370,12 @@ contract TandaPay {
         _;
     }
 
+    uint8 private constant TOKEN_DECIMALS = 18;
+
     constructor(address token_, address deployerAgent_, string memory timeZone_, bytes32 communityId_, bytes32 charterHash_) {
         Data storage s = _storage();
         if (token_ == address(0) || deployerAgent_ == address(0)) revert BadAddress();
-        if (!SafeERC20.code(token_) || SafeERC20.decimals(token_) != 6) revert BadToken();
+        if (!SafeERC20.code(token_) || SafeERC20.decimals(token_) != TOKEN_DECIMALS) revert BadToken();
         if (bytes(timeZone_).length == 0 || communityId_ == bytes32(0) || charterHash_ == bytes32(0)) revert BadAmount();
         s.token = token_; s.deployerAgent = deployerAgent_; s.timeZone = timeZone_;
         s.communityId = communityId_; s.charterHash = charterHash_;
@@ -2554,7 +2556,7 @@ library TandaPaySettlementLib {
         }
         bool hasClaims = j.mask != 0;
         if (j.phase == 4) {
-            if (hasClaims && p.balance + _claimLiabilitiesForPeriodImpl(ds, j.periodId) < p.cr && j.secondaryCursor == 0) {
+            if (hasClaims && p.balance + ds._periodClaimLiabilities[j.periodId] < p.cr && j.secondaryCursor == 0) {
                 ds.claimHaltDeadline = uint64(uint256(j.scheduledAt) + CLAIM_CURE);
                 j.cursor = ds._escrowShortfallHead[j.periodId]; j.secondaryCursor = 1; j.phase = 11; return;
             }
@@ -2610,6 +2612,7 @@ library TandaPaySettlementLib {
         if (p.claimSettled || !TandaPayClaimLib._hasClaims(ds, periodId_)) return;
         uint256 reserved = ds._periodClaimLiabilities[periodId_];
         if (p.balance + reserved < p.cr) return;
+        TandaPayViewLib._reserveFundedClaimImpl(ds, periodId_, reserved);
         // Awards become pull liabilities. No external token transfer is allowed
         // to block a scheduled deadline or another claimant's collection.
         p.claimSettled = true;
@@ -2618,10 +2621,7 @@ library TandaPaySettlementLib {
         _settleNoClaimImpl(ds, periodId_);
     }
     function _settleIfFunded(TandaPay.Data storage ds, uint256 periodId_) public  { _settleIfFundedImpl(ds, periodId_); }
-    function _claimLiabilitiesForPeriodImpl(TandaPay.Data storage ds, uint256 periodId_) internal view returns (uint256) {
-        return ds._periodClaimLiabilities[periodId_];
-    }
-    function _claimLiabilitiesForPeriod(TandaPay.Data storage ds, uint256 periodId_) public view returns (uint256 sum)  { return _claimLiabilitiesForPeriodImpl(ds, periodId_); }
+    function _claimLiabilitiesForPeriod(TandaPay.Data storage ds, uint256 periodId_) public view returns (uint256 sum)  { return ds._periodClaimLiabilities[periodId_]; }
     function claimPayout(TandaPay.Data storage ds, uint256 periodId_) external {
         TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
         uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
@@ -3068,6 +3068,24 @@ library TandaPayViewLib {
             TandaPay.Subgroup storage s = ds._subgroups[sg];
             if (s.inactiveSince == 0 && !TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = uint64(block.timestamp);
             if (s.inactiveSince != 0 && TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = 0;
+        }
+    }
+    function _reserveFundedClaimImpl(TandaPay.Data storage ds, uint256 periodId_, uint256 reserved) public {
+        TandaPay.Period storage p = ds._periods[periodId_];
+        // Finalization reserves nondefector bases. A savings cure restores the
+        // funded gap to this period's balance, so reserve that unpaid award
+        // before any surplus can be classified as a member refund. Entitlements
+        // were already frozen; only the funded liability category moves here.
+        uint256 awards = TandaPayClaimLib._periodAwards(ds, periodId_);
+        uint256 paid; uint32[] storage claimants = ds._periodClaimantIds[periodId_];
+        for (uint256 i; i < claimants.length; ++i) paid += ds._claimAwardPaid[periodId_][claimants[i]];
+        uint256 unpaid = awards - paid;
+        uint256 missing = unpaid > reserved ? unpaid - reserved : 0;
+        uint256 amount = missing < p.balance ? missing : p.balance;
+        if (amount != 0) {
+            p.balance -= amount; ds.totalUnallocated -= amount;
+            ds._periodClaimLiabilities[periodId_] += amount; ds.totalClaimLiabilities += amount;
+            p.claimReserved += amount;
         }
     }
     function _freezeAwards(TandaPay.Data storage ds, uint256 periodId_) public {

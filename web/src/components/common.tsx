@@ -28,7 +28,7 @@ export function Stat({ label, value, detail, tone = 'default' }: { label: string
 export function InlineNote({ tone = 'info', title, children }: { tone?: 'info' | 'warning' | 'danger'; title: string; children: ReactNode }) {
   return <div className={`inline-note note-${tone}`} role={tone === 'danger' ? 'alert' : 'note'}><strong>{title}</strong><div>{children}</div></div>;
 }
-export interface Column<T> { key: string; label: string; render: (row: T) => ReactNode; sortValue?: (row: T) => string | number; csv?: (row: T) => unknown; }
+export interface Column<T> { key: string; label: string; render: (row: T) => ReactNode; sortValue?: (row: T) => string | number | bigint; csv?: (row: T) => unknown; }
 export function DataTable<T>({ rows, columns, getRowId, exportName, emptyTitle = 'No records yet', initialSort }: { rows: T[]; columns: Column<T>[]; getRowId: (row: T) => string | number; exportName?: string; emptyTitle?: string; initialSort?: string }) {
   const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' }>({ key: initialSort || columns[0]?.key, direction: 'desc' });
   const sorted = useMemo(() => {
@@ -36,7 +36,8 @@ export function DataTable<T>({ rows, columns, getRowId, exportName, emptyTitle =
     if (!column?.sortValue) return rows;
     return [...rows].sort((a, b) => {
       const av = column.sortValue!(a); const bv = column.sortValue!(b);
-      const result = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv));
+      const result = typeof av === 'bigint' && typeof bv === 'bigint' ? (av < bv ? -1 : av > bv ? 1 : 0)
+        : typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av).localeCompare(String(bv));
       return sort.direction === 'asc' ? result : -result;
     });
   }, [rows, columns, sort]);

@@ -9,6 +9,8 @@ export interface RuntimeConfig {
   communityId?: `0x${string}`;
   tokenAddress?: Address;
   tokenSymbol?: string;
+  tokenDecimals?: number;
+  tokenProfile?: 'DAI_18';
   communityName?: string;
   explorerUrl?: string;
   evidenceBaseUrl?: string;
@@ -35,6 +37,8 @@ const envConfig: RuntimeConfig = {
   communityAddress: env.VITE_COMMUNITY_ADDRESS as Address | undefined,
   tokenAddress: env.VITE_TOKEN_ADDRESS as Address | undefined,
   tokenSymbol: env.VITE_TOKEN_SYMBOL,
+  tokenDecimals: env.VITE_TOKEN_DECIMALS ? Number(env.VITE_TOKEN_DECIMALS) : undefined,
+  tokenProfile: env.VITE_TOKEN_PROFILE as RuntimeConfig['tokenProfile'],
   communityName: env.VITE_COMMUNITY_NAME,
   explorerUrl: env.VITE_EXPLORER_URL,
   evidenceBaseUrl: env.VITE_EVIDENCE_BASE_URL,
@@ -61,6 +65,9 @@ export async function loadRuntimeConfig(): Promise<RuntimeConfig> {
   if (runtimeConfig.mode === 'viem') {
     if (!runtimeConfig.communityAddress || !isAddress(runtimeConfig.communityAddress) || /^0x0{40}$/i.test(runtimeConfig.communityAddress)) throw new Error('E_NOT_CONFIGURED: A nonzero communityAddress is required');
     if (!runtimeConfig.tokenAddress || !isAddress(runtimeConfig.tokenAddress) || /^0x0{40}$/i.test(runtimeConfig.tokenAddress)) throw new Error('E_NOT_CONFIGURED: A nonzero tokenAddress is required');
+    if (runtimeConfig.tokenDecimals !== 18) throw new Error('E_TOKEN_PROFILE: The approved payment profile requires 18 decimals');
+    if (runtimeConfig.tokenProfile !== 'DAI_18') throw new Error('E_TOKEN_PROFILE: tokenProfile must be DAI_18');
+    if (!runtimeConfig.tokenSymbol) throw new Error('E_TOKEN_PROFILE: tokenSymbol is required');
     if (!runtimeConfig.rpcUrl) throw new Error('E_NOT_CONFIGURED: A configured production rpcUrl is required');
     if (!runtimeConfig.chainId) throw new Error('E_NOT_CONFIGURED: chainId is required');
     if (!runtimeConfig.deploymentBlock || runtimeConfig.deploymentBlock < 1) throw new Error('E_NOT_CONFIGURED: A positive deploymentBlock is required to avoid scanning the entire chain');

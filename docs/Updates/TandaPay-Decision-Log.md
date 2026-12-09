@@ -2,6 +2,10 @@
 
 State as of December 8, 2026. The December 2–3 owner decisions are preserved below. The later [Base Sepolia test checkpoint](../OWNER-DECISIONS-TESTNET.md) supersedes conflicting D-1–D-13 recommendations for test execution; it resolves D-8 calendar authority and D-9 automation without authorizing mainnet or real funds.
 
+## D-18 — DAI selected as the 18-decimal payment asset (owner instruction, December 8, 2026)
+
+Joshua stated: “Just use DAI so we don't have to constantly keep going over and over and over this.” The next TandaPay build therefore uses one explicit DAI/18-decimal profile: `ONE_DAI = 10^18` raw units. The contract, app, deployment configuration, tooling, mocks and tests must use that convention exactly once at human-input/display boundaries. This changes the asset/raw-unit scale, not refund, queue, savings, rounding, membership, claim or recovery rules. Historical six-decimal source/build/receipt records remain historical; no existing community balance is multiplied, migrated or reinterpreted. Base remains the selected network family, but no Ethereum-mainnet switch, bridge transaction or invented Base DAI address is authorized. A future public deployment must verify the precise network/token address from authoritative sources and actual contract reads; local verification may use the clearly labelled 18-decimal tDAI fixture.
+
 ## D-17 — Post-creation gas ceiling raised to 4M (owner correction, December 8, 2026)
 
 The owner raised the project post-creation whole-transaction ceiling from 3M to 4M. CREATE remains capped at 8M and code-size limits are unchanged. Smaller operation budgets remain non-blocking targets. No additional redesign is authorized for the superseded 3M ceiling.

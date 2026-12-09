@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 import {TandaPay} from "../../contracts/TandaPay.sol";
-import {TestToken} from "../../contracts/test/TestToken.sol";
+import {DaiTestToken} from "../../contracts/test/DaiTestToken.sol";
 
 interface Vm {
     function warp(uint256) external;
@@ -23,7 +23,7 @@ struct Log { bytes32[] topics; bytes data; address emitter; }
 
 abstract contract BaseTest {
     Vm internal constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
-    TestToken internal token;
+    DaiTestToken internal token;
     TandaPay internal tp;
     address internal deployer = address(0xD01);
     address[16] internal people;
@@ -67,7 +67,7 @@ abstract contract BaseTest {
     }
     function _deploy() internal { _deployWithZone("UTC"); }
     function _deployWithZone(string memory zone) internal {
-        token = new TestToken();
+        token = new DaiTestToken();
         tp = new TandaPay(address(token), deployer, zone, keccak256("community"), keccak256("charter"));
         for (uint256 i; i < 12; ++i) { people[i] = address(uint160(0x1000 + i)); token.mint(people[i], 1_000_000); }
         token.mint(deployer, 1_000_000);

@@ -50,7 +50,7 @@ async function main() {
     client.readContract({ address: record.communityAddress, abi, functionName: 'MAX_SUBGROUPS' }),
   ]);
   assertCommunityLimits(config, Number(maxMembers), Number(maxSubgroups));
-  const postCreationCap = 3_000_000;
+  const postCreationCap = 4_000_000;
   const creationCap = 8_000_000;
   const isCreate = (tx: any) => tx?.transactionType === 'CREATE' || (tx?.contractName === 'DeployerFactory' && tx?.function === 'create') || /CREATE/i.test(`${tx?.contractName || ''} ${tx?.function || ''}`);
   for (const tx of record.transactions || []) if (Number(tx.gasLimit) > (isCreate(tx) ? creationCap : postCreationCap)) throw new Error(`Transaction ${tx.hash} exceeds ${isCreate(tx) ? 'creation' : 'post-creation'} gas cap`);
@@ -58,7 +58,7 @@ async function main() {
   if (Number(bootstrap.foundersLoaded) !== config.initialMembers.length || Number(bootstrap.subgroupsLoaded) !== config.initialSubgroups.length || Number(bootstrap.successorsLoaded) !== config.successorMemberIds.length || Number(bootstrap.calendarMonthsLoaded) < 24) throw new Error('Bootstrap progress does not match the committed configuration');
   if (String(token).toLowerCase() !== record.tokenAddress.toLowerCase() || String(communityId).toLowerCase() !== config.communityId.toLowerCase() || String(charterHash).toLowerCase() !== config.charterHash.toLowerCase()) throw new Error('Immutable identity mismatch');
   if (Number(monthCount) < 24 || Number(monthsRemaining) < 2 || Number(baseState) === 0 || Number(bootstrap.phase) !== 3) throw new Error('Bootstrap activation/calendar verification failed');
-  if (Number(decimals) !== 6 || String(symbol) !== config.tokenSymbol) throw new Error('Token identity mismatch');
+  if (Number(decimals) !== 18 || String(symbol) !== config.tokenSymbol || config.tokenProfile !== 'DAI_18') throw new Error('Token identity/profile mismatch');
   record.rpcVerification = 'PASS';
   if (process.argv.includes('--rpc-only')) {
     writeFileSync(path.resolve(recordPath), JSON.stringify(record, null, 2));

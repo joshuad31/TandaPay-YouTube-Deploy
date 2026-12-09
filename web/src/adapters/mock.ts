@@ -16,7 +16,7 @@ export class MockAdapter implements Adapter {
     this.snapshot.claims = clone(mockClaims);
     this.snapshot.refunds = clone(mockRefunds);
     this.snapshot.shortfalls = clone(mockShortfalls);
-    this.snapshot.refundCredit = '19500000';
+    this.snapshot.refundCredit = (19_500_000_000_000n * 10n ** 12n).toString();
     if (new URLSearchParams(window.location.search).get('mockStage') === 'stage3') {
       const opens = new Date(Date.now() - 60 * 60 * 1000).toISOString();
       const closes = new Date(Date.now() + 2 * 86400000).toISOString();

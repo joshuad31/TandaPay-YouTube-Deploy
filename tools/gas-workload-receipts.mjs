@@ -15,9 +15,11 @@ const outsider = mnemonicToAccount(MNEMONIC, { accountIndex: 0, addressIndex: 70
 const wallets = new Map();
 const artifact = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const tandaPayAbi = artifact('out/TandaPay.sol/TandaPay.json').abi;
-const tokenAbi = artifact('out/TestToken.sol/TestToken.json').abi;
+const tokenAbi = artifact('out/DaiTestToken.sol/DaiTestToken.json').abi;
 const factoryAbi = [{ type: 'function', name: 'create', stateMutability: 'nonpayable', inputs: [{ type: 'bytes' }], outputs: [{ type: 'address' }] }];
-const report = { rpcUrl, chainId: 31337, createGasCap: Number(CREATE_GAS), postCreationGasCap: Number(POST_GAS), configurations: [] };
+const DAI = 10n ** 18n;
+const dai = raw => { const value = BigInt(raw); const whole = value / DAI; const fraction = (value % DAI).toString().padStart(18, '0').replace(/0+$/, ''); return fraction ? `${whole}.${fraction}` : whole.toString(); };
+const report = { rpcUrl, chainId: 31337, tokenProfile: 'DAI_18', oneDaiRaw: DAI.toString(), createGasCap: Number(CREATE_GAS), postCreationGasCap: Number(POST_GAS), configurations: [] };
 let current = null;
 
 function walletFor(account) {
@@ -44,7 +46,8 @@ async function send(label, account, address, abi, functionName, args = [], optio
   }
   const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
   const tx = await publicClient.getTransaction({ hash });
-  const row = { phase, scenario, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected, payer: tx.from, to: tx.to, functionName, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2 };
+  const calldata = tx.input.slice(2); let nonzeroCalldataBytes = 0; for (let i = 0; i < calldata.length; i += 2) if (calldata.slice(i, i + 2) !== '00') ++nonzeroCalldataBytes;
+  const row = { phase, scenario, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected, payer: tx.from, to: tx.to, functionName, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2, calldataZeroBytes: (tx.input.length - 2) / 2 - nonzeroCalldataBytes, calldataNonzeroBytes: nonzeroCalldataBytes };
   current.receipts.push(row);
   if (receipt.status !== expected) throw new Error(`${label}: expected ${expected}, got ${receipt.status} (${hash})`);
   return row;
@@ -99,8 +102,8 @@ async function deployCreation(label, abi, bytecode, args = []) {
   return receipt.contractAddress;
 }
 async function deployComponents(label) {
-  const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
-  const token = await deployCreation(`${label}:TestToken CREATE`, tokenArtifact.abi, tokenArtifact.bytecode.object);
+  const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
+  const token = await deployCreation(`${label}:DaiTestToken CREATE`, tokenArtifact.abi, tokenArtifact.bytecode.object);
   const nonce = await publicClient.getTransactionCount({ address: deployer.address, blockTag: 'pending' });
   const factoryAddress = getCreateAddress({ from: deployer.address, nonce });
   const names = ['TandaPayLifecycleLib', 'TandaPayMemberLib', 'TandaPayClaimLib', 'TandaPaySettlementLib', 'TandaPayRoleLib', 'TandaPayViewLib', 'TandaPayBootstrapLib'];
@@ -127,13 +130,13 @@ function calendarConfig(count = 18, startYear = 2027, startMonth = 1) {
   }
   return calendar;
 }
-function rosterConfig(members, groups) {
+function rosterConfig(members, groups, sizes = null) {
   const keys = accounts.slice(0, members).map((account) => account.address);
   const base = Math.floor(members / groups); const extra = members % groups;
   const memberGroups = []; const subgroupConfigs = [];
   let id = 1;
   for (let g = 1; g <= groups; ++g) {
-    const size = base + (g <= extra ? 1 : 0);
+    const size = sizes ? sizes[g - 1] : base + (g <= extra ? 1 : 0);
     subgroupConfigs.push({ leaderMemberId: id, metadataHash: keccak256(stringToHex(`group-${g}`)) });
     for (let j = 0; j < size; ++j) memberGroups.push(g);
     id += size;
@@ -160,10 +163,13 @@ async function setupConfiguration(label, members, groups) {
   Object.assign(current, deployed);
   report.configurations.push(current);
   const refundCalendar = selectedScenarios.includes('refunddefection');
+  const claimCure = selectedScenarios.includes('claimcure');
   const calendar = refundCalendar ? calendarConfig(18, 2027, 3) : calendarConfig(18);
-  const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups);
+  const exact44 = members === 44 && claimCure;
+  const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups, exact44 ? [4,4,4,4,5,5,5,6,7] : null);
   current.memberGroups = memberGroups;
-  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR: 1_200_000_000n, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: calendar[0].year * 12 + calendar[0].month - 1, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
+  const initialCR = exact44 ? 1_760n * 10n ** 18n : claimCure ? 7_000n * 10n ** 18n : 1_200n * 10n ** 18n;
+  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: calendar[0].year * 12 + calendar[0].month - 1, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
   current.calendar = calendar; current.initialId = cfg.initialMonthIndex + 1;
   await setTime(calendar[0].start + 10 * 86400);
   const digest = await read('computeBootstrapDigest', [cfg]);
@@ -181,7 +187,7 @@ async function setupConfiguration(label, members, groups) {
   }
   for (let i = 0; i < pages.length; i += 3) await protocol(`applyBootstrapPages:${i}`, accounts[0], 'applyBootstrapPages', [digest, pages.slice(i, i + 3)]);
   await protocol('activateBootstrap', accounts[0], 'activateBootstrap', [digest]);
-  for (let id = 1; id <= members; ++id) await send(`mint:${id}`, deployer, current.token, tokenAbi, 'mint', [accounts[id - 1].address, 1_000_000_000_000n]);
+  for (let id = 1; id <= members; ++id) await send(`mint:${id}`, deployer, current.token, tokenAbi, 'mint', [accounts[id - 1].address, 1_000_000n * 10n ** 18n]);
   const initAmount = await read('firstInitPayment');
   for (let id = 1; id <= members; ++id) {
     await approve(accounts[id - 1], initAmount, `init:${id}:approve`);
@@ -296,6 +302,50 @@ async function scenarioSteady() {
   await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3-1`));
   return endScenario(name);
 }
+async function scenarioClaimCure() {
+  const name = 'claim-cure-combined'; await beginScenario(name);
+  const { periodId, nextPeriodId, claimIds } = await prepareClaimPeriod(1, 1, false);
+  await setTime(current.calendar[2].start + 86400);
+  const memberId = 18; const account = accounts[memberId - 1];
+  const member = await read('memberInfo', [memberId]);
+  const oldContribution = await read('contribution', [periodId, memberId]);
+  const nextContribution = await read('contribution', [nextPeriodId, memberId]);
+  const expectedPush = member.savings + oldContribution.base + nextContribution.base;
+  const defectorWalletBefore = await tokenBalance(account.address);
+  const defectReceipt = await protocol('defect-with-own-funds', account, 'defect', [periodId, claimIds, await nextNonce(memberId)]);
+  const defectorWalletAfter = await tokenBalance(account.address);
+  const defectorPaid = defectorWalletAfter - defectorWalletBefore;
+  if (defectorPaid !== expectedPush) throw new Error(`${name}: defector wallet ${defectorPaid} != ${expectedPush}`);
+  await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3`));
+  const claimPeriod = await read('periodInfo', [periodId]);
+  const nextPeriod = await read('periodInfo', [nextPeriodId]);
+  const accountingBefore = await read('accounting');
+  const awardBefore = await read('claimantAward', [periodId, 1]);
+  const cr = await read('coverageRequirement');
+  const expectedBase = cr / BigInt(current.members);
+  if (!claimPeriod.claimSettled || claimPeriod.claimReserved !== expectedBase || claimPeriod.balance !== 0n || nextPeriod.balance !== cr || accountingBefore[3] !== 0n || accountingBefore[4] !== cr || awardBefore[0] !== cr || awardBefore[1] !== 0n) {
+    throw new Error(`${name}: pre-payout ledger mismatch ${JSON.stringify({claimPeriod,nextPeriod,accountingBefore,awardBefore,cr})}`);
+  }
+  const shortfall = await read('shortfallInfo', [1]);
+  if (shortfall.amount !== expectedBase || shortfall.residual !== 0n) throw new Error(`${name}: claim cure mismatch`);
+  const claimantWalletBefore = await tokenBalance(accounts[0].address);
+  const payoutReceipt = await protocol('claimant-wallet-payout', accounts[0], 'claimPayout', [periodId]);
+  const claimantWalletAfter = await tokenBalance(accounts[0].address);
+  const claimantPaid = claimantWalletAfter - claimantWalletBefore;
+  const accountingAfter = await read('accounting');
+  const awardAfter = await read('claimantAward', [periodId, 1]);
+  if (claimantPaid !== cr || accountingAfter[3] !== 0n || accountingAfter[4] !== 0n || awardAfter[1] !== cr) throw new Error(`${name}: payout ledger mismatch`);
+  await setTime(current.calendar[3].start - 2 * 86400); noteAdvance(await drain(`${name}:onward-pre`));
+  await pay(1, nextPeriodId + 1, `${name}:onward`);
+  return endScenario(name, {
+    memberId, expectedPush: String(expectedPush), expectedPushDai: dai(expectedPush), actualPush: String(defectorPaid), actualPushDai: dai(defectorPaid),
+    claimCure: String(expectedBase), claimCureDai: dai(expectedBase), unpaidLiabilityBefore: String(accountingBefore[4]), refundLiabilitiesBefore: String(accountingBefore[3]),
+    claimantPaid: String(claimantPaid), claimantPaidDai: dai(claimantPaid), unpaidLiabilityAfter: String(accountingAfter[4]), refundLiabilitiesAfter: String(accountingAfter[3]),
+    defectGasLimit: defectReceipt.gasLimit, defectGasUsed: defectReceipt.gasUsed, payoutGasLimit: payoutReceipt.gasLimit, payoutGasUsed: payoutReceipt.gasUsed,
+    onwardPremiumPaid: true, oneMaintenanceStepPerAdvance: Number(process.env.ADVANCE_STEPS || 4) === 1,
+  });
+}
+
 async function scenarioClaimants() {
   const name = 'claimants-1-3'; await beginScenario(name);
   const demand = Math.max(4, Math.ceil(current.members / 3));
@@ -384,7 +434,7 @@ async function scenarioIdentityClaims() {
 }
 
 async function tokenBalance(address) {
-  const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
+  const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
   return publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [address] });
 }
 async function scenarioRefundSweep70() {
@@ -409,7 +459,7 @@ async function scenarioRefundSweep70() {
   const walletDelta = walletsAfter.reduce((sum, value, i) => sum + value - walletsBefore[i], 0n);
   const remaining = await read('availableRefund', [1]); const audit = await read('auditLedger');
   if (walletDelta <= 0n || remaining !== 0n || !audit[0]) throw new Error(`${name}: wallet/remaining/audit mismatch`);
-  return endScenario(name, { refundRecords: count, sweepPages: pages.length, walletPaid: String(walletDelta), remainingRefund: String(remaining), pageGas: pages.map(row => ({ gasLimit: row.gasLimit, gasUsed: row.gasUsed })) });
+  return endScenario(name, { refundRecords: count, sweepPages: pages.length, walletPaid: String(walletDelta), walletPaidDai: dai(walletDelta), remainingRefund: String(remaining), pageGas: pages.map(row => ({ gasLimit: row.gasLimit, gasUsed: row.gasUsed })) });
 }
 async function scenarioPaidInvalid70() {
   const name = 'paid-invalid-70'; await beginScenario(name);
@@ -423,7 +473,7 @@ async function scenarioPaidInvalid70() {
   if (paid !== contributionBefore.base || paid <= 0n) throw new Error(`${name}: paid-invalid wallet return missing`);
   if (Number(savingsAfter.status) !== 4 || savingsAfter.savings !== member.savings) throw new Error(`${name}: paid-invalid status/savings mismatch`);
   const audit = await read('auditLedger'); if (!audit[0]) throw new Error(`${name}: audit failed`);
-  return endScenario(name, { memberId: 1, walletPaid: String(paid), savingsBefore: String(member.savings), savingsAfter: String(savingsAfter.savings), status: Number(savingsAfter.status) });
+  return endScenario(name, { memberId: 1, walletPaid: String(paid), walletPaidDai: dai(paid), savingsBefore: String(member.savings), savingsAfter: String(savingsAfter.savings), status: Number(savingsAfter.status) });
 }
 
 async function scenarioFractureQueue70() {
@@ -462,7 +512,7 @@ async function scenarioFractureQueue70() {
   const walletAfter = await tokenBalance(accounts[1].address); const awardAfter = await read('claimantAward', [periodId, 1]);
   const state = Number(await read('baseState')); const audit = await read('auditLedger');
   if (state !== 2 || walletAfter <= walletBefore || awardAfter[1] !== awardBefore[1] || !audit[0]) throw new Error(`${name}: recovery/payout/award/audit mismatch`);
-  return endScenario(name, { defectors, cohortId, cohortAmount: String(cohortAmount), maturity: String(maturity), walletPaid: String(walletAfter - walletBefore), claimantAwardPaidBefore: String(awardBefore[1]), claimantAwardPaidAfter: String(awardAfter[1]), baseState: state });
+  return endScenario(name, { defectors, cohortId, cohortAmount: String(cohortAmount), cohortAmountDai: dai(cohortAmount), maturity: String(maturity), walletPaid: String(walletAfter - walletBefore), walletPaidDai: dai(walletAfter - walletBefore), claimantAwardPaidBefore: String(awardBefore[1]), claimantAwardPaidAfter: String(awardAfter[1]), baseState: state });
 }
 
 async function scenarioRefundDefection() {
@@ -488,14 +538,14 @@ async function scenarioRefundDefection() {
     await setTime(current.calendar[3].start + 86400);
     const memberId = 2; const account = accounts[memberId - 1];
     const creditBefore = await read('availableRefund', [memberId]);
-    if (current.members === 12 && creditBefore !== 50_000_000n) throw new Error(`${name}: expected 50-unit refund credit, got ${creditBefore}`);
+    if (current.members === 12 && creditBefore !== 50_000_000_000_000_000_000n) throw new Error(`${name}: expected 50-unit refund credit, got ${creditBefore}`);
     const member = await read('memberInfo', [memberId]);
     const oldContribution = await read('contribution', [claimPeriodId, memberId]);
     const nextContribution = await read('contribution', [claimPeriodId + 1, memberId]);
     const expected = member.savings + oldContribution.base + nextContribution.base + creditBefore;
-    if (current.members === 12 && expected !== 270_000_000n) throw new Error(`${name}: expected 270-unit payout, got ${expected}`);
+    if (current.members === 12 && expected !== 270_000_000_000_000_000_000n) throw new Error(`${name}: expected 270-unit payout, got ${expected}`);
     const walletBefore = await publicClient.getBalance({ address: account.address });
-    const tokenArtifact = artifact('out/TestToken.sol/TestToken.json');
+    const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
     const tokenBalanceBefore = await publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [account.address] });
     const receipt = await protocol('defect-with-aggregate-refund', account, 'defect', [claimPeriodId, claimIds, await nextNonce(memberId)], { gas: POST_GAS });
     const tokenBalanceAfter = await publicClient.readContract({ address: current.token, abi: tokenArtifact.abi, functionName: 'balanceOf', args: [account.address] });
@@ -503,7 +553,7 @@ async function scenarioRefundDefection() {
     const creditAfter = await read('availableRefund', [memberId]);
     const auditAfter = await read('auditLedger');
     if (paid !== expected || creditAfter !== 0n || !auditAfter[0]) throw new Error(`${name}: payout/credit/audit mismatch`);
-    return endScenario(name, { memberId, expectedPush: String(expected), actualPush: String(paid), refundCreditBefore: String(creditBefore), refundCreditAfter: String(creditAfter), submittedGasLimit: receipt.gasLimit, actualGasUsed: receipt.gasUsed, transactionHash: receipt.hash, nativeWalletBefore: String(walletBefore), nativeWalletAfter: String(await publicClient.getBalance({ address: account.address })) });
+    return endScenario(name, { memberId, expectedPush: String(expected), expectedPushDai: dai(expected), actualPush: String(paid), actualPushDai: dai(paid), refundCreditBefore: String(creditBefore), refundCreditBeforeDai: dai(creditBefore), refundCreditAfter: String(creditAfter), submittedGasLimit: receipt.gasLimit, actualGasUsed: receipt.gasUsed, transactionHash: receipt.hash, nativeWalletBefore: String(walletBefore), nativeWalletAfter: String(await publicClient.getBalance({ address: account.address })) });
 }
 
 async function scenarioDepletedSavings() {
@@ -565,10 +615,11 @@ async function runConfiguration(label, members, groups, scenarios) {
 }
 const selectedSizes = (process.env.SIZES || '12,35,70').split(',').map((value) => value.trim());
 const selectedScenarios = (process.env.SCENARIOS || 'steady,claimants,defections,unpaid,fracture,cr,depleted,longidle').split(',').map((value) => value.trim());
-const scenarioMap = { steady: scenarioSteady, claimants: scenarioClaimants, identityclaims: scenarioIdentityClaims, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, refundsweep70: scenarioRefundSweep70, paidinvalid70: scenarioPaidInvalid70, fracturequeue70: scenarioFractureQueue70, refunddefection: scenarioRefundDefection, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
+const scenarioMap = { steady: scenarioSteady, claimcure: scenarioClaimCure, claimants: scenarioClaimants, identityclaims: scenarioIdentityClaims, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, refundsweep70: scenarioRefundSweep70, paidinvalid70: scenarioPaidInvalid70, fracturequeue70: scenarioFractureQueue70, refunddefection: scenarioRefundDefection, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
 try {
   for (const size of selectedSizes) {
     if (size === '12') await runConfiguration('12x3', 12, 3, selectedScenarios);
+    else if (size === '44') await runConfiguration('44x9-exact', 44, 9, selectedScenarios);
     else if (size === '35') await runConfiguration('35x7', 35, 7, selectedScenarios);
     else if (size === '70') await runConfiguration('70x14', 70, 14, selectedScenarios);
     else if (size === '70x17') await runConfiguration('70x17', 70, 17, selectedScenarios);
