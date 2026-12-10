@@ -1,0 +1,934 @@
+{
+  "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT",
+  "caseId": "missing-transaction",
+  "policy": {
+    "schema": "tandapay-receipt-policy/v1",
+    "label": "SYNTHETIC/NOT APPROVED — NON-PROTOCOL-RESULT",
+    "chain": {
+      "chainId": 31337,
+      "genesisHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "gasLimitCap": "4000000",
+      "blockGasLimitCap": "30000000"
+    },
+    "build": {
+      "sourceTreeHash": "0x0fa6fcc13c0d7afdeebac1ff0654edbb219bee94b5c8212a43834f0dbcd345c8",
+      "contractSha256": "0x51f9308e7d599d6584ca714cd7efeb14e172c572888b377e115d3f5b8f5fd789",
+      "compilerVersion": "synthetic-solc",
+      "linkerVersion": "synthetic-linker",
+      "provenance": "supplied trusted input; NOT source-to-bytecode proof"
+    },
+    "blocks": [
+      {
+        "id": "start",
+        "number": "10",
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "end",
+        "number": "12",
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "operations": [
+      {
+        "id": "deploy-token",
+        "hash": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6001",
+        "blockId": "start",
+        "transactionIndex": "0",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "direct",
+        "createdAddress": "0x2222222222222222222222222222222222222222"
+      },
+      {
+        "id": "deploy-community",
+        "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6002",
+        "blockId": "start",
+        "transactionIndex": "1",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "direct",
+        "createdAddress": "0x3333333333333333333333333333333333333333"
+      },
+      {
+        "id": "complete-bootstrap",
+        "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "input": "0xdeadbeef",
+        "blockId": "end",
+        "transactionIndex": "0",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "call"
+      }
+    ],
+    "code": [
+      {
+        "id": "token",
+        "role": "token",
+        "address": "0x2222222222222222222222222222222222222222",
+        "blockId": "start",
+        "runtimeHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543"
+      },
+      {
+        "id": "community",
+        "role": "community",
+        "address": "0x3333333333333333333333333333333333333333",
+        "blockId": "start",
+        "runtimeHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871"
+      },
+      {
+        "id": "safe-erc20",
+        "role": "library",
+        "address": "0x4444444444444444444444444444444444444444",
+        "blockId": "start",
+        "runtimeHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba"
+      }
+    ],
+    "token": {
+      "address": "0x2222222222222222222222222222222222222222",
+      "blockId": "start",
+      "decimals": 18
+    },
+    "wallets": [
+      {
+        "id": "recipient",
+        "address": "0x6666666666666666666666666666666666666666",
+        "startBlockId": "start",
+        "endBlockId": "end",
+        "expectedDelta": "10",
+        "attributePerTransaction": false
+      }
+    ],
+    "stateAssertions": [
+      {
+        "id": "bootstrap-complete",
+        "to": "0x3333333333333333333333333333333333333333",
+        "blockId": "end",
+        "data": "0x12345678",
+        "type": "uint8",
+        "expected": "3"
+      },
+      {
+        "id": "credit-available",
+        "to": "0x3333333333333333333333333333333333333333",
+        "blockId": "end",
+        "data": "0x87654321",
+        "type": "bool",
+        "expected": true
+      }
+    ],
+    "unknownOperations": "reject"
+  },
+  "report": {
+    "schema": "tandapay-receipt-report/v1",
+    "label": "SYNTHETIC/NOT APPROVED — NON-PROTOCOL-RESULT",
+    "complete": true,
+    "build": {
+      "sourceTreeHash": "0x0fa6fcc13c0d7afdeebac1ff0654edbb219bee94b5c8212a43834f0dbcd345c8",
+      "contractSha256": "0x51f9308e7d599d6584ca714cd7efeb14e172c572888b377e115d3f5b8f5fd789",
+      "compilerVersion": "synthetic-solc",
+      "linkerVersion": "synthetic-linker",
+      "provenance": "supplied trusted input; NOT source-to-bytecode proof"
+    },
+    "chain": {
+      "chainId": 31337,
+      "genesisHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "blocks": [
+      {
+        "id": "start",
+        "number": "10",
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "end",
+        "number": "12",
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "deploy-token",
+        "hash": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6001",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "blockNumber": "10",
+        "transactionIndex": "0",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "createdAddress": "0x2222222222222222222222222222222222222222"
+      },
+      {
+        "id": "deploy-community",
+        "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6002",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "blockNumber": "10",
+        "transactionIndex": "1",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "createdAddress": "0x3333333333333333333333333333333333333333"
+      },
+      {
+        "id": "complete-bootstrap",
+        "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "input": "0xdeadbeef",
+        "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "blockNumber": "12",
+        "transactionIndex": "0",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000"
+      }
+    ],
+    "code": [
+      {
+        "id": "token",
+        "address": "0x2222222222222222222222222222222222222222",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543"
+      },
+      {
+        "id": "community",
+        "address": "0x3333333333333333333333333333333333333333",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871"
+      },
+      {
+        "id": "safe-erc20",
+        "address": "0x4444444444444444444444444444444444444444",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba"
+      }
+    ],
+    "token": {
+      "address": "0x2222222222222222222222222222222222222222",
+      "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "decimals": 18
+    },
+    "wallets": [
+      {
+        "id": "recipient",
+        "startBalance": "1000",
+        "endBalance": "1010"
+      }
+    ],
+    "stateAssertions": [
+      {
+        "id": "bootstrap-complete",
+        "value": "3"
+      },
+      {
+        "id": "credit-available",
+        "value": true
+      }
+    ]
+  },
+  "result": {
+    "schema": "tandapay-receipt-verification/v1",
+    "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT unless independently supplied policy and chain evidence say otherwise",
+    "status": "INCOMPLETE",
+    "reason": "transaction not found",
+    "started": "2026-12-09T23:35:27.121Z",
+    "finished": "2026-12-09T23:35:27.123Z",
+    "inputHashes": {
+      "policyActualSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+      "policyExpectedSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+      "reportSha256": "9ad3f26d37f6aee14049d06be92f1e56078bfe4d4de2ace3cda42d287b6cdfd7"
+    },
+    "chain": {
+      "chainId": 31337,
+      "genesisHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "pinnedBlocks": [
+        {
+          "id": "start",
+          "number": "10",
+          "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "end",
+          "number": "12",
+          "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "assertions": [
+      {
+        "id": "build:identity",
+        "assertion": "build.identity",
+        "status": "VERIFIED",
+        "reason": "supplied build provenance matches pinned inputs"
+      },
+      {
+        "id": "chain:genesis",
+        "assertion": "chain.genesis",
+        "status": "VERIFIED",
+        "reason": "chain and genesis identity verified"
+      },
+      {
+        "id": "block:start",
+        "assertion": "chain.block",
+        "status": "VERIFIED",
+        "reason": "canonical pinned block verified"
+      },
+      {
+        "id": "block:end",
+        "assertion": "chain.block",
+        "status": "VERIFIED",
+        "reason": "canonical pinned block verified"
+      },
+      {
+        "id": "operation:deploy-token",
+        "assertion": "transaction",
+        "status": "INCOMPLETE",
+        "reason": "transaction not found",
+        "code": "NOT_FOUND"
+      },
+      {
+        "id": "operation:deploy-community",
+        "assertion": "operation",
+        "status": "VERIFIED",
+        "reason": "direct creation receipt verified",
+        "details": {
+          "actualGasLimit": "3000000",
+          "actualGasUsed": "1200000",
+          "claimedGasLimit": "3000000",
+          "claimedGasUsed": "1200000",
+          "blockGasLimit": "30000000"
+        }
+      },
+      {
+        "id": "creation:deploy-community",
+        "assertion": "creation.address",
+        "status": "VERIFIED",
+        "reason": "direct creation receipt verified"
+      },
+      {
+        "id": "operation:complete-bootstrap",
+        "assertion": "operation",
+        "status": "VERIFIED",
+        "reason": "transaction and operation verified",
+        "details": {
+          "actualGasLimit": "3000000",
+          "actualGasUsed": "1200000",
+          "claimedGasLimit": "3000000",
+          "claimedGasUsed": "1200000",
+          "blockGasLimit": "30000000"
+        }
+      },
+      {
+        "id": "code:token",
+        "assertion": "code.runtime",
+        "status": "VERIFIED",
+        "reason": "runtime code hash verified",
+        "details": {
+          "address": "0x2222222222222222222222222222222222222222",
+          "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543",
+          "actualHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543"
+        }
+      },
+      {
+        "id": "code:community",
+        "assertion": "code.runtime",
+        "status": "VERIFIED",
+        "reason": "runtime code hash verified",
+        "details": {
+          "address": "0x3333333333333333333333333333333333333333",
+          "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871",
+          "actualHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871"
+        }
+      },
+      {
+        "id": "code:safe-erc20",
+        "assertion": "code.runtime",
+        "status": "VERIFIED",
+        "reason": "runtime code hash verified",
+        "details": {
+          "address": "0x4444444444444444444444444444444444444444",
+          "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expectedHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba",
+          "actualHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba"
+        }
+      },
+      {
+        "id": "token:decimals",
+        "assertion": "token.decimals",
+        "status": "VERIFIED",
+        "reason": "token decimals verified",
+        "details": {
+          "expected": 18,
+          "actual": 18
+        }
+      },
+      {
+        "id": "wallet:recipient",
+        "assertion": "wallet.delta",
+        "status": "VERIFIED",
+        "reason": "wallet delta verified",
+        "details": {
+          "start": "1000",
+          "end": "1010",
+          "actualDelta": "10",
+          "expectedDelta": "10"
+        }
+      },
+      {
+        "id": "state:bootstrap-complete",
+        "assertion": "state.assertion",
+        "status": "VERIFIED",
+        "reason": "state assertion verified",
+        "details": {
+          "expected": "3",
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000003"
+        }
+      },
+      {
+        "id": "state:credit-available",
+        "assertion": "state.assertion",
+        "status": "VERIFIED",
+        "reason": "state assertion verified",
+        "details": {
+          "expected": true,
+          "actual": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        }
+      },
+      {
+        "id": "chain:recheck",
+        "assertion": "chain.recheck",
+        "status": "VERIFIED",
+        "reason": "chain and pinned hashes unchanged after evidence collection"
+      }
+    ],
+    "counts": {
+      "verified": 15,
+      "failed": 0,
+      "incomplete": 1,
+      "rpcCalls": 25
+    },
+    "transcript": {
+      "started": "2026-12-09T23:35:27.121Z",
+      "requestedMethods": [
+        "eth_chainId",
+        "eth_getBlockByNumber",
+        "eth_getBlockByNumber",
+        "eth_getBlockByNumber",
+        "eth_getTransactionByHash",
+        "eth_getTransactionByHash",
+        "eth_getTransactionReceipt",
+        "eth_getBlockByNumber",
+        "eth_getTransactionByHash",
+        "eth_getTransactionReceipt",
+        "eth_getBlockByNumber",
+        "eth_getCode",
+        "eth_getCode",
+        "eth_getCode",
+        "eth_call",
+        "eth_call",
+        "eth_call",
+        "eth_call",
+        "eth_call",
+        "eth_chainId",
+        "eth_getBlockByNumber",
+        "eth_getBlockByNumber",
+        "eth_getBlockByHash",
+        "eth_getBlockByNumber",
+        "eth_getBlockByHash"
+      ],
+      "calls": [
+        {
+          "id": 1,
+          "method": "eth_chainId",
+          "params": [],
+          "durationMs": 0.019521,
+          "rawResponseSha256": "82ecccd9b61f57b995f83d15e57ee9dd56691d7110ed2bd8c209a6a7f6b2fd56",
+          "responseSha256": "0e29ce253f76e39730a33c22ddfb9153942291fbaf36b17af7b3770526ce1d3b",
+          "normalizedResponse": {
+            "result": "0x7a69"
+          }
+        },
+        {
+          "id": 2,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x0",
+            false
+          ],
+          "durationMs": 0.011733,
+          "rawResponseSha256": "ce07da1cb5a2912804964b7adc12eafc6d2842d275f1e237c9d4ffaeb5c7464c",
+          "responseSha256": "6f5a058af799e828f16b246585ce232cbc2be0c57c59380ba6341c3db4299468",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "number": "0x0",
+              "gasLimit": "0x1c9c380",
+              "transactions": []
+            }
+          }
+        },
+        {
+          "id": 3,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xa",
+            false
+          ],
+          "durationMs": 0.024085,
+          "rawResponseSha256": "878947bd61f2427bc27738d31d911d04c619e718e93c01087dafc6d5fbb8020d",
+          "responseSha256": "f76caa77d1803c2b92f5287fc53b68d1d88c51c1c23d64150308ab22feaa6515",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "number": "0xa",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0101010101010101010101010101010101010101010101010101010101010101",
+                "0x0202020202020202020202020202020202020202020202020202020202020202"
+              ]
+            }
+          }
+        },
+        {
+          "id": 4,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xc",
+            false
+          ],
+          "durationMs": 0.012178,
+          "rawResponseSha256": "6019dc9ba61ce20a3b7d79e76777b98b0a5180738d0461551a42c7b3831de97e",
+          "responseSha256": "c36fa3b87b9cbf43e9ed5947b1fe2a6f285057f32898da957bbbfc4e35241b47",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": "0xc",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0303030303030303030303030303030303030303030303030303030303030303"
+              ]
+            }
+          }
+        },
+        {
+          "id": 5,
+          "method": "eth_getTransactionByHash",
+          "params": [
+            "0x0101010101010101010101010101010101010101010101010101010101010101"
+          ],
+          "durationMs": 0.012884,
+          "rawResponseSha256": "08f5625f7eacad237c19d1996bb34589e2bb6d60e7c205b81e4c7b066e2faa3e",
+          "responseSha256": "ff9c534d8448cd26fb0c3076ac8e5b6fcf4d3537e8d4a5249e4bec6d56664582",
+          "normalizedResponse": {
+            "result": null
+          }
+        },
+        {
+          "id": 6,
+          "method": "eth_getTransactionByHash",
+          "params": [
+            "0x0202020202020202020202020202020202020202020202020202020202020202"
+          ],
+          "durationMs": 0.012463,
+          "rawResponseSha256": "4f05bf3225e3e349ea5f9fe05bd3e7f958a6c8b9d6f2994b41e7fb4a6d6299bd",
+          "responseSha256": "a89390a1142836e0725a64a788c93931006509bd95f88797d81232f5e14aed7d",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+              "from": "0x1111111111111111111111111111111111111111",
+              "to": null,
+              "input": "0x6002",
+              "gas": "0x2dc6c0",
+              "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "blockNumber": "0xa",
+              "transactionIndex": "0x1"
+            }
+          }
+        },
+        {
+          "id": 7,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x0202020202020202020202020202020202020202020202020202020202020202"
+          ],
+          "durationMs": 0.016331,
+          "rawResponseSha256": "291347c4e5e226d5426341eee3c814347d2985057f3cbdd899a7378a9cb35073",
+          "responseSha256": "13a734da50e6dfcc81c0b939cb65f53185819920e8b71f5e096ed8b9491645c5",
+          "normalizedResponse": {
+            "result": {
+              "transactionHash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+              "transactionIndex": "0x1",
+              "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "blockNumber": "0xa",
+              "status": "0x1",
+              "gasUsed": "0x124f80",
+              "contractAddress": "0x3333333333333333333333333333333333333333"
+            }
+          }
+        },
+        {
+          "id": 8,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xa",
+            true
+          ],
+          "durationMs": 0.009337,
+          "rawResponseSha256": "3daaca93ad2e470745b4f07293d2423f634b813d6d0aa890e24141e08dd1e4e7",
+          "responseSha256": "f76caa77d1803c2b92f5287fc53b68d1d88c51c1c23d64150308ab22feaa6515",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "number": "0xa",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0101010101010101010101010101010101010101010101010101010101010101",
+                "0x0202020202020202020202020202020202020202020202020202020202020202"
+              ]
+            }
+          }
+        },
+        {
+          "id": 9,
+          "method": "eth_getTransactionByHash",
+          "params": [
+            "0x0303030303030303030303030303030303030303030303030303030303030303"
+          ],
+          "durationMs": 0.01127,
+          "rawResponseSha256": "353397b51da06bfa465d28519a8fcb591cff7ef205d366be9497e3103a1312b5",
+          "responseSha256": "87013b22cc4a5814852103aa1a9d96eb32758076fc3b6df478e1d68967c1e365",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+              "from": "0x1111111111111111111111111111111111111111",
+              "to": "0x3333333333333333333333333333333333333333",
+              "input": "0xdeadbeef",
+              "gas": "0x2dc6c0",
+              "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "blockNumber": "0xc",
+              "transactionIndex": "0x0"
+            }
+          }
+        },
+        {
+          "id": 10,
+          "method": "eth_getTransactionReceipt",
+          "params": [
+            "0x0303030303030303030303030303030303030303030303030303030303030303"
+          ],
+          "durationMs": 0.009559,
+          "rawResponseSha256": "75c1c5bbfd8dc1767f690288ddc0a7f912a1ecd6bbadb243ec3b416b200eb5af",
+          "responseSha256": "9704349b5e88c767100caa5fc9bc6be4110b45ce399a7f53b2b867dc177406c6",
+          "normalizedResponse": {
+            "result": {
+              "transactionHash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+              "transactionIndex": "0x0",
+              "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "blockNumber": "0xc",
+              "status": "0x1",
+              "gasUsed": "0x124f80",
+              "contractAddress": null
+            }
+          }
+        },
+        {
+          "id": 11,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xc",
+            true
+          ],
+          "durationMs": 0.011033,
+          "rawResponseSha256": "d47919f90ac81304cc3b1ce402900c66690ad03790a4fe253547527357361929",
+          "responseSha256": "c36fa3b87b9cbf43e9ed5947b1fe2a6f285057f32898da957bbbfc4e35241b47",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": "0xc",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0303030303030303030303030303030303030303030303030303030303030303"
+              ]
+            }
+          }
+        },
+        {
+          "id": 12,
+          "method": "eth_getCode",
+          "params": [
+            "0x2222222222222222222222222222222222222222",
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "durationMs": 0.011501,
+          "rawResponseSha256": "a1b03900f7c7ced0dd777cc3e30a7bb1936cf4a3060337141f33a3ab7dcc0a17",
+          "responseSha256": "7c9b13b95aa829722826e8569ae781c62beb6bba44166f64edf2582f9e5f89a8",
+          "normalizedResponse": {
+            "result": "0x6001"
+          }
+        },
+        {
+          "id": 13,
+          "method": "eth_getCode",
+          "params": [
+            "0x3333333333333333333333333333333333333333",
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "durationMs": 0.010831,
+          "rawResponseSha256": "2fc9c5a325c0b47ee5044766918b8262a50657fa9b08fc92c25c374db7eda33a",
+          "responseSha256": "65bd80e7c705c87cbdd9d73d72829815b042cafee4ea2043c3dc6100c05627d9",
+          "normalizedResponse": {
+            "result": "0x6002"
+          }
+        },
+        {
+          "id": 14,
+          "method": "eth_getCode",
+          "params": [
+            "0x4444444444444444444444444444444444444444",
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "durationMs": 0.009879,
+          "rawResponseSha256": "6294707473c39867fbce395c7d999610d0e05b9744080e28945b0b8aa51f6ea6",
+          "responseSha256": "9d0cbc10d8fd4355180636a300f390bb224d72c4db803b5f734eec0b811a80f8",
+          "normalizedResponse": {
+            "result": "0x6003"
+          }
+        },
+        {
+          "id": 15,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x2222222222222222222222222222222222222222",
+              "data": "0x313ce567"
+            },
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "durationMs": 0.01475,
+          "rawResponseSha256": "fe53266c99006cf1f697ec3e34915438adef77da6acd106f9eb34f189386f2e6",
+          "responseSha256": "2aae8528149f223bdfb1192fc5198615c523e5fd49874e5d1b721bf2e47e4c3b",
+          "normalizedResponse": {
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000012"
+          }
+        },
+        {
+          "id": 16,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x2222222222222222222222222222222222222222",
+              "data": "0x70a082310000000000000000000000006666666666666666666666666666666666666666"
+            },
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "durationMs": 0.013113,
+          "rawResponseSha256": "8a05fc8ef0ac99757c3257eb1b82de8b014318866e14931c883bf2645f793f84",
+          "responseSha256": "cae52e49a2e0477f5a27772ffbc5f6df641e9402081195f47ff2b87b6b49df21",
+          "normalizedResponse": {
+            "result": "0x00000000000000000000000000000000000000000000000000000000000003e8"
+          }
+        },
+        {
+          "id": 17,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x2222222222222222222222222222222222222222",
+              "data": "0x70a082310000000000000000000000006666666666666666666666666666666666666666"
+            },
+            "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "durationMs": 0.013976,
+          "rawResponseSha256": "11378fd6bd0c413fc4520131507bcc20b338b5b8d7a2a544f7580c104c15a686",
+          "responseSha256": "a0103673f4a701d0261217c721f7b4418edc4436b02163d9396c26269be1eebe",
+          "normalizedResponse": {
+            "result": "0x00000000000000000000000000000000000000000000000000000000000003f2"
+          }
+        },
+        {
+          "id": 18,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x3333333333333333333333333333333333333333",
+              "data": "0x12345678"
+            },
+            "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "durationMs": 0.018472,
+          "rawResponseSha256": "08a21844f1d6c9d345f2b55e8b7b30bc32aa0de192bf4f5010111edcf86f488d",
+          "responseSha256": "accc886a519619b60696ee5e324d17a1fcbc23029d29a1438566ada7871c8bd2",
+          "normalizedResponse": {
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000003"
+          }
+        },
+        {
+          "id": 19,
+          "method": "eth_call",
+          "params": [
+            {
+              "to": "0x3333333333333333333333333333333333333333",
+              "data": "0x87654321"
+            },
+            "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "durationMs": 0.011865,
+          "rawResponseSha256": "0b2c8d7e6890de8c08f3172efcacdb14dffa0db4bb2dd7f718fb7d7394f48b1e",
+          "responseSha256": "b220863f7f962edba59612dd262776eb3536f1b6c0c0f60aa140ee7017712205",
+          "normalizedResponse": {
+            "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        },
+        {
+          "id": 20,
+          "method": "eth_chainId",
+          "params": [],
+          "durationMs": 0.009293,
+          "rawResponseSha256": "4a3a0475427d97d674831c0e7621273b4f35d614f934ba901239f9e22993b675",
+          "responseSha256": "0e29ce253f76e39730a33c22ddfb9153942291fbaf36b17af7b3770526ce1d3b",
+          "normalizedResponse": {
+            "result": "0x7a69"
+          }
+        },
+        {
+          "id": 21,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0x0",
+            false
+          ],
+          "durationMs": 0.009888,
+          "rawResponseSha256": "47a534122ad2bdea0aeb2015490255c2c5df9aa9fc7a2e6380ca5adbaba76d16",
+          "responseSha256": "6f5a058af799e828f16b246585ce232cbc2be0c57c59380ba6341c3db4299468",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "number": "0x0",
+              "gasLimit": "0x1c9c380",
+              "transactions": []
+            }
+          }
+        },
+        {
+          "id": 22,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xa",
+            false
+          ],
+          "durationMs": 0.011132,
+          "rawResponseSha256": "5d4885daf821a01389eb51bafeb0965d83627ec36808982076b09b7c7e2c8394",
+          "responseSha256": "f76caa77d1803c2b92f5287fc53b68d1d88c51c1c23d64150308ab22feaa6515",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "number": "0xa",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0101010101010101010101010101010101010101010101010101010101010101",
+                "0x0202020202020202020202020202020202020202020202020202020202020202"
+              ]
+            }
+          }
+        },
+        {
+          "id": 23,
+          "method": "eth_getBlockByHash",
+          "params": [
+            "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            false
+          ],
+          "durationMs": 0.038942,
+          "rawResponseSha256": "36d344cf32ee495fc2b2094387a3c6aefe862be505db9196ff1f47fdbe45e8c6",
+          "responseSha256": "f76caa77d1803c2b92f5287fc53b68d1d88c51c1c23d64150308ab22feaa6515",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "number": "0xa",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0101010101010101010101010101010101010101010101010101010101010101",
+                "0x0202020202020202020202020202020202020202020202020202020202020202"
+              ]
+            }
+          }
+        },
+        {
+          "id": 24,
+          "method": "eth_getBlockByNumber",
+          "params": [
+            "0xc",
+            false
+          ],
+          "durationMs": 0.008886,
+          "rawResponseSha256": "c25e37c1ee50890ac535800ec894abe842be321dda35cdc19fd49388df8118ab",
+          "responseSha256": "c36fa3b87b9cbf43e9ed5947b1fe2a6f285057f32898da957bbbfc4e35241b47",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": "0xc",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0303030303030303030303030303030303030303030303030303030303030303"
+              ]
+            }
+          }
+        },
+        {
+          "id": 25,
+          "method": "eth_getBlockByHash",
+          "params": [
+            "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            false
+          ],
+          "durationMs": 0.008842,
+          "rawResponseSha256": "a18a27ef1cfdaa8683daddb51b3e9da1c65fd4f0afa9e3293c38663b8118cdb4",
+          "responseSha256": "c36fa3b87b9cbf43e9ed5947b1fe2a6f285057f32898da957bbbfc4e35241b47",
+          "normalizedResponse": {
+            "result": {
+              "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "number": "0xc",
+              "gasLimit": "0x1c9c380",
+              "transactions": [
+                "0x0303030303030303030303030303030303030303030303030303030303030303"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "limitations": [
+      "This verifies manager-pinned evidence, not all protocol semantics or owner approval.",
+      "Build/source/compiler/linker provenance is supplied trusted input; chain runtime-code equality is verified separately.",
+      "Factory provenance requires debug_traceTransaction callTracer CREATE/CREATE2 evidence naming the created address.",
+      "Wallet attribution within a block is unsupported and is INCOMPLETE when requested.",
+      "State decoding is limited to the documented ABI types in the policy schema."
+    ]
+  },
+  "checks": {
+    "reasonFound": true,
+    "categoriesFound": true,
+    "noMutating": true,
+    "noFullVerifiedOnFailure": true,
+    "inputsUnchanged": true,
+    "transportGuarded": true,
+    "transcriptErrorRecorded": true,
+    "transportCalls": 25
+  }
+}

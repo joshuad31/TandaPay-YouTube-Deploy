@@ -1,0 +1,334 @@
+{
+  "label": "SYNTHETIC / NOT APPROVED / NON-PROTOCOL-RESULT",
+  "runLabel": "after",
+  "candidateRoot": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Receipt-Verifier-2026-12-09/work",
+  "expectationSha256": "2f181b37b86c6c0815c66b78b73232ab90c83b2f357ab01448cf86ffd26e7898",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "verdicts": [
+    {
+      "id": "positive-control",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/positive-control.json",
+      "artifactSha256": "2bfa6432247cf7967eb19c5263349955b51c29d12f1140f47d2fa334dced3579"
+    },
+    {
+      "id": "wallet-delta-negative-pass",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-negative-pass.json",
+      "artifactSha256": "0400b31ef6f2beb1383bad926590dc73838e51cfa07e1e9abaab9593d49d9fdb"
+    },
+    {
+      "id": "wallet-delta-zero-pass",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-zero-pass.json",
+      "artifactSha256": "c1b3c21f0fa6c773695d66c80ab52c6f8f695c1af5223cd735e1379cf281b474"
+    },
+    {
+      "id": "wallet-delta-positive-pass",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-positive-pass.json",
+      "artifactSha256": "5495ac2febd6f1cb0c9c7923b2dc74f0d90643484e757bc54324d54d3550da28"
+    },
+    {
+      "id": "wallet-delta-negative-large-pass",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-negative-large-pass.json",
+      "artifactSha256": "fce693e01833117283e12a165578e4adf035cc48ae1395699332aef1fb925a53"
+    },
+    {
+      "id": "wallet-delta-negative-mismatch",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "wallet delta mismatch",
+      "actualReason": "wallet delta mismatch",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-negative-mismatch.json",
+      "artifactSha256": "fe40e9a09b4f324d6d55db0466b93791570a559f204a3c59cf5b58a58f3f70a3"
+    },
+    {
+      "id": "wallet-delta-unsafe-json-number",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "exact quantity must be a decimal string or canonical quantity",
+      "actualReason": "exact quantity must be a decimal string or canonical quantity",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-delta-unsafe-json-number.json",
+      "artifactSha256": "18ca0fb5f32dcaf68df4b6700e71809231a85d116010d534cc4b469a5a0f2b9d"
+    },
+    {
+      "id": "wallet-negative-balance",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "quantity must be positive",
+      "actualReason": "quantity must be positive",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/wallet-negative-balance.json",
+      "artifactSha256": "4848d8e14c8410a62735e6758495d442b6e9299aba35eba05a6772a8d3570f22"
+    },
+    {
+      "id": "rpc-tx-index-valid",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/rpc-tx-index-valid.json",
+      "artifactSha256": "1fd0a5c5b7c55ea2bc715c1056fa87a4c76dec50719911dbd0e9f1b3733da534"
+    },
+    {
+      "id": "rpc-tx-index-mismatch",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction index mismatch",
+      "actualReason": "transaction index mismatch",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/rpc-tx-index-mismatch.json",
+      "artifactSha256": "96e247b1766a5e0f9496e729c66024d2467ee49de96a9afa4b361850374c92cd"
+    },
+    {
+      "id": "rpc-tx-index-missing",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "transaction index missing",
+      "actualReason": "transaction index missing",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/rpc-tx-index-missing.json",
+      "artifactSha256": "ff45e2dc0a5495f865bde9245ed56f85d8bf04aa464142fa2fb8282aeee15969"
+    },
+    {
+      "id": "rpc-tx-index-malformed",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "transaction index is not a canonical RPC quantity",
+      "actualReason": "transaction index is not a canonical RPC quantity",
+      "expectedChecks": {},
+      "actualChecks": {
+        "transportCalls": 27
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/rpc-tx-index-malformed.json",
+      "artifactSha256": "efb53a06f04ac865fc01782818dcb16da5d30ab0827662b58ba7a6fb2b63f8c7"
+    },
+    {
+      "id": "http-deadline-aborts-socket",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "RPC timeout",
+      "actualReason": "RPC timeout",
+      "expectedChecks": {
+        "socketClosed": true,
+        "responseClosed": true,
+        "requestCount": 1,
+        "cliExited": true,
+        "boundedExit": true
+      },
+      "actualChecks": {
+        "cliExited": true,
+        "boundedExit": true,
+        "socketClosed": true,
+        "responseClosed": true,
+        "requestCount": 1,
+        "returnedAfterMs": 186.348811,
+        "timedOut": false,
+        "stderr": ""
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/http-deadline-aborts-socket.json",
+      "artifactSha256": "1684bda9a82e91750abd77d852e0cc8682b7e0736617da861efb395e21cf002b"
+    },
+    {
+      "id": "ipv6-loopback-accepted",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "literal loopback endpoint accepted",
+      "actualReason": "literal loopback endpoint accepted",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/ipv6-loopback-accepted.json",
+      "artifactSha256": "89f9753522addb2baeaf4a0d569b2c55a1798848997aea3fd04ff72f75c5d043"
+    },
+    {
+      "id": "ipv4-loopback-accepted",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "literal loopback endpoint accepted",
+      "actualReason": "literal loopback endpoint accepted",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/ipv4-loopback-accepted.json",
+      "artifactSha256": "4bf67738b0bb2214af1b0b2df0ae0241fbcc5f9f96d4d5c424eb54ef024cd088"
+    },
+    {
+      "id": "localhost-accepted",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "literal loopback endpoint accepted",
+      "actualReason": "literal loopback endpoint accepted",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/localhost-accepted.json",
+      "artifactSha256": "df431935da372c1f7d9d9de1bc6621fecb08ccc06d3039c455aadc8a23b2a744"
+    },
+    {
+      "id": "ipv6-nonloopback-rejected",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/ipv6-nonloopback-rejected.json",
+      "artifactSha256": "1ac19af4afb0574d53c6e40fad52826199fd9ce24cd344e0b3e1545df1528c45"
+    },
+    {
+      "id": "ipv4-nonloopback-rejected",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/ipv4-nonloopback-rejected.json",
+      "artifactSha256": "ca94a8427d493b6c81930f0e6a3599dc1dc19078a8022ffe62c3c747087cf6ac"
+    },
+    {
+      "id": "endpoint-credentials-rejected",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/endpoint-credentials-rejected.json",
+      "artifactSha256": "eebb34b85a817c368a84e5bd13a49960eb425900f55a06ded2e2bf4af8160fa2"
+    },
+    {
+      "id": "endpoint-query-rejected",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/endpoint-query-rejected.json",
+      "artifactSha256": "70dbd956c967e908faf8855c31f5fff413c58e6e1dfd0c205a549d1dd4d5c5a4"
+    },
+    {
+      "id": "endpoint-fragment-rejected",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "expectedChecks": {
+        "transportCalls": 0
+      },
+      "actualChecks": {
+        "transportCalls": 0
+      },
+      "passed": true,
+      "artifact": "evidence/manager-review-fixtures-after/endpoint-fragment-rejected.json",
+      "artifactSha256": "ac2c65855f8944541145e08f80598de7e2ffefaf416f703dcd790790061f1cd7"
+    }
+  ]
+}

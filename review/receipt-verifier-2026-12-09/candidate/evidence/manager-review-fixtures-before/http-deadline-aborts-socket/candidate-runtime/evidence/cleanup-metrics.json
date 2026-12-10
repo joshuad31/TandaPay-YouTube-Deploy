@@ -1,0 +1,9 @@
+{
+  "label": "SYNTHETIC / NON-PROTOCOL-RESULT",
+  "mainReturned": true,
+  "mainExitCode": 1,
+  "returnedAfterMs": 188.26649600000002,
+  "requestCount": 1,
+  "socketClosed": false,
+  "responseClosed": false
+}

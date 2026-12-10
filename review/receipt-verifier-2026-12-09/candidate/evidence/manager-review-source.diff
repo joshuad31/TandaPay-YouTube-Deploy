@@ -1,0 +1,113 @@
+diff -ru work/checkpoints/pre-manager-review-2026-12-09/src/rpc.mjs work/src/rpc.mjs
+--- work/checkpoints/pre-manager-review-2026-12-09/src/rpc.mjs	2026-12-09 22:10:52.067746696 +0000
++++ work/src/rpc.mjs	2026-12-09 23:35:17.350583915 +0000
+@@ -20,7 +20,7 @@
+   try { url = new URL(urlString); } catch {
+     throw new EvidenceError('FAIL', 'RPC endpoint must use a literal loopback host', 'transport.endpoint', 'ENDPOINT');
+   }
+-  if (!['http:', 'https:'].includes(url.protocol) || !['127.0.0.1', '::1', 'localhost'].includes(url.hostname) ||
++  if (!['http:', 'https:'].includes(url.protocol) || !['127.0.0.1', '::1', 'localhost'].includes(url.hostname.replace(/^\[|\]$/g, '')) ||
+       url.username || url.password || url.hash || url.search) {
+     throw new EvidenceError('FAIL', 'RPC endpoint must use a literal loopback host', 'transport.endpoint', 'ENDPOINT');
+   }
+@@ -101,22 +101,59 @@
+   return new Promise((resolve, reject) => {
+     const target = new URL(url);
+     const requester = target.protocol === 'https:' ? https : http;
+-    const req = requester.request(target, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } }, res => {
+-      const chunks = [];
+-      let bytes = 0;
+-      res.on('data', chunk => {
+-        bytes += chunk.length;
+-        if (bytes > maxResponseBytes) {
+-          req.destroy(new EvidenceError('INCOMPLETE', 'RPC response exceeds size bound', 'transport.size', 'RPC_SIZE'));
+-          return;
+-        }
+-        chunks.push(chunk);
++    const controller = new AbortController();
++    let req;
++    let res;
++    let settled = false;
++    let timer;
++    const cleanup = () => {
++      clearTimeout(timer);
++      controller.abort();
++      req?.destroy();
++      res?.destroy();
++      queueMicrotask(() => {
++        req?.removeListener('error', onError);
++        res?.removeListener('error', onError);
++        res?.removeListener('data', onData);
++        res?.removeListener('end', onEnd);
+       });
+-      res.on('end', () => resolve({ status: res.statusCode, text: Buffer.concat(chunks).toString('utf8') }));
+-      res.on('error', reject);
+-    });
+-    req.setTimeout(timeoutMs, () => req.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })));
+-    req.on('error', reject);
+-    req.end(body);
++    };
++    const fail = error => {
++      if (settled) return;
++      settled = true;
++      cleanup();
++      reject(error);
++    };
++    const succeed = value => {
++      if (settled) return;
++      settled = true;
++      cleanup();
++      resolve(value);
++    };
++    const onError = error => fail(error);
++    const onData = chunk => {
++      bytes += chunk.length;
++      if (bytes > maxResponseBytes) {
++        fail(new EvidenceError('INCOMPLETE', 'RPC response exceeds size bound', 'transport.size', 'RPC_SIZE'));
++        return;
++      }
++      chunks.push(chunk);
++    };
++    const onEnd = () => succeed({ status: res.statusCode, text: Buffer.concat(chunks).toString('utf8') });
++    const chunks = [];
++    let bytes = 0;
++    timer = setTimeout(() => fail(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })), timeoutMs);
++    try {
++      req = requester.request(target, { method: 'POST', signal: controller.signal, headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } }, response => {
++        res = response;
++        res.on('data', onData);
++        res.on('end', onEnd);
++        res.on('error', onError);
++      });
++      req.on('error', onError);
++      req.end(body);
++    } catch (error) {
++      fail(error);
++    }
+   });
+ }
+diff -ru work/checkpoints/pre-manager-review-2026-12-09/src/transactions.mjs work/src/transactions.mjs
+--- work/checkpoints/pre-manager-review-2026-12-09/src/transactions.mjs	2026-12-09 22:14:56.615944935 +0000
++++ work/src/transactions.mjs	2026-12-09 23:35:09.969507801 +0000
+@@ -74,6 +74,9 @@
+   if (indices.length !== 1) throw new EvidenceError('FAIL', 'transaction not included in claimed block', 'transaction');
+   expectEqual(indices[0], Number(BigInt(claim.transactionIndex)), 'transaction index mismatch', 'transaction');
+   expectEqual(indices[0], Number(BigInt(expected.transactionIndex)), 'transaction index mismatch', 'transaction');
++  if (!Object.hasOwn(tx, 'transactionIndex') || tx.transactionIndex === null || tx.transactionIndex === undefined) throw new EvidenceError('INCOMPLETE', 'transaction index missing', 'transaction', 'RPC_MISSING');
++  const rpcTransactionIndex = rpcQuantity(tx.transactionIndex, 'transaction index', 'transaction');
++  expectEqual(rpcTransactionIndex, BigInt(expected.transactionIndex), 'transaction index mismatch', 'transaction');
+   expectEqual(rpcQuantity(receipt.transactionIndex), BigInt(expected.transactionIndex), 'receipt transaction index mismatch', 'transaction');
+   expectEqual(tx.from.toLowerCase(), expected.from, 'transaction sender mismatch', 'transaction');
+   expectEqual(tx.to === null ? null : tx.to.toLowerCase(), expected.to, 'transaction target mismatch', 'transaction');
+diff -ru work/checkpoints/pre-manager-review-2026-12-09/src/util.mjs work/src/util.mjs
+--- work/checkpoints/pre-manager-review-2026-12-09/src/util.mjs	2026-12-09 22:11:50.992538651 +0000
++++ work/src/util.mjs	2026-12-09 23:35:09.965507760 +0000
+@@ -61,7 +61,7 @@
+ }
+ 
+ function normalizeQuantity(value, name, assertion, allowNegative = false) {
+-  if (typeof value === 'string' && /^-?[0-9]+$/.test(value) && value.startsWith('-')) throw new EvidenceError('FAIL', 'quantity must be positive', assertion, 'QUANTITY');
++  if (!allowNegative && typeof value === 'string' && /^-?[0-9]+$/.test(value) && value.startsWith('-')) throw new EvidenceError('FAIL', 'quantity must be positive', assertion, 'QUANTITY');
+   if (typeof value !== 'string' || !(allowNegative ? /^(0|-?[1-9][0-9]*)$/ : DECIMAL).test(value)) {
+     throw new EvidenceError('FAIL', 'exact quantity must be a decimal string or canonical quantity', assertion, 'QUANTITY');
+   }

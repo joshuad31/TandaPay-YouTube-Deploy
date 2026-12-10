@@ -1,0 +1,389 @@
+{
+  "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT",
+  "expectationSha256": "f40bbafaef55c0b282ed3e91552143d82787226e4c4814b81cb889dc9cca69e5",
+  "total": 38,
+  "passed": 38,
+  "failed": 0,
+  "verdicts": [
+    {
+      "id": "complete-valid",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "passed": true,
+      "artifact": "evidence/fixtures/complete-valid.json",
+      "artifactSha256": "0d1ad7485caad011e1bf2ad6f9b4848cca5b0c18e36aaab56560492ed8737183"
+    },
+    {
+      "id": "direct-creation-valid",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "direct creation receipt",
+      "actualReason": "all required assertions verified",
+      "passed": true,
+      "artifact": "evidence/fixtures/direct-creation-valid.json",
+      "artifactSha256": "6eb3383baed9ee7703cb69053e89ab7702d316c590ce5074ee07b2686932a380"
+    },
+    {
+      "id": "factory-provenance-valid",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "factory provenance",
+      "actualReason": "all required assertions verified",
+      "passed": true,
+      "artifact": "evidence/fixtures/factory-provenance-valid.json",
+      "artifactSha256": "33b6d737492263b2b6dd5cffa8aff663f0d3775349117b6475c91f439f703027"
+    },
+    {
+      "id": "wrong-genesis",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "genesis hash mismatch",
+      "actualReason": "genesis hash mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-genesis.json",
+      "artifactSha256": "476b46bea480789eb5113db003128b2590b9676a1b0c8471f5a262744f434153"
+    },
+    {
+      "id": "wrong-build-hash",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "build input hash mismatch",
+      "actualReason": "build input hash mismatch: sourceTreeHash",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-build-hash.json",
+      "artifactSha256": "4078043b94af715c3af9c1096eb8280dcc03b30402c72891a60b75586d8e178f"
+    },
+    {
+      "id": "missing-transaction",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "transaction not found",
+      "actualReason": "transaction not found",
+      "passed": true,
+      "artifact": "evidence/fixtures/missing-transaction.json",
+      "artifactSha256": "33664477abf654c36bccfabe72fd69920489bc33a8575f364d43769fa5d9733d"
+    },
+    {
+      "id": "pending-transaction",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "receipt not mined",
+      "actualReason": "receipt not mined",
+      "passed": true,
+      "artifact": "evidence/fixtures/pending-transaction.json",
+      "artifactSha256": "081ba80c21e950723d3443023cb0912b9bb3dd82439a7aeec78e840b3b0efc98"
+    },
+    {
+      "id": "reverted-transaction",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction reverted",
+      "actualReason": "transaction reverted",
+      "passed": true,
+      "artifact": "evidence/fixtures/reverted-transaction.json",
+      "artifactSha256": "e3d00b4359f6bfc00b3bf7fd59c9597369b07283795cf5895cc4afd81384e7cc"
+    },
+    {
+      "id": "duplicate-hash",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "duplicate transaction hash",
+      "actualReason": "duplicate transaction hash",
+      "passed": true,
+      "artifact": "evidence/fixtures/duplicate-hash.json",
+      "artifactSha256": "008317186e69b30ae1f19ce4a11d05e6b39eaf4def795ac95667dbc837812962"
+    },
+    {
+      "id": "duplicate-operation",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "duplicate operation",
+      "actualReason": "duplicate operation",
+      "passed": true,
+      "artifact": "evidence/fixtures/duplicate-operation.json",
+      "artifactSha256": "e86ddd2f05b871abfd7bf39017931b7172af10bb47b09764daaca88cac466959"
+    },
+    {
+      "id": "wrong-sender",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction sender mismatch",
+      "actualReason": "transaction sender mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-sender.json",
+      "artifactSha256": "4d43b08791d649e7178af4a9d211f59b82baea9359af6b00cb2939a2835a7959"
+    },
+    {
+      "id": "wrong-target",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction target mismatch",
+      "actualReason": "transaction target mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-target.json",
+      "artifactSha256": "16f3b97e9a145f8c44eec2d51ad6ecff2d1ead3d6c8a71f883b4e6856c02cbbc"
+    },
+    {
+      "id": "wrong-input",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction input mismatch",
+      "actualReason": "transaction input mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-input.json",
+      "artifactSha256": "c67970dc8e9a1faba6c4887000831f1570068590ac87e45855535c5f9638af4b"
+    },
+    {
+      "id": "transaction-not-claimed-block",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction not included in claimed block",
+      "actualReason": "transaction not included in claimed block",
+      "passed": true,
+      "artifact": "evidence/fixtures/transaction-not-claimed-block.json",
+      "artifactSha256": "7a5397cb0aa9dfd5dfe3f444665e3903608f1c42a710de59490372a3a29b276b"
+    },
+    {
+      "id": "wrong-receipt-block-hash",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "receipt block hash mismatch",
+      "actualReason": "receipt block hash mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-receipt-block-hash.json",
+      "artifactSha256": "3702ef34be2b31bb93500f1192baa5a239857f7e359c226ac61fba7385fa98e5"
+    },
+    {
+      "id": "reorg-between-reads",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "pinned block changed during verification",
+      "actualReason": "pinned block changed during verification",
+      "passed": true,
+      "artifact": "evidence/fixtures/reorg-between-reads.json",
+      "artifactSha256": "ba09ab227d94d924c7737f454eba0465b5cb2a3034db94cae3257101ebdb9d0f"
+    },
+    {
+      "id": "claimed-versus-rpc-gas",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "submitted gas limit mismatch",
+      "actualReason": "submitted gas limit mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/claimed-versus-rpc-gas.json",
+      "artifactSha256": "93909d0a35664f3ead0202c406a008027f81b4cd64c912d6a79b1c235cc35a1f"
+    },
+    {
+      "id": "actual-gas-over-cap",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "gas cap exceeded",
+      "actualReason": "gas cap exceeded",
+      "passed": true,
+      "artifact": "evidence/fixtures/actual-gas-over-cap.json",
+      "artifactSha256": "f6ebf902942d40d5e1e51fffc64c393c064422570546acdb3251f738a8d2b554"
+    },
+    {
+      "id": "negative-quantity",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "quantity must be positive",
+      "actualReason": "quantity must be positive",
+      "passed": true,
+      "artifact": "evidence/fixtures/negative-quantity.json",
+      "artifactSha256": "bd2104e1113999e3ecdfccee807ce9aa3d1203e0b203db1e3c2dd3c97c961227"
+    },
+    {
+      "id": "unsafe-number",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "exact quantity must be a decimal string or canonical quantity",
+      "actualReason": "exact quantity must be a decimal string or canonical quantity",
+      "passed": true,
+      "artifact": "evidence/fixtures/unsafe-number.json",
+      "artifactSha256": "70757028d6c957cb471f246036285e0d70952e521360f91abfd95204f6a4128a"
+    },
+    {
+      "id": "missing-bootstrap-complete-flag",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "required operation missing",
+      "actualReason": "required operation missing",
+      "passed": true,
+      "artifact": "evidence/fixtures/missing-bootstrap-complete-flag.json",
+      "artifactSha256": "985390035b2086b00ac8b085ec78e13ded17e3f37b084a1e2ce4699669ecc7fa"
+    },
+    {
+      "id": "unknown-operation",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "unknown operation",
+      "actualReason": "unknown operation",
+      "passed": true,
+      "artifact": "evidence/fixtures/unknown-operation.json",
+      "artifactSha256": "66354147786edd61ce23b50f44a792212a70fea672f134929c2525b27fa1fe6f"
+    },
+    {
+      "id": "wrong-library-code",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "runtime code hash mismatch",
+      "actualReason": "runtime code hash mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-library-code.json",
+      "artifactSha256": "c630d095fc8ac57032207f0af868f7dbf4a5fc595450f9fb41a695277ee23110"
+    },
+    {
+      "id": "missing-library-code",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "runtime code hash mismatch",
+      "actualReason": "runtime code hash mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/missing-library-code.json",
+      "artifactSha256": "e86d51f0568a0340d4119cfcd47f1b303a1eacb1aaf4c4c22ca61c842d63be68"
+    },
+    {
+      "id": "wrong-token-decimals",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "token decimals mismatch",
+      "actualReason": "token decimals mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-token-decimals.json",
+      "artifactSha256": "3c71328c691f3406c7d803fb5f5b8f94b9415252e3dcb4aa939cd313e962837d"
+    },
+    {
+      "id": "factory-provenance-unavailable",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "factory provenance unsupported",
+      "actualReason": "factory provenance unsupported",
+      "passed": true,
+      "artifact": "evidence/fixtures/factory-provenance-unavailable.json",
+      "artifactSha256": "b62b33d3ea845a95cc9d6c0d7d8ce8cc9f3d247c2e2bfb6952819ddb77fabab1"
+    },
+    {
+      "id": "wrong-wallet-delta",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "wallet delta mismatch",
+      "actualReason": "wallet delta mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-wallet-delta.json",
+      "artifactSha256": "53abda23ea9e5f5d61c7a76a57951af7aa3dca9bf2c61121ab94ebf79c6de571"
+    },
+    {
+      "id": "credit-without-wallet-transfer",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "wallet delta mismatch",
+      "actualReason": "wallet delta mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/credit-without-wallet-transfer.json",
+      "artifactSha256": "5292a2878e76fe6379653f20282fedd31f1fb5b692077b9255a54fa01d5fab65"
+    },
+    {
+      "id": "historical-state-unavailable",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "historical state unavailable",
+      "actualReason": "historical state unavailable",
+      "passed": true,
+      "artifact": "evidence/fixtures/historical-state-unavailable.json",
+      "artifactSha256": "7a7308eca1fb26fc7993f92263854ce0451cf172d25a6c1ea9db552daa938ae0"
+    },
+    {
+      "id": "ambiguous-same-block-attribution",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "per-transaction attribution unsupported",
+      "actualReason": "per-transaction attribution unsupported",
+      "passed": true,
+      "artifact": "evidence/fixtures/ambiguous-same-block-attribution.json",
+      "artifactSha256": "59f7979cb83aa0295bfbd344476035484870bcfde81d98d5b75a22be1070ad28"
+    },
+    {
+      "id": "incomplete-state-assertion",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "state assertion missing",
+      "actualReason": "state assertion missing",
+      "passed": true,
+      "artifact": "evidence/fixtures/incomplete-state-assertion.json",
+      "artifactSha256": "674c6ea7eb1116c3ea4c6e493f6c722a0b5a358bbbf17b3e910f2d0c74184bc8"
+    },
+    {
+      "id": "rpc-timeout",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "RPC timeout",
+      "actualReason": "RPC timeout",
+      "passed": true,
+      "artifact": "evidence/fixtures/rpc-timeout.json",
+      "artifactSha256": "335062d426f2e1a6eab494cd250ffbe3d795430e9c0c8c17f8d0cee444fe9d3f"
+    },
+    {
+      "id": "malformed-response",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "malformed RPC response",
+      "actualReason": "malformed RPC response",
+      "passed": true,
+      "artifact": "evidence/fixtures/malformed-response.json",
+      "artifactSha256": "f0826c81ce05c6f0d47d2e4936107410251a110cc3443d1947943aa0fedb3621"
+    },
+    {
+      "id": "nonloopback-endpoint",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC endpoint must use a literal loopback host",
+      "actualReason": "RPC endpoint must use a literal loopback host",
+      "passed": true,
+      "artifact": "evidence/fixtures/nonloopback-endpoint.json",
+      "artifactSha256": "b2d1021ae867d9fe07f9bb4857bf20127cbb8eeb8ee0313f4c08a404f5bda32d"
+    },
+    {
+      "id": "nonloopback-redirect",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "redirects are not permitted",
+      "actualReason": "redirects are not permitted",
+      "passed": true,
+      "artifact": "evidence/fixtures/nonloopback-redirect.json",
+      "artifactSha256": "111b2380fe6bdae526a003ee2db1b7393358926c28f8a7641fa8e30832253056"
+    },
+    {
+      "id": "attempted-mutating-rpc",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "RPC method is not allowlisted",
+      "actualReason": "RPC method is not allowlisted: eth_sendRawTransaction",
+      "passed": true,
+      "artifact": "evidence/fixtures/attempted-mutating-rpc.json",
+      "artifactSha256": "7f6442effdb4cc93e6c285bc2ded639df8f9ed7a2a85c515fbd65df5018d21ae"
+    },
+    {
+      "id": "read-only-input-output-confinement",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "output path escapes evidence directory",
+      "actualReason": "output path escapes evidence directory",
+      "passed": true,
+      "artifact": "evidence/fixtures/read-only-input-output-confinement.json",
+      "artifactSha256": "2635e84d94ad67750c53ebf1c54032a354222102bd8be32e8b435346e176d203"
+    },
+    {
+      "id": "wrong-direct-creation-address",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "creation address mismatch",
+      "actualReason": "creation address mismatch",
+      "passed": true,
+      "artifact": "evidence/fixtures/wrong-direct-creation-address.json",
+      "artifactSha256": "3d8e0d8f1f372390c5f057c366970317f248076f2edfb55e32c1236c79a7988c"
+    }
+  ]
+}

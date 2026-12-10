@@ -1,0 +1,47 @@
+{
+  "schema": "tandapay-receipt-verification/v1",
+  "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT unless independently supplied policy and chain evidence say otherwise",
+  "status": "FAIL",
+  "reason": "RPC endpoint must use a literal loopback host",
+  "started": "2026-12-09T22:07:21.707Z",
+  "finished": "2026-12-09T22:07:21.709Z",
+  "inputHashes": {
+    "policyActualSha256": "6378a526e3b04ecbd828d7fe88aa5180a9d2a135bdeb2a66bbb87a523ce41cd4",
+    "policyExpectedSha256": "6378a526e3b04ecbd828d7fe88aa5180a9d2a135bdeb2a66bbb87a523ce41cd4",
+    "reportSha256": "37fcc605144cb63093bf33a0cf2718b969d96b30ce37110cc4663ae9cdddaa7b"
+  },
+  "chain": null,
+  "assertions": [
+    {
+      "id": "build:identity",
+      "assertion": "build.identity",
+      "status": "VERIFIED",
+      "reason": "supplied build provenance matches pinned inputs"
+    },
+    {
+      "id": "fatal:1",
+      "assertion": "transport.endpoint",
+      "status": "FAIL",
+      "reason": "RPC endpoint must use a literal loopback host",
+      "code": "ENDPOINT"
+    }
+  ],
+  "counts": {
+    "verified": 1,
+    "failed": 1,
+    "incomplete": 0,
+    "rpcCalls": 0
+  },
+  "transcript": {
+    "started": "2026-12-09T22:07:21.707Z",
+    "requestedMethods": [],
+    "calls": []
+  },
+  "limitations": [
+    "This verifies manager-pinned evidence, not all protocol semantics or owner approval.",
+    "Build/source/compiler/linker provenance is supplied trusted input; chain runtime-code equality is verified separately.",
+    "Factory provenance requires debug_traceTransaction callTracer CREATE/CREATE2 evidence naming the created address.",
+    "Wallet attribution within a block is unsupported and is INCOMPLETE when requested.",
+    "State decoding is limited to the documented ABI types in the policy schema."
+  ]
+}

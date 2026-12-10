@@ -1,0 +1,37 @@
+{
+  "nonloopback": {
+    "status": "FAIL",
+    "reason": "RPC endpoint must use a literal loopback host",
+    "output": "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Receipt-Verifier-2026-12-09/manager-repaired-review-2026-12-09/evidence/manager-cli-guard/result.json",
+    "outputSha256": "ab9aa7cc2f5207d8f141222d6215fa74076c4ae34bb3a65a3e473b2f5ce132eb"
+  },
+  "noOverwrite": {
+    "status": "FAIL",
+    "reason": "output already exists; refusing to overwrite",
+    "output": null,
+    "outputSha256": null
+  },
+  "outputHashesPreserved": {
+    "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Receipt-Verifier-2026-12-09/manager-repaired-review-2026-12-09/evidence/manager-cli-guard/transcript.json": "bd88a5963775e4bb120381fe6feb085dd23d2ad60a53fe477506e4adf555eeec",
+    "/home/sandbox/workspaces/TandaPay Stepfun Architecture/Receipt-Verifier-2026-12-09/manager-repaired-review-2026-12-09/evidence/manager-cli-guard/result.json": "ab9aa7cc2f5207d8f141222d6215fa74076c4ae34bb3a65a3e473b2f5ce132eb"
+  },
+  "inputHashesPreserved": true,
+  "mutatingMethodGuard": {
+    "transportCalls": 0,
+    "errors": [
+      {
+        "method": "eth_sendRawTransaction",
+        "code": "METHOD_NOT_ALLOWED"
+      },
+      {
+        "method": "eth_sendTransaction",
+        "code": "METHOD_NOT_ALLOWED"
+      },
+      {
+        "method": "eth_sign",
+        "code": "METHOD_NOT_ALLOWED"
+      }
+    ]
+  },
+  "log": "{\n  \"status\": \"FAIL\",\n  \"reason\": \"RPC endpoint must use a literal loopback host\",\n  \"output\": \"/home/sandbox/workspaces/TandaPay Stepfun Architecture/Receipt-Verifier-2026-12-09/manager-repaired-review-2026-12-09/evidence/manager-cli-guard/result.json\",\n  \"outputSha256\": \"ab9aa7cc2f5207d8f141222d6215fa74076c4ae34bb3a65a3e473b2f5ce132eb\"\n}\n{\n  \"status\": \"FAIL\",\n  \"reason\": \"output already exists; refusing to overwrite\",\n  \"output\": null,\n  \"outputSha256\": null\n}\n"
+}

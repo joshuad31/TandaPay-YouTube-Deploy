@@ -1,0 +1,321 @@
+{
+  "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT",
+  "caseId": "nonloopback-redirect",
+  "policy": {
+    "schema": "tandapay-receipt-policy/v1",
+    "label": "SYNTHETIC/NOT APPROVED — NON-PROTOCOL-RESULT",
+    "chain": {
+      "chainId": 31337,
+      "genesisHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "gasLimitCap": "4000000",
+      "blockGasLimitCap": "30000000"
+    },
+    "build": {
+      "sourceTreeHash": "0x0fa6fcc13c0d7afdeebac1ff0654edbb219bee94b5c8212a43834f0dbcd345c8",
+      "contractSha256": "0x51f9308e7d599d6584ca714cd7efeb14e172c572888b377e115d3f5b8f5fd789",
+      "compilerVersion": "synthetic-solc",
+      "linkerVersion": "synthetic-linker",
+      "provenance": "supplied trusted input; NOT source-to-bytecode proof"
+    },
+    "blocks": [
+      {
+        "id": "start",
+        "number": "10",
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "end",
+        "number": "12",
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "operations": [
+      {
+        "id": "deploy-token",
+        "hash": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6001",
+        "blockId": "start",
+        "transactionIndex": "0",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "direct",
+        "createdAddress": "0x2222222222222222222222222222222222222222"
+      },
+      {
+        "id": "deploy-community",
+        "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6002",
+        "blockId": "start",
+        "transactionIndex": "1",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "direct",
+        "createdAddress": "0x3333333333333333333333333333333333333333"
+      },
+      {
+        "id": "complete-bootstrap",
+        "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "input": "0xdeadbeef",
+        "blockId": "end",
+        "transactionIndex": "0",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "provenance": "call"
+      }
+    ],
+    "code": [
+      {
+        "id": "token",
+        "role": "token",
+        "address": "0x2222222222222222222222222222222222222222",
+        "blockId": "start",
+        "runtimeHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543"
+      },
+      {
+        "id": "community",
+        "role": "community",
+        "address": "0x3333333333333333333333333333333333333333",
+        "blockId": "start",
+        "runtimeHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871"
+      },
+      {
+        "id": "safe-erc20",
+        "role": "library",
+        "address": "0x4444444444444444444444444444444444444444",
+        "blockId": "start",
+        "runtimeHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba"
+      }
+    ],
+    "token": {
+      "address": "0x2222222222222222222222222222222222222222",
+      "blockId": "start",
+      "decimals": 18
+    },
+    "wallets": [
+      {
+        "id": "recipient",
+        "address": "0x6666666666666666666666666666666666666666",
+        "startBlockId": "start",
+        "endBlockId": "end",
+        "expectedDelta": "10",
+        "attributePerTransaction": false
+      }
+    ],
+    "stateAssertions": [
+      {
+        "id": "bootstrap-complete",
+        "to": "0x3333333333333333333333333333333333333333",
+        "blockId": "end",
+        "data": "0x12345678",
+        "type": "uint8",
+        "expected": "3"
+      },
+      {
+        "id": "credit-available",
+        "to": "0x3333333333333333333333333333333333333333",
+        "blockId": "end",
+        "data": "0x87654321",
+        "type": "bool",
+        "expected": true
+      }
+    ],
+    "unknownOperations": "reject"
+  },
+  "report": {
+    "schema": "tandapay-receipt-report/v1",
+    "label": "SYNTHETIC/NOT APPROVED — NON-PROTOCOL-RESULT",
+    "complete": true,
+    "build": {
+      "sourceTreeHash": "0x0fa6fcc13c0d7afdeebac1ff0654edbb219bee94b5c8212a43834f0dbcd345c8",
+      "contractSha256": "0x51f9308e7d599d6584ca714cd7efeb14e172c572888b377e115d3f5b8f5fd789",
+      "compilerVersion": "synthetic-solc",
+      "linkerVersion": "synthetic-linker",
+      "provenance": "supplied trusted input; NOT source-to-bytecode proof"
+    },
+    "chain": {
+      "chainId": 31337,
+      "genesisHash": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "blocks": [
+      {
+        "id": "start",
+        "number": "10",
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "end",
+        "number": "12",
+        "hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "transactions": [
+      {
+        "id": "deploy-token",
+        "hash": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6001",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "blockNumber": "10",
+        "transactionIndex": "0",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "createdAddress": "0x2222222222222222222222222222222222222222"
+      },
+      {
+        "id": "deploy-community",
+        "hash": "0x0202020202020202020202020202020202020202020202020202020202020202",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": null,
+        "input": "0x6002",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "blockNumber": "10",
+        "transactionIndex": "1",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000",
+        "createdAddress": "0x3333333333333333333333333333333333333333"
+      },
+      {
+        "id": "complete-bootstrap",
+        "hash": "0x0303030303030303030303030303030303030303030303030303030303030303",
+        "from": "0x1111111111111111111111111111111111111111",
+        "to": "0x3333333333333333333333333333333333333333",
+        "input": "0xdeadbeef",
+        "blockHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "blockNumber": "12",
+        "transactionIndex": "0",
+        "status": "success",
+        "gasLimit": "3000000",
+        "gasUsed": "1200000"
+      }
+    ],
+    "code": [
+      {
+        "id": "token",
+        "address": "0x2222222222222222222222222222222222222222",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x9e67b12fd8c58953460459cad7a6d4dd7d6d57594affce8206d1397c9c4db543"
+      },
+      {
+        "id": "community",
+        "address": "0x3333333333333333333333333333333333333333",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x1a33f434c3fc58e156600f1814ef65f7c14ef8f9d2647208ff106b232120c871"
+      },
+      {
+        "id": "safe-erc20",
+        "address": "0x4444444444444444444444444444444444444444",
+        "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeHash": "0x07060149296c18b5684056facdb3e0172823fde3a737f2446b86d8b85cc6f1ba"
+      }
+    ],
+    "token": {
+      "address": "0x2222222222222222222222222222222222222222",
+      "blockHash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "decimals": 18
+    },
+    "wallets": [
+      {
+        "id": "recipient",
+        "startBalance": "1000",
+        "endBalance": "1010"
+      }
+    ],
+    "stateAssertions": [
+      {
+        "id": "bootstrap-complete",
+        "value": "3"
+      },
+      {
+        "id": "credit-available",
+        "value": true
+      }
+    ]
+  },
+  "result": {
+    "schema": "tandapay-receipt-verification/v1",
+    "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT unless independently supplied policy and chain evidence say otherwise",
+    "status": "FAIL",
+    "reason": "redirects are not permitted",
+    "started": "2026-12-09T22:16:22.037Z",
+    "finished": "2026-12-09T22:16:22.038Z",
+    "inputHashes": {
+      "policyActualSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+      "policyExpectedSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+      "reportSha256": "9ad3f26d37f6aee14049d06be92f1e56078bfe4d4de2ace3cda42d287b6cdfd7"
+    },
+    "chain": null,
+    "assertions": [
+      {
+        "id": "build:identity",
+        "assertion": "build.identity",
+        "status": "VERIFIED",
+        "reason": "supplied build provenance matches pinned inputs"
+      },
+      {
+        "id": "chain:genesis",
+        "assertion": "transport.endpoint",
+        "status": "FAIL",
+        "reason": "redirects are not permitted",
+        "code": "RPC_HTTP"
+      },
+      {
+        "id": "chain:genesis:rpc",
+        "assertion": "chain.genesis",
+        "status": "FAIL",
+        "reason": "redirects are not permitted",
+        "code": "RPC_HTTP"
+      }
+    ],
+    "counts": {
+      "verified": 1,
+      "failed": 2,
+      "incomplete": 0,
+      "rpcCalls": 1
+    },
+    "transcript": {
+      "started": "2026-12-09T22:16:22.037Z",
+      "requestedMethods": [
+        "eth_chainId"
+      ],
+      "calls": [
+        {
+          "id": 1,
+          "method": "eth_chainId",
+          "params": [],
+          "durationMs": 0.042299,
+          "httpStatus": 302,
+          "error": {
+            "code": "RPC_HTTP",
+            "reason": "redirects are not permitted"
+          }
+        }
+      ]
+    },
+    "limitations": [
+      "This verifies manager-pinned evidence, not all protocol semantics or owner approval.",
+      "Build/source/compiler/linker provenance is supplied trusted input; chain runtime-code equality is verified separately.",
+      "Factory provenance requires debug_traceTransaction callTracer CREATE/CREATE2 evidence naming the created address.",
+      "Wallet attribution within a block is unsupported and is INCOMPLETE when requested.",
+      "State decoding is limited to the documented ABI types in the policy schema."
+    ]
+  },
+  "checks": {
+    "reasonFound": true,
+    "categoriesFound": true,
+    "noMutating": true,
+    "noFullVerifiedOnFailure": true,
+    "inputsUnchanged": true,
+    "transportGuarded": true,
+    "transcriptErrorRecorded": true,
+    "transportCalls": 1
+  }
+}

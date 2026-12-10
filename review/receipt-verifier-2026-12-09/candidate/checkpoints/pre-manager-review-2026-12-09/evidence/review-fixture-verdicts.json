@@ -1,0 +1,189 @@
+{
+  "label": "SYNTHETIC/NOT APPROVED/NON-PROTOCOL-RESULT",
+  "expectationSha256": "4c9a0b9e236766d8f932fa163be7e8f4e3d2100ccc4c5d46ea7eadd0e7081600",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "verdicts": [
+    {
+      "id": "canonical-reorg-old-hash-queryable",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "pinned block changed during verification",
+      "actualReason": "pinned block changed during verification",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/canonical-reorg-old-hash-queryable.json",
+      "artifactSha256": "800934b27afef84c208adfcb344cdfd393ebd0243065810f8c54b2c76d19f6a4"
+    },
+    {
+      "id": "api-object-byte-binding",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "policy bytes do not match supplied object",
+      "actualReason": "policy bytes do not match supplied object",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/api-object-byte-binding.json",
+      "artifactSha256": "097321e9978354a9d9f4fd3cf02a0b89849c958e57175caabc2492d2cfe53b13"
+    },
+    {
+      "id": "factory-wrong-caller",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "factory creation caller mismatch",
+      "actualReason": "factory creation caller mismatch",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/factory-wrong-caller.json",
+      "artifactSha256": "1f31765b50130cd8ede21bb7fc361d6abd5bb2cebeb2d24af8b4fcb7fd7f24a9"
+    },
+    {
+      "id": "factory-reverted-ancestor",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "factory provenance has reverted ancestor",
+      "actualReason": "factory provenance has reverted ancestor",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/factory-reverted-ancestor.json",
+      "artifactSha256": "1fe55cf95ce439632f7af23792c22a5b45ee7d9c1017ddefec6abe18cc56efae"
+    },
+    {
+      "id": "absolute-rpc-timeout",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "RPC timeout",
+      "actualReason": "RPC timeout",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/absolute-rpc-timeout.json",
+      "artifactSha256": "d70641124f2b9e6117999b4b4de7bc6dbe4dbafc148cfde9221a97f74c80d723"
+    },
+    {
+      "id": "extra-state-record",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "unexpected state assertion record",
+      "actualReason": "unexpected state assertion record",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/extra-state-record.json",
+      "artifactSha256": "a34a1d2fc9a83323118e7ae033cc431c93b994c329d07659fd62f7c6dd339156"
+    },
+    {
+      "id": "duplicate-code-record",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "duplicate code record",
+      "actualReason": "duplicate code record",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/duplicate-code-record.json",
+      "artifactSha256": "3502da2c6e4ef20c36c38a1aec6dc2271d785eb1bfa2d92987ec8dff89bd7d0e"
+    },
+    {
+      "id": "transcript-transport-error",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "RPC transport error",
+      "actualReason": "RPC transport error: fixture",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/transcript-transport-error.json",
+      "artifactSha256": "594a44ec86ebcb995b3efce1472ad30ef0a71956cb8f0b690fa42c0faccf4ab1"
+    },
+    {
+      "id": "gas-used-over-submitted",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "gasUsed exceeds submitted gas limit",
+      "actualReason": "gasUsed exceeds submitted gas limit",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/gas-used-over-submitted.json",
+      "artifactSha256": "869b83c6c845174f2c4f3236c97fb9872f3738cb328e0270692701baaa2eac89"
+    },
+    {
+      "id": "malformed-quantity",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "exact quantity must be a decimal string or canonical quantity",
+      "actualReason": "exact quantity must be a decimal string or canonical quantity",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/malformed-quantity.json",
+      "artifactSha256": "0f1288e3be9216ca5302e8008dd815cab0759efa6d25c7962e459714fe3024b5"
+    },
+    {
+      "id": "missing-receipt",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "receipt not mined",
+      "actualReason": "receipt not mined",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/missing-receipt.json",
+      "artifactSha256": "81321a080545a2ad34d0c436306807c5213402a8d8fe5d8492ef4c85e6ebcce9"
+    },
+    {
+      "id": "duplicate-inclusion",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "transaction not included in claimed block",
+      "actualReason": "transaction not included in claimed block",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/duplicate-inclusion.json",
+      "artifactSha256": "7204db002fec0ffb7b0303b3a52a7c3ba8a1014827756afca2d4f242ee91a93b"
+    },
+    {
+      "id": "wrong-community-code",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "runtime code hash mismatch",
+      "actualReason": "runtime code hash mismatch",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/wrong-community-code.json",
+      "artifactSha256": "4b310fa40a7f6655dbd5bccf3964ebc57b2dd359e922e83266709068a1420f23"
+    },
+    {
+      "id": "failed-state-value",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "state assertion mismatch",
+      "actualReason": "state assertion mismatch",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/failed-state-value.json",
+      "artifactSha256": "6b8fc135389cad987b77515c47896b96917bc030110d1c04b49557a68bd7109b"
+    },
+    {
+      "id": "policy-pin-mismatch",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "build input hash mismatch: policy",
+      "actualReason": "build input hash mismatch: policy",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/policy-pin-mismatch.json",
+      "artifactSha256": "6801770f0c89551e7ae60f3298bf92052a5e929042d3f468027aa470b63fd710"
+    },
+    {
+      "id": "response-size-bound",
+      "expectedOutcome": "INCOMPLETE",
+      "actualOutcome": "INCOMPLETE",
+      "expectedReason": "RPC response exceeds size bound",
+      "actualReason": "RPC response exceeds size bound",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/response-size-bound.json",
+      "artifactSha256": "b5c614b30de5ed7a41568448e6d04bcb16d3606ff88b81b19fd986a98df3f3cb"
+    },
+    {
+      "id": "confinement-symlink-escape",
+      "expectedOutcome": "FAIL",
+      "actualOutcome": "FAIL",
+      "expectedReason": "output path escapes evidence directory",
+      "actualReason": "output path escapes evidence directory",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/confinement-symlink-escape.json",
+      "artifactSha256": "d237daa4189860cdeebb5a81fc28c762ba2283634265a68f38b08149b01911e3"
+    },
+    {
+      "id": "hex-identity-case",
+      "expectedOutcome": "PASS",
+      "actualOutcome": "PASS",
+      "expectedReason": "all required assertions verified",
+      "actualReason": "all required assertions verified",
+      "passed": true,
+      "artifact": "evidence/review-fixtures/hex-identity-case.json",
+      "artifactSha256": "ba0708cecd8dc1dcbce9d773c251a9d72c87585041e7d58d467c490e753c6d26"
+    }
+  ]
+}

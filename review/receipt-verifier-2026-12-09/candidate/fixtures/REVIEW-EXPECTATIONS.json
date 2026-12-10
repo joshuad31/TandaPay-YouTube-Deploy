@@ -1,0 +1,27 @@
+{
+  "schema": "tandapay-receipt-verifier-review-expectations/v1",
+  "label": "SYNTHETIC / NOT APPROVED / NON-PROTOCOL-RESULT",
+  "originalInventory": "EXPECTATIONS.json",
+  "originalSha256": "f40bbafaef55c0b282ed3e91552143d82787226e4c4814b81cb889dc9cca69e5",
+  "reason": "Independent review regressions; original expectations remain frozen and unchanged.",
+  "cases": [
+    {"id":"canonical-reorg-old-hash-queryable","outcome":"FAIL","reason":"pinned block changed during verification","assertions":["chain.recheck"]},
+    {"id":"api-object-byte-binding","outcome":"FAIL","reason":"policy bytes do not match supplied object","assertions":["build.identity"]},
+    {"id":"factory-wrong-caller","outcome":"FAIL","reason":"factory creation caller mismatch","assertions":["creation.address"]},
+    {"id":"factory-reverted-ancestor","outcome":"FAIL","reason":"factory provenance has reverted ancestor","assertions":["creation.address"]},
+    {"id":"absolute-rpc-timeout","outcome":"INCOMPLETE","reason":"RPC timeout","assertions":["rpc.eth_chainId"]},
+    {"id":"extra-state-record","outcome":"FAIL","reason":"unexpected state assertion record","assertions":["state.inventory"]},
+    {"id":"duplicate-code-record","outcome":"FAIL","reason":"duplicate code record","assertions":["code.inventory"]},
+    {"id":"transcript-transport-error","outcome":"INCOMPLETE","reason":"RPC transport error","assertions":["rpc.eth_chainId"]},
+    {"id":"gas-used-over-submitted","outcome":"FAIL","reason":"gasUsed exceeds submitted gas limit","assertions":["transaction"]},
+    {"id":"malformed-quantity","outcome":"FAIL","reason":"exact quantity must be a decimal string or canonical quantity","assertions":["transaction"]},
+    {"id":"missing-receipt","outcome":"INCOMPLETE","reason":"receipt not mined","assertions":["transaction"]},
+    {"id":"duplicate-inclusion","outcome":"FAIL","reason":"transaction not included in claimed block","assertions":["transaction"]},
+    {"id":"wrong-community-code","outcome":"FAIL","reason":"runtime code hash mismatch","assertions":["code.runtime"]},
+    {"id":"failed-state-value","outcome":"FAIL","reason":"state assertion mismatch","assertions":["state.assertion"]},
+    {"id":"policy-pin-mismatch","outcome":"FAIL","reason":"build input hash mismatch: policy","assertions":["build.identity"]},
+    {"id":"response-size-bound","outcome":"INCOMPLETE","reason":"RPC response exceeds size bound","assertions":["rpc.eth_chainId"]},
+    {"id":"confinement-symlink-escape","outcome":"FAIL","reason":"output path escapes evidence directory","assertions":["confinement"]},
+    {"id":"hex-identity-case","outcome":"PASS","reason":"all required assertions verified","required":["code.runtime","build.identity"]}
+  ]
+}

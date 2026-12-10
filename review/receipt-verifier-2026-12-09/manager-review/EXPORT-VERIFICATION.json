@@ -1,0 +1,30 @@
+{
+  "exportFiles": 312,
+  "checksumEntriesVerified": 311,
+  "originalCheckpointFilesIdentical": 108,
+  "expectationSha256": {
+    "EXPECTATIONS.json": "f40bbafaef55c0b282ed3e91552143d82787226e4c4814b81cb889dc9cca69e5",
+    "REVIEW-EXPECTATIONS.json": "4c9a0b9e236766d8f932fa163be7e8f4e3d2100ccc4c5d46ea7eadd0e7081600",
+    "MANAGER-REVIEW-EXPECTATIONS.json": "2f181b37b86c6c0815c66b78b73232ab90c83b2f357ab01448cf86ffd26e7898"
+  },
+  "savedProtectedInventoriesByteIdentical": true,
+  "changedSourceFiles": [
+    "rpc.mjs",
+    "transactions.mjs",
+    "util.mjs"
+  ],
+  "syntaxModulesPassed": 18,
+  "sourceHashes": {
+    "verify-receipt.mjs": "df355c3b46efa4cde9e4fd3298459898d06bee352f8cbf6296f3711bc64c54fe",
+    "src\\chain.mjs": "2a86d6fcbfe92e8734bcd406116155b20ec24cb2308764c36fbd1f2b09117faa",
+    "src\\cli.mjs": "003e46e31db0a94c3e024cd8cd95eb2003ab77c02b4e78025220baf76a326e1d",
+    "src\\confinement.mjs": "f9f2f49e452d574031371612abbfe9a40fff5106f1734e9b16b2e913cddb3abc",
+    "src\\policy.mjs": "56f1aae4ddd6de2f8522c199a0bc56ec0f419586f1df5efdbdb37b0e58ec1c2f",
+    "src\\report.mjs": "a9b7f2fa685202964fe8696a2e268ce0fc22a1bfd8c9203dc3c5217c331f0fae",
+    "src\\rpc.mjs": "d5e2a7a429c61788c507517acd1abec974fe0d5aea3681d6a10eb3f8a75d8f1f",
+    "src\\state.mjs": "f63f993920c5652c8491cc79882515b697833bb3c4fe58dfabe9dac0cddcde69",
+    "src\\transactions.mjs": "3b69ffd5f14e3d449a42b5818320ce745ab55131ea542e62d1a6c093008cbf58",
+    "src\\util.mjs": "683536b401177c36aa4de6d1d089a1a4354e552c9aa7cb5d7315df8e7235324f",
+    "src\\verifier.mjs": "55b7f60b4c3d0c709d7566c116ac49fbb69a39776fd8bb28f72b3b0a9f1fbe85"
+  }
+}

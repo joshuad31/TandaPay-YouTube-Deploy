@@ -1,0 +1,30 @@
+{
+  "schema": "tandapay-manager-review-expectations/v1",
+  "label": "SYNTHETIC / NOT APPROVED / NON-PROTOCOL-RESULT",
+  "originalInventorySha256": "f40bbafaef55c0b282ed3e91552143d82787226e4c4814b81cb889dc9cca69e5",
+  "priorReviewInventorySha256": "4c9a0b9e236766d8f932fa163be7e8f4e3d2100ccc4c5d46ea7eadd0e7081600",
+  "reason": "Four manager-review findings; both prior inventories remain frozen and unchanged.",
+  "cases": [
+    {"id":"positive-control","outcome":"PASS","reason":"all required assertions verified","required":["wallet.delta","chain.recheck"]},
+    {"id":"wallet-delta-negative-pass","outcome":"PASS","reason":"all required assertions verified","required":["wallet.delta"]},
+    {"id":"wallet-delta-zero-pass","outcome":"PASS","reason":"all required assertions verified","required":["wallet.delta"]},
+    {"id":"wallet-delta-positive-pass","outcome":"PASS","reason":"all required assertions verified","required":["wallet.delta"]},
+    {"id":"wallet-delta-negative-large-pass","outcome":"PASS","reason":"all required assertions verified","required":["wallet.delta"]},
+    {"id":"wallet-delta-negative-mismatch","outcome":"FAIL","reason":"wallet delta mismatch","assertions":["wallet.delta"]},
+    {"id":"wallet-delta-unsafe-json-number","outcome":"FAIL","reason":"exact quantity must be a decimal string or canonical quantity","assertions":["input"]},
+    {"id":"wallet-negative-balance","outcome":"FAIL","reason":"quantity must be positive","assertions":["input"]},
+    {"id":"rpc-tx-index-valid","outcome":"PASS","reason":"all required assertions verified","required":["operation"]},
+    {"id":"rpc-tx-index-mismatch","outcome":"FAIL","reason":"transaction index mismatch","assertions":["transaction"]},
+    {"id":"rpc-tx-index-missing","outcome":"INCOMPLETE","reason":"transaction index missing","assertions":["transaction"]},
+    {"id":"rpc-tx-index-malformed","outcome":"INCOMPLETE","reason":"transaction index is not a canonical RPC quantity","assertions":["transaction"]},
+    {"id":"http-deadline-aborts-socket","outcome":"INCOMPLETE","reason":"RPC timeout","assertions":["rpc.eth_chainId"],"checks":{"socketClosed":true,"responseClosed":true,"requestCount":1,"cliExited":true,"boundedExit":true}},
+    {"id":"ipv6-loopback-accepted","outcome":"PASS","reason":"literal loopback endpoint accepted","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"ipv4-loopback-accepted","outcome":"PASS","reason":"literal loopback endpoint accepted","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"localhost-accepted","outcome":"PASS","reason":"literal loopback endpoint accepted","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"ipv6-nonloopback-rejected","outcome":"FAIL","reason":"RPC endpoint must use a literal loopback host","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"ipv4-nonloopback-rejected","outcome":"FAIL","reason":"RPC endpoint must use a literal loopback host","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"endpoint-credentials-rejected","outcome":"FAIL","reason":"RPC endpoint must use a literal loopback host","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"endpoint-query-rejected","outcome":"FAIL","reason":"RPC endpoint must use a literal loopback host","assertions":["transport.endpoint"],"checks":{"transportCalls":0}},
+    {"id":"endpoint-fragment-rejected","outcome":"FAIL","reason":"RPC endpoint must use a literal loopback host","assertions":["transport.endpoint"],"checks":{"transportCalls":0}}
+  ]
+}

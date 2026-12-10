@@ -1,0 +1,61 @@
+{
+  "label": "SYNTHETIC / NON-PROTOCOL-RESULT",
+  "note": "Completed HTTP responses may leave an idle pooled keep-alive socket. Only interrupted/over-bound requests require socket closure here. The first draft incorrectly required all successful connections to close; its historical output is preserved separately.",
+  "outcomes": [
+    {
+      "mode": "success",
+      "expected": "SUCCESS",
+      "actual": {
+        "status": "SUCCESS",
+        "value": "0x7a69"
+      },
+      "socketsRemaining": 1,
+      "socketClosureRequired": false,
+      "passed": true
+    },
+    {
+      "mode": "malformed",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "malformed RPC response"
+      },
+      "socketsRemaining": 1,
+      "socketClosureRequired": false,
+      "passed": true
+    },
+    {
+      "mode": "oversize",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "RPC response exceeds size bound"
+      },
+      "socketsRemaining": 0,
+      "socketClosureRequired": true,
+      "passed": true
+    },
+    {
+      "mode": "redirect",
+      "expected": "FAIL",
+      "actual": {
+        "status": "FAIL",
+        "reason": "redirects are not permitted"
+      },
+      "socketsRemaining": 1,
+      "socketClosureRequired": false,
+      "passed": true
+    },
+    {
+      "mode": "close",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "RPC transport error: socket hang up"
+      },
+      "socketsRemaining": 0,
+      "socketClosureRequired": true,
+      "passed": true
+    }
+  ]
+}

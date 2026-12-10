@@ -1,0 +1,55 @@
+{
+  "label": "SYNTHETIC / NON-PROTOCOL-RESULT",
+  "outcomes": [
+    {
+      "mode": "success",
+      "expected": "SUCCESS",
+      "actual": {
+        "status": "SUCCESS",
+        "value": "0x7a69"
+      },
+      "socketsRemaining": 1,
+      "passed": false
+    },
+    {
+      "mode": "malformed",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "malformed RPC response"
+      },
+      "socketsRemaining": 1,
+      "passed": false
+    },
+    {
+      "mode": "oversize",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "RPC response exceeds size bound"
+      },
+      "socketsRemaining": 0,
+      "passed": true
+    },
+    {
+      "mode": "redirect",
+      "expected": "FAIL",
+      "actual": {
+        "status": "FAIL",
+        "reason": "redirects are not permitted"
+      },
+      "socketsRemaining": 1,
+      "passed": false
+    },
+    {
+      "mode": "close",
+      "expected": "INCOMPLETE",
+      "actual": {
+        "status": "INCOMPLETE",
+        "reason": "RPC transport error: socket hang up"
+      },
+      "socketsRemaining": 0,
+      "passed": true
+    }
+  ]
+}

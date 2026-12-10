@@ -1,0 +1,10 @@
+{
+  "inputHashes": {
+    "policyActualSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+    "policyExpectedSha256": "645cb74a05a576c71af4c55233acb96f4bac2c71120897fc115cb03fe7a57689",
+    "reportSha256": "9ad3f26d37f6aee14049d06be92f1e56078bfe4d4de2ace3cda42d287b6cdfd7"
+  },
+  "requestedMethods": [],
+  "calls": [],
+  "transcriptSha256": "2d41a0bab6b92c0cb536fa215b75cea539bccad7597794bbae1ce5ca20789d01"
+}

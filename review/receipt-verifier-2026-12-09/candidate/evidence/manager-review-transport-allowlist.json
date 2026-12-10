@@ -1,0 +1,24 @@
+{
+  "label": "SYNTHETIC / NON-PROTOCOL-RESULT",
+  "transportCalls": 0,
+  "attempts": [
+    {
+      "method": "eth_sendRawTransaction",
+      "status": "FAIL",
+      "reason": "RPC method is not allowlisted: eth_sendRawTransaction",
+      "code": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "method": "eth_sign",
+      "status": "FAIL",
+      "reason": "RPC method is not allowlisted: eth_sign",
+      "code": "METHOD_NOT_ALLOWED"
+    },
+    {
+      "method": "eth_sendTransaction",
+      "status": "FAIL",
+      "reason": "RPC method is not allowlisted: eth_sendTransaction",
+      "code": "METHOD_NOT_ALLOWED"
+    }
+  ]
+}
