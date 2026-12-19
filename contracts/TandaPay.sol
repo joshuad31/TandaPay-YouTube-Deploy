@@ -440,21 +440,22 @@ contract TandaPay {
 
 // ---------- ABI-preserving external API ----------
     function appendCalendarMonths(MonthConfig[] calldata additions) external whenActivated nonReentrant {
-        TandaPayLifecycleLib.appendCalendarMonths(_storage(), additions);
+        TandaPayCalendarLib.appendCalendarMonths(_storage(), additions);
     }
     /// @notice Permissionless deterministic maintenance: append the next `count`
     /// months using the immutable timezone rule. Callers cannot choose timestamps.
     function appendNextCalendarMonths(uint256 count) external whenActivated nonReentrant {
-        TandaPayLifecycleLib.appendNextCalendarMonths(_storage(), count);
+        TandaPayCalendarLib.appendNextCalendarMonths(_storage(), count);
     }
     function calendarMonthConfig(uint16 year, uint8 month) external view whenActivated returns (MonthConfig memory) {
-        return TandaPayLifecycleLib.calendarMonthConfig(_storage(), year, month);
+        _readResult(year, month);
     }
     function initialize(InitializeConfig calldata cfg) external onlyDeployer nonReentrant {
-        TandaPayLifecycleLib.initialize(_storage(), cfg);
+        TandaPayLedgerLib.initialize(_storage(), cfg);
     }
     function computeBootstrapDigest(InitializeConfig calldata cfg) external view returns (bytes32) {
-        return TandaPayBootstrapLib.computeBootstrapDigest(_storage(), cfg);
+        bytes memory encoded = TandaPayReadCodecLib.computeBootstrapDigestEncoded(_storage(), cfg);
+        assembly { return(add(encoded, 32), mload(encoded)) }
     }
     function beginBootstrap(InitializeConfig calldata cfg, bytes32 expectedDigest) external onlyDeployer nonReentrant {
         TandaPayBootstrapLib.beginBootstrap(_storage(), cfg, expectedDigest);
@@ -466,74 +467,74 @@ contract TandaPay {
         TandaPayBootstrapLib.activateBootstrap(_storage(), digest);
     }
     function bootstrapStatus() external view returns (BootstrapStatus memory) {
-        return TandaPayBootstrapLib.bootstrapStatus(_storage());
+        _readResult(0, 0);
     }
     function bootstrapPageHash(uint256 pageIndex) external view returns (bytes32) {
-        return TandaPayBootstrapLib.bootstrapPageHash(_storage(), pageIndex);
+        _readResult(pageIndex, 0);
     }
     function accounting() external view whenActivated returns (uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) {
-        return TandaPayLifecycleLib.accounting(_storage());
+        _readResult(0, 0);
     }
     function auditLedger() external view whenActivated returns (bool ok, uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) {
-        return TandaPayLifecycleLib.auditLedger(_storage());
+        _readResult(0, 0);
     }
     function advance(uint256 maxSteps) external whenActivated nonReentrant returns (bool done, uint256 pending) {
-        return TandaPayLifecycleLib.advance(_storage(), maxSteps);
+        return TandaPayMaintenanceLib.advance(_storage(), maxSteps);
     }
     function syncTime(uint256 maxSteps) external whenActivated nonReentrant returns (bool complete) {
-        (complete,) = TandaPayLifecycleLib.advance(_storage(), maxSteps);
+        (complete,) = TandaPayMaintenanceLib.advance(_storage(), maxSteps);
     }
     function pendingSteps() external view whenActivated returns (uint256) {
-        return TandaPayViewLib.pendingSteps(_storage());
+        _readResult(0, 0);
     }
     function maintenanceProgress() external view whenActivated returns (uint256 jobId, uint8 kind, uint8 phase, uint256 cursor, uint256 pending, bool active) {
-        return TandaPayViewLib.maintenanceProgress(_storage());
+        _readResult(0, 0);
     }
     function claimantAward(uint256 periodId_, uint256 memberId_) external view whenActivated returns (uint256 award, uint256 paid) {
-        return TandaPayViewLib.claimantAward(_storage(), periodId_, memberId_);
+        _readResult(periodId_, memberId_);
     }
     function syncThrough(uint256 throughTimestamp) external whenActivated nonReentrant {
         if (throughTimestamp > block.timestamp) revert BadCalendar();
-        TandaPayLifecycleLib._syncThrough(_storage(), throughTimestamp);
+        TandaPayMaintenanceLib._syncThrough(_storage(), throughTimestamp);
     }
     function premiumQuote(uint256 memberId_, uint256 periodId_) external view whenActivated returns (uint256 base, uint256 replenishment, uint256 required, bool savingsOnly) {
-        return TandaPayMemberLib.premiumQuote(_storage(), memberId_, periodId_);
+        _readResult(memberId_, periodId_);
     }
     function basePremiumFor(uint256 periodId_) external view whenActivated returns (uint256) {
-        return TandaPayMemberLib.basePremiumFor(_storage(), periodId_);
+        _readResult(periodId_, 0);
     }
     function payPremium(uint256 periodId_, uint256 maxAmount, uint256 nonce, bool appSentAutopay) external whenActivated nonReentrant {
-        TandaPayMemberLib.payPremium(_storage(), periodId_, maxAmount, nonce, appSentAutopay);
+        TandaPayPremiumLib.payPremium(_storage(), periodId_, maxAmount, nonce, appSentAutopay);
     }
     function createSubgroup(uint256 leaderMemberId, bytes32 metadataHash, uint256 effectivePeriodId, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
-        TandaPayMemberLib.createSubgroup(_storage(), leaderMemberId, metadataHash, effectivePeriodId, nonce);
+        TandaPayRosterLib.createSubgroup(_storage(), leaderMemberId, metadataHash, effectivePeriodId, nonce);
     }
     function inviteMember(address candidate, uint256 proposedSubgroupId, bytes32 charterConsentHash, uint256 nonce, uint256 expiry) external whenActivated activeNoOverlay nonReentrant {
-        TandaPayMemberLib.inviteMember(_storage(), candidate, proposedSubgroupId, charterConsentHash, nonce, expiry);
+        TandaPayRosterLib.inviteMember(_storage(), candidate, proposedSubgroupId, charterConsentHash, nonce, expiry);
     }
     function approveAssignment(uint256 assignmentId, uint256 memberId_, uint256 toSubgroupId, bool accepted, uint256 effectivePeriodId, uint256 nonce, uint256 deadline, bytes calldata leaderSignature) external whenActivated activeNoOverlay nonReentrant {
-        TandaPayMemberLib.approveAssignment(_storage(), assignmentId, memberId_, toSubgroupId, accepted, effectivePeriodId, nonce, deadline, leaderSignature);
+        TandaPayRosterLib.approveAssignment(_storage(), assignmentId, memberId_, toSubgroupId, accepted, effectivePeriodId, nonce, deadline, leaderSignature);
     }
     function respondToAssignment(uint256 assignmentId, bool accepted, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
-        TandaPayMemberLib.respondToAssignment(_storage(), assignmentId, accepted, nonce);
+        TandaPayRosterLib.respondToAssignment(_storage(), assignmentId, accepted, nonce);
     }
     function recordJoiningPledge(uint256 admissionId, bytes32 pledgeHash, uint256 nonce) external whenActivated activeNoOverlay nonReentrant {
-        TandaPayMemberLib.recordJoiningPledge(_storage(), admissionId, pledgeHash, nonce);
+        TandaPayRosterLib.recordJoiningPledge(_storage(), admissionId, pledgeHash, nonce);
     }
     function withdraw() external whenActivated nonReentrant {
-        TandaPayMemberLib.withdraw(_storage());
+        TandaPayRefundLib.withdraw(_storage());
     }
     function sweepRefunds() external whenActivated nonReentrant returns (uint256 cursor, uint256 paidCount, uint256 paidAmount, bool done) {
         return TandaPayRoleLib.sweepRefunds(_storage());
     }
     function withdrawRefund(uint256[] calldata refundIds, uint256 expectedTotal) external whenActivated nonReentrant {
-        TandaPayMemberLib.withdrawRefund(_storage(), refundIds, expectedTotal);
+        TandaPayRefundLib.withdrawRefund(_storage(), refundIds, expectedTotal);
     }
     function availableRefund(uint256 memberId_) external view whenActivated returns (uint256) {
         return _storage()._memberRefundTotals[memberId_][RefundStatus.AVAILABLE];
     }
     function memberPosition(uint256 memberId_) external view whenActivated returns (MemberPosition memory) {
-        return TandaPayViewLib.memberPosition(_storage(), memberId_);
+        _readResult(memberId_, 0);
     }
     function fileClaimCommitment(FileClaimInput calldata q) external whenActivated activeNoOverlay nonReentrant {
         TandaPayClaimLib.fileClaimCommitment(_storage(), q);
@@ -548,22 +549,22 @@ contract TandaPay {
         TandaPayClaimLib.defect(_storage(), periodId, claimIds, nonce);
     }
     function injectShortfall(uint256 shortfallId, uint256 amount, uint256 nonce) external whenActivated nonReentrant {
-        TandaPayClaimLib.injectShortfall(_storage(), shortfallId, amount, nonce);
+        TandaPayShortfallLib.injectShortfall(_storage(), shortfallId, amount, nonce);
     }
     function closeStage3(uint256 periodId) external whenActivated nonReentrant {
-        TandaPaySettlementLib.closeStage3(_storage(), periodId);
+        TandaPayStage3Lib.closeStage3(_storage(), periodId);
     }
     function claimPayout(uint256 periodId) external whenActivated nonReentrant {
-        TandaPaySettlementLib.claimPayout(_storage(), periodId);
+        TandaPayTerminalLib.claimPayout(_storage(), periodId);
     }
     function declareGracefulExit(uint256 finalPeriodId, uint256 nonce) external whenActivated nonReentrant {
-        TandaPayMemberLib.declareGracefulExit(_storage(), finalPeriodId, nonce);
+        TandaPayRosterLib.declareGracefulExit(_storage(), finalPeriodId, nonce);
     }
     function quit(uint256 periodId, uint256 nonce) external whenActivated nonReentrant {
-        TandaPayMemberLib.quit(_storage(), periodId, nonce);
+        TandaPayRosterLib.quit(_storage(), periodId, nonce);
     }
     function removeMember(uint256 memberId_, bytes32 evidenceHash, uint256 nonce) external whenActivated nonReentrant {
-        TandaPayMemberLib.removeMember(_storage(), memberId_, evidenceHash, nonce);
+        TandaPayRosterLib.removeMember(_storage(), memberId_, evidenceHash, nonce);
     }
     function recoverFracture(uint256 stablePeriodId) external whenActivated nonReentrant {
         TandaPayRoleLib.recoverFracture(_storage(), stablePeriodId);
@@ -593,73 +594,79 @@ contract TandaPay {
         TandaPayRoleLib.scheduleCRChange(_storage(), newCR, nonce);
     }
     function terminate(uint256 triggerId) external whenActivated nonReentrant {
-        TandaPaySettlementLib.terminate(_storage(), triggerId);
+        TandaPayTerminalLib.terminate(_storage(), triggerId);
     }
     function monthConfig(uint256 monthIndex) external view whenActivated returns (uint64 stage1Start, uint64 start, uint64 end, uint64 stage3End) {
-        return TandaPayViewLib.monthConfig(_storage(), monthIndex);
+        _readResult(monthIndex, 0);
     }
     function monthCount() external view whenActivated returns (uint256) {
-        return TandaPayViewLib.monthCount(_storage());
+        _readResult(0, 0);
     }
     function calendarMonthsRemaining() external view whenActivated returns (uint256) {
-        return TandaPayViewLib.calendarMonthsRemaining(_storage());
+        _readResult(0, 0);
     }
     function periodInfo(uint256 periodId) external view whenActivated returns (Period memory) {
-        return TandaPayViewLib.periodInfo(_storage(), periodId);
+        _readResult(periodId, 0);
     }
     function memberInfo(uint256 memberId_) external view whenActivated returns (Member memory) {
-        return TandaPayViewLib.memberInfo(_storage(), memberId_);
+        _readResult(memberId_, 0);
     }
     function subgroupInfo(uint256 subgroupId) external view whenActivated returns (Subgroup memory) {
-        return TandaPayViewLib.subgroupInfo(_storage(), subgroupId);
+        _readResult(subgroupId, 0);
     }
     function contribution(uint256 periodId, uint256 memberId_) external view whenActivated returns (Contribution memory) {
-        return TandaPayViewLib.contribution(_storage(), periodId, memberId_);
+        _readResult(periodId, memberId_);
     }
     function isCovered(uint256 periodId, uint256 memberId_) external view whenActivated returns (bool) {
-        return TandaPayViewLib.isCovered(_storage(), periodId, memberId_);
+        _readResult(periodId, memberId_);
     }
     function claimInfo(uint256 claimId) external view whenActivated returns (Claim memory) {
-        return TandaPayViewLib.claimInfo(_storage(), claimId);
+        _readResult(claimId, 0);
     }
     function claimMetadata(uint256 claimId) external view whenActivated returns (ClaimMetadata memory) {
-        return TandaPayViewLib.claimMetadata(_storage(), claimId);
+        _readResult(claimId, 0);
     }
     function admittedAt(uint256 memberId_) external view whenActivated returns (uint64) {
-        return TandaPayViewLib.admittedAt(_storage(), memberId_);
+        _readResult(memberId_, 0);
     }
     function refundInfo(uint256 refundId) external view whenActivated returns (Refund memory) {
-        return TandaPayViewLib.refundInfo(_storage(), refundId);
+        _readResult(refundId, 0);
     }
     function refundSweepProgress() external view whenActivated returns (uint256 cursor, bool due, bool active) {
-        return TandaPayRoleLib.refundSweepProgress(_storage());
+        _readResult(0, 0);
     }
     function refundQueuePosition(uint256 refundId) external view whenActivated returns (uint8) {
-        return TandaPayRoleLib.refundQueuePosition(_storage(), refundId);
+        _readResult(refundId, 0);
     }
     function recoveryWindow() external view whenActivated returns (uint256[3] memory periods, uint8 count, uint256 stable, uint256 epoch, uint256 epochStartPeriodId) {
-        return TandaPayViewLib.recoveryWindow(_storage());
+        _readResult(0, 0);
     }
     function refundCount() external view returns (uint256) {
-        return TandaPayViewLib.refundCount(_storage());
+        _readResult(0, 0);
     }
     function shortfallInfo(uint256 shortfallId) external view whenActivated returns (Shortfall memory) {
-        return TandaPayViewLib.shortfallInfo(_storage(), shortfallId);
+        _readResult(shortfallId, 0);
     }
     function shortfallCount() external view returns (uint256) {
-        return TandaPayViewLib.shortfallCount(_storage());
+        _readResult(0, 0);
     }
     function successorCount() external view whenActivated returns (uint256) {
-        return TandaPayViewLib.successorCount(_storage());
+        _readResult(0, 0);
     }
     function successorAt(uint256 index) external view whenActivated returns (uint256) {
-        return TandaPayViewLib.successorAt(_storage(), index);
+        _readResult(index, 0);
     }
     function assignmentInfo(uint256 assignmentId) external view returns (Assignment memory) {
-        return TandaPayViewLib.assignmentInfo(_storage(), assignmentId);
+        _readResult(assignmentId, 0);
     }
     function pendingTime() external view whenActivated returns (bool) {
-        return TandaPayViewLib.pendingTime(_storage());
+        _readResult(0, 0);
+    }
+
+    // View only. Every caller has already passed its original Solidity guards and argument checks.
+    function _readResult(uint256 first, uint256 second) private view {
+        bytes memory encoded = TandaPayReadCodecLib.read(_storage(), msg.sig, first, second);
+        assembly ("memory-safe") { return(add(encoded, 32), mload(encoded)) }
     }
 
     receive() external payable { revert BadToken(); }
@@ -668,6 +675,35 @@ contract TandaPay {
 
 /// @notice Linked delegatecall logic; storage layout is TandaPay.Data.
 library TandaPayLifecycleLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
+    bytes32 private constant INIT_EVENT_TOPIC = keccak256("CommunityInitialized(bytes32,bytes32,string,address,uint256,uint256,uint256,uint256,uint256,address,address,address,uint256[],uint256[])");
+    function _assertLedger(TandaPay.Data storage ds) public {
+         TandaPayLedgerLib._assertLedger(ds);
+    }
+    function _processTerminationJob(TandaPay.Data storage ds) public {
+         TandaPayMaintenanceLib._processTerminationJob(ds);
+    }
+    function _recomputePremiumImpl(TandaPay.Data storage ds) public {
+         TandaPayLedgerLib._recomputePremiumImpl(ds);
+    }
+    function accounting(TandaPay.Data storage ds) external view returns (uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) {
+        return TandaPayLedgerLib.accounting(ds);
+    }
+    function advance(TandaPay.Data storage ds, uint256 maxSteps) external returns (bool done, uint256 pending) {
+        return TandaPayMaintenanceLib.advance(ds, maxSteps);
+    }
+    function auditLedger(TandaPay.Data storage ds) external view returns (bool ok, uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) {
+        return TandaPayLedgerLib.auditLedger(ds);
+    }
+}
+
+library TandaPayCalendarLib {
     using SafeERC20 for address;
     uint256 private constant BPS = 10_000;
     uint256 private constant FRACTURE_BPS = 1_200;
@@ -805,6 +841,54 @@ library TandaPayLifecycleLib {
         uint256 m = mp < 10 ? mp + 3 : mp - 9;
         year = uint16(y + (m <= 2 ? 1 : 0)); month = uint8(m);
     }
+    function _syncThroughImpl(TandaPay.Data storage ds, uint256 ts) internal returns (bool complete) {
+        // Calendar append may provision a missing maturity month while a bounded
+        // job is active; the caller continues that job through advance().
+        if (ds._maintenanceJob.active) return false;
+        TandaPayMaintenanceLib._syncThrough(ds, ts);
+        (bool pending,,) = _nextTransitionImpl(ds, ts);
+        return !pending;
+    }
+    function _nextTransitionImpl(TandaPay.Data storage ds, uint256 ts) internal view returns (bool has, uint64 at, uint8 kind) {
+        if (ds._maintenanceJob.active) return (true, ds._maintenanceJob.scheduledAt, uint8(100) + uint8(ds._maintenanceJob.kind));
+        if (ds.baseState == TandaPay.BaseState.UNINITIALIZED || ds.baseState == TandaPay.BaseState.TERMINATED) return (false, 0, 0);
+        if (ds.claimHaltDeadline != 0 && ds.claimHaltDeadline <= ts) return (true, ds.claimHaltDeadline, 1);
+        if (ds.premiumFreezeDeadline != 0 && ds.premiumFreezeDeadline <= ts &&
+            (ds.claimHaltDeadline == 0 || ds.claimHaltDeadline <= ds.premiumFreezeDeadline)) return (true, ds.premiumFreezeDeadline, 2);
+        if (ds.pendingHandoverId != 0) {
+            TandaPay.Handover storage h = ds._handovers[ds.pendingHandoverId];
+            if (h.exists && h.deadline <= ts) return (true, h.deadline, 3);
+        }
+        if (ds.pendingCRChangeId != 0) {
+            TandaPay.CRChange storage c = ds._crChanges[ds.pendingCRChangeId];
+            if (c.exists && c.effectiveAt <= ts) return (true, c.effectiveAt, 4);
+        }
+        TandaPay.Period storage cur = ds._periods[ds.currentPeriodId];
+        TandaPay.Month storage curMonth = ds._monthById[cur.monthIndex];
+        TandaPay.Month storage nextMonth = ds._monthById[cur.monthIndex + 1];
+        TandaPay.Period storage nextPeriod = ds._periods[ds.nextPeriodId];
+        if (nextMonth.stage1Start != 0 && !nextPeriod.savingsOnly && !nextPeriod.baseSnapshotSet && nextMonth.stage1Start <= ts) return (true, nextMonth.stage1Start, 9);
+        if (nextMonth.start != 0 && nextMonth.start <= ts) return (true, nextMonth.start, 5);
+        if (curMonth.start != 0 && !cur.s1Closed && !cur.savingsOnly && curMonth.start <= ts) return (true, curMonth.start, 6);
+        if (curMonth.start != 0 && !cur.savingsOnly && !cur.whitelistFrozen && uint256(curMonth.start) + 15 days <= ts) return (true, uint64(uint256(curMonth.start) + 15 days), 7);
+        if (ds.lastMonthPeriodId != 0) {
+            TandaPay.Period storage last = ds._periods[ds.lastMonthPeriodId];
+            TandaPay.Month storage lastMonth = ds._monthById[last.monthIndex];
+            if (!last.s3Closed && lastMonth.stage3End != 0 && lastMonth.stage3End <= ts) return (true, lastMonth.stage3End, 8);
+        }
+        return (false, 0, 0);
+    }
+}
+
+library TandaPayLedgerLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
+    bytes32 private constant INIT_EVENT_TOPIC = keccak256("CommunityInitialized(bytes32,bytes32,string,address,uint256,uint256,uint256,uint256,uint256,address,address,address,uint256[],uint256[])");
     function initialize(TandaPay.Data storage ds, TandaPay.InitializeConfig calldata cfg) external {
         revert TandaPay.UseBoundedBootstrap();
     }
@@ -974,6 +1058,17 @@ library TandaPayLifecycleLib {
         if (beforeBal - _balanceImpl(ds) != amount || ds.token.balanceOf(to) - beforeTo != amount) revert TandaPay.TransferFailed();
         ds.totalOutflows += amount;
     }
+}
+
+library TandaPayMaintenanceLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
+    bytes32 private constant INIT_EVENT_TOPIC = keccak256("CommunityInitialized(bytes32,bytes32,string,address,uint256,uint256,uint256,uint256,uint256,address,address,address,uint256[],uint256[])");
     function advance(TandaPay.Data storage ds, uint256 maxSteps) external returns (bool done, uint256 pending) {
         if (ds._syncing || ds.baseState == TandaPay.BaseState.UNINITIALIZED) return (true, 0);
         if (maxSteps == 0) { (bool has,,) = _nextTransitionImpl(ds, block.timestamp); return (!has, _pendingStepsImpl(ds, block.timestamp)); }
@@ -986,17 +1081,17 @@ library TandaPayLifecycleLib {
             (bool has, uint64 at, uint8 kind) = _nextTransitionImpl(ds, block.timestamp);
             if (!has) break;
             bool jobBefore = ds._maintenanceJob.active;
-            bool heavyJob = TandaPaySettlementLib._isHeavyMaintenanceStep(ds);
+            bool heavyJob = TandaPayCureLib._isHeavyMaintenanceStep(ds);
             _processTransitionImpl(ds, kind, at);
             through = at; due[n++] = kind; ++steps;
             if (heavyJob || (!jobBefore && ds._maintenanceJob.active)) break;
         }
         // Maturity/role views are cheap only when no materialization job remains.
         if (!ds._maintenanceJob.active && ds.baseState != TandaPay.BaseState.TERMINATED) {
-            TandaPayMemberLib._startMemberReleaseJob(ds, uint64(block.timestamp));
+            TandaPayRosterLib._startMemberReleaseJob(ds, uint64(block.timestamp));
             if (!ds._maintenanceJob.active) {
                 TandaPayRoleLib._recoverIfDue(ds);
-                TandaPaySettlementLib._refreshOverlay(ds);
+                TandaPayTerminalLib._refreshOverlay(ds);
                 TandaPayViewLib._observeLeaders(ds);
             }
         }
@@ -1070,7 +1165,7 @@ library TandaPayLifecycleLib {
             if (j.cursor >= ds._activePeriodIds.length) { j.phase = 2; j.cursor = 0; j.secondaryCursor = 1; return; }
             j.periodId = ds._activePeriodIds[j.cursor];
             TandaPay.Period storage p = ds._periods[j.periodId];
-            if (p.balance != 0 && TandaPayClaimLib._hasClaims(ds, j.periodId) && !p.claimSettled && p.finalizedWeight != 0) {
+            if (p.balance != 0 && TandaPayShortfallLib._hasClaims(ds, j.periodId) && !p.claimSettled && p.finalizedWeight != 0) {
                 uint256 awards = p.totalClaimantAwards;
                 uint256 live = ds._periodClaimLiabilities[j.periodId];
                 uint256 available = p.balance + live;
@@ -1146,14 +1241,14 @@ library TandaPayLifecycleLib {
                 ds._terminalMemberCredit[id] += amount; ds.totalTerminalMemberCredits += amount;
                 emit TandaPay.TerminalCreditMaterialized(id, amount, 0);
             }
-            if (m.status != TandaPay.MemberStatus.DEFECTOR) _setStatus(ds, id, TandaPay.MemberStatus.QUIT, "TERMINATED");
+            if (m.status != TandaPay.MemberStatus.DEFECTOR) TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "TERMINATED");
         }
         j.secondaryCursor = end;
         if (end > ds.memberCount) { j.active = false; j.kind = TandaPay.JobKind.NONE; j.phase = 0; }
     }
     function _startNoClaimReturnJob(TandaPay.Data storage ds, uint256 periodId_) internal {
         TandaPay.Period storage p = ds._periods[periodId_];
-        if (p.settled || p.balance == 0 || (TandaPayClaimLib._hasClaims(ds, periodId_) && !p.claimSettled)) return;
+        if (p.settled || p.balance == 0 || (TandaPayShortfallLib._hasClaims(ds, periodId_) && !p.claimSettled)) return;
         if (ds._maintenanceJob.active) revert TandaPay.InvalidJobState();
         TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
         j.mask = 0;
@@ -1165,7 +1260,7 @@ library TandaPayLifecycleLib {
         j.total = n; j.share = p.balance / n; j.residue = p.balance % n;
         j.remaining = (n + 11) / 12; j.active = true;
         ds.totalPendingReturns += p.balance;
-        _subPeriodBalanceImpl(ds, periodId_, p.balance);
+        TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, p.balance);
     }
     function _processNoClaimReturnJob(TandaPay.Data storage ds) internal {
         TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
@@ -1198,7 +1293,7 @@ library TandaPayLifecycleLib {
                     uint256 destination = ds.currentPeriodId;
                     if (destination == 0 || destination == j.periodId) revert TandaPay.LedgerInvariant();
                     ds.totalPendingReturns -= j.residue;
-                    _addPeriodBalanceImpl(ds, destination, j.residue);
+                    TandaPayLedgerLib._addPeriodBalanceImpl(ds, destination, j.residue);
                 }
                 p.settled = true; j.active = false; j.kind = TandaPay.JobKind.NONE;
             }
@@ -1235,12 +1330,12 @@ library TandaPayLifecycleLib {
     }
     function _processTransitionImpl(TandaPay.Data storage ds, uint8 kind, uint64 at) internal {
         if (kind >= 100) {
-            if (kind == 101) TandaPayClaimLib._processPremiumCloseJob(ds);
-            else if (kind == 102) TandaPaySettlementLib._processStage3Job(ds);
+            if (kind == 101) TandaPayCoverageLib._processPremiumCloseJob(ds);
+            else if (kind == 102) TandaPayStage3Lib._processStage3Job(ds);
             else if (kind == 103) _processTerminationJob(ds);
-            else if (kind == 104) TandaPaySettlementLib._processCureJob(ds);
+            else if (kind == 104) TandaPayCureLib._processCureJob(ds);
             else if (kind == 105) _processNoClaimReturnJob(ds);
-            else if (kind == 106) TandaPaySettlementLib._processCoverageJob(ds);
+            else if (kind == 106) TandaPayCureLib._processCoverageJob(ds);
             else if (kind == 107) TandaPayRoleLib._processMemberReleaseJob(ds);
             else revert TandaPay.InvalidJobState();
             return;
@@ -1249,7 +1344,7 @@ library TandaPayLifecycleLib {
         if (kind == 3) { TandaPayRoleLib.expireHandover(ds, at); return; }
         if (kind == 4) { TandaPayRoleLib.applyCRChange(ds); return; }
         if (kind == 9) { TandaPayViewLib.openStage1Window(ds); return; }
-        if (kind >= 5 && kind <= 8) { TandaPaySettlementLib.processPeriodTransition(ds, kind, at); return; }
+        if (kind >= 5 && kind <= 8) { TandaPayStage3Lib.processPeriodTransition(ds, kind, at); return; }
     }
     function _stateNameImpl(TandaPay.Data storage ds) internal view returns (bytes32) {
         if (ds.baseState == TandaPay.BaseState.FRACTURED) return "FRACTURED";
@@ -1267,7 +1362,7 @@ library TandaPayLifecycleLib {
             TandaPay.Member storage m = ds._members[i];
             if (m.pendingPeriodId == periodId_ && m.pendingSubgroupId != 0) {
                 m.subgroupId = m.pendingSubgroupId; m.pendingSubgroupId = 0; m.pendingPeriodId = 0;
-                _indexMemberSubgroupImpl(ds, i, m.subgroupId);
+                TandaPayLedgerLib._indexMemberSubgroupImpl(ds, i, m.subgroupId);
             }
         }
     }
@@ -1281,22 +1376,22 @@ library TandaPayLifecycleLib {
         uint256 newId = oldNext + 1;
         if (ds._monthById[ds._periods[oldNext].monthIndex + 1].start == 0) revert TandaPay.BadCalendar();
         ds.lastMonthPeriodId = completed; ds.currentPeriodId = oldNext; ds.nextPeriodId = newId;
-        _createPeriodImpl(ds, newId, ds._periods[oldNext].monthIndex + 1, false);
+        TandaPayLedgerLib._createPeriodImpl(ds, newId, ds._periods[oldNext].monthIndex + 1, false);
         ds._periodIds.push(newId);
         if (ds.hasPendingAssignments) { _applyAssignmentsImpl(ds, oldNext); ds.hasPendingAssignments = false; }
-        if (ds.hasExitingMembers) { TandaPayMemberLib._processExitEffectiveness(ds, oldNext); ds.hasExitingMembers = false; }
+        if (ds.hasExitingMembers) { TandaPayRosterLib._processExitEffectiveness(ds, oldNext); ds.hasExitingMembers = false; }
         emit TandaPay.PeriodAdvanced(completed, newId, completed, oldNext, newId);
     }
     function _processEmergencyExpiryImpl(TandaPay.Data storage ds, uint256 ts) internal {
         if (ds.overlay == TandaPay.Overlay.NONE) return;
         bool claimOpen = ds.claimHaltDeadline != 0 && ts < ds.claimHaltDeadline;
         if (ds.claimHaltDeadline != 0 && ts >= ds.claimHaltDeadline) {
-            TandaPaySettlementLib._terminate(ds, 1, _firstOpenShortfallImpl(ds, ds.lastMonthPeriodId), ds.lastMonthPeriodId, _shortImpl(ds._periods[ds.lastMonthPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(ts));
+            TandaPayTerminalLib._terminate(ds, 1, _firstOpenShortfallImpl(ds, ds.lastMonthPeriodId), ds.lastMonthPeriodId, _shortImpl(ds._periods[ds.lastMonthPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(ts));
             return;
         }
         // E-1: premium expiry cannot cut short an open claim halt.
         if (ds.premiumFreezeDeadline != 0 && ts >= ds.premiumFreezeDeadline && !claimOpen) {
-            TandaPaySettlementLib._terminate(ds, 2, _firstOpenShortfallImpl(ds, ds.currentPeriodId), ds.currentPeriodId, _shortImpl(ds._periods[ds.currentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(ts));
+            TandaPayTerminalLib._terminate(ds, 2, _firstOpenShortfallImpl(ds, ds.currentPeriodId), ds.currentPeriodId, _shortImpl(ds._periods[ds.currentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(ts));
         }
     }
     function _shortImpl(uint256 a, uint256 b) internal pure returns (uint256) { return a > b ? a - b : 0; }
@@ -1305,10 +1400,39 @@ library TandaPayLifecycleLib {
         return ds._escrowShortfallHead[escrowId];
     }
     function _firstOpenShortfall(TandaPay.Data storage ds, uint256 escrowId) public view returns (uint256)  { return _firstOpenShortfallImpl(ds, escrowId); }
+    function _assertLedgerImpl(TandaPay.Data storage ds) internal { _assertLedgerAtBalanceImpl(ds, _balanceImpl(ds)); }
+    function _balanceImpl(TandaPay.Data storage ds) internal view returns (uint256) { return ds.token.balanceOf(address(this)); }
+    function _assertLedgerAtBalanceImpl(TandaPay.Data storage ds, uint256 b) internal {
+        _captureStrandedAtBalanceImpl(ds, b);
+        if (b != ds.totalUnallocated + ds.totalSavings + ds._refundTotals[TandaPay.RefundStatus.HELD] + ds._refundTotals[TandaPay.RefundStatus.QUEUED] + ds._refundTotals[TandaPay.RefundStatus.AVAILABLE] + ds.totalClaimLiabilities + ds.totalTerminalMemberCredits + ds.totalPendingReturns + ds.strandedX) revert TandaPay.LedgerInvariant();
+        if (ds.totalInflows != ds.totalOutflows + b) revert TandaPay.LedgerInvariant();
+    }
+    function _captureStrandedAtBalanceImpl(TandaPay.Data storage ds, uint256 b) internal {
+        uint256 liabilities = ds.totalUnallocated + ds.totalSavings + ds._refundTotals[TandaPay.RefundStatus.HELD] + ds._refundTotals[TandaPay.RefundStatus.QUEUED] + ds._refundTotals[TandaPay.RefundStatus.AVAILABLE] + ds.totalClaimLiabilities + ds.totalTerminalMemberCredits + ds.totalPendingReturns;
+        if (b < liabilities) revert TandaPay.LedgerInvariant();
+        uint256 observedX = b - liabilities;
+        if (observedX > ds.strandedX) ds.totalInflows += observedX - ds.strandedX;
+        ds.strandedX = observedX;
+    }
 }
 
-/// @notice Linked delegatecall logic; storage layout is TandaPay.Data.
 library TandaPayMemberLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
+    function _creditRefund(TandaPay.Data storage ds, uint256 memberId_, uint256 periodId_, uint256 amount, TandaPay.Cause class_, TandaPay.RefundStatus status, bytes32 reason, uint64 eligibleAt) public returns (uint256 id) {
+        return TandaPayRefundLib._creditRefund(ds, memberId_, periodId_, amount, class_, status, reason, eligibleAt);
+    }
+    function withdraw(TandaPay.Data storage ds) external {
+         TandaPayRefundLib.withdraw(ds);
+    }
+}
+
+library TandaPayPremiumLib {
     using SafeERC20 for address;
     uint256 private constant BPS = 10_000;
     uint256 private constant FRACTURE_BPS = 1_200;
@@ -1319,21 +1443,21 @@ library TandaPayMemberLib {
     function premiumQuote(TandaPay.Data storage ds, uint256 memberId_, uint256 periodId_) external view returns (uint256 base, uint256 replenishment, uint256 required, bool savingsOnly) {
         TandaPay.Member storage m = ds._members[memberId_];
         TandaPay.Period storage p = ds._periods[periodId_]; savingsOnly = p.savingsOnly;
-        if (savingsOnly) required = m.firstPaid == 0 ? ds.firstInitPayment : basePremiumForImpl(ds, periodId_) + TandaPayLifecycleLib._short(ds.savingsTarget, m.savings);
-        else { base = basePremiumForImpl(ds, periodId_); replenishment = TandaPayLifecycleLib._short(ds.savingsTarget, m.savings); required = base + replenishment; }
+        if (savingsOnly) required = m.firstPaid == 0 ? ds.firstInitPayment : basePremiumForImpl(ds, periodId_) + TandaPayMaintenanceLib._short(ds.savingsTarget, m.savings);
+        else { base = basePremiumForImpl(ds, periodId_); replenishment = TandaPayMaintenanceLib._short(ds.savingsTarget, m.savings); required = base + replenishment; }
     }
     function basePremiumForImpl(TandaPay.Data storage ds, uint256 periodId_) public view returns (uint256) {
         TandaPay.Period storage p = ds._periods[periodId_];
         if (p.baseSnapshotSet) return p.basePremium;
         uint256 n = p.validN == 0 ? _projectedValidNImpl(ds, periodId_) : p.validN;
-        return n == 0 ? 0 : TandaPayLifecycleLib._ceilDiv(p.cr, n);
+        return n == 0 ? 0 : TandaPayLedgerLib._ceilDiv(p.cr, n);
     }
     function basePremiumFor(TandaPay.Data storage ds, uint256 periodId_) public view returns (uint256)  { return basePremiumForImpl(ds, periodId_); }
     function _projectedValidNImpl(TandaPay.Data storage ds, uint256 periodId_) internal view returns (uint256 n) {
         for (uint256 id = 1; id <= ds.memberCount; ++id) if (_eligibleForPeriodImpl(ds, id, periodId_)) ++n;
     }
     function payPremium(TandaPay.Data storage ds, uint256 periodId_, uint256 maxAmount, uint256 nonce, bool appSentAutopay) external {
-        if (block.timestamp != ds.lastSyncedAt || ds._maintenanceJob.active) TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        if (block.timestamp != ds.lastSyncedAt || ds._maintenanceJob.active) TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (ds.baseState == TandaPay.BaseState.TERMINATED || ds.overlay != TandaPay.Overlay.NONE) revert TandaPay.StateForbidden();
         uint256 id = ds.memberIdByKey[msg.sender];
         if (id == 0) revert TandaPay.NotMember();
@@ -1361,23 +1485,23 @@ library TandaPayMemberLib {
         uint256 externalAmount = required - credit;
         uint256 balanceAfterPull;
         if (externalAmount != 0) {
-            uint256 beforeBal = TandaPayLifecycleLib._balanceImpl(ds);
+            uint256 beforeBal = TandaPayLedgerLib._balanceImpl(ds);
             uint256 beforeFrom = ds.token.balanceOf(msg.sender);
             ds.token.transferFrom(msg.sender, address(this), externalAmount);
-            balanceAfterPull = TandaPayLifecycleLib._balanceImpl(ds);
+            balanceAfterPull = TandaPayLedgerLib._balanceImpl(ds);
             if (balanceAfterPull - beforeBal != externalAmount || beforeFrom - ds.token.balanceOf(msg.sender) != externalAmount) revert TandaPay.TransferFailed();
             ds.totalInflows += externalAmount;
-        } else balanceAfterPull = TandaPayLifecycleLib._balanceImpl(ds);
+        } else balanceAfterPull = TandaPayLedgerLib._balanceImpl(ds);
         if (firstInit) {
             if (ds.firstInitPayment != 0) { m.savings += ds.firstInitPayment; ds.totalSavings += ds.firstInitPayment; }
             m.firstPaid = block.timestamp;
         } else {
             TandaPay.Contribution storage c = ds._contributions[periodId_][id];
             c.base = base; c.paid = true; ++p.paidCount; p.baseSum += base;
-            TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, base);
+            TandaPayLedgerLib._addPeriodBalanceImpl(ds, periodId_, base);
             if (replenishment != 0) { m.savings += replenishment; ds.totalSavings += replenishment; }
             m.missedPeriods = 0;
-            if (m.status == TandaPay.MemberStatus.UNPAID_INVALID) TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.ACTIVE, "RETURNED");
+            if (m.status == TandaPay.MemberStatus.UNPAID_INVALID) TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.ACTIVE, "RETURNED");
             if (replenishment != 0) emit TandaPay.SavingsCredited(id, periodId_, replenishment);
         }
         emit TandaPay.PremiumPaid(id, periodId_, base, replenishment, externalAmount, credit, 0, firstInit, appSentAutopay);
@@ -1409,22 +1533,73 @@ library TandaPayMemberLib {
             emit TandaPay.MemberRefundCredited(id, 0, uint8(TandaPay.Cause.UNPAID_INVALID), take, TandaPay.RefundStatus.PAID, 0);
         }
     }
+    function _eligibleForPeriodImpl(TandaPay.Data storage ds, uint256 memberId_, uint256) internal view returns (bool) {
+        TandaPay.Member storage m = ds._members[memberId_];
+        return TandaPayLedgerLib._isActive(ds, memberId_) && m.status != TandaPay.MemberStatus.EXITING && m.status != TandaPay.MemberStatus.PAID_INVALID && m.subgroupId != 0;
+    }
+    function _refundStatusImpl(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus next, bytes32 reason) internal {
+        TandaPay.Refund storage r = ds._refunds[id - 1];
+        TandaPay.RefundStatus prev = r.status; if (prev == next) return;
+        _unlinkRefundImpl(ds, id, r.memberId, prev);
+        ds._refundTotals[prev] -= r.amount; ds._refundTotals[next] += r.amount;
+        ds._memberRefundTotals[r.memberId][prev] -= r.amount; ds._memberRefundTotals[r.memberId][next] += r.amount;
+        r.status = next;
+        if (next == TandaPay.RefundStatus.AVAILABLE) ds._refundSweepDue = true;
+        _linkRefundImpl(ds, id, r.memberId, next);
+        if (next == TandaPay.RefundStatus.QUEUED) _indexRefundMaturityImpl(ds, r.eligibleAt);
+        emit TandaPay.RefundStatusChanged(id, prev, next, reason);
+    }
+    function _linkRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 memberId_, TandaPay.RefundStatus status) internal {
+        uint256 tail = ds._memberRefundTail[memberId_][status];
+        ds._refundPrev[id] = tail; ds._refundNext[id] = 0;
+        if (tail == 0) ds._memberRefundHead[memberId_][status] = id;
+        else ds._refundNext[tail] = id;
+        ds._memberRefundTail[memberId_][status] = id;
+    }
+    function _unlinkRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 memberId_, TandaPay.RefundStatus status) internal {
+        uint256 prev = ds._refundPrev[id]; uint256 next = ds._refundNext[id];
+        if (prev == 0) ds._memberRefundHead[memberId_][status] = next;
+        else ds._refundNext[prev] = next;
+        if (next == 0) ds._memberRefundTail[memberId_][status] = prev;
+        else ds._refundPrev[next] = prev;
+        delete ds._refundPrev[id]; delete ds._refundNext[id];
+    }
+    function _indexRefundMaturityImpl(TandaPay.Data storage ds, uint64 eligibleAt) internal {
+        if (ds._refundMaturityKnown[eligibleAt]) return;
+        ds._refundMaturityKnown[eligibleAt] = true;
+        ds._refundMaturities.push(eligibleAt);
+        uint256 i = ds._refundMaturities.length - 1;
+        while (i != 0 && ds._refundMaturities[i - 1] > eligibleAt) {
+            ds._refundMaturities[i] = ds._refundMaturities[i - 1]; --i;
+        }
+        ds._refundMaturities[i] = eligibleAt;
+    }
+}
+
+library TandaPayRosterLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function createSubgroup(TandaPay.Data storage ds, uint256 leaderMemberId, bytes32 metadataHash, uint256 effectivePeriodId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp); TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp); TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         if (msg.sender != ds.secretary && msg.sender != ds.advocate) revert TandaPay.Unauthorized();
-        if (!TandaPayLifecycleLib._isActive(ds, leaderMemberId) || metadataHash == 0 || effectivePeriodId <= ds.currentPeriodId) revert TandaPay.BadAmount();
+        if (!TandaPayLedgerLib._isActive(ds, leaderMemberId) || metadataHash == 0 || effectivePeriodId <= ds.currentPeriodId) revert TandaPay.BadAmount();
         if (++ds.subgroupCount > MAX_SUBGROUPS_LIMIT) revert TandaPay.InvalidSubgroupSize();
         ds._subgroups[ds.subgroupCount] = TandaPay.Subgroup(uint32(leaderMemberId), 0, metadataHash, true);
         emit TandaPay.SubgroupCreated(ds.subgroupCount, leaderMemberId, metadataHash, effectivePeriodId);
     }
     function inviteMember(TandaPay.Data storage ds, address candidate, uint256 proposedSubgroupId, bytes32 charterConsentHash, uint256 nonce, uint256 expiry) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.advocate) revert TandaPay.Unauthorized();
         if (ds.baseState == TandaPay.BaseState.FRACTURED || candidate == address(0) || ds.memberIdByKey[candidate] != 0 || charterConsentHash == 0) revert TandaPay.StateForbidden();
         if (!ds._subgroups[proposedSubgroupId].exists || _rosterSizeImpl(ds, proposedSubgroupId) >= 7) revert TandaPay.InvalidSubgroupSize();
         if (ds.memberCount >= MAX_MEMBERS_LIMIT) revert TandaPay.CommunityFull();
         if (expiry < block.timestamp) revert TandaPay.ExpiredAuthorization();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         uint256 id = ++ds.memberCount;
         ds.memberIdByKey[candidate] = id;
         ds._members[id] = TandaPay.Member(candidate, 0, TandaPay.MemberStatus.INVITED, uint32(proposedSubgroupId), ds.nextPeriodId, 0, 0, 0, 0, uint32(id), bytes32(0), false, 0, 1);
@@ -1434,14 +1609,14 @@ library TandaPayMemberLib {
         emit TandaPay.MemberInvited(id, candidate, proposedSubgroupId, nonce, uint64(expiry), charterConsentHash);
     }
     function approveAssignment(TandaPay.Data storage ds, uint256 assignmentId, uint256 memberId_, uint256 toSubgroupId, bool accepted, uint256 effectivePeriodId, uint256 nonce, uint256 deadline, bytes calldata leaderSignature) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 signerId = leaderSignature.length == 0 ? TandaPayLifecycleLib._requireMember(ds, msg.sender) : ds._subgroups[toSubgroupId].leaderId;
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 signerId = leaderSignature.length == 0 ? TandaPayLedgerLib._requireMember(ds, msg.sender) : ds._subgroups[toSubgroupId].leaderId;
         if (deadline < block.timestamp) revert TandaPay.ExpiredAuthorization();
         if (leaderSignature.length != 0) {
             bytes32 digest = TandaPayRoleLib._assignmentDigest(ds, assignmentId, memberId_, toSubgroupId, accepted, effectivePeriodId, nonce, deadline);
             TandaPayRoleLib._recoverCheck(ds, digest, leaderSignature, ds._subgroups[toSubgroupId].leaderId);
         } else if (msg.sender != ds._members[ds._subgroups[toSubgroupId].leaderId].key) revert TandaPay.Unauthorized();
-        TandaPayLifecycleLib._useNonce(ds, leaderSignature.length == 0 ? signerId : ds._subgroups[toSubgroupId].leaderId, nonce);
+        TandaPayLedgerLib._useNonce(ds, leaderSignature.length == 0 ? signerId : ds._subgroups[toSubgroupId].leaderId, nonce);
         TandaPay.Assignment storage a = ds._assignments[assignmentId - 1];
         if (a.memberId != memberId_ || a.toSubgroupId != toSubgroupId || a.effectivePeriodId != effectivePeriodId || a.status != TandaPay.AssignmentStatus.PENDING) revert TandaPay.BadAmount();
         if (block.timestamp > a.expiry) revert TandaPay.ExpiredAuthorization();
@@ -1453,7 +1628,7 @@ library TandaPayMemberLib {
             a.approvalHash = keccak256(abi.encode(assignmentId, memberId_, toSubgroupId, effectivePeriodId, nonce, deadline));
             _emitAssignmentApprovedImpl(ds, assignmentId, a, ds._subgroups[toSubgroupId].leaderId, uint64(deadline));
         } else {
-            if (m.status == TandaPay.MemberStatus.INVITED) TandaPayLifecycleLib._setStatus(ds, memberId_, TandaPay.MemberStatus.QUIT, "ASSIGNMENT_REJECTED");
+            if (m.status == TandaPay.MemberStatus.INVITED) TandaPayLedgerLib._setStatus(ds, memberId_, TandaPay.MemberStatus.QUIT, "ASSIGNMENT_REJECTED");
             emit TandaPay.AssignmentRejected(assignmentId, memberId_, "LEADER_REJECTED");
         }
     }
@@ -1461,8 +1636,8 @@ library TandaPayMemberLib {
         emit TandaPay.AssignmentApprovedByLeader(assignmentId, a.memberId, a.fromSubgroupId, a.toSubgroupId, leaderId, a.approvalHash, deadline, a.effectivePeriodId);
     }
     function respondToAssignment(TandaPay.Data storage ds, uint256 assignmentId, bool accepted, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender); TandaPayLifecycleLib._useNonce(ds, id, nonce);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender); TandaPayLedgerLib._useNonce(ds, id, nonce);
         TandaPay.Assignment storage a = ds._assignments[assignmentId - 1];
         if (a.memberId != id || a.status != TandaPay.AssignmentStatus.LEADER_APPROVED) revert TandaPay.LeaderApprovalRequired();
         if (block.timestamp > a.expiry) revert TandaPay.ExpiredAuthorization();
@@ -1470,7 +1645,7 @@ library TandaPayMemberLib {
         if (accepted) {
             a.status = TandaPay.AssignmentStatus.ACCEPTED;
             TandaPay.Member storage m = ds._members[id]; m.pendingSubgroupId = uint32(a.toSubgroupId); m.pendingPeriodId = a.effectivePeriodId; ds.hasPendingAssignments = true;
-            if (m.status == TandaPay.MemberStatus.INVITED) { m.subgroupId = uint32(a.toSubgroupId); m.status = TandaPay.MemberStatus.ACTIVE; ds._admittedAt[id] = uint64(block.timestamp); TandaPayLifecycleLib._indexMemberSubgroupImpl(ds, id, m.subgroupId); } else if (m.status == TandaPay.MemberStatus.UNPAID_INVALID || m.status == TandaPay.MemberStatus.PAID_INVALID) TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.ACTIVE, "REGROUPED");
+            if (m.status == TandaPay.MemberStatus.INVITED) { m.subgroupId = uint32(a.toSubgroupId); m.status = TandaPay.MemberStatus.ACTIVE; ds._admittedAt[id] = uint64(block.timestamp); TandaPayLedgerLib._indexMemberSubgroupImpl(ds, id, m.subgroupId); } else if (m.status == TandaPay.MemberStatus.UNPAID_INVALID || m.status == TandaPay.MemberStatus.PAID_INVALID) TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.ACTIVE, "REGROUPED");
             emit TandaPay.AssignmentAccepted(assignmentId, id, a.fromSubgroupId, a.toSubgroupId, a.effectivePeriodId);
         } else {
             a.status = TandaPay.AssignmentStatus.MEMBER_REJECTED;
@@ -1478,12 +1653,12 @@ library TandaPayMemberLib {
         }
     }
     function recordJoiningPledge(TandaPay.Data storage ds, uint256 admissionId, bytes32 pledgeHash, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
-        if (id != admissionId || pledgeHash == 0 || !TandaPayLifecycleLib._isActive(ds, id)) revert TandaPay.BadAmount();
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
+        if (id != admissionId || pledgeHash == 0 || !TandaPayLedgerLib._isActive(ds, id)) revert TandaPay.BadAmount();
         TandaPay.Member storage m = ds._members[id];
         if (m.pledgeRecorded && m.pledgeHash != pledgeHash) revert TandaPay.BadAmount();
-        TandaPayLifecycleLib._useNonce(ds, id, nonce); m.pledgeHash = pledgeHash; m.pledgeRecorded = true;
+        TandaPayLedgerLib._useNonce(ds, id, nonce); m.pledgeHash = pledgeHash; m.pledgeRecorded = true;
         emit TandaPay.JoiningPledgeRecorded(id, pledgeHash, admissionId);
     }
     function _rosterSizeImpl(TandaPay.Data storage ds, uint256 subgroupId) internal view returns (uint256 n) {
@@ -1495,9 +1670,169 @@ library TandaPayMemberLib {
     }
     function _eligibleForPeriodImpl(TandaPay.Data storage ds, uint256 memberId_, uint256) internal view returns (bool) {
         TandaPay.Member storage m = ds._members[memberId_];
-        return TandaPayLifecycleLib._isActive(ds, memberId_) && m.status != TandaPay.MemberStatus.EXITING && m.status != TandaPay.MemberStatus.PAID_INVALID && m.subgroupId != 0;
+        return TandaPayLedgerLib._isActive(ds, memberId_) && m.status != TandaPay.MemberStatus.EXITING && m.status != TandaPay.MemberStatus.PAID_INVALID && m.subgroupId != 0;
     }
     function _eligibleForPeriod(TandaPay.Data storage ds, uint256 memberId_, uint256) external view returns (bool)  { return _eligibleForPeriodImpl(ds, memberId_, 0); }
+    function declareGracefulExit(TandaPay.Data storage ds, uint256 finalPeriodId, uint256 nonce) external {
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
+        TandaPay.Member storage m = ds._members[id];
+        if (!TandaPayLedgerLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING || finalPeriodId != ds.currentPeriodId) revert TandaPay.StateForbidden();
+        TandaPay.Month storage month = ds._monthById[ds._periods[ds.currentPeriodId].monthIndex];
+        if (!TandaPayShortfallLib._hasClaims(ds, ds.currentPeriodId) && block.timestamp >= month.stage1Start) revert TandaPay.WindowClosed();
+        TandaPayLedgerLib._useNonce(ds, id, nonce); m.pendingPeriodId = ds.nextPeriodId; ds.hasExitingMembers = true; TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.EXITING, "GRACEFUL_NOTICE");
+        emit TandaPay.GracefulExitDeclared(id, finalPeriodId, uint64(block.timestamp), uint64(ds._monthById[ds._periods[ds.nextPeriodId].monthIndex].start));
+    }
+    function quit(TandaPay.Data storage ds, uint256 periodId, uint256 nonce) external {
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        if (periodId != ds.currentPeriodId) revert TandaPay.BadAmount();
+        _declareExitImpl(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), false, bytes32(0), nonce, "MEMBER_QUIT");
+    }
+    function removeMember(TandaPay.Data storage ds, uint256 memberId_, bytes32 evidenceHash, uint256 nonce) external {
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        if (msg.sender != ds.advocate || evidenceHash == 0 || !TandaPayLedgerLib._isActive(ds, memberId_)) revert TandaPay.Unauthorized();
+        _declareExitImpl(ds, memberId_, true, evidenceHash, nonce, "ADVOCATE_REMOVED");
+    }
+    function _declareExitImpl(TandaPay.Data storage ds, uint256 id, bool removed, bytes32 evidence, uint256 nonce, bytes32 reason) internal {
+        TandaPay.Member storage m = ds._members[id];
+        if (!TandaPayLedgerLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING) revert TandaPay.StateForbidden();
+        if (_inStage3ChoiceImpl(ds)) revert TandaPay.StateForbidden();
+        TandaPayLedgerLib._useNonce(ds, removed ? TandaPayLedgerLib._requireMember(ds, msg.sender) : id, nonce);
+        if (!removed) _resetRecoveryImpl(ds, ds.currentPeriodId);
+        m.pendingPeriodId = ds.nextPeriodId; ds.hasExitingMembers = true; TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.EXITING, reason);
+        if (removed) emit TandaPay.MemberRemoved(id, ds.advocate, evidence, ds.nextPeriodId);
+        else emit TandaPay.MemberQuit(id, ds.currentPeriodId, reason, ds.nextPeriodId);
+    }
+    function _inStage3ChoiceImpl(TandaPay.Data storage ds) internal view returns (bool) {
+        if (ds.lastMonthPeriodId == 0 || !TandaPayShortfallLib._hasClaims(ds, ds.lastMonthPeriodId)) return false;
+        TandaPay.Period storage p = ds._periods[ds.lastMonthPeriodId]; TandaPay.Month storage m = ds._monthById[p.monthIndex];
+        return block.timestamp >= m.end && block.timestamp < m.stage3End && !p.s3Closed;
+    }
+    function _processExitEffectiveness(TandaPay.Data storage ds, uint256 periodId_) public {
+        for (uint256 id = 1; id <= ds.memberCount; ++id) {
+            TandaPay.Member storage m = ds._members[id];
+            if (m.status != TandaPay.MemberStatus.EXITING || m.pendingPeriodId != periodId_) continue;
+            uint256 remaining = _rosterSizeImpl(ds, m.subgroupId) - 1;
+            if (remaining >= 4) { TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.GRACEFUL_EXITED, "GRACEFUL_EXIT"); emit TandaPay.GracefulExitEffective(id, periodId_ - 1, "GRACEFUL"); }
+            else { TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "SUBGROUP_TOO_SMALL"); _resetRecoveryImpl(ds, periodId_); }
+            if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A17/A18");
+        }
+    }
+    function _flushMemberStatusRefundsImpl(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus status, bytes32 reason) internal {
+        uint256 rid = ds._memberRefundHead[id][status];
+        while (rid != 0) {
+            uint256 next = ds._refundNext[rid];
+            _refundStatusImpl(ds, rid, TandaPay.RefundStatus.AVAILABLE, reason);
+            rid = next;
+        }
+    }
+    function _flushMemberQueuedRefundsImpl(TandaPay.Data storage ds, uint256 id, bytes32 reason) public {
+        _flushMemberStatusRefundsImpl(ds, id, TandaPay.RefundStatus.QUEUED, reason);
+    }
+    function _flushMemberStatusRefunds(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus status, bytes32 reason) public {
+        _flushMemberStatusRefundsImpl(ds, id, status, reason);
+    }
+    function _maybeReleaseLeavers(TandaPay.Data storage ds) public {
+        if (!ds.hasReleasableLeavers) return;
+        ds.hasReleasableLeavers = false;
+        for (uint256 id = 1; id <= ds.memberCount; ++id) {
+            TandaPay.Member storage m = ds._members[id]; TandaPay.MemberStatus s = m.status;
+            if (s != TandaPay.MemberStatus.QUIT && s != TandaPay.MemberStatus.REMOVED && s != TandaPay.MemberStatus.GRACEFUL_EXITED) continue;
+            if (m.savings != 0) {
+                if (m.lastCoveredPeriodId != 0 && !ds._periods[m.lastCoveredPeriodId].s3Closed) { ds.hasReleasableLeavers = true; continue; }
+                uint256 amount = m.savings; TandaPayLedgerLib._subSavingsImpl(ds, id, amount);
+                _creditRefundImpl(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "EXIT_SAVINGS", 0);
+            }
+            _flushMemberQueuedRefundsImpl(ds, id, "EXIT_QUEUE_FLUSH");
+        }
+    }
+    function _releaseLeaversPage(TandaPay.Data storage ds, uint256 startId) public returns (bool done) {
+        uint256 end = startId + 6; if (end > ds.memberCount + 1) end = ds.memberCount + 1;
+        for (uint256 id = startId; id < end; ++id) {
+            TandaPay.Member storage m = ds._members[id]; TandaPay.MemberStatus s = m.status;
+            if (s != TandaPay.MemberStatus.QUIT && s != TandaPay.MemberStatus.REMOVED && s != TandaPay.MemberStatus.GRACEFUL_EXITED) continue;
+            if (m.savings != 0) {
+                if (m.lastCoveredPeriodId != 0 && !ds._periods[m.lastCoveredPeriodId].s3Closed) { ds.hasReleasableLeavers = true; continue; }
+                uint256 amount = m.savings; TandaPayLedgerLib._subSavingsImpl(ds, id, amount);
+                _creditRefundImpl(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "EXIT_SAVINGS", 0);
+            }
+            _flushMemberQueuedRefundsImpl(ds, id, "EXIT_QUEUE_FLUSH");
+        }
+        return end > ds.memberCount;
+    }
+    function _startMemberReleaseJob(TandaPay.Data storage ds, uint64 at) public {
+        if (ds._maintenanceJob.active) return;
+        bool dueMaturity = ds._refundMaturityCursor < ds._refundMaturities.length && ds._refundMaturities[ds._refundMaturityCursor] <= at;
+        if (dueMaturity) ds._refundSweepDue = true;
+        if (!ds.hasReleasableLeavers && !dueMaturity) return;
+        if (!dueMaturity && ds.lastMemberReleaseAttempt == at) return;
+        ds.lastMemberReleaseAttempt = at;
+        ++ds._maintenanceJobId;
+        TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
+        j.kind = TandaPay.JobKind.MEMBER_RELEASE; j.phase = 0; j.scheduledAt = at; j.cursor = ds.hasReleasableLeavers ? 1 : 0;
+        j.secondaryCursor = 0; j.share = 0; j.remaining = 1; j.active = true;
+    }
+    function _resetRecoveryImpl(TandaPay.Data storage ds, uint256 periodId_) internal { ds.stablePeriodCount = 0; ds._recoveryWindowCount = 0; delete ds._recoveryWindow; if (periodId_ != 0) ds._periods[periodId_].recoveryReset = true; }
+    function _resetRecovery(TandaPay.Data storage ds, uint256 periodId_) public  { _resetRecoveryImpl(ds, periodId_); }
+    function _refundStatusImpl(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus next, bytes32 reason) internal {
+        TandaPay.Refund storage r = ds._refunds[id - 1];
+        TandaPay.RefundStatus prev = r.status; if (prev == next) return;
+        _unlinkRefundImpl(ds, id, r.memberId, prev);
+        ds._refundTotals[prev] -= r.amount; ds._refundTotals[next] += r.amount;
+        ds._memberRefundTotals[r.memberId][prev] -= r.amount; ds._memberRefundTotals[r.memberId][next] += r.amount;
+        r.status = next;
+        if (next == TandaPay.RefundStatus.AVAILABLE) ds._refundSweepDue = true;
+        _linkRefundImpl(ds, id, r.memberId, next);
+        if (next == TandaPay.RefundStatus.QUEUED) _indexRefundMaturityImpl(ds, r.eligibleAt);
+        emit TandaPay.RefundStatusChanged(id, prev, next, reason);
+    }
+    function _creditRefundImpl(TandaPay.Data storage ds, uint256 memberId_, uint256 periodId_, uint256 amount, TandaPay.Cause class_, TandaPay.RefundStatus status, bytes32 reason, uint64 eligibleAt) internal returns (uint256 id) {
+        if (amount == 0) return 0;
+        id = ds.nextRefundId++;
+        ds._refunds.push(TandaPay.Refund(memberId_, periodId_, amount, eligibleAt, status, class_));
+        ds._refundTotals[status] += amount;
+        ds._memberRefundTotals[memberId_][status] += amount;
+        if (status == TandaPay.RefundStatus.AVAILABLE) ds._refundSweepDue = true;
+        ds._refundIdsBySourcePeriod[periodId_].push(id);
+        _linkRefundImpl(ds, id, memberId_, status);
+        if (status == TandaPay.RefundStatus.QUEUED) _indexRefundMaturityImpl(ds, eligibleAt);
+        emit TandaPay.RefundCredited(id, memberId_, periodId_, uint8(class_), amount, status, reason, eligibleAt);
+    }
+    function _linkRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 memberId_, TandaPay.RefundStatus status) internal {
+        uint256 tail = ds._memberRefundTail[memberId_][status];
+        ds._refundPrev[id] = tail; ds._refundNext[id] = 0;
+        if (tail == 0) ds._memberRefundHead[memberId_][status] = id;
+        else ds._refundNext[tail] = id;
+        ds._memberRefundTail[memberId_][status] = id;
+    }
+    function _unlinkRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 memberId_, TandaPay.RefundStatus status) internal {
+        uint256 prev = ds._refundPrev[id]; uint256 next = ds._refundNext[id];
+        if (prev == 0) ds._memberRefundHead[memberId_][status] = next;
+        else ds._refundNext[prev] = next;
+        if (next == 0) ds._memberRefundTail[memberId_][status] = prev;
+        else ds._refundPrev[next] = prev;
+        delete ds._refundPrev[id]; delete ds._refundNext[id];
+    }
+    function _indexRefundMaturityImpl(TandaPay.Data storage ds, uint64 eligibleAt) internal {
+        if (ds._refundMaturityKnown[eligibleAt]) return;
+        ds._refundMaturityKnown[eligibleAt] = true;
+        ds._refundMaturities.push(eligibleAt);
+        uint256 i = ds._refundMaturities.length - 1;
+        while (i != 0 && ds._refundMaturities[i - 1] > eligibleAt) {
+            ds._refundMaturities[i] = ds._refundMaturities[i - 1]; --i;
+        }
+        ds._refundMaturities[i] = eligibleAt;
+    }
+}
+
+library TandaPayRefundLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function _linkRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 memberId_, TandaPay.RefundStatus status) internal {
         uint256 tail = ds._memberRefundTail[memberId_][status];
         ds._refundPrev[id] = tail; ds._refundNext[id] = 0;
@@ -1611,9 +1946,9 @@ library TandaPayMemberLib {
         return end >= ids.length;
     }
     function withdraw(TandaPay.Data storage ds) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (ds.overlay == TandaPay.Overlay.CLAIM_HALT) revert TandaPay.StateForbidden();
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         uint256 refunds = ds._memberRefundTotals[id][TandaPay.RefundStatus.AVAILABLE];
         uint256 terminal = ds._terminalMemberCredit[id];
         uint256 total = refunds + terminal;
@@ -1631,14 +1966,14 @@ library TandaPayMemberLib {
             ds._refundTotals[TandaPay.RefundStatus.AVAILABLE] -= aggregate;
         }
         if (terminal != 0) { ds._terminalMemberCredit[id] = 0; ds.totalTerminalMemberCredits -= terminal; }
-        TandaPayLifecycleLib._push(ds, msg.sender, total);
+        TandaPayLedgerLib._push(ds, msg.sender, total);
         emit TandaPay.TerminalWithdrawn(id, refunds, terminal, total, msg.sender);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
     function withdrawRefund(TandaPay.Data storage ds, uint256[] calldata refundIds, uint256 expectedTotal) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (ds.overlay == TandaPay.Overlay.CLAIM_HALT) revert TandaPay.StateForbidden();
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         if (refundIds.length == 0) revert TandaPay.ZeroRefund();
         uint256 total;
         for (uint256 i; i < refundIds.length; ++i) {
@@ -1651,114 +1986,12 @@ library TandaPayMemberLib {
         }
         if (total == 0 || total != expectedTotal) revert TandaPay.BadAmount();
         for (uint256 i; i < refundIds.length; ++i) _refundStatusImpl(ds, refundIds[i], TandaPay.RefundStatus.PAID, "WITHDRAWN");
-        TandaPayLifecycleLib._push(ds, msg.sender, total);
+        TandaPayLedgerLib._push(ds, msg.sender, total);
         emit TandaPay.RefundWithdrawn(id, refundIds, total, msg.sender);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
-    function declareGracefulExit(TandaPay.Data storage ds, uint256 finalPeriodId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
-        TandaPay.Member storage m = ds._members[id];
-        if (!TandaPayLifecycleLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING || finalPeriodId != ds.currentPeriodId) revert TandaPay.StateForbidden();
-        TandaPay.Month storage month = ds._monthById[ds._periods[ds.currentPeriodId].monthIndex];
-        if (!TandaPayClaimLib._hasClaims(ds, ds.currentPeriodId) && block.timestamp >= month.stage1Start) revert TandaPay.WindowClosed();
-        TandaPayLifecycleLib._useNonce(ds, id, nonce); m.pendingPeriodId = ds.nextPeriodId; ds.hasExitingMembers = true; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.EXITING, "GRACEFUL_NOTICE");
-        emit TandaPay.GracefulExitDeclared(id, finalPeriodId, uint64(block.timestamp), uint64(ds._monthById[ds._periods[ds.nextPeriodId].monthIndex].start));
-    }
-    function quit(TandaPay.Data storage ds, uint256 periodId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        if (periodId != ds.currentPeriodId) revert TandaPay.BadAmount();
-        _declareExitImpl(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), false, bytes32(0), nonce, "MEMBER_QUIT");
-    }
-    function removeMember(TandaPay.Data storage ds, uint256 memberId_, bytes32 evidenceHash, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        if (msg.sender != ds.advocate || evidenceHash == 0 || !TandaPayLifecycleLib._isActive(ds, memberId_)) revert TandaPay.Unauthorized();
-        _declareExitImpl(ds, memberId_, true, evidenceHash, nonce, "ADVOCATE_REMOVED");
-    }
-    function _declareExitImpl(TandaPay.Data storage ds, uint256 id, bool removed, bytes32 evidence, uint256 nonce, bytes32 reason) internal {
-        TandaPay.Member storage m = ds._members[id];
-        if (!TandaPayLifecycleLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING) revert TandaPay.StateForbidden();
-        if (_inStage3ChoiceImpl(ds)) revert TandaPay.StateForbidden();
-        TandaPayLifecycleLib._useNonce(ds, removed ? TandaPayLifecycleLib._requireMember(ds, msg.sender) : id, nonce);
-        if (!removed) _resetRecoveryImpl(ds, ds.currentPeriodId);
-        m.pendingPeriodId = ds.nextPeriodId; ds.hasExitingMembers = true; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.EXITING, reason);
-        if (removed) emit TandaPay.MemberRemoved(id, ds.advocate, evidence, ds.nextPeriodId);
-        else emit TandaPay.MemberQuit(id, ds.currentPeriodId, reason, ds.nextPeriodId);
-    }
-    function _inStage3ChoiceImpl(TandaPay.Data storage ds) internal view returns (bool) {
-        if (ds.lastMonthPeriodId == 0 || !TandaPayClaimLib._hasClaims(ds, ds.lastMonthPeriodId)) return false;
-        TandaPay.Period storage p = ds._periods[ds.lastMonthPeriodId]; TandaPay.Month storage m = ds._monthById[p.monthIndex];
-        return block.timestamp >= m.end && block.timestamp < m.stage3End && !p.s3Closed;
-    }
-    function _processExitEffectiveness(TandaPay.Data storage ds, uint256 periodId_) public {
-        for (uint256 id = 1; id <= ds.memberCount; ++id) {
-            TandaPay.Member storage m = ds._members[id];
-            if (m.status != TandaPay.MemberStatus.EXITING || m.pendingPeriodId != periodId_) continue;
-            uint256 remaining = _rosterSizeImpl(ds, m.subgroupId) - 1;
-            if (remaining >= 4) { TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.GRACEFUL_EXITED, "GRACEFUL_EXIT"); emit TandaPay.GracefulExitEffective(id, periodId_ - 1, "GRACEFUL"); }
-            else { TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "SUBGROUP_TOO_SMALL"); _resetRecoveryImpl(ds, periodId_); }
-            if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A17/A18");
-        }
-    }
-    function _flushMemberStatusRefundsImpl(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus status, bytes32 reason) internal {
-        uint256 rid = ds._memberRefundHead[id][status];
-        while (rid != 0) {
-            uint256 next = ds._refundNext[rid];
-            _refundStatusImpl(ds, rid, TandaPay.RefundStatus.AVAILABLE, reason);
-            rid = next;
-        }
-    }
-    function _flushMemberQueuedRefundsImpl(TandaPay.Data storage ds, uint256 id, bytes32 reason) public {
-        _flushMemberStatusRefundsImpl(ds, id, TandaPay.RefundStatus.QUEUED, reason);
-    }
-    function _flushMemberStatusRefunds(TandaPay.Data storage ds, uint256 id, TandaPay.RefundStatus status, bytes32 reason) public {
-        _flushMemberStatusRefundsImpl(ds, id, status, reason);
-    }
-    function _maybeReleaseLeavers(TandaPay.Data storage ds) public {
-        if (!ds.hasReleasableLeavers) return;
-        ds.hasReleasableLeavers = false;
-        for (uint256 id = 1; id <= ds.memberCount; ++id) {
-            TandaPay.Member storage m = ds._members[id]; TandaPay.MemberStatus s = m.status;
-            if (s != TandaPay.MemberStatus.QUIT && s != TandaPay.MemberStatus.REMOVED && s != TandaPay.MemberStatus.GRACEFUL_EXITED) continue;
-            if (m.savings != 0) {
-                if (m.lastCoveredPeriodId != 0 && !ds._periods[m.lastCoveredPeriodId].s3Closed) { ds.hasReleasableLeavers = true; continue; }
-                uint256 amount = m.savings; TandaPayLifecycleLib._subSavingsImpl(ds, id, amount);
-                _creditRefundImpl(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "EXIT_SAVINGS", 0);
-            }
-            _flushMemberQueuedRefundsImpl(ds, id, "EXIT_QUEUE_FLUSH");
-        }
-    }
-    function _releaseLeaversPage(TandaPay.Data storage ds, uint256 startId) public returns (bool done) {
-        uint256 end = startId + 6; if (end > ds.memberCount + 1) end = ds.memberCount + 1;
-        for (uint256 id = startId; id < end; ++id) {
-            TandaPay.Member storage m = ds._members[id]; TandaPay.MemberStatus s = m.status;
-            if (s != TandaPay.MemberStatus.QUIT && s != TandaPay.MemberStatus.REMOVED && s != TandaPay.MemberStatus.GRACEFUL_EXITED) continue;
-            if (m.savings != 0) {
-                if (m.lastCoveredPeriodId != 0 && !ds._periods[m.lastCoveredPeriodId].s3Closed) { ds.hasReleasableLeavers = true; continue; }
-                uint256 amount = m.savings; TandaPayLifecycleLib._subSavingsImpl(ds, id, amount);
-                _creditRefundImpl(ds, id, m.lastCoveredPeriodId, amount, TandaPay.Cause.UNPAID_INVALID, TandaPay.RefundStatus.AVAILABLE, "EXIT_SAVINGS", 0);
-            }
-            _flushMemberQueuedRefundsImpl(ds, id, "EXIT_QUEUE_FLUSH");
-        }
-        return end > ds.memberCount;
-    }
-    function _startMemberReleaseJob(TandaPay.Data storage ds, uint64 at) public {
-        if (ds._maintenanceJob.active) return;
-        bool dueMaturity = ds._refundMaturityCursor < ds._refundMaturities.length && ds._refundMaturities[ds._refundMaturityCursor] <= at;
-        if (dueMaturity) ds._refundSweepDue = true;
-        if (!ds.hasReleasableLeavers && !dueMaturity) return;
-        if (!dueMaturity && ds.lastMemberReleaseAttempt == at) return;
-        ds.lastMemberReleaseAttempt = at;
-        ++ds._maintenanceJobId;
-        TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
-        j.kind = TandaPay.JobKind.MEMBER_RELEASE; j.phase = 0; j.scheduledAt = at; j.cursor = ds.hasReleasableLeavers ? 1 : 0;
-        j.secondaryCursor = 0; j.share = 0; j.remaining = 1; j.active = true;
-    }
-    function _resetRecoveryImpl(TandaPay.Data storage ds, uint256 periodId_) internal { ds.stablePeriodCount = 0; ds._recoveryWindowCount = 0; delete ds._recoveryWindow; if (periodId_ != 0) ds._periods[periodId_].recoveryReset = true; }
-    function _resetRecovery(TandaPay.Data storage ds, uint256 periodId_) public  { _resetRecoveryImpl(ds, periodId_); }
 }
 
-/// @notice Linked delegatecall logic; storage layout is TandaPay.Data.
 library TandaPayClaimLib {
     using SafeERC20 for address;
     uint256 private constant BPS = 10_000;
@@ -1794,12 +2027,12 @@ library TandaPayClaimLib {
         return TandaPayViewLib.claimantIds(ds, q, filerId, filingPeriodId, fundingPeriodId);
     }
     function fileClaimCommitment(TandaPay.Data storage ds, TandaPay.FileClaimInput calldata q) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         if (q.evidenceHash == 0 || q.filingHash == 0 || q.evidenceVersion != 1 || q.incidentAt > block.timestamp) revert TandaPay.ClaimNotEligible();
         (uint256 filingPeriodId, uint256 fundingPeriodId) = _claimWindow(ds, q);
         uint256[] memory ids = _claimantIds(ds, q, id, filingPeriodId, fundingPeriodId);
-        _sortClaimantIds(ids); TandaPayLifecycleLib._useNonce(ds, id, q.nonce);
+        _sortClaimantIds(ids); TandaPayLedgerLib._useNonce(ds, id, q.nonce);
         _storeFiledClaim(ds, q, ids, fundingPeriodId, id);
     }
     function _storeFiledClaim(TandaPay.Data storage ds, TandaPay.FileClaimInput calldata q, uint256[] memory ids, uint256 fundingPeriodId, uint256 filerId) internal {
@@ -1834,7 +2067,7 @@ library TandaPayClaimLib {
         }
     }
     function whitelistClaim(TandaPay.Data storage ds, uint256 claimId, uint32 evidenceVersion, bytes32 reviewedBundleHash, bytes32 reviewHash, bytes32 writeupHash, bytes32 leaderReviewHash, uint256 nonce, uint64 deadline) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.secretary) revert TandaPay.Unauthorized();
         TandaPay.Claim storage c = ds._claims[claimId];
         if (c.status != TandaPay.ClaimStatus.FILED || evidenceVersion == 0 || reviewedBundleHash == 0 || reviewHash == 0 || writeupHash == 0 || leaderReviewHash == 0) revert TandaPay.ClaimNotEligible();
@@ -1861,7 +2094,7 @@ library TandaPayClaimLib {
         for (uint256 k; k < merged.length; ++k) if (n == 0 || merged[k] != merged[n - 1]) merged[n++] = merged[k];
         if (n > 3) revert TandaPay.ClaimantLimit();
         p.claimantCount = uint32(n);
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         c.status = TandaPay.ClaimStatus.WHITELISTED; c.frozenVersion = evidenceVersion; c.whitelistedAt = uint64(block.timestamp);
         c.reviewHash = reviewHash; c.writeupHash = writeupHash; c.leaderReviewHash = leaderReviewHash; c.reviewedBundleHash = reviewedBundleHash;
         ds._whitelistedClaimIdsByPeriod[fundingPeriodId].push(claimId);
@@ -1874,8 +2107,8 @@ library TandaPayClaimLib {
         emit TandaPay.ClaimWhitelisted(claimId, c.incidentPeriodId, c.fundingPeriodId, claimants, frozenEvidenceHash, frozenEvidenceVersion, reviewHash, writeupHash, leaderReviewHash, keccak256(abi.encode(claimId, c.fundingPeriodId, claimants)));
     }
     function finalizeClaim(TandaPay.Data storage ds, uint256 periodId, uint256[] calldata claimIds, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         TandaPay.Period storage p = ds._periods[periodId]; TandaPay.Month storage month = ds._monthById[p.monthIndex];
         if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.WindowClosed();
         TandaPay.Contribution storage c = ds._contributions[periodId][id];
@@ -1886,22 +2119,22 @@ library TandaPayClaimLib {
             TandaPay.Claim storage claim = ds._claims[claimIds[i]];
             if (claim.status != TandaPay.ClaimStatus.WHITELISTED || claim.fundingPeriodId != periodId) revert TandaPay.ClaimNotWhitelisted();
         }
-        TandaPayLifecycleLib._useNonce(ds, id, nonce); _finalizeMember(ds, periodId, id, true, claimIds);
+        TandaPayLedgerLib._useNonce(ds, id, nonce); _finalizeMember(ds, periodId, id, true, claimIds);
     }
     function _finalizeMember(TandaPay.Data storage ds, uint256 periodId_, uint256 memberId_, bool explicit, uint256[] memory claimIds) public {
         TandaPay.Contribution storage c = ds._contributions[periodId_][memberId_];
         if (c.finalized || c.defected) return;
         c.finalized = true; TandaPay.Period storage p = ds._periods[periodId_];
-        TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, c.base);
+        TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, c.base);
         c.finalizedReserve = c.base;
         p.finalizedWeight += c.base;
         ds._liveClaimAward[periodId_][memberId_] += c.base;
-        TandaPayLifecycleLib._addClaimAwardImpl(ds, periodId_, memberId_, c.base);
+        TandaPayLedgerLib._addClaimAwardImpl(ds, periodId_, memberId_, c.base);
         emit TandaPay.ClaimFinalized(periodId_, claimIds, memberId_, explicit, c.base);
     }
     function defect(TandaPay.Data storage ds, uint256 periodId, uint256[] calldata claimIds, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         TandaPay.Period storage p = ds._periods[periodId]; TandaPay.Month storage month = ds._monthById[p.monthIndex];
         if (periodId != ds.lastMonthPeriodId || block.timestamp < month.end || block.timestamp >= month.stage3End) revert TandaPay.WindowClosed();
         TandaPay.Contribution storage c = ds._contributions[periodId][id];
@@ -1913,28 +2146,54 @@ library TandaPayClaimLib {
             if (claim.status != TandaPay.ClaimStatus.WHITELISTED || claim.fundingPeriodId != periodId) revert TandaPay.ClaimNotWhitelisted();
         }
         if (!ds._covered[periodId][id] && !ds._paidInvalid[periodId][id] && c.base == 0) revert TandaPay.ClaimNotEligible();
-        TandaPayLifecycleLib._useNonce(ds, id, nonce);
+        TandaPayLedgerLib._useNonce(ds, id, nonce);
         TandaPay.Member storage m = ds._members[id]; TandaPay.DefectVars memory v;
         v.subgroupId = m.subgroupId; v.escrowRefund = c.base; v.savingsRefund = m.savings;
-        if (c.base != 0) { TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId, c.base); c.base = 0; }
-        TandaPayLifecycleLib._subSavingsImpl(ds, id, m.savings);
-        v.other = TandaPayMemberLib._drainMemberRefundsImpl(ds, id);
+        if (c.base != 0) { TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId, c.base); c.base = 0; }
+        TandaPayLedgerLib._subSavingsImpl(ds, id, m.savings);
+        v.other = TandaPayRefundLib._drainMemberRefundsImpl(ds, id);
         c.defected = true; m.lastCoveredPeriodId = periodId;
-        TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.DEFECTOR, "DEFECTED");
+        TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.DEFECTOR, "DEFECTED");
         if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A13");
-        TandaPayMemberLib._resetRecovery(ds, periodId); ++p.defectorCount;
+        TandaPayRosterLib._resetRecovery(ds, periodId); ++p.defectorCount;
         if (v.escrowRefund != 0) _createShortfallImpl(ds, periodId, TandaPay.Cause.DEFECTOR, v.escrowRefund, 0, v.subgroupId);
         TandaPay.Contribution storage nc = ds._contributions[ds.currentPeriodId][id];
-        if (nc.base != 0) { v.nextRefund = nc.base; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, ds.currentPeriodId, nc.base); _createShortfallImpl(ds, ds.currentPeriodId, TandaPay.Cause.DEFECTOR, nc.base, 0, v.subgroupId); nc.base = 0; }
+        if (nc.base != 0) { v.nextRefund = nc.base; TandaPayLedgerLib._subPeriodBalanceImpl(ds, ds.currentPeriodId, nc.base); _createShortfallImpl(ds, ds.currentPeriodId, TandaPay.Cause.DEFECTOR, nc.base, 0, v.subgroupId); nc.base = 0; }
         v.total = v.escrowRefund + v.nextRefund + v.savingsRefund + v.other;
-        if (v.total != 0) TandaPayLifecycleLib._push(ds, m.key, v.total);
+        if (v.total != 0) TandaPayLedgerLib._push(ds, m.key, v.total);
         v.fractured = ds.baseState == TandaPay.BaseState.FRACTURED;
         if (!v.fractured && p.coveredN != 0 && p.defectorCount * BPS >= uint256(p.coveredN) * FRACTURE_BPS) {
             ds.baseState = TandaPay.BaseState.FRACTURED; v.fractured = true; ++ds._fractureEpoch; ds._fractureEpochStartPeriodId = periodId; emit TandaPay.FractureEntered(periodId, p.defectorCount, p.coveredN);
         }
         emit TandaPay.MemberDefected(id, periodId, claimIds, v.escrowRefund + v.nextRefund, v.savingsRefund, v.other, v.total, v.subgroupId, v.fractured);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
+    function _createShortfallImpl(TandaPay.Data storage ds, uint256 escrowId, TandaPay.Cause cause, uint256 amount, uint64 deadline, uint256 subgroupId) internal {
+        if (amount == 0) return;
+        uint256 id = ds._shortfalls.length + 1;
+        ds._shortfalls.push(TandaPay.Shortfall(escrowId, amount, amount, deadline, cause, true));
+        ds._shortfallSubgroups[id] = subgroupId;
+        ds._escrowOpenShortfallResidual[escrowId] += amount;
+        uint256 tail = ds._escrowShortfallTail[escrowId];
+        ds._shortfallPrev[id] = tail;
+        if (tail == 0) ds._escrowShortfallHead[escrowId] = id;
+        else ds._shortfallNext[tail] = id;
+        ds._escrowShortfallTail[escrowId] = id;
+        emit TandaPay.ShortfallCreated(id, cause, escrowId, amount, deadline);
+    }
+    function injectShortfall(TandaPay.Data storage ds, uint256 shortfallId, uint256 amount, uint256 nonce) external {
+         TandaPayShortfallLib.injectShortfall(ds, shortfallId, amount, nonce);
+    }
+}
+
+library TandaPayCoverageLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function _closePremiumWindow(TandaPay.Data storage ds, uint256 periodId_, uint64 effectiveAt) external {
         TandaPay.Period storage p = ds._periods[periodId_];
         if (p.s1Closed || p.savingsOnly || ds._maintenanceJob.active) return;
@@ -1975,9 +2234,9 @@ library TandaPayClaimLib {
                     if (m.subgroupId != j.cursor || (status != TandaPay.MemberStatus.ACTIVE && status != TandaPay.MemberStatus.UNPAID_INVALID && status != TandaPay.MemberStatus.PAID_INVALID) || ds._contributions[j.periodId][id].paid) continue;
                     if (m.status != TandaPay.MemberStatus.UNPAID_INVALID || m.missedPeriods > 0) {
                         if (ds.baseState == TandaPay.BaseState.FRACTURED || m.missedPeriods > 0) {
-                            m.missedPeriods = 0; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "UNPAID_Q"); TandaPayMemberLib._resetRecovery(ds, j.periodId);
+                            m.missedPeriods = 0; TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.QUIT, "UNPAID_Q"); TandaPayRosterLib._resetRecovery(ds, j.periodId);
                             if (ds.secretary == m.key) TandaPayRoleLib._succeed(ds, ds._members[ds.successors[0]].key, "A14");
-                        } else { m.missedPeriods = 1; TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.UNPAID_INVALID, "UNPAID_INVALID"); TandaPayMemberLib._resetRecovery(ds, j.periodId); }
+                        } else { m.missedPeriods = 1; TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.UNPAID_INVALID, "UNPAID_INVALID"); TandaPayRosterLib._resetRecovery(ds, j.periodId); }
                     }
                 }
                 j.secondaryCursor = end;
@@ -2002,7 +2261,7 @@ library TandaPayClaimLib {
                 uint256 id = members[i];
                 if (ds._members[id].subgroupId == j.cursor && ds._contributions[j.periodId][id].paid) invalid[invalidN++] = id;
             }
-            emit TandaPay.SubgroupInvalidated(j.cursor, j.periodId, j.mask, TandaPayLifecycleLib._trim(invalid, invalidN));
+            emit TandaPay.SubgroupInvalidated(j.cursor, j.periodId, j.mask, TandaPayMaintenanceLib._trim(invalid, invalidN));
             ++j.cursor; j.mask = 0; j.residue = 0; j.secondaryCursor = 0;
             return;
         }
@@ -2010,20 +2269,20 @@ library TandaPayClaimLib {
             p.validSubgroups = uint32(j.total);
             if (j.total < 3) {
                 uint256 periodId_ = j.periodId; uint64 at = j.scheduledAt;
-                _clearPremiumJob(ds); TandaPaySettlementLib._terminate(ds, 3, 0, periodId_, TandaPayLifecycleLib._short(p.cr, p.balance), at); return;
+                _clearPremiumJob(ds); TandaPayTerminalLib._terminate(ds, 3, 0, periodId_, TandaPayMaintenanceLib._short(p.cr, p.balance), at); return;
             }
             uint256 n = _countCoveredImpl(ds, j.periodId); p.validN = n; p.coveredN = uint32(n); j.residue = n;
             if (n == 0) {
                 uint256 periodId_ = j.periodId; uint64 at = j.scheduledAt;
-                _clearPremiumJob(ds); TandaPaySettlementLib._terminate(ds, 3, 0, periodId_, p.cr, at); return;
+                _clearPremiumJob(ds); TandaPayTerminalLib._terminate(ds, 3, 0, periodId_, p.cr, at); return;
             }
             if (ds.baseState == TandaPay.BaseState.INITIALIZED) ds.baseState = TandaPay.BaseState.DEFAULT;
             j.phase = 3;
             return;
         }
         if (j.phase == 3) {
-            _createMissingShortfall(ds, j.periodId, TandaPay.Cause.UNPAID_INVALID, j.scheduledAt);
-            TandaPaySettlementLib._startCureJob(ds, uint8(TandaPay.JobKind.PREMIUM_CLOSE), 4, j.periodId, j.periodId, j.scheduledAt);
+            TandaPayShortfallLib._createMissingShortfall(ds, j.periodId, TandaPay.Cause.UNPAID_INVALID, j.scheduledAt);
+            TandaPayCureLib._startCureJob(ds, uint8(TandaPay.JobKind.PREMIUM_CLOSE), 4, j.periodId, j.periodId, j.scheduledAt);
             return;
         }
         uint256 periodId_ = j.periodId; uint64 at = j.scheduledAt; uint256 paidCount = j.share; uint32 validSubgroups = uint32(j.total); uint256 n = j.residue;
@@ -2032,14 +2291,14 @@ library TandaPayClaimLib {
             j.cursor = ds._escrowShortfallHead[periodId_]; j.phase = 10; return;
         }
         if (j.phase == 10) {
-            j.cursor = _setPremiumDeadlinePage(ds, periodId_, at, j.cursor);
+            j.cursor = TandaPayShortfallLib._setPremiumDeadlinePage(ds, periodId_, at, j.cursor);
             if (j.cursor != 0) return;
         }
         if (j.phase == 5) {
             uint256 end = j.cursor + 6; if (end > ds.memberCount + 1) end = ds.memberCount + 1;
             for (uint256 id = j.cursor; id < end; ++id) {
                 TandaPay.Member storage m = ds._members[id];
-                if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLifecycleLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[periodId_][id].paid && !ds._covered[periodId_][id]) {
+                if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLedgerLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[periodId_][id].paid && !ds._covered[periodId_][id]) {
                     ds._covered[periodId_][id] = true; ds._coveredMemberIdsByPeriod[periodId_].push(id); m.lastCoveredPeriodId = periodId_;
                 }
             }
@@ -2058,11 +2317,11 @@ library TandaPayClaimLib {
     function _markPaidInvalidImpl(TandaPay.Data storage ds, uint256 periodId_, uint256 id) internal {
         TandaPay.Period storage p = ds._periods[periodId_]; TandaPay.Contribution storage c = ds._contributions[periodId_][id];
         ds._covered[periodId_][id] = false; ds._paidInvalid[periodId_][id] = true;
-        TandaPayLifecycleLib._setStatus(ds, id, TandaPay.MemberStatus.PAID_INVALID, "SUBGROUP_INVALID");
+        TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.PAID_INVALID, "SUBGROUP_INVALID");
         if (c.base != 0) {
-            uint256 amount = c.base; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, amount); c.base = 0;
-            TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.PAID_INVALID, TandaPay.RefundStatus.PAID, "SUBGROUP_INVALID", 0);
-            TandaPayLifecycleLib._push(ds, ds._members[id].key, amount);
+            uint256 amount = c.base; TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, amount); c.base = 0;
+            TandaPayRefundLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.PAID_INVALID, TandaPay.RefundStatus.PAID, "SUBGROUP_INVALID", 0);
+            TandaPayLedgerLib._push(ds, ds._members[id].key, amount);
         }
     }
     function _countCoveredImpl(TandaPay.Data storage ds, uint256 periodId_) internal view returns (uint256 n) {
@@ -2078,13 +2337,23 @@ library TandaPayClaimLib {
         uint256[] memory ids = new uint256[](p.validN); uint256 n;
         for (uint256 id = 1; id <= ds.memberCount; ++id) {
             TandaPay.Member storage m = ds._members[id];
-            if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLifecycleLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[periodId_][id].paid && !ds._covered[periodId_][id]) {
+            if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLedgerLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[periodId_][id].paid && !ds._covered[periodId_][id]) {
                 ds._covered[periodId_][id] = true; ds._coveredMemberIdsByPeriod[periodId_].push(id); m.lastCoveredPeriodId = periodId_; ids[n++] = id;
             }
         }
         p.coveredN = uint32(n);
         if (n != 0) emit TandaPay.CoverageActivated(periodId_, ids, periodId_);
     }
+}
+
+library TandaPayShortfallLib {
+    using SafeERC20 for address;
+    uint256 private constant BPS = 10_000;
+    uint256 private constant FRACTURE_BPS = 1_200;
+    uint256 private constant PREMIUM_CURE = 1 days;
+    uint256 private constant CLAIM_CURE = 3 days;
+    uint256 private constant HANDOVER_DELAY = 1 days;
+    uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function _closeShortfallImpl(TandaPay.Data storage ds, uint256 id) public {
         TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
         if (!s.open) return;
@@ -2111,11 +2380,11 @@ library TandaPayClaimLib {
         emit TandaPay.ShortfallCreated(id, cause, escrowId, amount, deadline);
     }
     function _escrowAssetsImpl(TandaPay.Data storage ds, uint256 escrowId) public view returns (uint256) {
-        return ds._periods[escrowId].balance + (_hasClaims(ds, escrowId) ? TandaPaySettlementLib._claimLiabilitiesForPeriod(ds, escrowId) : 0);
+        return ds._periods[escrowId].balance + (_hasClaims(ds, escrowId) ? TandaPayTerminalLib._claimLiabilitiesForPeriod(ds, escrowId) : 0);
     }
     function _createMissingShortfall(TandaPay.Data storage ds, uint256 escrowId, TandaPay.Cause cause, uint64 at) public {
         uint256 tracked = ds._escrowOpenShortfallResidual[escrowId];
-        uint256 missing = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, _escrowAssetsImpl(ds, escrowId));
+        uint256 missing = TandaPayMaintenanceLib._short(ds._periods[escrowId].cr, _escrowAssetsImpl(ds, escrowId));
         if (missing > tracked) _createShortfallImpl(ds, escrowId, cause, missing - tracked, at, 0);
     }
     function _closeAllShortfallsImpl(TandaPay.Data storage ds, uint256 escrowId) public {
@@ -2150,20 +2419,20 @@ library TandaPayClaimLib {
         }
     }
     function injectShortfall(TandaPay.Data storage ds, uint256 shortfallId, uint256 amount, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.secretary || ds.overlay == TandaPay.Overlay.NONE) revert TandaPay.Unauthorized();
         if (shortfallId == 0 || shortfallId > ds._shortfalls.length) revert TandaPay.BadAmount();
         TandaPay.Shortfall storage s = ds._shortfalls[shortfallId - 1];
         if (!s.open || s.residual != amount || amount == 0) revert TandaPay.BadAmount();
         uint256 claimResidual = _escrowResidual(ds, ds.lastMonthPeriodId);
         if (claimResidual != 0 && s.escrowId != ds.lastMonthPeriodId) revert TandaPay.StateForbidden();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
-        TandaPayLifecycleLib._pull(ds, msg.sender, amount); TandaPayLifecycleLib._addPeriodBalanceImpl(ds, s.escrowId, amount); _closeShortfallImpl(ds, shortfallId);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
+        TandaPayLedgerLib._pull(ds, msg.sender, amount); TandaPayLedgerLib._addPeriodBalanceImpl(ds, s.escrowId, amount); _closeShortfallImpl(ds, shortfallId);
         emit TandaPay.ShortfallCured(shortfallId, s.amount);
         emit TandaPay.SecretaryInjected(shortfallId, s.escrowId, msg.sender, amount, 0, true);
-        if (ds._periods[s.escrowId].validN != 0) TandaPaySettlementLib._startCoverageJob(ds, s.escrowId);
-        else TandaPaySettlementLib._settleIfFunded(ds, ds.lastMonthPeriodId);
-        TandaPaySettlementLib._refreshOverlay(ds); TandaPayLifecycleLib._assertLedger(ds);
+        if (ds._periods[s.escrowId].validN != 0) TandaPayCureLib._startCoverageJob(ds, s.escrowId);
+        else TandaPayTerminalLib._settleIfFunded(ds, ds.lastMonthPeriodId);
+        TandaPayTerminalLib._refreshOverlay(ds); TandaPayLedgerLib._assertLedger(ds);
     }
     function _escrowResidual(TandaPay.Data storage ds, uint256 escrowId) public view returns (uint256) {
         return ds._escrowOpenShortfallResidual[escrowId];
@@ -2210,24 +2479,49 @@ library TandaPayClaimLib {
         }
         return n;
     }
+    function _markPaidInvalidImpl(TandaPay.Data storage ds, uint256 periodId_, uint256 id) internal {
+        TandaPay.Period storage p = ds._periods[periodId_]; TandaPay.Contribution storage c = ds._contributions[periodId_][id];
+        ds._covered[periodId_][id] = false; ds._paidInvalid[periodId_][id] = true;
+        TandaPayLedgerLib._setStatus(ds, id, TandaPay.MemberStatus.PAID_INVALID, "SUBGROUP_INVALID");
+        if (c.base != 0) {
+            uint256 amount = c.base; TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, amount); c.base = 0;
+            TandaPayRefundLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.PAID_INVALID, TandaPay.RefundStatus.PAID, "SUBGROUP_INVALID", 0);
+            TandaPayLedgerLib._push(ds, ds._members[id].key, amount);
+        }
+    }
 }
 
-/// @notice Linked delegatecall logic; storage layout is TandaPay.Data.
 library TandaPaySettlementLib {
     using SafeERC20 for address;
     function _cureEscrow(TandaPay.Data storage ds, uint256 escrowId, uint64 at) public {
-        if (TandaPayClaimLib._escrowAssetsImpl(ds, escrowId) >= ds._periods[escrowId].cr) {
-            TandaPayClaimLib._closeAllShortfallsImpl(ds, escrowId); return;
+         TandaPayCureLib._cureEscrow(ds, escrowId, at);
+    }
+    function _processCureJob(TandaPay.Data storage ds) public {
+         TandaPayCureLib._processCureJob(ds);
+    }
+    function _startCureJob(TandaPay.Data storage ds, uint8 parentKind, uint8 parentPhase, uint256 parentPeriodId, uint256 escrowId, uint64 at) public {
+         TandaPayCureLib._startCureJob(ds, parentKind, parentPhase, parentPeriodId, escrowId, at);
+    }
+    function claimPayout(TandaPay.Data storage ds, uint256 periodId_) external {
+         TandaPayTerminalLib.claimPayout(ds, periodId_);
+    }
+}
+
+library TandaPayCureLib {
+    using SafeERC20 for address;
+    function _cureEscrow(TandaPay.Data storage ds, uint256 escrowId, uint64 at) public {
+        if (TandaPayShortfallLib._escrowAssetsImpl(ds, escrowId) >= ds._periods[escrowId].cr) {
+            TandaPayShortfallLib._closeAllShortfallsImpl(ds, escrowId); return;
         }
         uint256 id = ds._escrowShortfallHead[escrowId];
         while (id != 0) {
             uint256 next = ds._shortfallNext[id]; TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
             if (s.open && s.escrowId == escrowId && s.cause == TandaPay.Cause.DEFECTOR) {
-                uint256 need = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, escrowId));
-                if (need == 0) { TandaPayClaimLib._closeAllShortfallsImpl(ds, escrowId); return; }
+                uint256 need = TandaPayMaintenanceLib._short(ds._periods[escrowId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, escrowId));
+                if (need == 0) { TandaPayShortfallLib._closeAllShortfallsImpl(ds, escrowId); return; }
                 uint256 allocation = s.residual < need ? s.residual : need;
                 _debitWaterfillImpl(ds, id, escrowId, allocation, ds._shortfallSubgroups[id], 0);
-                if (s.residual == 0) { TandaPayClaimLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+                if (s.residual == 0) { TandaPayShortfallLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
             }
             id = next;
         }
@@ -2236,20 +2530,20 @@ library TandaPaySettlementLib {
             TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
             if (s.open && s.escrowId == escrowId && s.cause == TandaPay.Cause.DEFECTOR) defectorResidual += s.residual;
         }
-        uint256 pooledNeed = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, escrowId));
+        uint256 pooledNeed = TandaPayMaintenanceLib._short(ds._periods[escrowId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, escrowId));
         uint256 pooled = defectorResidual < pooledNeed ? defectorResidual : pooledNeed;
         if (pooled != 0) _debitDefectorPoolImpl(ds, escrowId, pooled);
-        TandaPayClaimLib._createMissingShortfall(ds, escrowId, TandaPay.Cause.UNPAID_INVALID, at);
+        TandaPayShortfallLib._createMissingShortfall(ds, escrowId, TandaPay.Cause.UNPAID_INVALID, at);
         for (uint8 cause = uint8(TandaPay.Cause.UNPAID_INVALID); cause <= uint8(TandaPay.Cause.PAID_INVALID); ++cause) {
             id = ds._escrowShortfallHead[escrowId];
             while (id != 0) {
                 uint256 next = ds._shortfallNext[id]; TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
                 if (s.open && s.escrowId == escrowId && uint8(s.cause) == cause) {
-                    uint256 need = TandaPayLifecycleLib._short(ds._periods[escrowId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, escrowId));
-                    if (need == 0) { TandaPayClaimLib._closeAllShortfallsImpl(ds, escrowId); return; }
+                    uint256 need = TandaPayMaintenanceLib._short(ds._periods[escrowId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, escrowId));
+                    if (need == 0) { TandaPayShortfallLib._closeAllShortfallsImpl(ds, escrowId); return; }
                     uint256 allocation = s.residual < need ? s.residual : need;
                     _debitWaterfillImpl(ds, id, escrowId, allocation, 0, 1);
-                    if (s.residual == 0) { TandaPayClaimLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+                    if (s.residual == 0) { TandaPayShortfallLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
                 }
                 id = next;
             }
@@ -2272,8 +2566,8 @@ library TandaPaySettlementLib {
                 v.id = ids[i]; v.allowance = v.share + (i < v.extra ? 1 : 0);
                 v.take = v.allowance < ds._members[v.id].savings ? v.allowance : ds._members[v.id].savings;
                 if (v.take != 0) {
-                    TandaPayLifecycleLib._subSavingsImpl(ds, v.id, v.take);
-                    TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, v.take);
+                    TandaPayLedgerLib._subSavingsImpl(ds, v.id, v.take);
+                    TandaPayLedgerLib._addPeriodBalanceImpl(ds, periodId_, v.take);
                     s.residual -= v.take; ds._escrowOpenShortfallResidual[periodId_] -= v.take;
                     v.used += v.take; v.remaining -= v.take;
                     emit TandaPay.SavingsDebited(shortfallId, v.id, v.take, ds._members[v.id].savings, tier);
@@ -2302,8 +2596,8 @@ library TandaPaySettlementLib {
                 v.id = ids[i]; v.allowance = v.share + (i < v.extra ? 1 : 0);
                 v.take = v.allowance < ds._members[v.id].savings ? v.allowance : ds._members[v.id].savings;
                 if (v.take != 0) {
-                    TandaPayLifecycleLib._subSavingsImpl(ds, v.id, v.take);
-                    TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, v.take);
+                    TandaPayLedgerLib._subSavingsImpl(ds, v.id, v.take);
+                    TandaPayLedgerLib._addPeriodBalanceImpl(ds, periodId_, v.take);
                     v.remaining -= v.take; usedTotal += v.take;
                     emit TandaPay.SavingsDebited(0, v.id, v.take, ds._members[v.id].savings, 3);
                 }
@@ -2319,7 +2613,7 @@ library TandaPaySettlementLib {
             if (s.open && s.escrowId == periodId_ && s.cause == TandaPay.Cause.DEFECTOR) {
                 uint256 take = left < s.residual ? left : s.residual;
                 s.residual -= take; ds._escrowOpenShortfallResidual[periodId_] -= take; left -= take;
-                if (s.residual == 0) { TandaPayClaimLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+                if (s.residual == 0) { TandaPayShortfallLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
             }
             id = next;
         }
@@ -2355,8 +2649,8 @@ library TandaPaySettlementLib {
         if (!j.active || j.kind != TandaPay.JobKind.ALLOCATION) revert TandaPay.InvalidJobState();
         if (j.remaining != 0) --j.remaining;
         if (j.phase == 0) {
-            if (TandaPayClaimLib._escrowAssetsImpl(ds, j.periodId) >= ds._periods[j.periodId].cr) {
-                TandaPayClaimLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return;
+            if (TandaPayShortfallLib._escrowAssetsImpl(ds, j.periodId) >= ds._periods[j.periodId].cr) {
+                TandaPayShortfallLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return;
             }
             j.phase = 1; j.cursor = ds._escrowShortfallHead[j.periodId]; j.cureCause = 0; j.cureTier = 0; j.cureMode = 0; return;
         }
@@ -2365,11 +2659,11 @@ library TandaPaySettlementLib {
             while (processed < 4 && j.cursor != 0) {
                 uint256 id = j.cursor; uint256 next = ds._shortfallNext[id]; TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
                 if (s.open && s.escrowId == j.periodId && s.cause == TandaPay.Cause.DEFECTOR) {
-                    uint256 need = TandaPayLifecycleLib._short(ds._periods[j.periodId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, j.periodId));
-                    if (need == 0) { TandaPayClaimLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return; }
+                    uint256 need = TandaPayMaintenanceLib._short(ds._periods[j.periodId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, j.periodId));
+                    if (need == 0) { TandaPayShortfallLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return; }
                     uint256 allocation = s.residual < need ? s.residual : need;
                     _debitWaterfillImpl(ds, id, j.periodId, allocation, ds._shortfallSubgroups[id], 0);
-                    if (s.residual == 0) { TandaPayClaimLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+                    if (s.residual == 0) { TandaPayShortfallLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
                 }
                 j.cursor = next; ++processed;
             }
@@ -2382,27 +2676,27 @@ library TandaPaySettlementLib {
                 TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
                 if (s.open && s.escrowId == j.periodId && s.cause == TandaPay.Cause.DEFECTOR) defectorResidual += s.residual;
             }
-            uint256 need = TandaPayLifecycleLib._short(ds._periods[j.periodId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, j.periodId));
+            uint256 need = TandaPayMaintenanceLib._short(ds._periods[j.periodId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, j.periodId));
             uint256 pooled = defectorResidual < need ? defectorResidual : need;
             if (pooled != 0) _debitDefectorPoolImpl(ds, j.periodId, pooled);
-            if (TandaPayClaimLib._escrowAssetsImpl(ds, j.periodId) >= ds._periods[j.periodId].cr) {
-                TandaPayClaimLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return;
+            if (TandaPayShortfallLib._escrowAssetsImpl(ds, j.periodId) >= ds._periods[j.periodId].cr) {
+                TandaPayShortfallLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return;
             }
             j.phase = 3; j.cursor = ds._escrowShortfallHead[j.periodId]; j.cureCause = uint8(TandaPay.Cause.UNPAID_INVALID); j.cureMode = 0; return;
         }
         if (j.cureMode == 0) {
-            TandaPayClaimLib._createMissingShortfall(ds, j.periodId, TandaPay.Cause.UNPAID_INVALID, j.scheduledAt);
+            TandaPayShortfallLib._createMissingShortfall(ds, j.periodId, TandaPay.Cause.UNPAID_INVALID, j.scheduledAt);
             j.cureMode = 1;
         }
         uint256 processed;
         while (processed < 4 && j.cursor != 0) {
             uint256 id = j.cursor; uint256 next = ds._shortfallNext[id]; TandaPay.Shortfall storage s = ds._shortfalls[id - 1];
             if (s.open && s.escrowId == j.periodId && uint8(s.cause) == j.cureCause) {
-                uint256 need = TandaPayLifecycleLib._short(ds._periods[j.periodId].cr, TandaPayClaimLib._escrowAssetsImpl(ds, j.periodId));
-                if (need == 0) { TandaPayClaimLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return; }
+                uint256 need = TandaPayMaintenanceLib._short(ds._periods[j.periodId].cr, TandaPayShortfallLib._escrowAssetsImpl(ds, j.periodId));
+                if (need == 0) { TandaPayShortfallLib._closeAllShortfallsImpl(ds, j.periodId); _resumeParentAfterCure(ds); return; }
                 uint256 allocation = s.residual < need ? s.residual : need;
                 _debitWaterfillImpl(ds, id, j.periodId, allocation, 0, 1);
-                if (s.residual == 0) { TandaPayClaimLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
+                if (s.residual == 0) { TandaPayShortfallLib._closeShortfallImpl(ds, id); emit TandaPay.ShortfallCured(id, s.amount); }
             }
             j.cursor = next; ++processed;
         }
@@ -2428,7 +2722,7 @@ library TandaPaySettlementLib {
             uint256 end = j.cursor + 6; if (end > ds.memberCount + 1) end = ds.memberCount + 1;
             for (uint256 id = j.cursor; id < end; ++id) {
                 TandaPay.Member storage m = ds._members[id];
-                if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLifecycleLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[j.periodId][id].paid && !ds._covered[j.periodId][id]) {
+                if (m.subgroupId >= 1 && m.subgroupId <= ds.subgroupCount && TandaPayLedgerLib._isActive(ds, id) && m.status != TandaPay.MemberStatus.PAID_INVALID && ds._contributions[j.periodId][id].paid && !ds._covered[j.periodId][id]) {
                     ds._covered[j.periodId][id] = true; ds._coveredMemberIdsByPeriod[j.periodId].push(id); m.lastCoveredPeriodId = j.periodId;
                 }
             }
@@ -2445,12 +2739,32 @@ library TandaPaySettlementLib {
         j.active = false; j.kind = TandaPay.JobKind.NONE; j.phase = 0; j.remaining = 0;
         if (settlePeriodId != 0) _settleIfFundedImpl(ds, settlePeriodId);
     }
+    function _settleIfFundedImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
+        TandaPay.Period storage p = ds._periods[periodId_];
+        if (p.claimSettled || !TandaPayShortfallLib._hasClaims(ds, periodId_)) return;
+        uint256 reserved = ds._periodClaimLiabilities[periodId_];
+        if (p.balance + reserved < p.cr) return;
+        TandaPayViewLib._reserveFundedClaimImpl(ds, periodId_, reserved);
+        // Awards become pull liabilities. No external token transfer is allowed
+        // to block a scheduled deadline or another claimant's collection.
+        p.claimSettled = true;
+        emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayShortfallLib._periodAwards(ds, periodId_));
+        TandaPayShortfallLib._closeAllShortfallsImpl(ds, periodId_);
+        _settleNoClaimImpl(ds, periodId_);
+    }
+    function _settleNoClaimImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
+        TandaPayMaintenanceLib._startNoClaimReturnJob(ds, periodId_);
+    }
+}
+
+library TandaPayStage3Lib {
+    using SafeERC20 for address;
     function processPeriodTransition(TandaPay.Data storage ds, uint8 kind, uint64 at) external {
-        if (kind == 5) { TandaPayLifecycleLib._advancePeriodImpl(ds); return; }
+        if (kind == 5) { TandaPayMaintenanceLib._advancePeriodImpl(ds); return; }
         if (kind == 6) {
             TandaPay.Period storage cur = ds._periods[ds.currentPeriodId];
             TandaPay.Month storage month = ds._monthById[cur.monthIndex];
-            TandaPayClaimLib._closePremiumWindow(ds, ds.currentPeriodId, month.start);
+            TandaPayCoverageLib._closePremiumWindow(ds, ds.currentPeriodId, month.start);
             return;
         }
         if (kind == 7) {
@@ -2461,7 +2775,7 @@ library TandaPaySettlementLib {
         if (kind == 8) {
             TandaPay.Period storage last = ds._periods[ds.lastMonthPeriodId];
             TandaPay.Month storage month = ds._monthById[last.monthIndex];
-            _closeStage3(ds, ds.lastMonthPeriodId, month.stage3End);
+            TandaPayTerminalLib._closeStage3(ds, ds.lastMonthPeriodId, month.stage3End);
         }
     }
     uint256 private constant BPS = 10_000;
@@ -2471,12 +2785,12 @@ library TandaPaySettlementLib {
     uint256 private constant HANDOVER_DELAY = 1 days;
     uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function closeStage3(TandaPay.Data storage ds, uint256 incidentPeriodId) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         TandaPay.Period storage p = ds._periods[incidentPeriodId];
         if (p.s3Closed) return;
         TandaPay.Month storage m = ds._monthById[p.monthIndex];
         if (block.timestamp < m.stage3End) revert TandaPay.WindowNotOpen();
-        _closeStage3Impl(ds, incidentPeriodId, m.stage3End); TandaPayLifecycleLib._assertLedger(ds);
+        _closeStage3Impl(ds, incidentPeriodId, m.stage3End); TandaPayLedgerLib._assertLedger(ds);
     }
     function _closeStage3Impl(TandaPay.Data storage ds, uint256 periodId_, uint64 effectiveAt) internal {
         TandaPay.Period storage p = ds._periods[periodId_];
@@ -2505,7 +2819,7 @@ library TandaPaySettlementLib {
                 return;
             }
             TandaPayViewLib._freezeAwards(ds, j.periodId);
-            j.mask = TandaPayClaimLib._hasClaims(ds, j.periodId) ? 1 : 0;
+            j.mask = TandaPayShortfallLib._hasClaims(ds, j.periodId) ? 1 : 0;
             j.phase = j.mask == 0 ? 2 : 1;
             return;
         }
@@ -2536,22 +2850,22 @@ library TandaPaySettlementLib {
             uint256 end = j.cursor + 6; if (end > ds.memberCount + 1) end = ds.memberCount + 1;
             for (uint256 id = j.cursor; id < end; ++id) {
                 uint256 group = ds._members[id].subgroupId;
-                if (group >= 1 && group <= ds.subgroupCount && ((j.total >> (group - 1)) & 1) != 0 && ds._contributions[ds.currentPeriodId][id].paid && !ds._contributions[j.periodId][id].defected) TandaPayClaimLib._markPaidInvalidImpl(ds, ds.currentPeriodId, id);
+                if (group >= 1 && group <= ds.subgroupCount && ((j.total >> (group - 1)) & 1) != 0 && ds._contributions[ds.currentPeriodId][id].paid && !ds._contributions[j.periodId][id].defected) TandaPayCoverageLib._markPaidInvalidImpl(ds, ds.currentPeriodId, id);
             }
             j.cursor = end;
             if (end > ds.memberCount) j.phase = 7;
             return;
         }
         if (j.phase == 7) {
-            if (TandaPayClaimLib._validSubgroupsAfter(ds, ds.currentPeriodId) < 3) {
+            if (TandaPayShortfallLib._validSubgroupsAfter(ds, ds.currentPeriodId) < 3) {
                 uint256 at = j.scheduledAt; uint256 periodId_ = j.periodId;
-                _clearStage3Job(ds); _terminateImpl(ds, 3, 0, periodId_, TandaPayLifecycleLib._short(p.cr, p.balance), uint64(at)); return;
+                _clearStage3Job(ds); _terminateImpl(ds, 3, 0, periodId_, TandaPayMaintenanceLib._short(p.cr, p.balance), uint64(at)); return;
             }
             j.phase = 3;
             return;
         }
         if (j.phase == 3) {
-            _startCureJob(ds, uint8(TandaPay.JobKind.STAGE3_CLOSE), 4, j.periodId, j.periodId, j.scheduledAt);
+            TandaPayCureLib._startCureJob(ds, uint8(TandaPay.JobKind.STAGE3_CLOSE), 4, j.periodId, j.periodId, j.scheduledAt);
             return;
         }
         bool hasClaims = j.mask != 0;
@@ -2561,8 +2875,8 @@ library TandaPaySettlementLib {
                 j.cursor = ds._escrowShortfallHead[j.periodId]; j.secondaryCursor = 1; j.phase = 11; return;
             }
             if (ds._periods[ds.currentPeriodId].balance < ds._periods[ds.currentPeriodId].cr) {
-                TandaPayClaimLib._createMissingShortfall(ds, ds.currentPeriodId, TandaPay.Cause.DEFECTOR, j.scheduledAt);
-                _startCureJob(ds, uint8(TandaPay.JobKind.STAGE3_CLOSE), 5, j.periodId, ds.currentPeriodId, j.scheduledAt);
+                TandaPayShortfallLib._createMissingShortfall(ds, ds.currentPeriodId, TandaPay.Cause.DEFECTOR, j.scheduledAt);
+                TandaPayCureLib._startCureJob(ds, uint8(TandaPay.JobKind.STAGE3_CLOSE), 5, j.periodId, ds.currentPeriodId, j.scheduledAt);
                 return;
             }
             j.phase = 5;
@@ -2581,19 +2895,19 @@ library TandaPaySettlementLib {
             j.cursor = ds._escrowShortfallHead[ds.currentPeriodId]; j.secondaryCursor = 0; j.phase = 10; return;
         }
         if (j.phase == 10) {
-            j.cursor = TandaPayClaimLib._setPremiumDeadlinePage(ds, ds.currentPeriodId, j.scheduledAt, j.cursor);
+            j.cursor = TandaPayShortfallLib._setPremiumDeadlinePage(ds, ds.currentPeriodId, j.scheduledAt, j.cursor);
             if (j.cursor != 0) return;
             j.cursor = 0; j.secondaryCursor = 0; j.phase = 6; return;
         }
         if (j.phase == 6) {
-            bool done = TandaPayMemberLib._releaseHeldPage(ds, j.periodId, j.cursor);
+            bool done = TandaPayRefundLib._releaseHeldPage(ds, j.periodId, j.cursor);
             j.cursor += 24;
             if (!done) return;
             if (j.secondaryCursor == 0) { j.secondaryCursor = 1; j.cursor = 0; j.phase = 8; return; }
             j.phase = 9; return;
         }
         if (j.phase == 8) {
-            bool done = TandaPayMemberLib._releaseHeldPage(ds, ds.currentPeriodId, j.cursor);
+            bool done = TandaPayRefundLib._releaseHeldPage(ds, ds.currentPeriodId, j.cursor);
             j.cursor += 24;
             if (done) j.phase = 9;
             return;
@@ -2604,27 +2918,61 @@ library TandaPaySettlementLib {
         _clearStage3Job(ds);
         _settleIfFundedImpl(ds, periodId_); if (!hasClaims) _settleNoClaimImpl(ds, periodId_);
         _refreshOverlayImpl(ds);
-        emit TandaPay.Stage3Closed(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_), ds.claimHaltDeadline, ds.premiumFreezeDeadline, uint32(ds.stablePeriodCount), p.validSubgroups, ds.baseState == TandaPay.BaseState.TERMINATED);
+        emit TandaPay.Stage3Closed(periodId_, TandaPayShortfallLib._periodAwards(ds, periodId_), ds.claimHaltDeadline, ds.premiumFreezeDeadline, uint32(ds.stablePeriodCount), p.validSubgroups, ds.baseState == TandaPay.BaseState.TERMINATED);
     }
-    function _closeStage3(TandaPay.Data storage ds, uint256 periodId_, uint64 effectiveAt) public  { _closeStage3Impl(ds, periodId_, effectiveAt); }
     function _settleIfFundedImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
         TandaPay.Period storage p = ds._periods[periodId_];
-        if (p.claimSettled || !TandaPayClaimLib._hasClaims(ds, periodId_)) return;
+        if (p.claimSettled || !TandaPayShortfallLib._hasClaims(ds, periodId_)) return;
         uint256 reserved = ds._periodClaimLiabilities[periodId_];
         if (p.balance + reserved < p.cr) return;
         TandaPayViewLib._reserveFundedClaimImpl(ds, periodId_, reserved);
         // Awards become pull liabilities. No external token transfer is allowed
         // to block a scheduled deadline or another claimant's collection.
         p.claimSettled = true;
-        emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayClaimLib._periodAwards(ds, periodId_));
-        TandaPayClaimLib._closeAllShortfallsImpl(ds, periodId_);
+        emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayShortfallLib._periodAwards(ds, periodId_));
+        TandaPayShortfallLib._closeAllShortfallsImpl(ds, periodId_);
+        _settleNoClaimImpl(ds, periodId_);
+    }
+    function _settleNoClaimImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
+        TandaPayMaintenanceLib._startNoClaimReturnJob(ds, periodId_);
+    }
+    function _terminateImpl(TandaPay.Data storage ds, uint256 reason, uint256 shortfallId, uint256 unmetEscrowId, uint256 unmetAmount, uint64 at) internal {
+        if (ds.baseState == TandaPay.BaseState.TERMINATED) return;
+        ds.baseState = TandaPay.BaseState.TERMINATED; ds.overlay = TandaPay.Overlay.NONE; ds.terminationReason = reason;
+        ds.claimHaltDeadline = 0; ds.premiumFreezeDeadline = 0; ds.pendingCRChangeId = 0; ds.pendingHandoverId = 0; ds.pendingEmergencyId = 0;
+        TandaPayMaintenanceLib._startTerminationJob(ds, at);
+        emit TandaPay.CommunityTerminated(reason, shortfallId, unmetEscrowId, unmetAmount, at);
+        TandaPayLedgerLib._assertLedger(ds);
+    }
+    function _refreshOverlayImpl(TandaPay.Data storage ds) internal {
+        if (ds.baseState == TandaPay.BaseState.TERMINATED) { ds.overlay = TandaPay.Overlay.NONE; ds.claimHaltDeadline = 0; ds.premiumFreezeDeadline = 0; return; }
+        if (ds.claimHaltDeadline != 0 && TandaPayShortfallLib._escrowResidual(ds, ds.lastMonthPeriodId) == 0) { ds.claimHaltDeadline = 0; _settleIfFundedImpl(ds, ds.lastMonthPeriodId); }
+        if (ds.premiumFreezeDeadline != 0 && TandaPayShortfallLib._escrowResidual(ds, ds.currentPeriodId) == 0) ds.premiumFreezeDeadline = 0;
+        ds.overlay = ds.claimHaltDeadline != 0 ? TandaPay.Overlay.CLAIM_HALT : (ds.premiumFreezeDeadline != 0 ? TandaPay.Overlay.PREMIUM_FREEZE : TandaPay.Overlay.NONE);
+    }
+}
+
+library TandaPayTerminalLib {
+    using SafeERC20 for address;
+    function _closeStage3(TandaPay.Data storage ds, uint256 periodId_, uint64 effectiveAt) public  { _closeStage3Impl(ds, periodId_, effectiveAt); }
+    function _settleIfFundedImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
+        TandaPay.Period storage p = ds._periods[periodId_];
+        if (p.claimSettled || !TandaPayShortfallLib._hasClaims(ds, periodId_)) return;
+        uint256 reserved = ds._periodClaimLiabilities[periodId_];
+        if (p.balance + reserved < p.cr) return;
+        TandaPayViewLib._reserveFundedClaimImpl(ds, periodId_, reserved);
+        // Awards become pull liabilities. No external token transfer is allowed
+        // to block a scheduled deadline or another claimant's collection.
+        p.claimSettled = true;
+        emit TandaPay.ClaimSettlementCompleted(periodId_, TandaPayShortfallLib._periodAwards(ds, periodId_));
+        TandaPayShortfallLib._closeAllShortfallsImpl(ds, periodId_);
         _settleNoClaimImpl(ds, periodId_);
     }
     function _settleIfFunded(TandaPay.Data storage ds, uint256 periodId_) public  { _settleIfFundedImpl(ds, periodId_); }
     function _claimLiabilitiesForPeriod(TandaPay.Data storage ds, uint256 periodId_) public view returns (uint256 sum)  { return ds._periodClaimLiabilities[periodId_]; }
     function claimPayout(TandaPay.Data storage ds, uint256 periodId_) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 id = TandaPayLifecycleLib._requireMember(ds, msg.sender);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 id = TandaPayLedgerLib._requireMember(ds, msg.sender);
         uint32[] storage claimants = ds._periodClaimantIds[periodId_];
         bool entitled; for (uint256 i; i < claimants.length; ++i) if (claimants[i] == id) entitled = true;
         if (!entitled) revert TandaPay.WrongClaimant();
@@ -2633,7 +2981,7 @@ library TandaPaySettlementLib {
         uint256 award = terminal ? ds._terminalClaimantAward[periodId_][id] : ds._liveClaimantEntitlement[periodId_][id];
         if (!terminal) {
             if (!p.s3Closed) revert TandaPay.ShortfallOpen();
-            if (!TandaPayClaimLib._hasClaims(ds, periodId_)) revert TandaPay.ClaimNotWhitelisted();
+            if (!TandaPayShortfallLib._hasClaims(ds, periodId_)) revert TandaPay.ClaimNotWhitelisted();
             _settleIfFundedImpl(ds, periodId_);
             if (!p.claimSettled) revert TandaPay.ShortfallOpen();
             award = ds._liveClaimantEntitlement[periodId_][id];
@@ -2647,27 +2995,27 @@ library TandaPaySettlementLib {
         ds.totalClaimLiabilities -= amount;
         if (terminal) { ds._periodTerminalClaimLiabilities[periodId_] -= amount; ds._memberTerminalClaimTotal[id] -= amount; }
         else { ds._memberLiveClaimTotal[id] -= amount; ds._periodClaimLiabilities[periodId_] -= amount; }
-        TandaPayLifecycleLib._push(ds, msg.sender, amount);
+        TandaPayLedgerLib._push(ds, msg.sender, amount);
         emit TandaPay.ClaimPaid(periodId_, id, amount, periodId_, terminal);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
     function _settleNoClaimImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
-        TandaPayLifecycleLib._startNoClaimReturnJob(ds, periodId_);
+        TandaPayMaintenanceLib._startNoClaimReturnJob(ds, periodId_);
     }
     function terminate(TandaPay.Data storage ds, uint256 triggerId) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (ds.baseState == TandaPay.BaseState.TERMINATED) return;
-        if (triggerId == 1 && ds.claimHaltDeadline != 0 && block.timestamp >= ds.claimHaltDeadline) _terminateImpl(ds, 1, TandaPayLifecycleLib._firstOpenShortfall(ds, ds.lastMonthPeriodId), ds.lastMonthPeriodId, TandaPayLifecycleLib._short(ds._periods[ds.lastMonthPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(block.timestamp));
-        else if (triggerId == 2 && ds.premiumFreezeDeadline != 0 && ds.claimHaltDeadline == 0 && block.timestamp >= ds.premiumFreezeDeadline) _terminateImpl(ds, 2, TandaPayLifecycleLib._firstOpenShortfall(ds, ds.currentPeriodId), ds.currentPeriodId, TandaPayLifecycleLib._short(ds._periods[ds.currentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(block.timestamp));
+        if (triggerId == 1 && ds.claimHaltDeadline != 0 && block.timestamp >= ds.claimHaltDeadline) _terminateImpl(ds, 1, TandaPayMaintenanceLib._firstOpenShortfall(ds, ds.lastMonthPeriodId), ds.lastMonthPeriodId, TandaPayMaintenanceLib._short(ds._periods[ds.lastMonthPeriodId].cr, ds._periods[ds.lastMonthPeriodId].balance), uint64(block.timestamp));
+        else if (triggerId == 2 && ds.premiumFreezeDeadline != 0 && ds.claimHaltDeadline == 0 && block.timestamp >= ds.premiumFreezeDeadline) _terminateImpl(ds, 2, TandaPayMaintenanceLib._firstOpenShortfall(ds, ds.currentPeriodId), ds.currentPeriodId, TandaPayMaintenanceLib._short(ds._periods[ds.currentPeriodId].cr, ds._periods[ds.currentPeriodId].balance), uint64(block.timestamp));
         else revert TandaPay.NothingDue();
     }
     function _terminateImpl(TandaPay.Data storage ds, uint256 reason, uint256 shortfallId, uint256 unmetEscrowId, uint256 unmetAmount, uint64 at) internal {
         if (ds.baseState == TandaPay.BaseState.TERMINATED) return;
         ds.baseState = TandaPay.BaseState.TERMINATED; ds.overlay = TandaPay.Overlay.NONE; ds.terminationReason = reason;
         ds.claimHaltDeadline = 0; ds.premiumFreezeDeadline = 0; ds.pendingCRChangeId = 0; ds.pendingHandoverId = 0; ds.pendingEmergencyId = 0;
-        TandaPayLifecycleLib._startTerminationJob(ds, at);
+        TandaPayMaintenanceLib._startTerminationJob(ds, at);
         emit TandaPay.CommunityTerminated(reason, shortfallId, unmetEscrowId, unmetAmount, at);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
     function _terminate(TandaPay.Data storage ds, uint256 reason, uint256 shortfallId, uint256 unmetEscrowId, uint256 unmetAmount, uint64 at) external  { _terminateImpl(ds, reason, shortfallId, unmetEscrowId, unmetAmount, at); }
     function _reserveTerminatedClaimsImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
@@ -2675,10 +3023,10 @@ library TandaPaySettlementLib {
         if (p.claimSettled) return;
         uint256 finalizedWeight;
         for (uint256 id = 1; id <= ds.memberCount; ++id) if (ds._contributions[periodId_][id].finalized) finalizedWeight += ds._contributions[periodId_][id].finalizedReserve;
-        TandaPayLifecycleLib._addPeriodBalanceImpl(ds, periodId_, ds._periodClaimLiabilities[periodId_]);
-        TandaPayLifecycleLib._clearPeriodClaimAwardsImpl(ds, periodId_);
+        TandaPayLedgerLib._addPeriodBalanceImpl(ds, periodId_, ds._periodClaimLiabilities[periodId_]);
+        TandaPayLedgerLib._clearPeriodClaimAwardsImpl(ds, periodId_);
         if (finalizedWeight == 0) return;
-        TandaPay.TerminalVars memory v; v.totalAwards = TandaPayClaimLib._periodAwards(ds, periodId_);
+        TandaPay.TerminalVars memory v; v.totalAwards = TandaPayShortfallLib._periodAwards(ds, periodId_);
         uint256[] storage claimIds = ds._whitelistedClaimIdsByPeriod[periodId_];
         v.ids = new uint256[](claimIds.length); v.weights = new uint256[](claimIds.length); v.caps = new uint256[](claimIds.length);
         for (uint256 i; i < claimIds.length; ++i) {
@@ -2695,22 +3043,22 @@ library TandaPaySettlementLib {
                 uint256 proposal = v.weightSum == 0 ? 0 : v.remaining * v.weights[i] / v.weightSum;
                 uint256 room = v.caps[i] - ds._terminalReserves[periodId_][v.ids[i]];
                 if (proposal > room) proposal = room;
-                if (proposal != 0) TandaPayLifecycleLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], proposal);
+                if (proposal != 0) TandaPayLedgerLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], proposal);
                 v.remaining -= proposal;
                 if (ds._terminalReserves[periodId_][v.ids[i]] == v.caps[i]) { v.weightSum -= v.weights[i]; v.weights[i] = 0; capped = true; }
             }
             if (!capped) break;
         }
         for (uint256 i; i < v.count && v.remaining != 0; ++i) if (v.weights[i] != 0 && ds._terminalReserves[periodId_][v.ids[i]] < v.caps[i]) {
-            TandaPayLifecycleLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], 1); --v.remaining;
+            TandaPayLedgerLib._addTerminalReserveImpl(ds, periodId_, v.ids[i], 1); --v.remaining;
         }
         for (uint256 i; i < v.count; ++i) v.reserved += ds._terminalReserves[periodId_][v.ids[i]];
-        TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, v.reserved);
+        TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, v.reserved);
     }
     function _payTerminatedClaimImpl(TandaPay.Data storage ds, uint256 periodId_) internal {
         TandaPay.Period storage p = ds._periods[periodId_];
         if (p.claimSettled) revert TandaPay.AlreadyPaidClaim();
-        if (!TandaPayClaimLib._hasClaims(ds, periodId_)) revert TandaPay.ClaimNotWhitelisted();
+        if (!TandaPayShortfallLib._hasClaims(ds, periodId_)) revert TandaPay.ClaimNotWhitelisted();
         uint256 total = ds._periodTerminalClaimLiabilities[periodId_];
         if (total == 0) revert TandaPay.NothingDue();
         uint256[] storage claimIds = ds._whitelistedClaimIdsByPeriod[periodId_];
@@ -2723,33 +3071,84 @@ library TandaPaySettlementLib {
             for (uint256 j; j < c.claimants.length; ++j) {
                 uint256 award = cap == 0 ? 0 : entitlement * c.awards[j] / cap;
                 if (award == 0) continue;
-                assigned += award; TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award;
-                TandaPayLifecycleLib._push(ds, ds._members[c.claimants[j]].key, award);
+                assigned += award; TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award;
+                TandaPayLedgerLib._push(ds, ds._members[c.claimants[j]].key, award);
                 emit TandaPay.ClaimPaid(periodId_, c.claimants[j], award, periodId_, true);
             }
             uint256 residue = entitlement - assigned;
             for (uint256 j; j < c.claimants.length && residue != 0; ++j) {
-                uint256 award = TandaPayLifecycleLib._short(c.awards[j], c.paid); if (award == 0) continue;
+                uint256 award = TandaPayMaintenanceLib._short(c.awards[j], c.paid); if (award == 0) continue;
                 if (award > residue) award = residue;
-                TandaPayLifecycleLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award; residue -= award;
-                TandaPayLifecycleLib._push(ds, ds._members[c.claimants[j]].key, award);
+                TandaPayLedgerLib._subPeriodBalanceImpl(ds, periodId_, award); c.paid += award; residue -= award;
+                TandaPayLedgerLib._push(ds, ds._members[c.claimants[j]].key, award);
                 emit TandaPay.ClaimPaid(periodId_, c.claimants[j], award, periodId_, true);
             }
-            TandaPayLifecycleLib._subTerminalReserveImpl(ds, periodId_, claimIds[i], entitlement);
+            TandaPayLedgerLib._subTerminalReserveImpl(ds, periodId_, claimIds[i], entitlement);
         }
         p.claimSettled = true; emit TandaPay.ClaimSettlementCompleted(periodId_, total);
-        TandaPayLifecycleLib._assertLedger(ds);
+        TandaPayLedgerLib._assertLedger(ds);
     }
     function _refreshOverlayImpl(TandaPay.Data storage ds) internal {
         if (ds.baseState == TandaPay.BaseState.TERMINATED) { ds.overlay = TandaPay.Overlay.NONE; ds.claimHaltDeadline = 0; ds.premiumFreezeDeadline = 0; return; }
-        if (ds.claimHaltDeadline != 0 && TandaPayClaimLib._escrowResidual(ds, ds.lastMonthPeriodId) == 0) { ds.claimHaltDeadline = 0; _settleIfFundedImpl(ds, ds.lastMonthPeriodId); }
-        if (ds.premiumFreezeDeadline != 0 && TandaPayClaimLib._escrowResidual(ds, ds.currentPeriodId) == 0) ds.premiumFreezeDeadline = 0;
+        if (ds.claimHaltDeadline != 0 && TandaPayShortfallLib._escrowResidual(ds, ds.lastMonthPeriodId) == 0) { ds.claimHaltDeadline = 0; _settleIfFundedImpl(ds, ds.lastMonthPeriodId); }
+        if (ds.premiumFreezeDeadline != 0 && TandaPayShortfallLib._escrowResidual(ds, ds.currentPeriodId) == 0) ds.premiumFreezeDeadline = 0;
         ds.overlay = ds.claimHaltDeadline != 0 ? TandaPay.Overlay.CLAIM_HALT : (ds.premiumFreezeDeadline != 0 ? TandaPay.Overlay.PREMIUM_FREEZE : TandaPay.Overlay.NONE);
     }
     function _refreshOverlay(TandaPay.Data storage ds) public  { _refreshOverlayImpl(ds); }
+    function _closeStage3Impl(TandaPay.Data storage ds, uint256 periodId_, uint64 effectiveAt) internal {
+        TandaPay.Period storage p = ds._periods[periodId_];
+        if (p.s3Closed || ds._maintenanceJob.active) return;
+        ++ds._maintenanceJobId;
+        TandaPay.MaintenanceJob storage j = ds._maintenanceJob;
+        j.kind = TandaPay.JobKind.STAGE3_CLOSE; j.phase = 0; j.scheduledAt = effectiveAt;
+        j.periodId = periodId_; j.cursor = 0; j.secondaryCursor = 0; j.residue = 0; j.share = 0; j.mask = 0; j.active = true;
+        j.remaining = 10 + (ds._coveredMemberIdsByPeriod[periodId_].length + 23) / 24 + (ds.memberCount + 5) / 6;
+        j.total = ds._coveredMemberIdsByPeriod[periodId_].length;
+    }
 }
 
-/// @notice Linked delegatecall logic; storage layout is TandaPay.Data.
+library TandaPayReadCodecLib {
+    // This selector comes from the original, typed view entry point. Only explicit reads can be selected.
+    function read(TandaPay.Data storage ds, bytes4 id, uint256 first, uint256 second) external view returns (bytes memory) {
+        if (id == TandaPay.bootstrapStatus.selector) { return abi.encode(TandaPayBootstrapLib.bootstrapStatus(ds)); }
+        if (id == TandaPay.bootstrapPageHash.selector) { return abi.encode(TandaPayBootstrapLib.bootstrapPageHash(ds, first)); }
+        if (id == TandaPay.accounting.selector) { (uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) = TandaPayLedgerLib.accounting(ds); return abi.encode(b, u, s, q, l, x, f, o); }
+        if (id == TandaPay.auditLedger.selector) { (bool ok, uint256 b, uint256 u, uint256 s, uint256 q, uint256 l, uint256 x, uint256 f, uint256 o) = TandaPayLedgerLib.auditLedger(ds); return abi.encode(ok, b, u, s, q, l, x, f, o); }
+        if (id == TandaPay.calendarMonthConfig.selector) { return abi.encode(TandaPayCalendarLib.calendarMonthConfig(ds, uint16(first), uint8(second))); }
+        if (id == TandaPay.maintenanceProgress.selector) { (uint256 jobId, uint8 kind, uint8 phase, uint256 cursor, uint256 pending, bool active) = TandaPayViewLib.maintenanceProgress(ds); return abi.encode(jobId, kind, phase, cursor, pending, active); }
+        if (id == TandaPay.memberPosition.selector) { return abi.encode(TandaPayViewLib.memberPosition(ds, first)); }
+        if (id == TandaPay.periodInfo.selector) { return abi.encode(TandaPayViewLib.periodInfo(ds, first)); }
+        if (id == TandaPay.memberInfo.selector) { return abi.encode(TandaPayViewLib.memberInfo(ds, first)); }
+        if (id == TandaPay.subgroupInfo.selector) { return abi.encode(TandaPayViewLib.subgroupInfo(ds, first)); }
+        if (id == TandaPay.contribution.selector) { return abi.encode(TandaPayViewLib.contribution(ds, first, second)); }
+        if (id == TandaPay.claimInfo.selector) { return abi.encode(TandaPayViewLib.claimInfo(ds, first)); }
+        if (id == TandaPay.claimMetadata.selector) { return abi.encode(TandaPayViewLib.claimMetadata(ds, first)); }
+        if (id == TandaPay.refundInfo.selector) { return abi.encode(TandaPayViewLib.refundInfo(ds, first)); }
+        if (id == TandaPay.recoveryWindow.selector) { (uint256[3] memory periods, uint8 count, uint256 stable, uint256 epoch, uint256 epochStartPeriodId) = TandaPayViewLib.recoveryWindow(ds); return abi.encode(periods, count, stable, epoch, epochStartPeriodId); }
+        if (id == TandaPay.shortfallInfo.selector) { return abi.encode(TandaPayViewLib.shortfallInfo(ds, first)); }
+        if (id == TandaPay.assignmentInfo.selector) { return abi.encode(TandaPayViewLib.assignmentInfo(ds, first)); }
+        if (id == TandaPay.pendingSteps.selector) { return abi.encode(TandaPayViewLib.pendingSteps(ds)); }
+        if (id == TandaPay.claimantAward.selector) { (uint256 award, uint256 paid) = TandaPayViewLib.claimantAward(ds, first, second); return abi.encode(award, paid); }
+        if (id == TandaPay.monthConfig.selector) { (uint64 stage1Start, uint64 start, uint64 end, uint64 stage3End) = TandaPayViewLib.monthConfig(ds, first); return abi.encode(stage1Start, start, end, stage3End); }
+        if (id == TandaPay.monthCount.selector) { return abi.encode(TandaPayViewLib.monthCount(ds)); }
+        if (id == TandaPay.calendarMonthsRemaining.selector) { return abi.encode(TandaPayViewLib.calendarMonthsRemaining(ds)); }
+        if (id == TandaPay.isCovered.selector) { return abi.encode(TandaPayViewLib.isCovered(ds, first, second)); }
+        if (id == TandaPay.admittedAt.selector) { return abi.encode(TandaPayViewLib.admittedAt(ds, first)); }
+        if (id == TandaPay.refundCount.selector) { return abi.encode(TandaPayViewLib.refundCount(ds)); }
+        if (id == TandaPay.shortfallCount.selector) { return abi.encode(TandaPayViewLib.shortfallCount(ds)); }
+        if (id == TandaPay.successorCount.selector) { return abi.encode(TandaPayViewLib.successorCount(ds)); }
+        if (id == TandaPay.successorAt.selector) { return abi.encode(TandaPayViewLib.successorAt(ds, first)); }
+        if (id == TandaPay.pendingTime.selector) { return abi.encode(TandaPayViewLib.pendingTime(ds)); }
+        if (id == TandaPay.premiumQuote.selector) { (uint256 base, uint256 replenishment, uint256 required, bool savingsOnly) = TandaPayPremiumLib.premiumQuote(ds, first, second); return abi.encode(base, replenishment, required, savingsOnly); }
+        if (id == TandaPay.basePremiumFor.selector) { return abi.encode(TandaPayPremiumLib.basePremiumFor(ds, first)); }
+        if (id == TandaPay.refundSweepProgress.selector) { (uint256 cursor, bool due, bool active) = TandaPayRoleLib.refundSweepProgress(ds); return abi.encode(cursor, due, active); }
+        if (id == TandaPay.refundQueuePosition.selector) { return abi.encode(TandaPayRoleLib.refundQueuePosition(ds, first)); }
+        revert TandaPay.BadToken();
+    }
+
+    function computeBootstrapDigestEncoded(TandaPay.Data storage ds, TandaPay.InitializeConfig calldata cfg) external view returns (bytes memory) { return abi.encode(TandaPayBootstrapLib.computeBootstrapDigest(ds, cfg)); }
+}
+
 library TandaPayRoleLib {
     using SafeERC20 for address;
     function expireHandover(TandaPay.Data storage ds, uint64 at) external {
@@ -2766,7 +3165,7 @@ library TandaPayRoleLib {
             uint256 old = ds.coverageRequirement; ds.coverageRequirement = c.newCR; ds.membershipAtCRSet = TandaPayViewLib._eligibleCount(ds);
             if (ds.membershipAtCRSet == 0) revert TandaPay.BadAmount();
             if (!ds._periods[ds.nextPeriodId].s1Closed) ds._periods[ds.nextPeriodId].cr = c.newCR;
-            TandaPayLifecycleLib._recomputePremiumImpl(ds);
+            TandaPayLedgerLib._recomputePremiumImpl(ds);
             emit TandaPay.CRChangeEffective(id, old, c.newCR, ds.membershipAtCRSet, ds.originalPremium, ds.savingsTarget, c.effectiveAt);
         }
         c.exists = false; ds.pendingCRChangeId = 0;
@@ -2778,7 +3177,7 @@ library TandaPayRoleLib {
     uint256 private constant HANDOVER_DELAY = 1 days;
     uint256 private constant LEADER_INACTIVE_DELAY = 7 days;
     function _creditNoClaimRefundImpl(TandaPay.Data storage ds, uint256 id, uint256 periodId_, uint256 amount) public {
-        TandaPayMemberLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.UNPAID_INVALID, ds.baseState == TandaPay.BaseState.FRACTURED ? TandaPay.RefundStatus.QUEUED : TandaPay.RefundStatus.AVAILABLE, "ESCROW_RETURN", _maturesAtImpl(ds, periodId_));
+        TandaPayRefundLib._creditRefund(ds, id, periodId_, amount, TandaPay.Cause.UNPAID_INVALID, ds.baseState == TandaPay.BaseState.FRACTURED ? TandaPay.RefundStatus.QUEUED : TandaPay.RefundStatus.AVAILABLE, "ESCROW_RETURN", _maturesAtImpl(ds, periodId_));
     }
     function _maturesAtImpl(TandaPay.Data storage ds, uint256 periodId_) internal view returns (uint64) {
         uint256 boundary = ds._monthById[ds._periods[periodId_].monthIndex + 3].stage3End;
@@ -2805,8 +3204,8 @@ library TandaPayRoleLib {
         if (!due || r.amount == 0) return 0;
         amount = r.amount; uint256 memberId = r.memberId; uint256 sourcePeriodId = r.sourcePeriodId;
         address recipient = ds._members[memberId].key;
-        TandaPayMemberLib._refundStatus(ds, id, TandaPay.RefundStatus.PAID, "PERMISSIONLESS_SWEEP");
-        TandaPayLifecycleLib._push(ds, recipient, amount);
+        TandaPayRefundLib._refundStatus(ds, id, TandaPay.RefundStatus.PAID, "PERMISSIONLESS_SWEEP");
+        TandaPayLedgerLib._push(ds, recipient, amount);
         emit TandaPay.RefundSwept(id, memberId, recipient, amount, sourcePeriodId);
     }
     function sweepRefunds(TandaPay.Data storage ds) external returns (uint256 cursor, uint256 paidCount, uint256 paidAmount, bool done) {
@@ -2837,7 +3236,7 @@ library TandaPayRoleLib {
             return;
         }
         if (j.phase == 1) {
-            bool done = TandaPayMemberLib._releaseLeaversPage(ds, j.cursor);
+            bool done = TandaPayRosterLib._releaseLeaversPage(ds, j.cursor);
             j.cursor += 6;
             if (!done) return;
             j.phase = 2; j.cursor = ds._refundMaturityCursor; j.secondaryCursor = 0; j.remaining = 1; return;
@@ -2850,7 +3249,7 @@ library TandaPayRoleLib {
             j.active = false; j.kind = TandaPay.JobKind.NONE; j.phase = 0; j.remaining = 0; return;
         }
         if (j.phase == 3) {
-            bool done = TandaPayMemberLib._releaseMaturityBucketPage(ds, uint64(j.share), j.secondaryCursor);
+            bool done = TandaPayRefundLib._releaseMaturityBucketPage(ds, uint64(j.share), j.secondaryCursor);
             j.secondaryCursor += 6;
             if (!done) return;
             ++j.cursor; ds._refundMaturityCursor = j.cursor; j.phase = 2;
@@ -2882,7 +3281,7 @@ library TandaPayRoleLib {
         }
     }
     function recoverFracture(TandaPay.Data storage ds, uint256 stablePeriodId) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (ds.baseState != TandaPay.BaseState.FRACTURED || ds.stablePeriodCount < 3 || stablePeriodId >= ds.lastMonthPeriodId || stablePeriodId < ds.lastMonthPeriodId - 3 || !ds._periods[stablePeriodId].s3Closed) revert TandaPay.StateForbidden();
         _recoverIfDueImpl(ds);
     }
@@ -2896,11 +3295,11 @@ library TandaPayRoleLib {
     function _recoverIfDue(TandaPay.Data storage ds) public  { _recoverIfDueImpl(ds); }
     function _threePrecedingImpl(uint256 id) internal pure returns (uint256[] memory r) { r = new uint256[](3); r[0] = id - 3; r[1] = id - 2; r[2] = id - 1; }
     function setSecretarySuccessors(TandaPay.Data storage ds, uint256[] calldata ids, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.secretary || ids.length < 2) revert TandaPay.Unauthorized();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         for (uint256 i; i < ids.length; ++i) {
-            if (!TandaPayLifecycleLib._isActive(ds, ids[i])) revert TandaPay.NotMember();
+            if (!TandaPayLedgerLib._isActive(ds, ids[i])) revert TandaPay.NotMember();
             for (uint256 j; j < i; ++j) if (ids[j] == ids[i]) revert TandaPay.BadAmount();
         }
         delete ds.successors; ds.successors = ids; ++ds.successorsVersion;
@@ -2910,48 +3309,48 @@ library TandaPayRoleLib {
         _succeedAtImpl(ds, next, trigger, uint64(block.timestamp));
     }
     function _succeedAtImpl(TandaPay.Data storage ds, address next, bytes32 trigger, uint64 effectiveAt) internal {
-        if (!TandaPayLifecycleLib._isActive(ds, ds.memberIdByKey[next])) {
-            for (uint256 i; i < ds.successors.length; ++i) if (TandaPayLifecycleLib._isActive(ds, ds.successors[i])) { next = ds._members[ds.successors[i]].key; break; }
+        if (!TandaPayLedgerLib._isActive(ds, ds.memberIdByKey[next])) {
+            for (uint256 i; i < ds.successors.length; ++i) if (TandaPayLedgerLib._isActive(ds, ds.successors[i])) { next = ds._members[ds.successors[i]].key; break; }
         }
-        if (next == address(0) || next == ds.secretary || !TandaPayLifecycleLib._isActive(ds, ds.memberIdByKey[next])) return;
+        if (next == address(0) || next == ds.secretary || !TandaPayLedgerLib._isActive(ds, ds.memberIdByKey[next])) return;
         address old = ds.secretary; ds.secretary = next;
         emit TandaPay.SecretarySucceeded(old, next, trigger, effectiveAt);
     }
     function _succeed(TandaPay.Data storage ds, address next, bytes32 trigger) public  { _succeedImpl(ds, next, trigger); }
     function _succeedAt(TandaPay.Data storage ds, address next, bytes32 trigger, uint64 effectiveAt) public { _succeedAtImpl(ds, next, trigger, effectiveAt); }
     function requestSecretaryHandover(TandaPay.Data storage ds, uint256 nomineeMemberId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        if (msg.sender != ds.secretary || ds.pendingHandoverId != 0 || !TandaPayLifecycleLib._isActive(ds, nomineeMemberId) || !_isSuccessorImpl(ds, nomineeMemberId)) revert TandaPay.Unauthorized();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        if (msg.sender != ds.secretary || ds.pendingHandoverId != 0 || !TandaPayLedgerLib._isActive(ds, nomineeMemberId) || !_isSuccessorImpl(ds, nomineeMemberId)) revert TandaPay.Unauthorized();
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         uint256 id = ds.nextHandoverId++;
         ds._handovers[id] = TandaPay.Handover(id, nomineeMemberId, uint64(block.timestamp + HANDOVER_DELAY), true, true);
         ds.pendingHandoverId = id; emit TandaPay.SecretaryHandoverRequested(id, nomineeMemberId, uint64(block.timestamp + HANDOVER_DELAY));
     }
     function acceptSecretaryRole(TandaPay.Data storage ds, uint256 requestId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         TandaPay.Handover storage h = ds._handovers[requestId];
-        if (!h.exists || ds.pendingHandoverId != requestId || TandaPayLifecycleLib._requireMember(ds, msg.sender) != h.nomineeId) revert TandaPay.Unauthorized();
-        TandaPayLifecycleLib._useNonce(ds, h.nomineeId, nonce); address old = ds.secretary; _succeedImpl(ds, ds._members[h.nomineeId].key, "A25");
+        if (!h.exists || ds.pendingHandoverId != requestId || TandaPayLedgerLib._requireMember(ds, msg.sender) != h.nomineeId) revert TandaPay.Unauthorized();
+        TandaPayLedgerLib._useNonce(ds, h.nomineeId, nonce); address old = ds.secretary; _succeedImpl(ds, ds._members[h.nomineeId].key, "A25");
         h.exists = false; ds.pendingHandoverId = 0; emit TandaPay.SecretaryRoleAccepted(requestId, old, ds.secretary);
     }
     function _isSuccessorImpl(TandaPay.Data storage ds, uint256 id) internal view returns (bool) { for (uint256 i; i < ds.successors.length; ++i) if (ds.successors[i] == id) return true; return false; }
     function nominateEmergencySecretary(TandaPay.Data storage ds, uint256 periodId, uint256 nomineeMemberId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 signer = TandaPayLifecycleLib._requireMember(ds, msg.sender); _requireEmergencyWindowImpl(ds, periodId);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 signer = TandaPayLedgerLib._requireMember(ds, msg.sender); _requireEmergencyWindowImpl(ds, periodId);
         if (!_isSuccessorImpl(ds, signer) || !_isSuccessorImpl(ds, nomineeMemberId) || ds.pendingEmergencyId != 0 || ds.emergencyUsedPeriodId == periodId) revert TandaPay.Unauthorized();
-        TandaPayLifecycleLib._useNonce(ds, signer, nonce);
+        TandaPayLedgerLib._useNonce(ds, signer, nonce);
         uint256 id = ds.nextEmergencyId++;
         ds._emergencyNominations[id] = TandaPay.EmergencyNomination(id, nomineeMemberId, signer, uint64(block.timestamp + HANDOVER_DELAY), true);
         ds.pendingEmergencyId = id;
         emit TandaPay.EmergencySecretaryHandoffNominated(id, nomineeMemberId, signer, uint64(block.timestamp + HANDOVER_DELAY));
     }
     function confirmEmergencySecretary(TandaPay.Data storage ds, uint256 requestId, uint256 nomineeMemberId, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        uint256 signer = TandaPayLifecycleLib._requireMember(ds, msg.sender); TandaPay.EmergencyNomination storage e = ds._emergencyNominations[requestId];
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        uint256 signer = TandaPayLedgerLib._requireMember(ds, msg.sender); TandaPay.EmergencyNomination storage e = ds._emergencyNominations[requestId];
         _requireEmergencyWindowImpl(ds, ds.currentPeriodId);
         if (!e.exists || !_isSuccessorImpl(ds, signer) || signer == e.firstSignerId || ds.pendingEmergencyId != requestId || !_isSuccessorImpl(ds, nomineeMemberId) || ds.emergencyUsedPeriodId == ds.currentPeriodId) revert TandaPay.Unauthorized();
         if (block.timestamp > e.deadline) revert TandaPay.ExpiredAuthorization();
-        TandaPayLifecycleLib._useNonce(ds, signer, nonce);
+        TandaPayLedgerLib._useNonce(ds, signer, nonce);
         address next = nomineeMemberId == e.nomineeId ? ds._members[nomineeMemberId].key : ds._members[ds.successors[0]].key;
         uint256[] memory signers = new uint256[](2); signers[0] = e.firstSignerId; signers[1] = signer;
         e.exists = false; ds.pendingEmergencyId = 0; ds.emergencyUsedPeriodId = ds.currentPeriodId;
@@ -2964,31 +3363,31 @@ library TandaPayRoleLib {
         if (block.timestamp < m.start || block.timestamp >= m.end || day < 15 || day > 25) revert TandaPay.WindowClosed();
     }
     function setAdvocate(TandaPay.Data storage ds, address newAdvocate, uint256 nonce, uint256 deadline) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.secretary || deadline < block.timestamp) revert TandaPay.Unauthorized();
-        uint256 id = ds.memberIdByKey[newAdvocate]; if (!TandaPayLifecycleLib._isActive(ds, id)) revert TandaPay.NotMember();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce); address old = ds.advocate; ds.advocate = newAdvocate;
+        uint256 id = ds.memberIdByKey[newAdvocate]; if (!TandaPayLedgerLib._isActive(ds, id)) revert TandaPay.NotMember();
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce); address old = ds.advocate; ds.advocate = newAdvocate;
         emit TandaPay.AdvocateChanged(old, newAdvocate);
     }
     function setSubgroupLeader(TandaPay.Data storage ds, uint256 subgroupId, uint256 newLeaderMemberId, uint256 nonce, uint256 deadline) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
-        if (deadline < block.timestamp || !ds._subgroups[subgroupId].exists || !TandaPayLifecycleLib._isActive(ds, newLeaderMemberId)) revert TandaPay.BadAmount();
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
+        if (deadline < block.timestamp || !ds._subgroups[subgroupId].exists || !TandaPayLedgerLib._isActive(ds, newLeaderMemberId)) revert TandaPay.BadAmount();
         TandaPay.Subgroup storage sg = ds._subgroups[subgroupId];
         bool outgoing = ds.memberIdByKey[msg.sender] == sg.leaderId;
         bool secretaryFallback = msg.sender == ds.secretary && sg.inactiveSince != 0 && block.timestamp >= uint256(sg.inactiveSince) + LEADER_INACTIVE_DELAY;
         if (!outgoing && !secretaryFallback) revert TandaPay.Unauthorized();
         if (ds._members[newLeaderMemberId].subgroupId != subgroupId) revert TandaPay.NotMember();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
         emit TandaPay.SubgroupLeaderChanged(subgroupId, sg.leaderId, newLeaderMemberId, outgoing ? bytes32("OUTGOING_LEADER") : bytes32("SECRETARY_INACTIVE_FALLBACK"));
         sg.leaderId = uint32(newLeaderMemberId); sg.inactiveSince = 0; ds.leadersDirty = true;
     }
     function scheduleCRChange(TandaPay.Data storage ds, uint256 newCR, uint256 nonce) external {
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         if (msg.sender != ds.secretary || ds.baseState != TandaPay.BaseState.DEFAULT || newCR == 0 || ds.pendingCRChangeId != 0) revert TandaPay.StateForbidden();
         TandaPay.Period storage p = ds._periods[ds.currentPeriodId]; TandaPay.Month storage m = ds._monthById[p.monthIndex];
         if (block.timestamp < uint256(m.start) + 15 days || block.timestamp >= ds._monthById[p.monthIndex + 1].stage1Start) revert TandaPay.WindowClosed();
-        TandaPayLifecycleLib._useNonce(ds, TandaPayLifecycleLib._requireMember(ds, msg.sender), nonce);
-        bool hasClaim = TandaPayClaimLib._hasClaims(ds, ds.currentPeriodId);
+        TandaPayLedgerLib._useNonce(ds, TandaPayLedgerLib._requireMember(ds, msg.sender), nonce);
+        bool hasClaim = TandaPayShortfallLib._hasClaims(ds, ds.currentPeriodId);
         uint256 effectiveMonth = hasClaim ? p.monthIndex + 2 : p.monthIndex + 1;
         uint256 id = ds.nextCRChangeId++;
         ds._crChanges[id] = TandaPay.CRChange(id, newCR, uint64(block.timestamp), uint64(ds._monthById[effectiveMonth].stage1Start), true);
@@ -3023,21 +3422,21 @@ library TandaPayViewLib {
         uint256 n; bytes32 roster;
         for (uint256 id = 1; id <= ds.memberCount; ++id) {
             TandaPay.Member storage m = ds._members[id];
-            if (!TandaPayLifecycleLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING || m.status == TandaPay.MemberStatus.PAID_INVALID) continue;
+            if (!TandaPayLedgerLib._isActive(ds, id) || m.status == TandaPay.MemberStatus.EXITING || m.status == TandaPay.MemberStatus.PAID_INVALID) continue;
             uint256 subgroup = m.pendingPeriodId == periodId && m.pendingSubgroupId != 0 ? m.pendingSubgroupId : m.subgroupId;
             if (subgroup == 0 || !ds._subgroups[subgroup].exists) continue;
             ++n; roster = keccak256(abi.encode(roster, id, subgroup));
         }
-        p.eligibleAtOpen = n; p.basePremium = n == 0 ? 0 : TandaPayLifecycleLib._ceilDiv(p.cr, n); p.baseSnapshotSet = true;
+        p.eligibleAtOpen = n; p.basePremium = n == 0 ? 0 : TandaPayLedgerLib._ceilDiv(p.cr, n); p.baseSnapshotSet = true;
         emit TandaPay.Stage1WindowOpened(periodId, n, p.basePremium, roster);
     }
     function claimantIds(TandaPay.Data storage ds, TandaPay.FileClaimInput calldata q, uint256 filerId, uint256 filingPeriodId, uint256 fundingPeriodId) external view returns (uint256[] memory ids) {
         if (q.coClaimants.length > 2) revert TandaPay.ClaimantLimit();
-        TandaPayLifecycleLib.validateClaimant(ds, filerId, msg.sender, q.incidentAt, fundingPeriodId, filingPeriodId);
+        TandaPayLedgerLib.validateClaimant(ds, filerId, msg.sender, q.incidentAt, fundingPeriodId, filingPeriodId);
         ids = new uint256[](q.coClaimants.length + 1); ids[0] = filerId;
-        if (q.coClaimants.length != 0) ids[1] = TandaPayLifecycleLib.coClaimantId(ds, q.coClaimants[0], q.incidentAt, fundingPeriodId, filingPeriodId, filerId);
+        if (q.coClaimants.length != 0) ids[1] = TandaPayLedgerLib.coClaimantId(ds, q.coClaimants[0], q.incidentAt, fundingPeriodId, filingPeriodId, filerId);
         if (q.coClaimants.length == 2) {
-            ids[2] = TandaPayLifecycleLib.coClaimantId(ds, q.coClaimants[1], q.incidentAt, fundingPeriodId, filingPeriodId, filerId);
+            ids[2] = TandaPayLedgerLib.coClaimantId(ds, q.coClaimants[1], q.incidentAt, fundingPeriodId, filingPeriodId, filerId);
             if (ids[2] == ids[1]) revert TandaPay.BadAmount();
         }
     }
@@ -3060,14 +3459,14 @@ library TandaPayViewLib {
     function _to32(uint256[] memory a) public pure returns (uint32[] memory r) { r = new uint32[](a.length); for (uint256 i; i < a.length; ++i) r[i] = uint32(a[i]); }
     function _to256(TandaPay.Data storage ds, uint32[] storage a) public view returns (uint256[] memory r) { r = new uint256[](a.length); for (uint256 i; i < a.length; ++i) r[i] = a[i]; }
     function _noClaims() public pure returns (uint256[] memory r) { r = new uint256[](0); }
-    function _eligibleCount(TandaPay.Data storage ds) public view returns (uint256 n) { for (uint256 i = 1; i <= ds.memberCount; ++i) if (TandaPayMemberLib._eligibleForPeriod(ds, i, ds.nextPeriodId)) ++n; }
+    function _eligibleCount(TandaPay.Data storage ds) public view returns (uint256 n) { for (uint256 i = 1; i <= ds.memberCount; ++i) if (TandaPayRosterLib._eligibleForPeriod(ds, i, ds.nextPeriodId)) ++n; }
     function _observeLeaders(TandaPay.Data storage ds) public {
         if (!ds.leadersDirty) return;
         ds.leadersDirty = false;
         for (uint256 sg = 1; sg <= ds.subgroupCount; ++sg) {
             TandaPay.Subgroup storage s = ds._subgroups[sg];
-            if (s.inactiveSince == 0 && !TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = uint64(block.timestamp);
-            if (s.inactiveSince != 0 && TandaPayLifecycleLib._isActive(ds, s.leaderId)) s.inactiveSince = 0;
+            if (s.inactiveSince == 0 && !TandaPayLedgerLib._isActive(ds, s.leaderId)) s.inactiveSince = uint64(block.timestamp);
+            if (s.inactiveSince != 0 && TandaPayLedgerLib._isActive(ds, s.leaderId)) s.inactiveSince = 0;
         }
     }
     function _reserveFundedClaimImpl(TandaPay.Data storage ds, uint256 periodId_, uint256 reserved) public {
@@ -3076,7 +3475,7 @@ library TandaPayViewLib {
         // funded gap to this period's balance, so reserve that unpaid award
         // before any surplus can be classified as a member refund. Entitlements
         // were already frozen; only the funded liability category moves here.
-        uint256 awards = TandaPayClaimLib._periodAwards(ds, periodId_);
+        uint256 awards = TandaPayShortfallLib._periodAwards(ds, periodId_);
         uint256 paid; uint32[] storage claimants = ds._periodClaimantIds[periodId_];
         for (uint256 i; i < claimants.length; ++i) paid += ds._claimAwardPaid[periodId_][claimants[i]];
         uint256 unpaid = awards - paid;
@@ -3130,7 +3529,7 @@ library TandaPayViewLib {
     function monthCount(TandaPay.Data storage ds) external view returns (uint256) { return ds._months.length; }
     function calendarMonthsRemaining(TandaPay.Data storage ds) external view returns (uint256) {
         if (ds.baseState == TandaPay.BaseState.UNINITIALIZED || ds._months.length == 0) return 0;
-        uint256 first = TandaPayLifecycleLib._monthIndexOfImpl(ds._months[0].start);
+        uint256 first = TandaPayCalendarLib._monthIndexOfImpl(ds._months[0].start);
         uint256 current = ds._periods[ds.currentPeriodId].monthIndex;
         return current <= first ? ds._months.length : ds._months.length - (current - first);
     }
@@ -3162,12 +3561,12 @@ library TandaPayViewLib {
     function successorAt(TandaPay.Data storage ds, uint256 index) external view returns (uint256) { return ds.successors[index]; }
     function assignmentInfo(TandaPay.Data storage ds, uint256 assignmentId) external view returns (TandaPay.Assignment memory) { return ds._assignments[assignmentId - 1]; }
     function pendingSteps(TandaPay.Data storage ds) external view returns (uint256) {
-        return TandaPayLifecycleLib._pendingStepsImpl(ds, block.timestamp);
+        return TandaPayMaintenanceLib._pendingStepsImpl(ds, block.timestamp);
     }
     function memberPosition(TandaPay.Data storage ds, uint256 memberId_) external view returns (TandaPay.MemberPosition memory p) {
         TandaPay.Member storage m = ds._members[memberId_];
         p.status = m.status; p.subgroupId = m.subgroupId; p.savings = m.savings;
-        p.requiredTopUp = TandaPayLifecycleLib._short(ds.savingsTarget, m.savings);
+        p.requiredTopUp = TandaPayMaintenanceLib._short(ds.savingsTarget, m.savings);
         p.held = ds._memberRefundTotals[memberId_][TandaPay.RefundStatus.HELD];
         p.queued = ds._memberRefundTotals[memberId_][TandaPay.RefundStatus.QUEUED];
         p.available = ds._memberRefundTotals[memberId_][TandaPay.RefundStatus.AVAILABLE];
@@ -3181,7 +3580,7 @@ library TandaPayViewLib {
         paid = ds._claimAwardPaid[periodId_][memberId_];
     }
     function maintenanceProgress(TandaPay.Data storage ds) external view returns (uint256 jobId, uint8 kind, uint8 phase, uint256 cursor, uint256 pending, bool active) {
-        return (ds._maintenanceJobId, uint8(ds._maintenanceJob.kind), ds._maintenanceJob.phase, ds._maintenanceJob.cursor, TandaPayLifecycleLib._pendingStepsImpl(ds, block.timestamp), ds._maintenanceJob.active);
+        return (ds._maintenanceJobId, uint8(ds._maintenanceJob.kind), ds._maintenanceJob.phase, ds._maintenanceJob.cursor, TandaPayMaintenanceLib._pendingStepsImpl(ds, block.timestamp), ds._maintenanceJob.active);
     }
     function pendingTime(TandaPay.Data storage ds) external view returns (bool) {
         if (ds._maintenanceJob.active) return true;
@@ -3291,13 +3690,13 @@ library TandaPayBootstrapLib {
         if (cfg.members.length > MAX_MEMBERS_LIMIT) revert TandaPay.CommunityFull();
         if (cfg.subgroups.length < 3 || cfg.subgroups.length > MAX_SUBGROUPS_LIMIT) revert TandaPay.InvalidSubgroupSize();
         if (cfg.successors.length < 2 || cfg.successors.length > cfg.members.length || cfg.calendar.length < 2 || cfg.calendar.length > 24) revert TandaPay.BadBootstrap();
-        TandaPayLifecycleLib._validateTimeZoneRuleImpl(cfg.timeZoneRule);
-        TandaPayLifecycleLib._storeTimeZoneRuleImpl(ds, cfg.timeZoneRule);
+        TandaPayCalendarLib._validateTimeZoneRuleImpl(cfg.timeZoneRule);
+        TandaPayCalendarLib._storeTimeZoneRuleImpl(ds, cfg.timeZoneRule);
         for (uint256 i; i < cfg.calendar.length; ++i) {
             TandaPay.MonthConfig calldata c = cfg.calendar[i];
             if (c.month == 0 || c.month > 12 || _monthIndexImpl(c.year, c.month) != cfg.initialMonthIndex + i) revert TandaPay.BadCalendar();
-            TandaPay.MonthConfig memory expected = TandaPayLifecycleLib._calendarMonthImpl(ds, c.year, c.month);
-            if (!TandaPayLifecycleLib._sameMonthImpl(c, expected)) revert TandaPay.BadCalendar();
+            TandaPay.MonthConfig memory expected = TandaPayCalendarLib._calendarMonthImpl(ds, c.year, c.month);
+            if (!TandaPayCalendarLib._sameMonthImpl(c, expected)) revert TandaPay.BadCalendar();
         }
         for (uint256 i; i < cfg.subgroups.length; ++i) {
             TandaPay.SubgroupConfig calldata group = cfg.subgroups[i];
@@ -3348,7 +3747,7 @@ library TandaPayBootstrapLib {
         if (section == 0) {
             TandaPay.MonthConfig[] memory records = abi.decode(page.records, (TandaPay.MonthConfig[]));
             if (records.length != count) revert TandaPay.BadBootstrap();
-            for (uint256 i; i < count; ++i) TandaPayLifecycleLib._appendMonthImpl(ds, records[i]);
+            for (uint256 i; i < count; ++i) TandaPayCalendarLib._appendMonthImpl(ds, records[i]);
         } else if (section == 1) {
             TandaPay.SubgroupConfig[] memory records = abi.decode(page.records, (TandaPay.SubgroupConfig[]));
             if (records.length != count) revert TandaPay.BadBootstrap();
@@ -3365,7 +3764,7 @@ library TandaPayBootstrapLib {
                 if (memberIdByKeyExists(ds, member.key)) revert TandaPay.BadAddress();
                 ds.memberIdByKey[member.key] = memberId;
                 ds._members[memberId] = TandaPay.Member(member.key, uint32(member.subgroupId), TandaPay.MemberStatus.ACTIVE, 0, 0, 0, 0, 0, 0, uint32(memberId), member.joiningPledgeHash, true, 0, 1);
-                TandaPayLifecycleLib._indexMemberSubgroupImpl(ds, memberId, member.subgroupId);
+                TandaPayLedgerLib._indexMemberSubgroupImpl(ds, memberId, member.subgroupId);
                 emit TandaPay.JoiningPledgeRecorded(memberId, member.joiningPledgeHash, memberId);
             }
         } else {
@@ -3410,17 +3809,17 @@ library TandaPayBootstrapLib {
         ds.memberCount = ds.bootstrapFounderCount; ds.subgroupCount = ds.bootstrapSubgroupCount;
         ds.secretary = ds.bootstrapSecretary; ds.advocate = ds.bootstrapAdvocate;
         ds.coverageRequirement = ds.bootstrapInitialCR; ds.membershipAtCRSet = ds.memberCount;
-        TandaPayLifecycleLib._recomputePremiumImpl(ds);
+        TandaPayLedgerLib._recomputePremiumImpl(ds);
         uint256 initialId = ds.bootstrapInitialMonthIndex + 1;
-        TandaPayLifecycleLib._createPeriodImpl(ds, initialId, ds.bootstrapInitialMonthIndex, true);
-        TandaPayLifecycleLib._createPeriodImpl(ds, initialId + 1, ds.bootstrapInitialMonthIndex + 1, false);
+        TandaPayLedgerLib._createPeriodImpl(ds, initialId, ds.bootstrapInitialMonthIndex, true);
+        TandaPayLedgerLib._createPeriodImpl(ds, initialId + 1, ds.bootstrapInitialMonthIndex + 1, false);
         ds._periodIds.push(initialId); ds._periodIds.push(initialId + 1);
         ds.currentPeriodId = initialId; ds.nextPeriodId = initialId + 1;
         ds._periods[initialId].s1Closed = true;
         ds.baseState = TandaPay.BaseState.INITIALIZED; ds.bootstrapPhase = TandaPay.BootstrapPhase.ACTIVATED;
         ds.bootstrapActivatedAt = uint64(block.timestamp);
-        TandaPayLifecycleLib._syncThrough(ds, block.timestamp);
+        TandaPayMaintenanceLib._syncThrough(ds, block.timestamp);
         emit TandaPay.BootstrapActivated(digest);
-        TandaPayLifecycleLib._emitInitializedImpl(ds, ds.successors, initialId, ds.bootstrapInitialCR);
+        TandaPayLedgerLib._emitInitializedImpl(ds, ds.successors, initialId, ds.bootstrapInitialCR);
     }
 }

@@ -4,7 +4,7 @@ YouTube creators can face copyright claims, strikes, demonetization and appeals 
 
 This repository contains the **smart contracts, browser console, simulator and deployment tools** for those communities. Each community chooses and adopts its own charter, evidence standard and privacy arrangements. The runtime executes the protocol's financial and governance rules; it does not decide whether a grievance is true.
 
-**Development checkpoint — 70-member bounded bootstrap. Open for review and contributions.** The current contract enforces **70 member records and 17 subgroup records over the community lifetime** (departures do not free slots), uses authenticated resumable bootstrap and has local setup receipts. Public-testnet deployment, real browser-wallet acceptance and Docker/HTTPS acceptance remain pending. See [known issues](docs/KNOWN-ISSUES.md), the [specification reading path](docs/spec/README.md), the [70-member gas report](review/GAS-REPORT-70.md), and the [Windows sync report](review/WINDOWS-SYNC-70-2026-12-04.md).
+**Modular contract prototype · for review only.** One community address now uses 16 linked libraries. With the deployment factory, that makes **18 contracts**. TandaPay's runtime fell from 23,604 to 16,047 bytes. See the [module list, sizes and offline checks](contracts/DEPLOYMENT.md) and [known issues](docs/KNOWN-ISSUES.md). This build has open financial test failures and no verified live deployment. Do not use real funds.
 
 ## How the community and deployment projects fit together
 
@@ -49,6 +49,7 @@ From the repository root:
 ```bash
 npm ci --ignore-scripts
 forge build
+node --experimental-strip-types --test test/deployment/records.mjs
 npm test
 npm run typecheck
 npm run build
@@ -65,7 +66,7 @@ The checked-in `web/public/runtime-config.json` deliberately contains zero deplo
 
 For the mock UI, copy `web/config.demo.example.json` over `web/public/runtime-config.json`, then run `npm run dev`. Mock interactions are local simulations. A production build of that mock requires the explicit `?demo=1` URL. Restore the unconfigured template before committing a demo-only change.
 
-For a real community, follow [the deployment guide](docs/DEPLOYMENT.md) and install its generated runtime configuration. Local deployment writes an ignored `web/public/runtime-config.local.json`; install it as `runtime-config.json` in your local served copy. Runtime configuration is public and must contain no secrets. Browser transactions are signed by the user's wallet.
+For this prototype, use the [offline deployment plan](contracts/DEPLOYMENT.md). Runtime configuration is public and must contain no secrets.
 
 ## Current owner decisions
 
@@ -77,13 +78,13 @@ Plaintext test-key files are approved only for this Base Sepolia checkpoint, out
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). Useful contributions include reducing mature write gas, expanding 70-member refund/deferred-sync coverage, actual Rabby/MetaMask flows, Base Sepolia/explorer evidence and Docker/Caddy/HTTPS validation.
 
-The current 70-founder local setup used separate successful transactions: commitment **2,036,842 gas**, largest page batch **3,286,346**, and activation **791,098**. All 22 setup transaction limits were checked against local RPC and remain below **16,777,216**. Mature premium processing (**13,414,093**) and Stage 3 catch-up (**5,253,110**) exceed the 5M engineering target in test-call measurements; their documented budgets and remaining limits are in [GAS-REPORT-70.md](review/GAS-REPORT-70.md). These are local results, not public-testnet acceptance.
+The [earlier gas report](review/GAS-REPORT-70.md) covers the previous deployment layout. The modular version needs fresh receipts for both the default 44-member community and the 70-member boundary under a 4,000,000 gas cap.
 
 ## Protocol and evidence
 
 Read the [Governing Principles](docs/Updates/TandaPay-Governing-Principles.md), [owner answers](docs/Updates/TandaPay-Architecture-Answers-StepFun.md), [specification](docs/TANDAPAY-COMPLETE-SPECIFICATION.md), [transaction matrix](docs/TANDAPAY-TRANSACTION-MATRIX.md), [UI flows](docs/TANDAPAY-UI-TRANSACTION-FLOWS.md) and [worked traces](docs/TANDAPAY-WORKED-TRANSACTION-TRACES.md). The owner answers in `docs/Updates/` are the authoritative 741-line copy with Addendum B.
 
-Section 0 of the [latest StepFun acceptance report](review/ACCEPTANCE-REPORT.md) describes the 70-member checkpoint and supersedes its historical sections. The [earlier publication review](review/PUBLICATION-READINESS.md) concerns the former monolithic implementation. Historical reports do not prove current public deployment or an independent production audit. Simulator sweeps are model findings, not real-community guarantees.
+The [70-member acceptance report](review/ACCEPTANCE-REPORT.md) and [earlier publication review](review/PUBLICATION-READINESS.md) describe previous builds. See the [current prototype guide](contracts/DEPLOYMENT.md) for the checks still outstanding.
 
 ## License and scope
 

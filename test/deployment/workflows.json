@@ -1,0 +1,86 @@
+{
+  "receiptWorkflowSpecs": {
+    "bootstrap-44": {
+      "what": "fresh capped anvil; create every deployable artifact (libraries, deploy helper, TandaPay) then the whole bootstrap of 44 members, 40 DAI base",
+      "recordKinds": [
+        "create",
+        "factoryCreate",
+        "bootstrap",
+        "token"
+      ],
+      "minRecordsByKind": {
+        "create": 1,
+        "factoryCreate": 17,
+        "bootstrap": 1
+      },
+      "createsEveryProductionArtifact": true,
+      "memberCount": 44,
+      "subgroupSizes": [
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        7
+      ],
+      "baseStates": [
+        1
+      ],
+      "checkpointRequired": true,
+      "constructorConfig": {
+        "timeZone": "America/Chicago",
+        "communityId": "0x727e1e7f2b8e481328ecca0eac64b1530d4651aba2f0212ff17bb8a5c3d42f99",
+        "charterHash": "0x3e0f80ac4361484aebfc270f435b6d92b3c8f0944127e7bdda201f8c47f715fb"
+      },
+      "constructorConfigNote": "Reviewed values. token = the workflow's DAI test token (on-chain TandaPay.token(), 18 decimals); deployerAgent = the account that sent the TandaPay creation transaction. The runner re-encodes these and compares the creation arguments byte for byte (224 bytes)."
+    },
+    "bootstrap-70x17": {
+      "what": "as bootstrap-44 for 70 members in 17 subgroups",
+      "recordKinds": [
+        "create",
+        "factoryCreate",
+        "bootstrap",
+        "token"
+      ],
+      "minRecordsByKind": {
+        "create": 1,
+        "factoryCreate": 17,
+        "bootstrap": 1
+      },
+      "createsEveryProductionArtifact": true,
+      "memberCount": 70,
+      "subgroupSizes": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5
+      ],
+      "baseStates": [
+        1
+      ],
+      "checkpointRequired": true,
+      "constructorConfig": {
+        "timeZone": "America/Chicago",
+        "communityId": "0x1e495e086bae3783dd1eae03a79358bf4ca19e2b7396fd49de63c41c0e83f392",
+        "charterHash": "0x3e0f80ac4361484aebfc270f435b6d92b3c8f0944127e7bdda201f8c47f715fb"
+      },
+      "constructorConfigNote": "Reviewed values. token = the workflow's DAI test token (on-chain TandaPay.token(), 18 decimals); deployerAgent = the account that sent the TandaPay creation transaction. The runner re-encodes these and compares the creation arguments byte for byte (224 bytes)."
+    }
+  }
+}

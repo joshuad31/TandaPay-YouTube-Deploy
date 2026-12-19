@@ -2,7 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createPublicClient, defineChain, encodeAbiParameters, http, keccak256, type Address } from 'viem';
+import { PRODUCTION_LIBRARIES, GRAPH_SHA256, assertHash, assertReceiptRow, sourceTreeSha256, toBigInt, toSafeInteger } from './deployment-plan.mjs';
 import { assertCommunityLimits } from './schema';
+import { validateDeploymentReport } from './deployment-report.mjs';
+import { verifyRecordedTransaction } from './deployment-receipts.mjs';
 
 const abi = [
   { type: 'function', name: 'MAX_MEMBERS', stateMutability: 'view', inputs: [], outputs: [{ type: 'uint256' }] },
@@ -27,6 +30,8 @@ async function main() {
   const recordPath = arg('record');
   if (!recordPath) throw new Error('--record deployments/<chainId>/<community>.json is required');
   const record = JSON.parse(readFileSync(path.resolve(recordPath), 'utf8'));
+  if (!record.kind) throw new Error('Unsupported legacy deployment record; migrate it to canonical v1 before verification');
+  validateDeploymentReport(record);
   const config = record.config;
   const chain = defineChain({ id: record.chainId, name: `Chain ${record.chainId}`, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [config.rpcUrl] } } });
   const client = createPublicClient({ chain, transport: http(config.rpcUrl, { timeout: 20_000, retryCount: 3, retryDelay: 500 }) });
@@ -49,27 +54,52 @@ async function main() {
     client.readContract({ address: record.communityAddress, abi, functionName: 'MAX_MEMBERS' }),
     client.readContract({ address: record.communityAddress, abi, functionName: 'MAX_SUBGROUPS' }),
   ]);
-  assertCommunityLimits(config, Number(maxMembers), Number(maxSubgroups));
-  const postCreationCap = 4_000_000;
-  const creationCap = 8_000_000;
-  const isCreate = (tx: any) => tx?.transactionType === 'CREATE' || (tx?.contractName === 'DeployerFactory' && tx?.function === 'create') || /CREATE/i.test(`${tx?.contractName || ''} ${tx?.function || ''}`);
-  for (const tx of record.transactions || []) if (Number(tx.gasLimit) > (isCreate(tx) ? creationCap : postCreationCap)) throw new Error(`Transaction ${tx.hash} exceeds ${isCreate(tx) ? 'creation' : 'post-creation'} gas cap`);
-  for (const tx of record.tokenDistribution || []) if (Number(tx.gasLimit) > postCreationCap) throw new Error(`Token distribution ${tx.hash} exceeds post-creation gas cap`);
-  if (Number(bootstrap.foundersLoaded) !== config.initialMembers.length || Number(bootstrap.subgroupsLoaded) !== config.initialSubgroups.length || Number(bootstrap.successorsLoaded) !== config.successorMemberIds.length || Number(bootstrap.calendarMonthsLoaded) < 24) throw new Error('Bootstrap progress does not match the committed configuration');
+  assertCommunityLimits(config, toSafeInteger(maxMembers, 'MAX_MEMBERS'), toSafeInteger(maxSubgroups, 'MAX_SUBGROUPS'));
+  const seenHashes = new Set<string>();
+  for (const tx of record.transactions || []) {
+    const hash = assertHash(tx.hash, `Transaction ${tx.hash} hash`);
+    if (seenHashes.has(hash)) throw new Error(`Transaction ${tx.hash} is listed twice`);
+    seenHashes.add(hash);
+    assertReceiptRow({
+      ...tx, hash, blockNumber: tx.block ?? tx.blockNumber,
+      transactionHash: tx.transactionHash,
+    }, `Transaction ${tx.hash}`);
+    await verifyRecordedTransaction(client, { ...tx, hash, blockNumber: tx.block ?? tx.blockNumber }, `Transaction ${tx.hash}`);
+    if (toBigInt(tx.gasUsed, `Transaction ${tx.hash} used`) > toBigInt(tx.gasLimit, `Transaction ${tx.hash} limit`)) throw new Error(`Transaction ${tx.hash} gasUsed exceeds gasLimit`);
+  }
+  for (const tx of record.tokenDistribution || []) {
+    const hash = assertHash(tx.hash, `Token distribution ${tx.hash} hash`);
+    if (seenHashes.has(hash)) throw new Error(`Token distribution ${tx.hash} duplicates a production transaction`);
+    seenHashes.add(hash);
+    assertReceiptRow({
+      ...tx, hash, blockNumber: tx.block ?? tx.blockNumber,
+      transactionHash: tx.transactionHash,
+    }, `Token distribution ${tx.hash}`);
+    await verifyRecordedTransaction(client, { ...tx, hash, blockNumber: tx.block ?? tx.blockNumber }, `Token distribution ${tx.hash}`);
+    if (toBigInt(tx.gasUsed, `Token distribution ${tx.hash} used`) > toBigInt(tx.gasLimit, `Token distribution ${tx.hash} limit`)) throw new Error(`Token distribution ${tx.hash} gasUsed exceeds gasLimit`);
+  }
+  if (record.deploymentGraph?.sha256 !== GRAPH_SHA256 || record.deploymentGraph?.tandaPayFactoryNonce !== 17 || record.deploymentGraph?.factoryNonceAfterDeployment !== 18 || record.deploymentGraph?.productionDeployments !== 18 || record.deploymentGraph?.testOnlyAdaptersExcluded !== true) throw new Error('Deployment graph metadata mismatch');
+  if (record.sourceTreeSha256 !== sourceTreeSha256(process.cwd())) throw new Error('Deployment record source tree mismatch');
+  if (JSON.stringify(Object.keys(record.libraries || {}).sort()) !== JSON.stringify([...PRODUCTION_LIBRARIES].sort())) throw new Error('Deployment library set mismatch');
+  const factoryNonce = await client.getTransactionCount({ address: record.factory as Address, blockTag: 'latest' });
+  if (toBigInt(factoryNonce, 'Factory nonce') !== 18n) throw new Error(`Factory nonce ${factoryNonce} != 18 after TandaPay at nonce 17`);
+  if (String(bootstrap.digest).toLowerCase() !== String(record.bootstrapDigest).toLowerCase() || toSafeInteger(bootstrap.phase, 'bootstrap.phase') !== record.bootstrap.phase || toSafeInteger(bootstrap.nextPage, 'bootstrap.nextPage') !== record.bootstrap.nextPage || toSafeInteger(bootstrap.totalPages, 'bootstrap.totalPages') !== record.bootstrap.totalPages) throw new Error('On-chain bootstrap status differs from the canonical record');
+  if (toSafeInteger(bootstrap.foundersLoaded, 'bootstrap.foundersLoaded') !== config.initialMembers.length || toSafeInteger(bootstrap.subgroupsLoaded, 'bootstrap.subgroupsLoaded') !== config.initialSubgroups.length || toSafeInteger(bootstrap.successorsLoaded, 'bootstrap.successorsLoaded') !== config.successorMemberIds.length || toSafeInteger(bootstrap.calendarMonthsLoaded, 'bootstrap.calendarMonthsLoaded') < 24) throw new Error('Bootstrap progress does not match the committed configuration');
   if (String(token).toLowerCase() !== record.tokenAddress.toLowerCase() || String(communityId).toLowerCase() !== config.communityId.toLowerCase() || String(charterHash).toLowerCase() !== config.charterHash.toLowerCase()) throw new Error('Immutable identity mismatch');
-  if (Number(monthCount) < 24 || Number(monthsRemaining) < 2 || Number(baseState) === 0 || Number(bootstrap.phase) !== 3) throw new Error('Bootstrap activation/calendar verification failed');
-  if (Number(decimals) !== 18 || String(symbol) !== config.tokenSymbol || config.tokenProfile !== 'DAI_18') throw new Error('Token identity/profile mismatch');
+  if (toSafeInteger(monthCount, 'monthCount') < 24 || toSafeInteger(monthsRemaining, 'calendarMonthsRemaining') < 2 || toSafeInteger(baseState, 'baseState') === 0 || toSafeInteger(bootstrap.phase, 'bootstrap.phase') !== 3) throw new Error('Bootstrap activation/calendar verification failed');
+  if (toSafeInteger(decimals, 'token decimals') !== 18 || String(symbol) !== config.tokenSymbol || config.tokenProfile !== 'DAI_18') throw new Error('Token identity/profile mismatch');
   record.rpcVerification = 'PASS';
   if (process.argv.includes('--rpc-only')) {
     writeFileSync(path.resolve(recordPath), JSON.stringify(record, null, 2));
-    console.log(JSON.stringify({ status: 'PASS', scope: 'RPC_ONLY', record: recordPath, chainId: record.chainId, communityAddress: record.communityAddress, bytecode: 'PASS', identity: 'PASS', token: 'PASS', calendarMonths: Number(monthCount), bootstrap: { digest: bootstrap.digest, phase: Number(bootstrap.phase), nextPage: Number(bootstrap.nextPage), totalPages: Number(bootstrap.totalPages) }, explorer: record.explorer }, null, 2));
+    console.log(JSON.stringify({ status: 'PASS', scope: 'RPC_ONLY', record: recordPath, chainId: record.chainId, communityAddress: record.communityAddress, bytecode: 'PASS', identity: 'PASS', token: 'PASS', calendarMonths: toSafeInteger(monthCount, 'monthCount'), bootstrap: { digest: bootstrap.digest, phase: toSafeInteger(bootstrap.phase, 'bootstrap.phase'), nextPage: toSafeInteger(bootstrap.nextPage, 'bootstrap.nextPage'), totalPages: toSafeInteger(bootstrap.totalPages, 'bootstrap.totalPages') }, explorer: record.explorer }, null, 2));
     return;
   }
-  if (record.chainId !== 31337 && record.explorer !== 'PASS') {
+  const reuseExplorerPass = process.argv.includes('--reuse-explorer-pass');
+  if (record.chainId !== 31337 && reuseExplorerPass && record.explorer !== 'PASS') throw new Error('--reuse-explorer-pass requires a record already marked explorer PASS');
+  if (record.chainId !== 31337 && !reuseExplorerPass) {
     if (!process.env.ETHERSCAN_API_KEY) throw new Error('STOP: explorer verification incomplete and ETHERSCAN_API_KEY is missing');
-    const names = ['TandaPayLifecycleLib', 'TandaPayMemberLib', 'TandaPayClaimLib', 'TandaPaySettlementLib', 'TandaPayRoleLib', 'TandaPayViewLib', 'TandaPayBootstrapLib'];
-    const links = names.flatMap(name => ['--libraries', `contracts/TandaPay.sol:${name}:${record.libraries[name]}`]);
-    for (const name of names) {
+    const links = PRODUCTION_LIBRARIES.flatMap(name => ['--libraries', `contracts/TandaPay.sol:${name}:${record.libraries[name]}`]);
+    for (const name of PRODUCTION_LIBRARIES) {
       const result = spawnSync('forge', ['verify-contract', record.libraries[name], `contracts/TandaPay.sol:${name}`, '--chain-id', String(record.chainId), '--etherscan-api-key', process.env.ETHERSCAN_API_KEY, ...links], { encoding: 'utf8' });
       if (result.status !== 0) throw new Error(`Explorer verification failed for ${name}\n${result.stdout}\n${result.stderr}`);
     }
@@ -79,6 +109,6 @@ async function main() {
   }
   record.status = 'PASS'; record.explorer = record.chainId === 31337 ? 'NOT_APPLICABLE' : 'PASS';
   writeFileSync(path.resolve(recordPath), JSON.stringify(record, null, 2));
-  console.log(JSON.stringify({ status: 'PASS', record: recordPath, chainId: record.chainId, communityAddress: record.communityAddress, bytecode: 'PASS', identity: 'PASS', calendarMonths: Number(monthCount), bootstrap: { digest: bootstrap.digest, phase: Number(bootstrap.phase), nextPage: Number(bootstrap.nextPage), totalPages: Number(bootstrap.totalPages) }, explorer: record.explorer }, null, 2));
+  console.log(JSON.stringify({ status: 'PASS', record: recordPath, chainId: record.chainId, communityAddress: record.communityAddress, bytecode: 'PASS', identity: 'PASS', calendarMonths: toSafeInteger(monthCount, 'monthCount'), bootstrap: { digest: bootstrap.digest, phase: toSafeInteger(bootstrap.phase, 'bootstrap.phase'), nextPage: toSafeInteger(bootstrap.nextPage, 'bootstrap.nextPage'), totalPages: toSafeInteger(bootstrap.totalPages, 'bootstrap.totalPages') }, explorer: record.explorer }, null, 2));
 }
 main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });

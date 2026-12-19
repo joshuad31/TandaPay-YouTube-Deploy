@@ -46,66 +46,45 @@ abstract contract Script {
 /// default. Testnet requires TOKEN_ADDRESS/RPC_URL/PRIVATE_KEY. INITIALIZE=true
 /// uses accounts #1-#12 on anvil, otherwise supply INIT_FILE JSON.
 contract Deploy is Script {
+    function tokenDeploymentDecision(string memory tokenEnv, string memory deployTokenEnv, uint256 chainId) public pure returns (bool) {
+        bool deployTokenFlag = keccak256(bytes(deployTokenEnv)) == keccak256("true");
+        bool zeroToken = keccak256(bytes(tokenEnv)) == keccak256("") || keccak256(bytes(tokenEnv)) == keccak256("0x0000000000000000000000000000000000000000");
+        if (deployTokenFlag && !zeroToken) revert("TOKEN_ADDRESS conflicts with DEPLOY_TEST_TOKEN");
+        return deployTokenFlag || (chainId == 31337 && zeroToken);
+    }
     function run() external returns (TandaPay community, address tokenAddress) {
+        if (block.gaslimit > 4_000_000) revert("Block gas limit exceeds cap");
         Cheats c = Cheats(address(vm));
-        c.broadcast();
+        string memory planFile = c.envOr("LINKED_SOLIDITY_PLAN", "");
+        if (bytes(planFile).length == 0) revert("LINKED_SOLIDITY_PLAN required");
+        string memory planJson = c.readFile(planFile);
+        address[] memory planAddresses = c.parseJsonAddressArray(planJson, ".addresses");
+        bytes32[] memory planRuntimeHashes = c.parseJsonBytes32Array(planJson, ".runtimeHashes");
+        bytes32[] memory planArgsHashes = c.parseJsonBytes32Array(planJson, ".constructorArgsHashes");
+        if (planAddresses.length != 20 || planRuntimeHashes.length != 18 || planArgsHashes.length != 1) revert("Bad deployment plan");
         address deployer = tx.origin;
-        bool deployTestToken = (block.chainid == 31337 && keccak256(bytes(c.envOr("TOKEN_ADDRESS", ""))) == keccak256("")) || keccak256(bytes(c.envOr("DEPLOY_TEST_TOKEN", "false"))) == keccak256("true");
+        if (planAddresses[0] != deployer) revert("Unexpected deployer");
+        string memory tokenEnv = c.envOr("TOKEN_ADDRESS", "");
+        string memory deployTokenEnv = c.envOr("DEPLOY_TEST_TOKEN", "false");
+        bool deployTestToken = tokenDeploymentDecision(tokenEnv, deployTokenEnv, block.chainid);
         if (deployTestToken) {
             if (block.chainid != 31337 && block.chainid != 84532) revert("TestToken deployment restricted to Anvil/Base Sepolia");
+            c.broadcast();
             DaiTestToken t = new DaiTestToken(); tokenAddress = address(t);
         } else {
-            tokenAddress = c.envAddress("TOKEN_ADDRESS");
+            tokenAddress = c.envAddress(tokenEnv);
             if (tokenAddress == address(0)) revert("TOKEN_ADDRESS required");
         }
-        string memory zone = c.envOr("TIME_ZONE", "UTC");
+        if (tokenAddress != planAddresses[2]) revert("Unexpected token address");
+        string memory zone = c.envOr("TIME_ZONE", "America/Chicago");
         bytes32 communityId = _bytes32Env(c, "COMMUNITY_ID", block.chainid == 31337 ? keccak256("tandapay-anvil-community") : bytes32(0));
         bytes32 charterHash = _bytes32Env(c, "CHARTER_HASH", block.chainid == 31337 ? keccak256("tandapay-charter-v1") : bytes32(0));
         if (communityId == bytes32(0) || charterHash == bytes32(0)) revert("Explicit bytes32 COMMUNITY_ID and CHARTER_HASH required");
-        community = _deployCommunity(c, tokenAddress, zone, deployer, communityId, charterHash);
+        community = _deployCommunity(c, tokenAddress, zone, deployer, communityId, charterHash, planAddresses, planRuntimeHashes, planArgsHashes[0]);
         if (keccak256(bytes(c.envOr("INITIALIZE", "false"))) == keccak256("true")) {
-            TandaPay.MonthConfig[] memory calendar = _defaultCalendar();
-            uint256 cr = 1_200e18;
-            address secretary = _addr(1); address advocate = secretary;
-            uint256[] memory successors = new uint256[](2); successors[0] = 2; successors[1] = 3;
-            TandaPay.MemberConfig[] memory members;
-            TandaPay.SubgroupConfig[] memory groups;
             string memory file = c.envOr("INIT_FILE", "");
-            TandaPay.TimeZoneRule memory cfgRule = TandaPay.TimeZoneRule(0, 0, false, 0, 0, 0, 0, 0, 0, 0, 0);
-            if (bytes(file).length != 0) {
-                string memory json = c.readFile(file);
-                cr = c.parseJsonUint(json, ".initialCR"); secretary = c.parseJsonAddress(json, ".secretary");
-                advocate = c.parseJsonAddress(json, ".advocate"); successors = c.parseJsonUintArray(json, ".successors");
-                address[] memory keys = c.parseJsonAddressArray(json, ".memberKeys");
-                uint256[] memory subgroupIds = c.parseJsonUintArray(json, ".memberSubgroups");
-                bytes32[] memory pledges = c.parseJsonBytes32Array(json, ".memberPledges");
-                members = new TandaPay.MemberConfig[](keys.length);
-                for (uint256 i; i < keys.length; ++i) members[i] = TandaPay.MemberConfig(keys[i], subgroupIds[i], pledges[i]);
-                uint256[] memory leaders = c.parseJsonUintArray(json, ".subgroupLeaders");
-                bytes32[] memory metadata = c.parseJsonBytes32Array(json, ".subgroupMetadata");
-                groups = new TandaPay.SubgroupConfig[](leaders.length);
-                for (uint256 i; i < leaders.length; ++i) groups[i] = TandaPay.SubgroupConfig(leaders[i], metadata[i]);
-                uint256[] memory yearValues = c.parseJsonUintArray(json, ".calendarYears");
-                uint256[] memory monthValues = c.parseJsonUintArray(json, ".calendarMonths");
-                uint256[] memory stage1Values = c.parseJsonUintArray(json, ".calendarStage1Starts");
-                uint256[] memory startValues = c.parseJsonUintArray(json, ".calendarStarts");
-                uint256[] memory endValues = c.parseJsonUintArray(json, ".calendarEnds");
-                uint256[] memory stage3Values = c.parseJsonUintArray(json, ".calendarStage3Ends");
-                calendar = new TandaPay.MonthConfig[](yearValues.length);
-                for (uint256 i; i < yearValues.length; ++i) calendar[i] = TandaPay.MonthConfig(uint16(yearValues[i]), uint8(monthValues[i]), uint64(stage1Values[i]), uint64(startValues[i]), uint64(endValues[i]), uint64(stage3Values[i]));
-                bytes memory ruleBytes = c.parseJson(json, ".timeZoneRule");
-                (int32 standardOffset, int32 daylightOffset, bool hasDST, uint8 startMonth, uint8 startWeek, uint8 startWeekday, uint32 startTime, uint8 endMonth, uint8 endWeek, uint8 endWeekday, uint32 endTime) = abi.decode(ruleBytes, (int32, int32, bool, uint8, uint8, uint8, uint32, uint8, uint8, uint8, uint32));
-                cfgRule = TandaPay.TimeZoneRule(standardOffset, daylightOffset, hasDST, startMonth, startWeek, startWeekday, startTime, endMonth, endWeek, endWeekday, endTime);
-            } else {
-                if (block.chainid != 31337) revert("INIT_FILE required outside anvil");
-                (members, groups) = _founders();
-            }
-            TandaPay.InitializeConfig memory cfg;
-            cfg.charterHash = charterHash;
-            cfg.timeZone = zone; cfg.initialCR = cr; cfg.secretary = secretary; cfg.advocate = advocate;
-            cfg.successors = successors; cfg.members = members; cfg.subgroups = groups; cfg.calendar = calendar;
-            cfg.initialMonthIndex = _monthIndex(calendar[0].year, calendar[0].month);
-            cfg.timeZoneRule = cfgRule;
+            if (bytes(file).length == 0) revert("INIT_FILE required");
+            TandaPay.InitializeConfig memory cfg = _parseInitializeConfig(c, file, zone, charterHash);
             bytes32 digest = community.computeBootstrapDigest(cfg);
             c.broadcast();
             community.beginBootstrap(cfg, digest);
@@ -120,6 +99,52 @@ contract Deploy is Script {
             c.broadcast();
             community.activateBootstrap(digest);
         }
+    }
+    function parseInitializeConfig(string calldata file, string calldata zone, bytes32 charterHash) external returns (TandaPay.InitializeConfig memory cfg) {
+        return _parseInitializeConfig(Cheats(address(vm)), file, zone, charterHash);
+    }
+    function _parseInitializeConfig(Cheats c, string memory file, string memory zone, bytes32 charterHash) private returns (TandaPay.InitializeConfig memory cfg) {
+        string memory json = c.readFile(file);
+        address[] memory keys = c.parseJsonAddressArray(json, ".memberKeys");
+        uint256[] memory subgroupIds = c.parseJsonUintArray(json, ".memberSubgroups");
+        bytes32[] memory pledges = c.parseJsonBytes32Array(json, ".memberPledges");
+        if (keys.length != subgroupIds.length || keys.length != pledges.length) revert("Member array length mismatch");
+        cfg.members = new TandaPay.MemberConfig[](keys.length);
+        for (uint256 i; i < keys.length; ++i) cfg.members[i] = TandaPay.MemberConfig(keys[i], subgroupIds[i], pledges[i]);
+        uint256[] memory leaders = c.parseJsonUintArray(json, ".subgroupLeaders");
+        bytes32[] memory metadata = c.parseJsonBytes32Array(json, ".subgroupMetadata");
+        if (leaders.length != metadata.length) revert("Subgroup array length mismatch");
+        cfg.subgroups = new TandaPay.SubgroupConfig[](leaders.length);
+        for (uint256 i; i < leaders.length; ++i) cfg.subgroups[i] = TandaPay.SubgroupConfig(leaders[i], metadata[i]);
+        uint256[] memory yearValues = c.parseJsonUintArray(json, ".calendarYears");
+        uint256[] memory months = c.parseJsonUintArray(json, ".calendarMonths");
+        uint256[] memory stage1 = c.parseJsonUintArray(json, ".calendarStage1Starts");
+        uint256[] memory starts = c.parseJsonUintArray(json, ".calendarStarts");
+        uint256[] memory ends = c.parseJsonUintArray(json, ".calendarEnds");
+        uint256[] memory stage3 = c.parseJsonUintArray(json, ".calendarStage3Ends");
+        if (yearValues.length == 0 || yearValues.length != months.length || yearValues.length != stage1.length || yearValues.length != starts.length || yearValues.length != ends.length || yearValues.length != stage3.length) revert("Calendar array length mismatch");
+        cfg.calendar = new TandaPay.MonthConfig[](yearValues.length);
+        for (uint256 i; i < yearValues.length; ++i) cfg.calendar[i] = TandaPay.MonthConfig(uint16(yearValues[i]), uint8(months[i]), uint64(stage1[i]), uint64(starts[i]), uint64(ends[i]), uint64(stage3[i]));
+        cfg.charterHash = charterHash;
+        cfg.timeZone = zone;
+        cfg.initialCR = c.parseJsonUint(json, ".initialCR");
+        cfg.secretary = c.parseJsonAddress(json, ".secretary");
+        cfg.advocate = c.parseJsonAddress(json, ".advocate");
+        cfg.successors = c.parseJsonUintArray(json, ".successors");
+        cfg.initialMonthIndex = _monthIndex(cfg.calendar[0].year, cfg.calendar[0].month);
+        cfg.timeZoneRule = TandaPay.TimeZoneRule(
+            abi.decode(c.parseJson(json, ".timeZoneRule.standardOffset"), (int32)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.daylightOffset"), (int32)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.hasDST"), (bool)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.startMonth"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.startWeek"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.startWeekday"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.startTime"), (uint32)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.endMonth"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.endWeek"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.endWeekday"), (uint8)),
+            abi.decode(c.parseJson(json, ".timeZoneRule.endTime"), (uint32))
+        );
     }
     function _minBootstrap(uint256 a, uint256 b) private pure returns (uint256) { return a < b ? a : b; }
     function _bootstrapPages(TandaPay.InitializeConfig memory cfg) private pure returns (TandaPay.BootstrapPage[] memory pages) {
@@ -154,69 +179,72 @@ contract Deploy is Script {
             pages[pageIndex] = TandaPay.BootstrapPage(3, uint32(pageIndex), abi.encode(records)); ++pageIndex;
         }
     }
-    /// @notice Deploy all linked logic libraries first, verify EIP-170/EIP-3860,
-    /// then link and deploy the single community contract used by the UI.
-    /// @dev The libraries have cyclic compile-time references, so their CREATE
-    /// addresses are predicted from the factory nonce, all artifacts are linked,
-    /// and each deployment is checked against its predicted address.
-    function _deployCommunity(Cheats c, address tokenAddress, string memory zone, address deployer, bytes32 communityId, bytes32 charterHash) private returns (TandaPay) {
+    /// @notice Deploy the reviewed 16-library graph from verified prelinked files.
+    /// @dev Cyclic links are resolved offline before this script runs. The plan
+    /// carries every predicted address and post-deployment runtime hash,
+    /// including factory-owner and library self-address immutables.
+    function _deployCommunity(
+        Cheats c,
+        address tokenAddress,
+        string memory zone,
+        address deployer,
+        bytes32 communityId,
+        bytes32 charterHash,
+        address[] memory planAddresses,
+        bytes32[] memory planRuntimeHashes,
+        bytes32 planArgsHash
+    ) private returns (TandaPay) {
+        if (block.gaslimit > 4_000_000) revert("Block gas limit exceeds cap");
+        string memory linkedDir = c.envOr("LINKED_LIB_DIR", "");
+        string memory communityFile = c.envOr("LINKED_COMMUNITY_FILE", "");
+        if (bytes(linkedDir).length == 0 || bytes(communityFile).length == 0) revert("Verified prelinked files required");
+        string[16] memory names = [
+            "TandaPayCalendarLib", "TandaPayLedgerLib", "TandaPayMaintenanceLib", "TandaPayPremiumLib",
+            "TandaPayRosterLib", "TandaPayRefundLib", "TandaPayClaimLib", "TandaPayCoverageLib",
+            "TandaPayShortfallLib", "TandaPayCureLib", "TandaPayStage3Lib", "TandaPayTerminalLib",
+            "TandaPayReadCodecLib", "TandaPayRoleLib", "TandaPayViewLib", "TandaPayBootstrapLib"
+        ];
         c.broadcast();
         DeployerFactory factory = new DeployerFactory();
-        string memory expectedFactory = c.envOr("EXPECTED_FACTORY", "");
-        if (bytes(expectedFactory).length != 0 && address(factory) != c.envAddress("EXPECTED_FACTORY")) revert("Unexpected factory address");
-        string memory linkedDir = c.envOr("LINKED_LIB_DIR", "");
-        string[7] memory names = [
-            "TandaPayLifecycleLib", "TandaPayMemberLib", "TandaPayClaimLib",
-            "TandaPaySettlementLib", "TandaPayRoleLib", "TandaPayViewLib", "TandaPayBootstrapLib"
-        ];
-        address[7] memory libraries;
-        // A newly created contract starts at nonce 1 under EIP-161.
-        for (uint256 i; i < names.length; ++i) libraries[i] = _createAddress(address(factory), i + 1);
+        if (address(factory) != planAddresses[1]) revert("Unexpected factory address");
+        if (factory.owner() != deployer) revert("Factory owner immutable mismatch");
+        if (address(factory).code.length == 0 || address(factory).code.length > 17_000) revert("Bad factory runtime size");
+        if (address(factory).codehash != planRuntimeHashes[0]) revert("Factory runtime hash mismatch");
 
+        address[16] memory libraries;
         for (uint256 i; i < names.length; ++i) {
-            bytes memory libraryInitcode;
-            if (bytes(linkedDir).length != 0) libraryInitcode = _artifactBytecode(c, string.concat(linkedDir, "/", c.toString(i), ".json"));
-            else {
-                libraryInitcode = _artifactBytecode(c, string.concat("out/TandaPay.sol/", names[i], ".json"));
-                for (uint256 j; j < names.length; ++j) libraryInitcode = _link(libraryInitcode, string.concat("contracts/TandaPay.sol:", names[j]), libraries[j], false);
-            }
-            if (libraryInitcode.length == 0) revert("Empty library initcode");
-            if (libraryInitcode.length > 49_152) revert("Library initcode exceeds EIP-3860");
+            libraries[i] = _createAddress(address(factory), i + 1);
+            if (libraries[i] != planAddresses[4 + i]) revert("Unexpected library address");
+        }
+        for (uint256 i; i < names.length; ++i) {
+            bytes memory libraryInitcode = _artifactBytecode(c, string.concat(linkedDir, "/", c.toString(i + 1), ".json"));
+            if (libraryInitcode.length == 0 || libraryInitcode.length > 49_152) revert("Bad library initcode size");
             c.broadcast();
             address deployed = factory.create(libraryInitcode);
             if (deployed != libraries[i]) revert("Unexpected library CREATE address");
-            if (deployed.code.length > 24_576) revert("Library runtime exceeds EIP-170");
+            if (deployed.code.length == 0 || deployed.code.length > 17_000) revert("Bad library runtime size");
+            if (deployed.codehash != planRuntimeHashes[i + 1]) revert("Library runtime hash mismatch");
         }
 
-        bytes memory linkedInitcode;
-        string memory communityFile = c.envOr("LINKED_COMMUNITY_FILE", "");
-        if (bytes(communityFile).length != 0) linkedInitcode = _artifactBytecode(c, communityFile);
-        else {
-            bytes memory initcode = _artifactBytecode(c, "out/TandaPay.sol/TandaPay.json");
-            for (uint256 i; i < names.length; ++i) initcode = _link(initcode, string.concat("contracts/TandaPay.sol:", names[i]), libraries[i], true);
-            if (initcode.length == 0) revert("Empty community initcode");
-            bytes memory args = abi.encode(tokenAddress, deployer, zone, communityId, charterHash);
-            linkedInitcode = new bytes(initcode.length + args.length);
-            for (uint256 i; i < initcode.length; ++i) linkedInitcode[i] = initcode[i];
-            for (uint256 i; i < args.length; ++i) linkedInitcode[initcode.length + i] = args[i];
-        }
+        bytes memory initcode = _artifactBytecode(c, communityFile);
+        if (initcode.length == 0 || initcode.length > 49_152) revert("Bad community initcode size");
+        bytes memory args = abi.encode(tokenAddress, deployer, zone, communityId, charterHash);
+        if (keccak256(bytes(zone)) == keccak256("America/Chicago") && args.length != 224) revert("Bad Chicago constructor args");
+        if (keccak256(args) != planArgsHash) revert("Constructor arguments mismatch");
+        bytes memory linkedInitcode = new bytes(initcode.length + args.length);
+        for (uint256 i; i < initcode.length; ++i) linkedInitcode[i] = initcode[i];
+        for (uint256 i; i < args.length; ++i) linkedInitcode[initcode.length + i] = args[i];
         if (linkedInitcode.length > 49_152) revert("TandaPay initcode exceeds EIP-3860");
         c.broadcast();
         address community = factory.create(linkedInitcode);
-        if (community.code.length > 24_576) revert("TandaPay runtime exceeds EIP-170");
+        if (community != planAddresses[3] || community != _createAddress(address(factory), 17)) revert("Unexpected TandaPay CREATE address");
+        if (community.code.length == 0 || community.code.length > 17_000) revert("Bad TandaPay runtime size");
+        if (community.codehash != planRuntimeHashes[17]) revert("TandaPay runtime hash mismatch");
         return TandaPay(payable(community));
     }
 
     function _artifactBytecode(Cheats c, string memory artifact) private returns (bytes memory) {
         return c.parseJsonBytes(c.readFile(artifact), ".bytecode.object");
-    }
-
-    function _hexValue(bytes1 character) private pure returns (uint8) {
-        uint8 c = uint8(character);
-        if (c >= 0x30 && c <= 0x39) return c - 0x30;
-        if (c >= 0x41 && c <= 0x46) return c - 0x41 + 10;
-        if (c >= 0x61 && c <= 0x66) return c - 0x61 + 10;
-        revert("Invalid hex character");
     }
 
     function _createAddress(address deployer, uint256 nonce) private pure returns (address) {
@@ -244,28 +272,6 @@ contract Deploy is Script {
         }
     }
 
-    function _link(bytes memory code, string memory fullyQualifiedName, address linkedLibrary, bool required) private pure returns (bytes memory) {
-        bytes32 digest = keccak256(bytes(fullyQualifiedName));
-        bytes memory marker = new bytes(20);
-        marker[0] = bytes1(0x5f); marker[1] = bytes1(0x5f); marker[2] = bytes1(0x24);
-        for (uint256 i; i < 17; ++i) {
-            uint8 b = uint8(digest[i / 2]);
-            marker[3 + i] = bytes1(_hexNibble(i % 2 == 0 ? b >> 4 : b & 0x0f));
-        }
-        bytes20 encodedLibrary = bytes20(linkedLibrary);
-        uint256 found;
-        for (uint256 i; i + 20 <= code.length; ++i) {
-            bool matched = true;
-            for (uint256 j; j < 20; ++j) if (code[i + j] != marker[j]) { matched = false; break; }
-            if (matched) {
-                for (uint256 j; j < 20; ++j) code[i + j] = encodedLibrary[j];
-                ++found;
-            }
-        }
-        if (required && found == 0) revert("Required library link marker not found");
-        return code;
-    }
-
     function _hexDigit(uint8 c) private pure returns (uint8) {
         if (c >= 0x30 && c <= 0x39) return c - 0x30;
         if (c >= 0x41 && c <= 0x46) return c - 0x41 + 10;
@@ -286,10 +292,16 @@ contract Deploy is Script {
     }
 
     function _founders() private returns (TandaPay.MemberConfig[] memory members, TandaPay.SubgroupConfig[] memory groups) {
-        members = new TandaPay.MemberConfig[](12); groups = new TandaPay.SubgroupConfig[](3);
-        for (uint256 i; i < 12; ++i) {
-            members[i] = TandaPay.MemberConfig(_addr(i + 1), i / 4 + 1, keccak256(abi.encode("pledge", i)));
-            if (i % 4 == 0) groups[i / 4] = TandaPay.SubgroupConfig(i + 1, keccak256(abi.encode("subgroup", i)));
+        uint256[9] memory sizes = [uint256(4), 4, 4, 4, 5, 5, 5, 6, 7];
+        members = new TandaPay.MemberConfig[](44);
+        groups = new TandaPay.SubgroupConfig[](9);
+        uint256 memberId = 1;
+        for (uint256 group; group < sizes.length; ++group) {
+            groups[group] = TandaPay.SubgroupConfig(memberId, keccak256(abi.encode("subgroup", group)));
+            for (uint256 j; j < sizes[group]; ++j) {
+                members[memberId - 1] = TandaPay.MemberConfig(_addr(memberId), group + 1, keccak256(abi.encode("pledge", memberId - 1)));
+                ++memberId;
+            }
         }
     }
     function _monthIndex(uint16 y, uint8 m) private pure returns (uint256) { return uint256(y) * 12 + m - 1; }

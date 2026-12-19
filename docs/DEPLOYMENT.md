@@ -1,5 +1,7 @@
 # TandaPay Deployment Guide
 
+> **Historical deployment instructions.** Use the [modular prototype guide](../contracts/DEPLOYMENT.md) for the current build. Do not broadcast transactions from this guide.
+
 **Audience:** communities and their deployment agents.  
 **Status:** procedure for the target release. The current documentation snapshot does not contain a verified production deployment. Stop if required scripts/source are absent; see [BUILD-INPUTS.md](BUILD-INPUTS.md).
 

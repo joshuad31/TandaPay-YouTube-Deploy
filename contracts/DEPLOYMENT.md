@@ -1,52 +1,59 @@
-# Deployment
+# Modular TandaPay prototype
+
+This is a source release for development and review. No live deployment is certified. Use the offline checks below. Keep real funds out of this prototype.
+
+## What changed
+
+Members and the UI still interact with one community address. The community contract holds the state. Linked libraries handle tasks such as collecting premiums, calculating refunds and settling a claim. The contract and libraries share [one Solidity source file](TandaPay.sol). The split happens when Solidity compiles and links them.
+
+The deployment uses **18 contracts**. A small factory creates 16 libraries in a fixed order and then creates TandaPay. The planner computes the addresses up front so the libraries can refer to each other. TandaPay's runtime dropped from 23,604 to **16,047 bytes**. That leaves 953 bytes under the project's 17,000-byte target.
+
+The [graph](../tools/deployment-graph-v2.json) records the links and sizes. The factory is created directly. The factory nonce is the order in which it creates the other contracts. The test token, test adapters and bootstrap calls are outside this count.
+
+| Factory nonce | Contract | Runtime bytes | Creation bytes including arguments |
+|---:|---|---:|---:|
+| — | `DeployerFactory` | 526 | 573 |
+| 1 | `TandaPayCalendarLib` | 7,921 | 7,955 |
+| 2 | `TandaPayLedgerLib` | 7,636 | 7,670 |
+| 3 | `TandaPayMaintenanceLib` | 11,604 | 11,638 |
+| 4 | `TandaPayPremiumLib` | 5,075 | 5,109 |
+| 5 | `TandaPayRosterLib` | 14,436 | 14,470 |
+| 6 | `TandaPayRefundLib` | 6,586 | 6,620 |
+| 7 | `TandaPayClaimLib` | 11,881 | 11,915 |
+| 8 | `TandaPayCoverageLib` | 6,803 | 6,837 |
+| 9 | `TandaPayShortfallLib` | 7,325 | 7,359 |
+| 10 | `TandaPayCureLib` | 13,223 | 13,257 |
+| 11 | `TandaPayStage3Lib` | 10,179 | 10,213 |
+| 12 | `TandaPayTerminalLib` | 5,757 | 5,791 |
+| 13 | `TandaPayReadCodecLib` | 11,195 | 11,227 |
+| 14 | `TandaPayRoleLib` | 15,826 | 15,860 |
+| 15 | `TandaPayViewLib` | 13,290 | 13,324 |
+| 16 | `TandaPayBootstrapLib` | 13,458 | 13,492 |
+| 17 | `TandaPay` | 16,047 | 17,354 |
+
+Sizes use Solidity 0.8.24, the repository's `foundry.toml` and the example constructor arguments. The 49,152-byte creation limit includes the arguments. Code size alone cannot establish transaction gas usage.
+
+## Reproduce the checks offline
+
+Use Node 22.14.0 and Forge 1.10.1. Install dependencies first with `npm ci --ignore-scripts` and ensure Solidity 0.8.24 is available. From the repository root in a POSIX shell, run the following commands.
 
 ```sh
-# Local anvil: deploys labelled 18-decimal tDAI and TandaPay; initializes 12 anvil founders.
-INITIALIZE=true forge script contracts/script/Deploy.s.sol:Deploy --rpc-url http://127.0.0.1:8545 --broadcast --non-interactive
-
-# Testnet: verified 18-decimal DAI-profile token must already exist.
-RPC_URL=https://... PRIVATE_KEY=0x... TOKEN_ADDRESS=0x... \
-TIME_ZONE=America/Chicago COMMUNITY_ID=... CHARTER_HASH=0x... \
-INITIALIZE=true INIT_FILE=script/community.json \
-forge script contracts/script/Deploy.s.sol:Deploy --rpc-url "$RPC_URL" --broadcast
+forge build --offline
+node --experimental-strip-types --test test/deployment/records.mjs
+PLAN_ONLY=1 OUTPUT=out/deployment-plan.json node tools/gas-create-receipts.mjs
 ```
 
-The founding configuration is limited to **70 members** and **17 subgroups** (`MAX_MEMBERS()` and `MAX_SUBGROUPS()`). `INIT_FILE` JSON contains `initialCR`, `secretary`, `advocate`, `successors`,
-`members`, `subgroups`, and `calendar`. Member/subgroup tuples follow the A01
-struct field order. Calendar boundaries must be generated from the named IANA
-zone (see `CALENDAR.md`), verified off-chain, and include enough future months
-for premium windows, Stage 3, and N−3 refund maturity. The deployer can append
-more contiguous months later; it cannot alter existing boundaries.
+Keep `PLAN_ONLY=1` set on the last command. Expect `OFFLINE_PLAN_ONLY` and zero receipts. The [record tests](../test/deployment/records.mjs) use simulated responses. They cover interrupted creation, partial setup, recovery after a lost transaction response, duplicate mint prevention and rejection of unsupported legacy records. Their [fixtures](../test/deployment/workflows.json) supply test inputs only.
 
-## EIP-170 deployment status
+## Community setup
 
-The community contract is deployable. Its runtime and initcode are below EIP-170
-and EIP-3860, and the Foundry profile uses the default code-size limit.
+The default test community has **44 members** in groups of 4, 4, 4, 4, 5, 5, 5, 6 and 7. The base premium is 40 DAI per member, for 1,760 DAI of coverage. Savings are separate. The 70-member, 17-subgroup case tests the lifetime limit.
 
-| Contract | Runtime (bytes) | Initcode (bytes) |
-| --- | ---: | ---: |
-| TandaPay | 23,604 | 24,687 |
-| TandaPayLifecycleLib | 24,531 | 24,566 |
-| TandaPayMemberLib | 23,517 | 23,552 |
-| TandaPayClaimLib | 23,489 | 23,524 |
-| TandaPaySettlementLib | 24,482 | 24,517 |
-| TandaPayRoleLib | 15,628 | 15,662 |
-| TandaPayViewLib | 12,849 | 12,883 |
-| TandaPayBootstrapLib | 13,476 | 13,510 |
+After creation, `beginBootstrap` commits to the founding configuration, `applyBootstrapPages` loads ordered batches, and `activateBootstrap` completes setup. The tool records progress so it can reconcile prior transactions before resuming. For a newly created test token, the expected setup history has 28 records for 44 members and 31 at the 70-member limit. Test-token distributions are counted separately.
 
-These are the final DAI/18-decimal working-tree artifact sizes. LifecycleLib has the tightest runtime margin at 45 bytes; all runtime and initcode limits pass.
+## Before deployment
 
-`contracts/script/Deploy.s.sol` deploys a small factory and all linked logic
-libraries, size-checks each deployment, links the community initcode, deploys
-one community address, and verifies its runtime size before bootstrap.
-
-A01 is no longer a single atomic transaction. The deployer calls
-`beginBootstrap(cfg, expectedDigest)` once to authenticate and validate the full
-configuration and derive every page hash. Anyone may then relay ordered pages
-with `applyBootstrapPages(digest, pages)` (four founders per page, up to four
-pages per transaction), and anyone may call `activateBootstrap(digest)` once
-all pages are complete. The legacy `initialize(cfg)` reverts with
-`UseBoundedBootstrap`. The sequence is resumable and emits
-`CommunityInitialized` only at activation. Every bootstrap transaction must be
-at or below Base's 16,777,216-gas per-transaction cap; the engineering target is
-about 5,000,000 gas. Run `forge build --sizes` to reproduce the size report.
+1. Compare the final build against the accepted baseline in both Forge modes and replay the saved cases. The public checkout retains its existing tests and locks. The separate review suite has additional cases.
+2. On fresh local chains, verify complete setup, receipts and activation for both sizes under the 4,000,000 gas limit per transaction and per block. Verify ongoing operations separately.
+3. Resolve the [known financial and lifecycle failures](../docs/KNOWN-ISSUES.md), including queued refunds and prepaid premiums after departure. Preserve the claim and termination rules during that work.
+4. Verify the testnet deployment and wallet flows before considering real use. Earlier setup receipts apply only to the builds that produced them.

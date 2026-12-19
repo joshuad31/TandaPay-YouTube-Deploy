@@ -1,0 +1,547 @@
+{
+  "label": "MEASURED SCRATCH SPLIT / NOT APPROVED / NON-PROTOCOL-RESULT",
+  "compiler": {
+    "version": "0.8.24+commit.e11b9ed9",
+    "optimizerRuns": 1,
+    "viaIR": true,
+    "evmVersion": "paris",
+    "bytecodeHash": "none"
+  },
+  "limits": {
+    "runtimeBytes": 17000,
+    "initcodeBytes": 49152,
+    "transactionGas": 4000000,
+    "blockGasLimit": 4000000
+  },
+  "roots": [
+    {
+      "id": "contracts/script/Deploy.s.sol:DeployerFactory",
+      "route": "create"
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPay",
+      "route": "factoryCreate"
+    }
+  ],
+  "deployments": [
+    {
+      "id": "contracts/script/Deploy.s.sol:DeployerFactory",
+      "name": "DeployerFactory",
+      "route": "create",
+      "factoryNonce": null,
+      "runtimeBytes": 526,
+      "initcodeBytes": 573,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 573,
+      "runtimeHeadroom": 16474,
+      "initcodeHeadroom": 48579,
+      "creationLinks": [],
+      "runtimeLinks": []
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayCalendarLib",
+      "name": "TandaPayCalendarLib",
+      "route": "factoryCreate",
+      "factoryNonce": 1,
+      "runtimeBytes": 7921,
+      "initcodeBytes": 7955,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 7955,
+      "runtimeHeadroom": 9079,
+      "initcodeHeadroom": 41197,
+      "creationLinks": [
+        "TandaPayMaintenanceLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayMaintenanceLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayLedgerLib",
+      "name": "TandaPayLedgerLib",
+      "route": "factoryCreate",
+      "factoryNonce": 2,
+      "runtimeBytes": 7636,
+      "initcodeBytes": 7670,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 7670,
+      "runtimeHeadroom": 9364,
+      "initcodeHeadroom": 41482,
+      "creationLinks": [],
+      "runtimeLinks": []
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayMaintenanceLib",
+      "name": "TandaPayMaintenanceLib",
+      "route": "factoryCreate",
+      "factoryNonce": 3,
+      "runtimeBytes": 11604,
+      "initcodeBytes": 11638,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 11638,
+      "runtimeHeadroom": 5396,
+      "initcodeHeadroom": 37514,
+      "creationLinks": [
+        "TandaPayCoverageLib",
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayStage3Lib",
+        "TandaPayTerminalLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayCoverageLib",
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayStage3Lib",
+        "TandaPayTerminalLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayPremiumLib",
+      "name": "TandaPayPremiumLib",
+      "route": "factoryCreate",
+      "factoryNonce": 4,
+      "runtimeBytes": 5075,
+      "initcodeBytes": 5109,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 5109,
+      "runtimeHeadroom": 11925,
+      "initcodeHeadroom": 44043,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayRosterLib",
+      "name": "TandaPayRosterLib",
+      "route": "factoryCreate",
+      "factoryNonce": 5,
+      "runtimeBytes": 14436,
+      "initcodeBytes": 14470,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 14470,
+      "runtimeHeadroom": 2564,
+      "initcodeHeadroom": 34682,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRoleLib",
+        "TandaPayShortfallLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRoleLib",
+        "TandaPayShortfallLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayRefundLib",
+      "name": "TandaPayRefundLib",
+      "route": "factoryCreate",
+      "factoryNonce": 6,
+      "runtimeBytes": 6586,
+      "initcodeBytes": 6620,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 6620,
+      "runtimeHeadroom": 10414,
+      "initcodeHeadroom": 42532,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayClaimLib",
+      "name": "TandaPayClaimLib",
+      "route": "factoryCreate",
+      "factoryNonce": 7,
+      "runtimeBytes": 11881,
+      "initcodeBytes": 11915,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 11915,
+      "runtimeHeadroom": 5119,
+      "initcodeHeadroom": 37237,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayCoverageLib",
+      "name": "TandaPayCoverageLib",
+      "route": "factoryCreate",
+      "factoryNonce": 8,
+      "runtimeBytes": 6803,
+      "initcodeBytes": 6837,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 6837,
+      "runtimeHeadroom": 10197,
+      "initcodeHeadroom": 42315,
+      "creationLinks": [
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayTerminalLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayTerminalLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayShortfallLib",
+      "name": "TandaPayShortfallLib",
+      "route": "factoryCreate",
+      "factoryNonce": 9,
+      "runtimeBytes": 7325,
+      "initcodeBytes": 7359,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 7359,
+      "runtimeHeadroom": 9675,
+      "initcodeHeadroom": 41793,
+      "creationLinks": [
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayTerminalLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayTerminalLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayCureLib",
+      "name": "TandaPayCureLib",
+      "route": "factoryCreate",
+      "factoryNonce": 10,
+      "runtimeBytes": 13223,
+      "initcodeBytes": 13257,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 13257,
+      "runtimeHeadroom": 3777,
+      "initcodeHeadroom": 35895,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayStage3Lib",
+      "name": "TandaPayStage3Lib",
+      "route": "factoryCreate",
+      "factoryNonce": 11,
+      "runtimeBytes": 10179,
+      "initcodeBytes": 10213,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 10213,
+      "runtimeHeadroom": 6821,
+      "initcodeHeadroom": 38939,
+      "creationLinks": [
+        "TandaPayClaimLib",
+        "TandaPayCoverageLib",
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayShortfallLib",
+        "TandaPayTerminalLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayClaimLib",
+        "TandaPayCoverageLib",
+        "TandaPayCureLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayShortfallLib",
+        "TandaPayTerminalLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayTerminalLib",
+      "name": "TandaPayTerminalLib",
+      "route": "factoryCreate",
+      "factoryNonce": 12,
+      "runtimeBytes": 5757,
+      "initcodeBytes": 5791,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 5791,
+      "runtimeHeadroom": 11243,
+      "initcodeHeadroom": 43361,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayReadCodecLib",
+      "name": "TandaPayReadCodecLib",
+      "route": "factoryCreate",
+      "factoryNonce": 13,
+      "runtimeBytes": 11195,
+      "initcodeBytes": 11227,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 11227,
+      "runtimeHeadroom": 5805,
+      "initcodeHeadroom": 37925,
+      "creationLinks": [
+        "TandaPayBootstrapLib",
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayPremiumLib",
+        "TandaPayRoleLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayBootstrapLib",
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayPremiumLib",
+        "TandaPayRoleLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayRoleLib",
+      "name": "TandaPayRoleLib",
+      "route": "factoryCreate",
+      "factoryNonce": 14,
+      "runtimeBytes": 15826,
+      "initcodeBytes": 15860,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 15860,
+      "runtimeHeadroom": 1174,
+      "initcodeHeadroom": 33292,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRefundLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayViewLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayViewLib",
+      "name": "TandaPayViewLib",
+      "route": "factoryCreate",
+      "factoryNonce": 15,
+      "runtimeBytes": 13290,
+      "initcodeBytes": 13324,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 13324,
+      "runtimeHeadroom": 3710,
+      "initcodeHeadroom": 35828,
+      "creationLinks": [
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayBootstrapLib",
+      "name": "TandaPayBootstrapLib",
+      "route": "factoryCreate",
+      "factoryNonce": 16,
+      "runtimeBytes": 13458,
+      "initcodeBytes": 13492,
+      "constructorArgBytes": 0,
+      "initcodeIncludingArgs": 13492,
+      "runtimeHeadroom": 3542,
+      "initcodeHeadroom": 35660,
+      "creationLinks": [
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayCalendarLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib"
+      ]
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPay",
+      "name": "TandaPay",
+      "route": "factoryCreate",
+      "factoryNonce": 17,
+      "runtimeBytes": 16047,
+      "initcodeBytes": 17130,
+      "constructorArgBytes": 224,
+      "initcodeIncludingArgs": 17354,
+      "runtimeHeadroom": 953,
+      "initcodeHeadroom": 31798,
+      "creationLinks": [
+        "TandaPayBootstrapLib",
+        "TandaPayCalendarLib",
+        "TandaPayClaimLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayPremiumLib",
+        "TandaPayReadCodecLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayStage3Lib",
+        "TandaPayTerminalLib"
+      ],
+      "runtimeLinks": [
+        "TandaPayBootstrapLib",
+        "TandaPayCalendarLib",
+        "TandaPayClaimLib",
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayPremiumLib",
+        "TandaPayReadCodecLib",
+        "TandaPayRefundLib",
+        "TandaPayRoleLib",
+        "TandaPayRosterLib",
+        "TandaPayShortfallLib",
+        "TandaPayStage3Lib",
+        "TandaPayTerminalLib"
+      ]
+    }
+  ],
+  "testOnlyAdapters": [
+    {
+      "id": "contracts/TandaPay.sol:TandaPayLifecycleLib",
+      "name": "TandaPayLifecycleLib",
+      "runtimeBytes": 4043,
+      "initcodeBytes": 4077,
+      "creationLinks": [
+        "TandaPayLedgerLib",
+        "TandaPayMaintenanceLib",
+        "TandaPayShortfallLib"
+      ],
+      "purpose": "test-facing compatibility adapter; unreachable from production roots"
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPayMemberLib",
+      "name": "TandaPayMemberLib",
+      "runtimeBytes": 562,
+      "initcodeBytes": 596,
+      "creationLinks": [
+        "TandaPayRefundLib"
+      ],
+      "purpose": "test-facing compatibility adapter; unreachable from production roots"
+    },
+    {
+      "id": "contracts/TandaPay.sol:TandaPaySettlementLib",
+      "name": "TandaPaySettlementLib",
+      "runtimeBytes": 734,
+      "initcodeBytes": 768,
+      "creationLinks": [
+        "TandaPayCureLib",
+        "TandaPayTerminalLib"
+      ],
+      "purpose": "test-facing compatibility adapter; unreachable from production roots"
+    }
+  ],
+  "constructorArgs": {
+    "id": "contracts/TandaPay.sol:TandaPay",
+    "types": [
+      "address",
+      "address",
+      "string",
+      "bytes32",
+      "bytes32"
+    ],
+    "order": [
+      "token",
+      "deployerAgent",
+      "timeZone",
+      "communityId",
+      "charterHash"
+    ],
+    "fixtureTimeZone": "America/Chicago",
+    "encodedBytes": 224
+  },
+  "notes": [
+    "All sizes and links are compiler measurements. No deployment gas was measured.",
+    "The three old adapter libraries are retained for unchanged tests but are not reachable from the production roots.",
+    "Factory nonces 1-17 are proposed creation order; all addresses must be predicted before linking cyclic artifacts."
+  ]
+}

@@ -1,6 +1,14 @@
 # Known issues and remaining acceptance work
 
-Current checkpoint: **70 members / 17 subgroups with authenticated bounded bootstrap**. The earlier 256-member monolithic initialization is historical; its gas defect is not the current setup path.
+The [modular prototype](../contracts/DEPLOYMENT.md) changes how the code is linked and deployed. The existing financial and deadline tests still require attention. A prepaid premium can remain in escrow after departure. Queued refunds and repeated defection attempts have outstanding regression cases. A successful deployment plan does not resolve these issues.
+
+## Prototype checks
+
+The modular build compiled with Forge 1.10.1 and Solidity 0.8.24. The 119 application tests and 10 offline deployment-record tests passed, as did TypeScript and the web and simulator builds. The plan-only command produced zero receipts.
+
+Of 135 Solidity tests outside the invariant campaigns, 128 passed and seven failed. The [previous main commit](https://github.com/joshuad31/TandaPay-YouTube-Deploy/commit/caddf52cc229dcdf21b49e0f2467a66a600ca0ec) passed 129 and failed six with the same test files and seed. **One additional failure** appeared in the repeated fracture and recovery test under the public suite's 3,000,000 gas limit. The separate review suite runs that case with a 4,000,000 gas limit, where it passed both plain and isolated runs. The lower-limit failure remains visible here.
+
+The [previous CI run](https://github.com/joshuad31/TandaPay-YouTube-Deploy/actions/runs/48447604454) stopped at the specification trace check. That checker still requires Git revision `93fc108`. A new traceability review and the full two-mode contract comparison are pending. The counts above do not estimate the probability of a community failing.
 
 ## Lifetime capacity limitation (FIND-01)
 
@@ -10,11 +18,11 @@ Current checkpoint: **70 members / 17 subgroups with authenticated bounded boots
 
 The reviewed baseline predates the authorized claim fix. The working tree separates incident time/period from the present funding period, records completed admission time, adds append-only pre-whitelist evidence versions and freezes the exact reviewed version at whitelist. It is not deployed; new source/ABI/test/deployment identity is required. The 36-day limit remains a charter/app warning, not a contract rejection.
 
-## Local evidence and gas budgets
+## Historical local evidence and gas budgets
 
-The current [gas report](../review/GAS-REPORT-70.md) and [acceptance report](../review/ACCEPTANCE-REPORT.md) describe the latest VM source. All 22 recorded setup transactions were independently checked against the running local Anvil node during Windows synchronization. Their submitted limits fit the Base cap; the largest was 7,216,561 gas. Setup commitment/page/activation gas used was 2,036,842 / 3,286,346 maximum / 791,098.
+The [gas report](../review/GAS-REPORT-70.md) and [acceptance report](../review/ACCEPTANCE-REPORT.md) cover the earlier 22-transaction setup. Its commitment, largest page batch and activation used 2,036,842, 3,286,346 and 791,098 gas respectively. The modular prototype requires fresh receipts.
 
-Two operating writes exceed the five-million engineering target in test-call measurements: mature premium processing at **13,414,093** and Stage 3 catch-up at **5,253,110**. These have documented test budgets of 14M and 6M. Test-call gas excludes transaction intrinsic charging; public-network receipts are still needed. Longer histories and other legally reachable worst cases remain useful areas for gas analysis. Claim-library creation also used 5,224,660 gas in the actual local setup receipts.
+In that earlier build, two operating writes exceeded the five-million engineering target in test-call measurements: mature premium processing at **13,414,093** and Stage 3 catch-up at **5,253,110**. These have documented test budgets of 14M and 6M. Test-call gas excludes transaction intrinsic charging; public-network receipts are still needed. Longer histories and other legally reachable worst cases remain useful areas for gas analysis. Claim-library creation also used 5,224,660 gas in the actual local setup receipts.
 
 ## Remaining 70-member scenario coverage
 

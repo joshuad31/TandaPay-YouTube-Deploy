@@ -17,6 +17,7 @@ const rpc = arg('rpc-url') || 'https://sepolia.base.org';
 const token = arg('token') || '0x0000000000000000000000000000000000000000';
 const expectedSymbol = arg('token-symbol') || 'DAI';
 const TEST_TOKEN_FUNDING = 1_000_000n * 10n ** 18n;
+const DEFAULT_SIZES = [4, 4, 4, 4, 5, 5, 5, 6, 7];
 const keyFile = arg('private-key-file');
 const generateOnly = process.argv.includes('--generate-only');
 const fundExisting = process.argv.includes('--fund-existing');
@@ -34,21 +35,40 @@ let password = process.env.ROSTER_PASSWORD || `tandapay-test-${Date.now()}`;
 const digest = () => keccak256(randomBytes(32));
 const rosterPath = path.join(dir, 'roster.json');
 let roster: any[];
+let memberCount = Number(arg('members') || '44');
+let subgroupSizes = arg('subgroup-sizes') ? arg('subgroup-sizes')!.split(',').map(value => Number(value.trim())) : [...DEFAULT_SIZES];
+let baseDai = arg('base-dai') || '40';
+let coverageDai = arg('coverage-dai') || '1760';
 if (fundExisting) {
   const saved = JSON.parse(readFileSync(rosterPath, 'utf8'));
   if (saved.chainId !== 84532 || saved.testOnly !== true || !Array.isArray(saved.founders)) throw new Error('Invalid saved test roster');
   roster = saved.founders;
+  memberCount = roster.length;
+  if (!arg('subgroup-sizes')) {
+    subgroupSizes = [];
+    for (let id = 1; id <= 17; ++id) {
+      const count = roster.filter((member: any) => member.subgroupId === id).length;
+      if (count) subgroupSizes.push(count);
+    }
+  }
   password = saved.password;
 } else {
+  if (!Number.isInteger(memberCount) || memberCount < 12 || memberCount > 70) throw new Error('--members must be an integer from 12 to 70');
+  if (subgroupSizes.length < 3 || subgroupSizes.length > 17 || subgroupSizes.some(size => !Number.isInteger(size) || size < 4 || size > 7) || subgroupSizes.reduce((sum, size) => sum + size, 0) !== memberCount) throw new Error('--subgroup-sizes must contain 3-17 groups of 4-7 and sum to --members');
+  if (!/^[1-9][0-9]*$/.test(baseDai) || !/^[1-9][0-9]*$/.test(coverageDai)) throw new Error('--base-dai and --coverage-dai must be positive integer DAI amounts');
   roster = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < memberCount; i++) {
     const privateKey = generatePrivateKey(); const account = privateKeyToAccount(privateKey);
     const name = `tandapay-founder-${i + 1}`;
     run(['wallet', 'import', name, '--private-key', privateKey, '--keystore-dir', dir, '--unsafe-password', password]);
-    roster.push({ memberId: i + 1, name, address: account.address, subgroupId: Math.floor(i / 4) + 1, keystore: path.join(dir, `${name}.json`), password, testOnly: true });
+    const subgroupId = subgroupSizes.findIndex((_, group) => i < subgroupSizes.slice(0, group + 1).reduce((sum, size) => sum + size, 0)) + 1;
+    roster.push({ memberId: i + 1, name, address: account.address, subgroupId, keystore: path.join(dir, `${name}.json`), password, testOnly: true });
   }
   writeFileSync(rosterPath, JSON.stringify({ chainId: 84532, testOnly: true, password, founders: roster }, null, 2)); chmodSync(rosterPath, 0o600);
 }
+if (!Number.isInteger(memberCount) || memberCount < 12 || memberCount > 70) throw new Error('--members must be an integer from 12 to 70');
+if (subgroupSizes.length < 3 || subgroupSizes.length > 17 || subgroupSizes.some(size => !Number.isInteger(size) || size < 4 || size > 7) || subgroupSizes.reduce((sum, size) => sum + size, 0) !== memberCount) throw new Error('--subgroup-sizes must contain 3-17 groups of 4-7 and sum to --members');
+if (!/^[1-9][0-9]*$/.test(baseDai) || !/^[1-9][0-9]*$/.test(coverageDai)) throw new Error('--base-dai and --coverage-dai must be positive integer DAI amounts');
 const community = arg('community');
 if (community) {
   const limitAbi = [
@@ -59,7 +79,7 @@ if (community) {
     publicClient.readContract({ address: community as Address, abi: limitAbi, functionName: 'MAX_MEMBERS' }),
     publicClient.readContract({ address: community as Address, abi: limitAbi, functionName: 'MAX_SUBGROUPS' }),
   ]);
-  assertCommunityLimits({ initialMembers: roster, initialSubgroups: [1, 2, 3] }, Number(maxMembers), Number(maxSubgroups));
+  assertCommunityLimits({ initialMembers: roster, initialSubgroups: subgroupSizes.map((_, index) => index + 1) }, Number(maxMembers), Number(maxSubgroups));
 }
 if (token !== '0x0000000000000000000000000000000000000000') {
   const profileAbi = [
@@ -92,15 +112,15 @@ if (configOut) {
   const config = {
     communityName: arg('community-name') || 'TandaPay-Base-Sepolia-Test', chain: 'testnet', chainId: 84532,
     rpcUrl: rpc, explorerUrl: 'https://sepolia.basescan.org', tokenAddress: token, tokenDecimals: 18, tokenProfile: 'DAI_18', tokenSymbol: token === '0x0000000000000000000000000000000000000000' ? 'tDAI' : expectedSymbol,
-    timeZone: arg('time-zone') || 'America/Chicago', communityId: digest(), charterHash: digest(), initialCR: '1200000000000000000000',
+    timeZone: arg('time-zone') || 'America/Chicago', communityId: digest(), charterHash: digest(), initialCR: (BigInt(coverageDai) * 10n ** 18n).toString(),
     secretary: roster[0].address, advocate: roster[0].address, successorMemberIds: [2, 3],
     initialMembers: roster.map(founder => ({ key: founder.address, subgroupId: founder.subgroupId, joiningPledgeHash: digest() })),
-    initialSubgroups: [1, 2, 3].map(id => ({ leaderMemberId: (id - 1) * 4 + 1, metadataHash: digest() })),
+    initialSubgroups: subgroupSizes.map((_, index) => ({ leaderMemberId: subgroupSizes.slice(0, index).reduce((sum, size) => sum + size, 0) + 1, metadataHash: digest() })),
     evidenceAdapter: 'local-export-community-url', evidenceUrl: '', corpusUrl: '', confirmations: 2, logChunkSize: 10000,
     deployTestToken: token === '0x0000000000000000000000000000000000000000', testOnly: true,
   };
   const resolved = path.resolve(configOut); writeFileSync(resolved, JSON.stringify(config, null, 2));
-  console.log(`TEST-ONLY config written to ${resolved}`);
+  console.log(`TEST-ONLY config written to ${resolved}; members=${memberCount}; subgroupSizes=${subgroupSizes.join(',')}; baseDai=${baseDai}; coverageDai=${coverageDai}`);
 }
 console.log('TEST-ONLY Base Sepolia roster generated. Never reuse these keys or fund them on mainnet.');
 console.log(JSON.stringify({ chainId: 84532, keystoreDir: dir, rosterFile: rosterPath, password, founders: roster.map(({ memberId, name, address, subgroupId }) => ({ memberId, name, address, subgroupId })) }, null, 2));

@@ -1,11 +1,22 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { createPublicClient, createWalletClient, defineChain, encodeAbiParameters, getCreateAddress, http, keccak256, stringToHex } from 'viem';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { createPublicClient, createWalletClient, defineChain, encodeAbiParameters, http, keccak256, stringToHex } from 'viem';
 import { mnemonicToAccount } from 'viem/accounts';
+import { buildDeploymentPlan, assertBlockGasLimit, assertGasValue, resolveTokenDeployment, toSafeInteger, jsonSafe, DEFAULT_COMMUNITY_FIXTURE, MANIFEST_CAP_FIXTURE } from './deployment-plan.mjs';
+import { deployProductionPlan } from './deployment-receipts.mjs';
+import { calendarRuleForTimeZone, generateCalendar } from './calendar.ts';
+import { loadWorkflowSpecs, buildWorkflowConfig, workflowPages, buildBootstrapEvidence, writeBootstrapEvidence, runBootstrapWorkflow, prepareBootstrapWorkflowSelection } from './bootstrap-workflow.mjs';
 
 const rpcUrl = process.env.RPC_URL || 'http://127.0.0.1:8545';
 const output = process.env.OUTPUT || 'gas-workload-receipts.json';
-const CREATE_GAS = 8_000_000n;
-const POST_GAS = 4_000_000n;
+const bootstrapOnly = process.env.BOOTSTRAP_ONLY === '1';
+const manifestPath = process.env.GATE_MANIFEST || path.resolve('review/gates/GATE-MANIFEST.json');
+const workflowSpecs = existsSync(manifestPath) ? loadWorkflowSpecs(manifestPath) : null;
+if (bootstrapOnly && !workflowSpecs) throw new Error(`BOOTSTRAP_ONLY requires a reviewed manifest at ${manifestPath}`);
+const CREATE_GAS = BigInt(process.env.CREATE_GAS_CAP || '4000000');
+const POST_GAS = BigInt(process.env.POST_GAS_CAP || '4000000');
+assertGasValue(CREATE_GAS, 'CREATE_GAS_CAP');
+assertGasValue(POST_GAS, 'POST_GAS_CAP');
 const MNEMONIC = 'test test test test test test test test test test test junk';
 const chain = defineChain({ id: 31337, name: 'Anvil', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: { default: { http: [rpcUrl] } } });
 const publicClient = createPublicClient({ chain, transport: http(rpcUrl, { timeout: 120_000, retryCount: 2 }) });
@@ -16,10 +27,9 @@ const wallets = new Map();
 const artifact = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const tandaPayAbi = artifact('out/TandaPay.sol/TandaPay.json').abi;
 const tokenAbi = artifact('out/DaiTestToken.sol/DaiTestToken.json').abi;
-const factoryAbi = [{ type: 'function', name: 'create', stateMutability: 'nonpayable', inputs: [{ type: 'bytes' }], outputs: [{ type: 'address' }] }];
 const DAI = 10n ** 18n;
 const dai = raw => { const value = BigInt(raw); const whole = value / DAI; const fraction = (value % DAI).toString().padStart(18, '0').replace(/0+$/, ''); return fraction ? `${whole}.${fraction}` : whole.toString(); };
-const report = { rpcUrl, chainId: 31337, tokenProfile: 'DAI_18', oneDaiRaw: DAI.toString(), createGasCap: Number(CREATE_GAS), postCreationGasCap: Number(POST_GAS), configurations: [] };
+const report = { rpcUrl, chainId: 31337, tokenProfile: 'DAI_18', oneDaiRaw: DAI.toString(), createGasCap: toSafeInteger(CREATE_GAS), postCreationGasCap: toSafeInteger(POST_GAS), blockGasCap: 4_000_000, configurations: [], proofRequirements: { liveDefectionAndSavings: 'pending independent live proof: subgroup effects, survival, full claimant collection', minimumSizeTermination: 'separate test required' } };
 let current = null;
 
 function walletFor(account) {
@@ -27,8 +37,9 @@ function walletFor(account) {
   return wallets.get(account.address);
 }
 async function setTime(timestamp) {
-  await publicClient.request({ method: 'evm_setTime', params: [Number(timestamp)] });
-  await publicClient.request({ method: 'evm_setNextBlockTimestamp', params: [Number(timestamp)] });
+  const value = toSafeInteger(timestamp, 'timestamp');
+  await publicClient.request({ method: 'evm_setTime', params: [value] });
+  await publicClient.request({ method: 'evm_setNextBlockTimestamp', params: [value] });
 }
 async function snapshot() { return publicClient.request({ method: 'evm_snapshot' }); }
 async function revertSnapshot(id) { const ok = await publicClient.request({ method: 'evm_revert', params: [id] }); if (!ok) throw new Error(`Failed to revert snapshot ${id}`); }
@@ -41,29 +52,35 @@ async function send(label, account, address, abi, functionName, args = [], optio
   let hash;
   try { hash = await walletFor(account).writeContract({ address, abi, functionName, args, gas }); }
   catch (error) {
-    current.receipts.push({ phase, scenario, label, status: 'SUBMISSION_FAILED', expected, payer: account.address, to: address, functionName, gasLimit: Number(gas), error: String(error).slice(0, 1000) });
+    current.receipts.push({ phase, scenario, label, status: 'SUBMISSION_FAILED', expected, payer: account.address, to: address, functionName, gasLimit: toSafeInteger(gas, `${label} gas limit`), error: String(error).slice(0, 1000) });
     throw error;
   }
   const receipt = await publicClient.waitForTransactionReceipt({ hash, confirmations: 1 });
+  if (!receipt) throw new Error(`${label} receipt missing`);
   const tx = await publicClient.getTransaction({ hash });
+  const block = await publicClient.getBlock({ blockNumber: receipt.blockNumber });
+  assertBlockGasLimit(block, `${label} block`);
+  assertGasValue(tx.gas, `${label} transaction`);
+  assertGasValue(receipt.gasUsed, `${label} used`);
   const calldata = tx.input.slice(2); let nonzeroCalldataBytes = 0; for (let i = 0; i < calldata.length; i += 2) if (calldata.slice(i, i + 2) !== '00') ++nonzeroCalldataBytes;
-  const row = { phase, scenario, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected, payer: tx.from, to: tx.to, functionName, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2, calldataZeroBytes: (tx.input.length - 2) / 2 - nonzeroCalldataBytes, calldataNonzeroBytes: nonzeroCalldataBytes };
+  const row = { phase, scenario, label, hash, blockNumber: toSafeInteger(receipt.blockNumber, `${label} block number`), status: receipt.status, expected, payer: tx.from, to: tx.to, functionName, gasLimit: toSafeInteger(tx.gas, `${label} gas limit`), gasUsed: toSafeInteger(receipt.gasUsed, `${label} gas used`), blockGasLimit: toSafeInteger(block.gasLimit, `${label} block gas limit`), calldataBytes: (tx.input.length - 2) / 2, calldataZeroBytes: (tx.input.length - 2) / 2 - nonzeroCalldataBytes, calldataNonzeroBytes: nonzeroCalldataBytes };
   current.receipts.push(row);
   if (receipt.status !== expected) throw new Error(`${label}: expected ${expected}, got ${receipt.status} (${hash})`);
   return row;
 }
 async function protocol(label, account, functionName, args = [], options = {}) { return send(label, account, current.community, tandaPayAbi, functionName, args, options); }
+function sumGas(rows, label = 'gas total') { return toSafeInteger(rows.reduce((sum, row) => sum + BigInt(row.gasUsed || 0), 0n), label); }
 async function approve(account, amount, label = 'approve') { return send(label, account, current.token, tokenAbi, 'approve', [current.community, amount]); }
-async function nextNonce(memberId) { return Number((await read('memberInfo', [memberId])).nonce) + 1; }
-async function secretary() { const key = await read('secretary'); const id = Number(await read('memberIdByKey', [key])); return { key, id, account: accounts[id - 1] }; }
-async function drain(label, caller = accounts[0], maxSteps = Number(process.env.ADVANCE_STEPS || 4)) {
+async function nextNonce(memberId) { return toSafeInteger((await read('memberInfo', [memberId])).nonce) + 1; }
+async function secretary() { const key = await read('secretary'); const id = toSafeInteger(await read('memberIdByKey', [key])); return { key, id, account: accounts[id - 1] }; }
+async function drain(label, caller = accounts[0], maxSteps = toSafeInteger(process.env.ADVANCE_STEPS || 4)) {
   for (let calls = 0; calls < 512; ++calls) {
     const before = await read('maintenanceProgress');
     const row = await protocol(`${label}:advance-${calls + 1}`, caller, 'advance', [maxSteps]);
     const after = await read('maintenanceProgress');
-    row.jobBefore = { kind: Number(before[1]), phase: Number(before[2]), cursor: String(before[3]), pending: Number(before[4]), active: before[5] };
-    row.jobAfter = { kind: Number(after[1]), phase: Number(after[2]), cursor: String(after[3]), pending: Number(after[4]), active: after[5] };
-    const pending = Number(await read('pendingSteps'));
+    row.jobBefore = { kind: toSafeInteger(before[1]), phase: toSafeInteger(before[2]), cursor: String(before[3]), pending: toSafeInteger(before[4]), active: before[5] };
+    row.jobAfter = { kind: toSafeInteger(after[1]), phase: toSafeInteger(after[2]), cursor: String(after[3]), pending: toSafeInteger(after[4]), active: after[5] };
+    const pending = toSafeInteger(await read('pendingSteps'));
     const timePending = await read('pendingTime');
     if (pending === 0 && !timePending) return calls + 1;
   }
@@ -79,56 +96,30 @@ async function pay(memberId, periodId, label = 'premium') {
 async function payActive(periodId, label = 'premium') {
   for (let id = 1; id <= current.members; ++id) {
     const status = (await read('memberInfo', [id])).status;
-    if ([2, 3, 4].includes(Number(status))) await pay(id, periodId, label);
+    if ([2, 3, 4].includes(toSafeInteger(status))) await pay(id, periodId, label);
   }
 }
-function linkInitcode(object, name, libraries) {
-  let linked = object;
-  for (const [library, address] of Object.entries(libraries)) {
-    const marker = `__$${keccak256(stringToHex(`contracts/TandaPay.sol:${library}`)).slice(2, 36)}$__`;
-    linked = linked.split(marker).join(address.slice(2).toLowerCase());
-  }
-  if (linked.includes('__$')) throw new Error(`Unlinked placeholder remains in ${name}`);
-  return linked;
-}
-
-async function deployCreation(label, abi, bytecode, args = []) {
-  const hash = await walletFor(deployer).deployContract({ abi, bytecode, args, gas: CREATE_GAS });
-  const receipt = await publicClient.waitForTransactionReceipt({ hash });
-  const tx = await publicClient.getTransaction({ hash });
-  const row = { phase: 'creation', scenario: label, label, hash, blockNumber: Number(receipt.blockNumber), status: receipt.status, expected: 'success', payer: tx.from, to: null, gasLimit: Number(tx.gas), gasUsed: Number(receipt.gasUsed), calldataBytes: (tx.input.length - 2) / 2, contractAddress: receipt.contractAddress };
-  current.receipts.push(row);
-  if (receipt.status !== 'success') throw new Error(`${label} CREATE failed`);
-  return receipt.contractAddress;
-}
-async function deployComponents(label) {
-  const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
-  const token = await deployCreation(`${label}:DaiTestToken CREATE`, tokenArtifact.abi, tokenArtifact.bytecode.object);
+async function deployComponents(label, constructorConfig) {
   const nonce = await publicClient.getTransactionCount({ address: deployer.address, blockTag: 'pending' });
-  const factoryAddress = getCreateAddress({ from: deployer.address, nonce });
-  const names = ['TandaPayLifecycleLib', 'TandaPayMemberLib', 'TandaPayClaimLib', 'TandaPaySettlementLib', 'TandaPayRoleLib', 'TandaPayViewLib', 'TandaPayBootstrapLib'];
-  const libraries = Object.fromEntries(names.map((name, index) => [name, getCreateAddress({ from: factoryAddress, nonce: BigInt(index + 1) })]));
+  const tokenDecision = resolveTokenDeployment({ chainId: 31337, tokenAddress: process.env.TOKEN_ADDRESS || '0x0000000000000000000000000000000000000000', deployTestToken: process.env.DEPLOY_TEST_TOKEN === 'true' });
+  const plan = buildDeploymentPlan({
+    root: process.cwd(), deployer: deployer.address, deployerNonce: nonce,
+    tokenAddress: tokenDecision.tokenAddress, chainId: 31337, deployTestToken: tokenDecision.deployTestToken,
+    timeZone: constructorConfig.timeZone, communityId: constructorConfig.communityId, charterHash: constructorConfig.charterHash,
+  });
+  const tokenArtifact = artifact('out/DaiTestToken.sol/DaiTestToken.json');
   const factoryArtifact = artifact('out/Deploy.s.sol/DeployerFactory.json');
-  const factory = await deployCreation(`${label}:DeployerFactory CREATE`, factoryArtifact.abi, factoryArtifact.bytecode.object);
-  for (const name of names) {
-    const lib = artifact(`out/TandaPay.sol/${name}.json`);
-    await send(`${label}:${name} CREATE`, deployer, factory, factoryAbi, 'create', [linkInitcode(lib.bytecode.object, name, libraries)], { phase: 'creation', scenario: label, gas: CREATE_GAS });
-  }
-  const communityArtifact = artifact('out/TandaPay.sol/TandaPay.json');
-  const args = encodeAbiParameters([{ type: 'address' }, { type: 'address' }, { type: 'string' }, { type: 'bytes32' }, { type: 'bytes32' }], [token, deployer.address, 'UTC', '0x' + '11'.repeat(32), '0x' + '22'.repeat(32)]);
-  const predictedCommunity = getCreateAddress({ from: factory, nonce: 8n });
-  await send(`${label}:TandaPay CREATE`, deployer, factory, factoryAbi, 'create', [linkInitcode(communityArtifact.bytecode.object, 'TandaPay', libraries) + args.slice(2)], { phase: 'creation', scenario: label, gas: CREATE_GAS });
-  return { token, factory, libraries, community: predictedCommunity };
+  const { tokenReceipt, records } = await deployProductionPlan({ plan, publicClient, wallet: walletFor(deployer), tokenArtifact, factoryArtifact, gasCap: CREATE_GAS });
+  current.deploymentPlan = plan;
+  current.tokenReceipt = tokenReceipt;
+  current.productionRecords = records;
+  const rows = tokenReceipt ? [tokenReceipt, ...records] : records;
+  for (const row of rows) current.receipts.push({ ...row, phase: 'creation', scenario: label, expected: 'success' });
+  current.deploymentSummary = { graphSha256: plan.graphSha256, tandaPayFactoryNonce: plan.tandaPayFactoryNonce, factoryNonceAfterDeployment: plan.factoryNonceAfterDeployment, testOnlyAdaptersExcluded: true };
+  return { token: plan.token, factory: plan.factory, libraries: plan.libraries, community: plan.community };
 }
-function calendarConfig(count = 18, startYear = 2027, startMonth = 1) {
-  const calendar = [];
-  let year = startYear; let month = startMonth; let start = Date.UTC(year, month - 1, 1) / 1000;
-  for (let i = 0; i < count; ++i) {
-    const next = Date.UTC(year, month, 1) / 1000;
-    calendar.push({ year, month, stage1Start: start - 3 * 86400, start, end: next, stage3End: next + 3 * 86400 });
-    start = next; ++month; if (month === 13) { month = 1; ++year; }
-  }
-  return calendar;
+function calendarConfig(count = 18, startYear = 2027, startMonth = 1, timeZone = process.env.TIME_ZONE || DEFAULT_COMMUNITY_FIXTURE.timeZone) {
+  return generateCalendar(timeZone, startYear, startMonth, count);
 }
 function rosterConfig(members, groups, sizes = null) {
   const keys = accounts.slice(0, members).map((account) => account.address);
@@ -159,22 +150,58 @@ function bootstrapPages(cfg) {
 }
 async function setupConfiguration(label, members, groups) {
   current = { label, members, groups, receipts: [], scenarios: {}, phase: 'setup', scenario: 'setup' };
-  const deployed = await deployComponents(label);
+  const exact44 = members === 44 && groups === 9;
+  const exact70x17 = members === 70 && groups === 17;
+  const workflow = exact44 ? 'bootstrap-44' : exact70x17 ? 'bootstrap-70x17' : null;
+  let workflowConfig = null;
+  let constructorConfig;
+  if (workflow) {
+    if (!workflowSpecs) throw new Error(`${workflow} requires GATE_MANIFEST with receiptWorkflowSpecs`);
+    const spec = workflowSpecs[workflow];
+    workflowConfig = buildWorkflowConfig({
+      workflow, spec, accounts: accounts.slice(0, members), startYear: 2027, startMonth: 1, months: 24,
+      capBaseDai: process.env.CAP_BASE_DAI, capCoverageDai: process.env.CAP_COVERAGE_DAI,
+    });
+    constructorConfig = workflowConfig.constructorConfig;
+    current.workflow = workflow;
+    current.workflowSpec = spec;
+  } else {
+    constructorConfig = {
+      timeZone: process.env.TIME_ZONE || DEFAULT_COMMUNITY_FIXTURE.timeZone,
+      communityId: process.env.COMMUNITY_ID || '0x' + '11'.repeat(32),
+      charterHash: process.env.CHARTER_HASH || '0x' + '22'.repeat(32),
+    };
+  }
+  const deployed = await deployComponents(label, constructorConfig);
   Object.assign(current, deployed);
   report.configurations.push(current);
   const refundCalendar = selectedScenarios.includes('refunddefection');
   const claimCure = selectedScenarios.includes('claimcure');
-  const calendar = refundCalendar ? calendarConfig(18, 2027, 3) : calendarConfig(18);
-  const exact44 = members === 44 && claimCure;
-  const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups, exact44 ? [4,4,4,4,5,5,5,6,7] : null);
-  current.memberGroups = memberGroups;
-  const initialCR = exact44 ? 1_760n * 10n ** 18n : claimCure ? 7_000n * 10n ** 18n : 1_200n * 10n ** 18n;
-  const cfg = { charterHash: '0x' + '22'.repeat(32), timeZone: 'UTC', initialCR, secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3], members: memberConfigs, subgroups: subgroupConfigs, calendar, initialMonthIndex: calendar[0].year * 12 + calendar[0].month - 1, timeZoneRule: { standardOffset: 0, daylightOffset: 0, hasDST: false, startMonth: 0, startWeek: 0, startWeekday: 0, startTime: 0, endMonth: 0, endWeek: 0, endWeekday: 0, endTime: 0 } };
-  current.calendar = calendar; current.initialId = cfg.initialMonthIndex + 1;
+  const calendar = workflowConfig?.cfg.calendar || calendarConfig(refundCalendar ? 18 : 24, 2027, refundCalendar ? 3 : 1, constructorConfig.timeZone);
+  let cfg;
+  if (workflowConfig) {
+    cfg = workflowConfig.cfg;
+    current.memberGroups = cfg.members.map(member => member.subgroupId);
+    current.expectedAmounts = workflowConfig.expected;
+  } else {
+    const sizes = exact44 ? [4,4,4,4,5,5,5,6,7] : exact70x17 ? [...Array(15).fill(4),5,5] : null;
+    const { memberConfigs, subgroupConfigs, memberGroups } = rosterConfig(members, groups, sizes);
+    current.memberGroups = memberGroups;
+    const initialCR = exact44 ? 1_760n * 10n ** 18n : exact70x17 ? BigInt(process.env.CAP_COVERAGE_DAI) * 10n ** 18n : claimCure ? 7_000n * 10n ** 18n : 1_200n * 10n ** 18n;
+    cfg = {
+      charterHash: constructorConfig.charterHash, timeZone: constructorConfig.timeZone, initialCR,
+      secretary: accounts[0].address, advocate: accounts[0].address, successors: [2, 3],
+      members: memberConfigs, subgroups: subgroupConfigs, calendar,
+      initialMonthIndex: calendar[0].year * 12 + calendar[0].month - 1,
+      timeZoneRule: calendarRuleForTimeZone(constructorConfig.timeZone),
+    };
+  }
+  current.calendar = calendar;
+  current.initialId = cfg.initialMonthIndex + 1;
   await setTime(calendar[0].start + 10 * 86400);
   const digest = await read('computeBootstrapDigest', [cfg]);
   await protocol('beginBootstrap', deployer, 'beginBootstrap', [cfg, digest]);
-  const pages = bootstrapPages(cfg);
+  const pages = workflow ? workflowPages(cfg, digest) : bootstrapPages(cfg);
   const pageV1 = keccak256(stringToHex('TANDAPAY_BOOTSTRAP_PAGE_V1'));
   const sectionStarts = [0, Math.ceil(cfg.calendar.length / 4), Math.ceil(cfg.calendar.length / 4) + Math.ceil(cfg.subgroups.length / 4), Math.ceil(cfg.calendar.length / 4) + Math.ceil(cfg.subgroups.length / 4) + Math.ceil(cfg.members.length / 4)];
   const sectionSizes = [4, 4, 4, 8];
@@ -187,6 +214,37 @@ async function setupConfiguration(label, members, groups) {
   }
   for (let i = 0; i < pages.length; i += 3) await protocol(`applyBootstrapPages:${i}`, accounts[0], 'applyBootstrapPages', [digest, pages.slice(i, i + 3)]);
   await protocol('activateBootstrap', accounts[0], 'activateBootstrap', [digest]);
+  if (workflow) {
+    const [original, savings, first, base, period, coverage] = await Promise.all([
+      read('originalPremium'), read('savingsTarget'), read('firstInitPayment'),
+      read('basePremiumFor', [current.initialId + 1]), read('periodInfo', [current.initialId]), read('coverageRequirement'),
+    ]);
+    const expected = current.expectedAmounts;
+    if (BigInt(original) !== expected.base || BigInt(base) !== expected.base || BigInt(savings) !== expected.savings || BigInt(first) !== expected.first || BigInt(coverage) !== expected.initialCR || !period.savingsOnly) throw new Error(`${label}: fixture amounts/savings separation mismatch`);
+  }
+  if (bootstrapOnly) {
+    if (!workflow) throw new Error('BOOTSTRAP_ONLY supports only bootstrap-44 and bootstrap-70x17');
+    const [genesis, checkpointBlock] = await Promise.all([
+      publicClient.getBlock({ blockNumber: 0n }),
+      publicClient.getBlock({ blockTag: 'latest' }),
+    ]);
+    const bootstrapRecords = current.receipts.filter(row => row.phase === 'setup' && ['beginBootstrap', 'applyBootstrapPages', 'activateBootstrap'].includes(row.functionName));
+    const evidence = buildBootstrapEvidence({
+      root: process.cwd(), workflow, spec: current.workflowSpec, plan: current.deploymentPlan,
+      tokenReceipt: current.tokenReceipt, productionRecords: current.productionRecords, bootstrapRecords,
+      chainId: 31337, genesisHash: genesis.hash, blockGasLimit: checkpointBlock.gasLimit,
+      checkpoint: { blockNumber: checkpointBlock.number, blockHash: checkpointBlock.hash },
+      runId: process.env.INSTANCE_RUN_ID || `run-${Date.now()}-${workflow}`,
+      evidenceMode: process.env.EVIDENCE_MODE || 'ACTUAL_RPC_RECEIPTS',
+    });
+    const evidenceFile = process.env.BOOTSTRAP_OUTPUT || path.resolve(`evidence/bootstrap-${workflow}.json`);
+    writeBootstrapEvidence(evidenceFile, evidence);
+    current.bootstrapEvidence = evidence;
+    current.bootstrapEvidenceFile = evidenceFile;
+    current.creationTotalGas = sumGas(current.receipts.filter(row => row.phase === 'creation'), `${label} creation gas`);
+    current.setupTotalGas = sumGas(current.receipts.filter(row => row.phase === 'setup'), `${label} setup gas`);
+    return current;
+  }
   for (let id = 1; id <= members; ++id) await send(`mint:${id}`, deployer, current.token, tokenAbi, 'mint', [accounts[id - 1].address, 1_000_000n * 10n ** 18n]);
   const initAmount = await read('firstInitPayment');
   for (let id = 1; id <= members; ++id) {
@@ -196,8 +254,8 @@ async function setupConfiguration(label, members, groups) {
   const audit = await read('auditLedger');
   if (!audit[0]) throw new Error(`${label}: setup audit failed`);
   current.baselineSnapshot = await snapshot();
-  current.creationTotalGas = current.receipts.filter((row) => row.phase === 'creation').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
-  current.setupTotalGas = current.receipts.filter((row) => row.phase === 'setup').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  current.creationTotalGas = sumGas(current.receipts.filter((row) => row.phase === 'creation'), `${label} creation gas`);
+  current.setupTotalGas = sumGas(current.receipts.filter((row) => row.phase === 'setup'), `${label} setup gas`);
   return current;
 }
 
@@ -212,20 +270,20 @@ async function endScenario(name, extra = {}) {
   const rows = current.receipts.slice(current.scenarioStart);
   const summary = current.scenarios[name];
   summary.transactions = rows.length;
-  summary.totalGasUsed = rows.reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
-  summary.maxGasUsed = rows.reduce((max, row) => Math.max(max, Number(row.gasUsed || 0)), 0);
+  summary.totalGasUsed = rows.reduce((sum, row) => sum + toSafeInteger(row.gasUsed || 0), 0);
+  summary.maxGasUsed = rows.reduce((max, row) => Math.max(max, toSafeInteger(row.gasUsed || 0)), 0);
   summary.maintenanceCalls = rows.filter((row) => row.functionName === 'advance').length;
-  summary.maintenanceGasUsed = rows.filter((row) => row.functionName === 'advance').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
+  summary.maintenanceGasUsed = rows.filter((row) => row.functionName === 'advance').reduce((sum, row) => sum + toSafeInteger(row.gasUsed || 0), 0);
   let consecutive = 0; summary.maxConsecutiveMaintenanceCalls = 0;
   for (const row of rows) { if (row.functionName === 'advance') { ++consecutive; summary.maxConsecutiveMaintenanceCalls = Math.max(summary.maxConsecutiveMaintenanceCalls, consecutive); } else consecutive = 0; }
   summary.payers = [...new Set(rows.map((row) => row.payer).filter(Boolean))];
   summary.failures = rows.filter((row) => row.status !== 'success').map((row) => ({ label: row.label, status: row.status, expected: row.expected, gasUsed: row.gasUsed }));
   summary.audit = (await read('auditLedger'))[0];
-  summary.baseState = Number(await read('baseState'));
-  summary.currentPeriodId = Number(await read('currentPeriodId'));
-  summary.lastMonthPeriodId = Number(await read('lastMonthPeriodId'));
-  summary.overlay = Number(await read('overlay'));
-  summary.shortfallCount = Number(await read('shortfallCount'));
+  summary.baseState = toSafeInteger(await read('baseState'));
+  summary.currentPeriodId = toSafeInteger(await read('currentPeriodId'));
+  summary.lastMonthPeriodId = toSafeInteger(await read('lastMonthPeriodId'));
+  summary.overlay = toSafeInteger(await read('overlay'));
+  summary.shortfallCount = toSafeInteger(await read('shortfallCount'));
   Object.assign(summary, extra);
   if (!summary.audit) throw new Error(`${current.label}/${name}: audit failed`);
   return summary;
@@ -234,10 +292,10 @@ async function fileClaims(periodId, demand) {
   const ids = [];
   const period = await read('periodInfo', [periodId]);
   const month = await read('monthConfig', [period.monthIndex]);
-  await setTime(Number(month[1]) + 86400);
+  await setTime(toSafeInteger(month[1]) + 86400);
   for (let i = 0; i < demand; ++i) {
     const memberId = i + 1;
-    const claimId = Number(await read('nextClaimId'));
+    const claimId = toSafeInteger(await read('nextClaimId'));
     const input = { incidentPeriodId: periodId, incidentAt: month[1], coClaimants: [], evidenceHash: keccak256(stringToHex(`evidence-${current.label}-${current.scenario}-${claimId}`)), evidenceVersion: 1, filingHash: keccak256(stringToHex(`filing-${current.label}-${current.scenario}-${claimId}`)), nonce: await nextNonce(memberId) };
     await protocol(`fileClaim:${claimId}`, accounts[memberId - 1], 'fileClaimCommitment', [input]);
     ids.push(claimId);
@@ -255,7 +313,7 @@ async function whitelistClaims(claimIds) {
 }
 async function injectOpenShortfalls(label = 'inject') {
   const sec = await secretary();
-  const count = Number(await read('shortfallCount'));
+  const count = toSafeInteger(await read('shortfallCount'));
   for (let id = 1; id <= count; ++id) {
     const shortfall = await read('shortfallInfo', [id]);
     if (shortfall.open && shortfall.residual > 0n) {
@@ -342,7 +400,7 @@ async function scenarioClaimCure() {
     claimCure: String(expectedBase), claimCureDai: dai(expectedBase), unpaidLiabilityBefore: String(accountingBefore[4]), refundLiabilitiesBefore: String(accountingBefore[3]),
     claimantPaid: String(claimantPaid), claimantPaidDai: dai(claimantPaid), unpaidLiabilityAfter: String(accountingAfter[4]), refundLiabilitiesAfter: String(accountingAfter[3]),
     defectGasLimit: defectReceipt.gasLimit, defectGasUsed: defectReceipt.gasUsed, payoutGasLimit: payoutReceipt.gasLimit, payoutGasUsed: payoutReceipt.gasUsed,
-    onwardPremiumPaid: true, oneMaintenanceStepPerAdvance: Number(process.env.ADVANCE_STEPS || 4) === 1,
+    onwardPremiumPaid: true, oneMaintenanceStepPerAdvance: toSafeInteger(process.env.ADVANCE_STEPS || 4) === 1,
   });
 }
 
@@ -372,7 +430,7 @@ async function scenarioUnpaidCure() {
   await setTime(current.calendar[1].start - 2 * 86400); noteAdvance(await drain(`${name}:pre`));
   for (let id = 1; id <= current.members; ++id) if (!unpaid.includes(id)) await pay(id, periodId, name);
   await setTime(current.calendar[1].start); noteAdvance(await drain(`${name}:close`));
-  if (Number(await read('baseState')) !== 4) await injectOpenShortfalls(`${name}:inject`);
+  if (toSafeInteger(await read('baseState')) !== 4) await injectOpenShortfalls(`${name}:inject`);
   await setTime(current.calendar[1].start + 2 * 86400); noteAdvance(await drain(`${name}:post-cure`));
   return endScenario(name, { unpaid });
 }
@@ -385,15 +443,15 @@ async function scenarioFractureRecovery() {
   for (const memberId of indices) await protocol(`fracture-defect:${memberId}`, accounts[memberId - 1], 'defect', [periodId, claimIds, await nextNonce(memberId)]);
   await setTime(current.calendar[1].stage3End); noteAdvance(await drain(`${name}:stage3`));
   let processed = 0;
-  for (let month = 3; month <= 6 && Number(await read('baseState')) === 3; ++month) {
+  for (let month = 3; month <= 6 && toSafeInteger(await read('baseState')) === 3; ++month) {
     await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
     await payActive(current.initialId + month, `${name}-${month}`);
     await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:open-${month}`));
     await setTime(current.calendar[month].stage3End); noteAdvance(await drain(`${name}:close-${month}`));
     ++processed;
   }
-  if (Number(await read('baseState')) === 3 && Number(await read('stablePeriodCount')) >= 3) {
-    const stablePeriodId = Number(await read('lastMonthPeriodId'));
+  if (toSafeInteger(await read('baseState')) === 3 && toSafeInteger(await read('stablePeriodCount')) >= 3) {
+    const stablePeriodId = toSafeInteger(await read('lastMonthPeriodId'));
     await protocol('recoverFracture', accounts[0], 'recoverFracture', [stablePeriodId]);
   }
   return endScenario(name, { intendedDefections: count, actualDefections: indices.length, recoveryMonthsProcessed: processed });
@@ -429,8 +487,8 @@ async function scenarioIdentityClaims() {
     const before = await read('claimMetadata', [claimIds[0]]);
     await setTime(current.calendar[1].start + 15 * 86400); noteAdvance(await drain(`${name}:day15`));
     const after = await read('claimMetadata', [claimIds[0]]);
-    if (Number(before.fundingPeriodId) !== periodId || Number(after.fundingPeriodId) !== periodId + 1) throw new Error(`${name}: rollover metadata mismatch`);
-    return endScenario(name, { claimId: claimIds[0], fundingBefore: Number(before.fundingPeriodId), fundingAfter: Number(after.fundingPeriodId), duplicateRejected: true });
+    if (toSafeInteger(before.fundingPeriodId) !== periodId || toSafeInteger(after.fundingPeriodId) !== periodId + 1) throw new Error(`${name}: rollover metadata mismatch`);
+    return endScenario(name, { claimId: claimIds[0], fundingBefore: toSafeInteger(before.fundingPeriodId), fundingAfter: toSafeInteger(after.fundingPeriodId), duplicateRejected: true });
 }
 
 async function tokenBalance(address) {
@@ -447,7 +505,7 @@ async function scenarioRefundSweep70() {
   for (let id = 1; id <= current.members; ++id) await pay(id, march, `${name}-mar`);
   await setTime(current.calendar[2].start); noteAdvance(await drain(`${name}:open-mar`));
   await setTime(current.calendar[2].start + 3 * 86400); noteAdvance(await drain(`${name}:close-feb`));
-  const count = Number(await read('refundCount')); if (count !== current.members) throw new Error(`${name}: expected ${current.members} refund records, got ${count}`);
+  const count = toSafeInteger(await read('refundCount')); if (count !== current.members) throw new Error(`${name}: expected ${current.members} refund records, got ${count}`);
   const walletsBefore = await Promise.all(accounts.slice(0, current.members).map(account => tokenBalance(account.address)));
   const pages = [];
   for (let page = 0; page < 10; ++page) {
@@ -471,9 +529,9 @@ async function scenarioPaidInvalid70() {
   const walletAfter = await tokenBalance(accounts[0].address); const savingsAfter = await read('memberInfo', [1]);
   const paid = walletAfter - walletBefore;
   if (paid !== contributionBefore.base || paid <= 0n) throw new Error(`${name}: paid-invalid wallet return missing`);
-  if (Number(savingsAfter.status) !== 4 || savingsAfter.savings !== member.savings) throw new Error(`${name}: paid-invalid status/savings mismatch`);
+  if (toSafeInteger(savingsAfter.status) !== 4 || savingsAfter.savings !== member.savings) throw new Error(`${name}: paid-invalid status/savings mismatch`);
   const audit = await read('auditLedger'); if (!audit[0]) throw new Error(`${name}: audit failed`);
-  return endScenario(name, { memberId: 1, walletPaid: String(paid), walletPaidDai: dai(paid), savingsBefore: String(member.savings), savingsAfter: String(savingsAfter.savings), status: Number(savingsAfter.status) });
+  return endScenario(name, { memberId: 1, walletPaid: String(paid), walletPaidDai: dai(paid), savingsBefore: String(member.savings), savingsAfter: String(savingsAfter.savings), status: toSafeInteger(savingsAfter.status) });
 }
 
 async function scenarioFractureQueue70() {
@@ -483,7 +541,7 @@ async function scenarioFractureQueue70() {
   const defectors = spreadDefectIndices(9); const skipped = new Set(defectors);
   for (const memberId of defectors) await protocol(`${name}:defect-${memberId}`, accounts[memberId - 1], 'defect', [periodId, claimIds, await nextNonce(memberId)]);
   await setTime(current.calendar[2].start + 3 * 86400); noteAdvance(await drain(`${name}:close-f1`));
-  if (Number(await read('baseState')) !== 3) throw new Error(`${name}: F1 did not fracture`);
+  if (toSafeInteger(await read('baseState')) !== 3) throw new Error(`${name}: F1 did not fracture`);
   let cohortId = 0; let cohortAmount = 0n; let maturity = 0n; let walletBefore = 0n;
   for (let month = 3; month <= 5; ++month) {
     await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
@@ -492,12 +550,12 @@ async function scenarioFractureQueue70() {
     await setTime(current.calendar[month].start + 3 * 86400); noteAdvance(await drain(`${name}:close-${month}`));
     if (month === 3) {
       noteAdvance(await drain(`${name}:materialize-f2`));
-      const count = Number(await read('refundCount'));
+      const count = toSafeInteger(await read('refundCount'));
       for (let id = 1; id <= count; ++id) {
         const refund = await read('refundInfo', [id]);
-        if (Number(refund.memberId) === 2 && Number(refund.sourcePeriodId) === nextPeriodId) { cohortId = id; cohortAmount = refund.amount; maturity = refund.eligibleAt; break; }
+        if (toSafeInteger(refund.memberId) === 2 && toSafeInteger(refund.sourcePeriodId) === nextPeriodId) { cohortId = id; cohortAmount = refund.amount; maturity = refund.eligibleAt; break; }
       }
-      if (!cohortId || Number((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: F2 cohort not queued (count=${count}, source=${nextPeriodId}, id=${cohortId}, status=${cohortId ? (await read('refundInfo', [cohortId])).status : 'missing'})`);
+      if (!cohortId || toSafeInteger((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: F2 cohort not queued (count=${count}, source=${nextPeriodId}, id=${cohortId}, status=${cohortId ? (await read('refundInfo', [cohortId])).status : 'missing'})`);
       walletBefore = await tokenBalance(accounts[1].address);
     }
   }
@@ -506,11 +564,11 @@ async function scenarioFractureQueue70() {
   await setTime(current.calendar[6].start); noteAdvance(await drain(`${name}:open-f5-current`));
   await setTime(maturity - 2n);
   await protocol(`${name}:premature-sweep`, outsider, 'sweepRefunds', [], { gas: POST_GAS });
-  if (Number((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: cohort paid before C(k+3)`);
+  if (toSafeInteger((await read('refundInfo', [cohortId])).status) !== 2) throw new Error(`${name}: cohort paid before C(k+3)`);
   const awardBefore = await read('claimantAward', [periodId, 1]);
   await setTime(maturity); noteAdvance(await drain(`${name}:maturity-recovery`));
   const walletAfter = await tokenBalance(accounts[1].address); const awardAfter = await read('claimantAward', [periodId, 1]);
-  const state = Number(await read('baseState')); const audit = await read('auditLedger');
+  const state = toSafeInteger(await read('baseState')); const audit = await read('auditLedger');
   if (state !== 2 || walletAfter <= walletBefore || awardAfter[1] !== awardBefore[1] || !audit[0]) throw new Error(`${name}: recovery/payout/award/audit mismatch`);
   return endScenario(name, { defectors, cohortId, cohortAmount: String(cohortAmount), cohortAmountDai: dai(cohortAmount), maturity: String(maturity), walletPaid: String(walletAfter - walletBefore), walletPaidDai: dai(walletAfter - walletBefore), claimantAwardPaidBefore: String(awardBefore[1]), claimantAwardPaidAfter: String(awardAfter[1]), baseState: state });
 }
@@ -563,18 +621,18 @@ async function scenarioDepletedSavings() {
     await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:pre-${month}`));
     for (let id = 1; id <= current.members; ++id) if (!unpaid.includes(id)) await pay(id, current.initialId + month, `${name}-${month}`);
     await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:close-${month}`));
-    if (Number(await read('baseState')) === 4) break;
+    if (toSafeInteger(await read('baseState')) === 4) break;
     await injectOpenShortfalls(`${name}:inject-${month}`);
   }
   const savings = [];
   for (let id = 1; id <= current.members; ++id) savings.push(String((await read('memberInfo', [id])).savings));
   const topUps = [];
-  if (Number(await read('baseState')) !== 4) {
+  if (toSafeInteger(await read('baseState')) !== 4) {
     const month = 4; const periodId = current.initialId + month;
     await setTime(current.calendar[month].start - 2 * 86400); noteAdvance(await drain(`${name}:topup-pre`));
     for (let id = 1; id <= current.members; ++id) {
       const status = (await read('memberInfo', [id])).status;
-      if ([2, 3, 4].includes(Number(status))) topUps.push(String((await pay(id, periodId, `${name}-topup`))[1]));
+      if ([2, 3, 4].includes(toSafeInteger(status))) topUps.push(String((await pay(id, periodId, `${name}-topup`))[1]));
     }
   }
   return endScenario(name, { unpaid, savings, topUps });
@@ -586,34 +644,107 @@ async function scenarioLongIdle() {
     await setTime(current.calendar[month].start); noteAdvance(await drain(`${name}:timely-${month}`));
     await setTime(current.calendar[month].stage3End); noteAdvance(await drain(`${name}:timely-close-${month}`));
     ++timelyMonths;
-    if (Number(await read('baseState')) === 4 && Number(await read('pendingSteps')) === 0) break;
+    if (toSafeInteger(await read('baseState')) === 4 && toSafeInteger(await read('pendingSteps')) === 0) break;
   }
-  const timelyState = Number(await read('baseState'));
+  const timelyState = toSafeInteger(await read('baseState'));
   const timely = await endScenario(name, { timelyState });
   await beginScenario('long-idle-delayed');
   await setTime(current.calendar[13].start + 10 * 86400); noteAdvance(await drain('long-idle-delayed:drain'));
   const periodId = current.initialId + 1;
   const amount = (await read('premiumQuote', [1, periodId]))[2];
   await protocol('long-idle-delayed:stale-premium', accounts[0], 'payPremium', [periodId, amount, 2, false], { expected: 'reverted' });
-  const delayedState = Number(await read('baseState'));
+  const delayedState = toSafeInteger(await read('baseState'));
   await endScenario('long-idle-delayed', { delayedState });
   timely.delayedState = delayedState;
   return timely;
 }
 async function runConfiguration(label, members, groups, scenarios) {
-  for (let id = 0; id < members; ++id) await publicClient.request({ method: 'anvil_setBalance', params: [accounts[id].address, '0x3635c9adc5dea00000'] });
-  await publicClient.request({ method: 'anvil_setBalance', params: [outsider.address, '0x3635c9adc5dea00000'] });
+  const workflow = members === 44 && groups === 9 ? 'bootstrap-44' : members === 70 && groups === 17 ? 'bootstrap-70x17' : null;
+  let runAccounts = accounts;
+  let runDeployer = deployer;
+  let runOutsider = outsider;
+  let prepared = null;
+  let activationTime = null;
+  let runId = null;
+  if (bootstrapOnly) {
+    const selection = prepareBootstrapWorkflowSelection({
+      workflow, spec: workflowSpecs[workflow], mnemonicToAccount,
+      env: { ...process.env, INSTANCE_RUN_ID: process.env.INSTANCE_RUN_ID || `run-${Date.now()}-${workflow}` }, selectedSizes,
+    });
+    runDeployer = selection.deployer;
+    runAccounts = selection.accounts;
+    runOutsider = selection.outsider;
+    runId = selection.runId;
+    prepared = selection.prepared;
+    activationTime = selection.activationTime;
+  } else if (workflow) {
+    if (!workflowSpecs) throw new Error(`${workflow} requires GATE_MANIFEST with receiptWorkflowSpecs`);
+    prepared = buildWorkflowConfig({
+      workflow, spec: workflowSpecs[workflow], accounts: accounts.slice(0, members),
+      capBaseDai: process.env.CAP_BASE_DAI, capCoverageDai: process.env.CAP_COVERAGE_DAI,
+    });
+  }
+  if (!Number.isInteger(members) || members < 12 || members > 70 || !Number.isInteger(groups) || groups < 3 || groups > 17) throw new Error('Invalid roster dimensions');
+  for (const scenario of scenarios) if (!scenarioMap[scenario]) throw new Error(`Unknown scenario ${scenario}`);
+  if (await publicClient.getChainId() !== 31337) throw new Error('Workload chain ID must be 31337');
+  const latest = await publicClient.getBlock({ blockTag: 'latest' });
+  assertBlockGasLimit(latest, 'latest block', CREATE_GAS > POST_GAS ? CREATE_GAS : POST_GAS);
+  for (let id = 0; id < members; ++id) await publicClient.request({ method: 'anvil_setBalance', params: [runAccounts[id].address, '0x3635c9adc5dea00000'] });
+  await publicClient.request({ method: 'anvil_setBalance', params: [runDeployer.address, '0x3635c9adc5dea00000'] });
+  await publicClient.request({ method: 'anvil_setBalance', params: [runOutsider.address, '0x3635c9adc5dea00000'] });
+  if (bootstrapOnly) {
+    await setTime(activationTime);
+    const genesis = await publicClient.getBlock({ blockNumber: 0n });
+    const result = await runBootstrapWorkflow({
+      root: process.cwd(), workflow, spec: workflowSpecs[workflow], accounts: runAccounts,
+      deployer: runDeployer.address, publicClient, wallet: walletFor(runDeployer),
+      tokenArtifact: artifact('out/DaiTestToken.sol/DaiTestToken.json'),
+      factoryArtifact: artifact('out/Deploy.s.sol/DeployerFactory.json'), tandaPayAbi,
+      gasCap: CREATE_GAS, postGasCap: POST_GAS, chainId: 31337, genesisHash: genesis.hash,
+      runId,
+      capBaseDai: process.env.CAP_BASE_DAI, capCoverageDai: process.env.CAP_COVERAGE_DAI,
+      evidenceMode: process.env.EVIDENCE_MODE || 'ACTUAL_RPC_RECEIPTS',
+    });
+    const initialId = prepared.cfg.initialMonthIndex + 1;
+    const [baseState, coverage, original, savings, first, period, nextBase] = await Promise.all([
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'baseState' }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'coverageRequirement' }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'originalPremium' }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'savingsTarget' }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'firstInitPayment' }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'periodInfo', args: [initialId] }),
+      publicClient.readContract({ address: result.plan.community, abi: tandaPayAbi, functionName: 'basePremiumFor', args: [initialId + 1] }),
+    ]);
+    if (toSafeInteger(baseState, 'baseState') !== 1 || BigInt(coverage) !== prepared.expected.initialCR || BigInt(original) !== prepared.expected.base || BigInt(savings) !== prepared.expected.savings || BigInt(first) !== prepared.expected.first || BigInt(nextBase) !== prepared.expected.base || !period.savingsOnly) throw new Error(`${label}: activated state or fixture amounts mismatch`);
+    const creationRows = [...(result.tokenReceipt ? [result.tokenReceipt] : []), ...result.productionRecords];
+    current = {
+      label, members, groups, receipts: [
+        ...creationRows.map(row => ({ ...row, phase: 'creation', scenario: label, expected: 'success' })),
+        ...result.bootstrapRecords.map(row => ({ ...row, phase: 'setup', scenario: label, expected: 'success' })),
+      ],
+      scenarios: {}, phase: 'bootstrap', scenario: 'bootstrap', workflow,
+      deploymentPlan: result.plan, deploymentSummary: { graphSha256: result.plan.graphSha256, tandaPayFactoryNonce: 17, factoryNonceAfterDeployment: 18, testOnlyAdaptersExcluded: true },
+      bootstrapEvidence: result.evidence,
+      bootstrapEvidenceFile: process.env.BOOTSTRAP_OUTPUT || path.resolve(`evidence/bootstrap-${workflow}.json`),
+      creationTotalGas: sumGas(creationRows, `${label} creation gas`),
+      setupTotalGas: sumGas(result.bootstrapRecords, `${label} setup gas`),
+      totalDeploymentGas: 0, totalWorkloadGas: 0, maxPostCreationGas: 0,
+    };
+    writeBootstrapEvidence(current.bootstrapEvidenceFile, current.bootstrapEvidence);
+    report.configurations.push(current);
+    return;
+  }
   await setupConfiguration(label, members, groups);
   for (const scenario of scenarios) {
     console.error(`RUN ${label} ${scenario}`);
-    if (!scenarioMap[scenario]) throw new Error(`Unknown scenario ${scenario}`);
     await scenarioMap[scenario]();
   }
   current.totalDeploymentGas = report.configurations.reduce((sum, cfg) => sum + cfg.creationTotalGas, 0);
-  current.totalWorkloadGas = current.receipts.filter((row) => row.phase === 'workload').reduce((sum, row) => sum + Number(row.gasUsed || 0), 0);
-  current.maxPostCreationGas = current.receipts.filter((row) => row.phase !== 'creation').reduce((max, row) => Math.max(max, Number(row.gasUsed || 0)), 0);
+  current.totalWorkloadGas = sumGas(current.receipts.filter((row) => row.phase === 'workload'), `${label} workload gas`);
+  current.maxPostCreationGas = current.receipts.filter((row) => row.phase !== 'creation').reduce((max, row) => Math.max(max, row.gasUsed || 0), 0);
 }
-const selectedSizes = (process.env.SIZES || '12,35,70').split(',').map((value) => value.trim());
+const selectedSizes = (process.env.SIZES || '44,70x17').split(',').map((value) => value.trim());
+if (bootstrapOnly && selectedSizes.length !== 1) throw new Error('BOOTSTRAP_ONLY requires exactly one size in SIZES');
 const selectedScenarios = (process.env.SCENARIOS || 'steady,claimants,defections,unpaid,fracture,cr,depleted,longidle').split(',').map((value) => value.trim());
 const scenarioMap = { steady: scenarioSteady, claimcure: scenarioClaimCure, claimants: scenarioClaimants, identityclaims: scenarioIdentityClaims, defections: scenarioDefections, unpaid: scenarioUnpaidCure, fracture: scenarioFractureRecovery, cr: scenarioCrDecrease, refundsweep70: scenarioRefundSweep70, paidinvalid70: scenarioPaidInvalid70, fracturequeue70: scenarioFractureQueue70, refunddefection: scenarioRefundDefection, depleted: scenarioDepletedSavings, longidle: scenarioLongIdle };
 try {
@@ -622,12 +753,15 @@ try {
     else if (size === '44') await runConfiguration('44x9-exact', 44, 9, selectedScenarios);
     else if (size === '35') await runConfiguration('35x7', 35, 7, selectedScenarios);
     else if (size === '70') await runConfiguration('70x14', 70, 14, selectedScenarios);
-    else if (size === '70x17') await runConfiguration('70x17', 70, 17, selectedScenarios);
+    else if (size === '70x17') {
+      if (!process.env.CAP_BASE_DAI || !process.env.CAP_COVERAGE_DAI) throw new Error('70x17 manifest-cap fixture requires explicit CAP_BASE_DAI and CAP_COVERAGE_DAI');
+      await runConfiguration('70x17', 70, 17, selectedScenarios);
+    }
     else throw new Error(`Unknown size ${size}`);
   }
 } finally {
   report.totalDeploymentGas = report.configurations.reduce((sum, cfg) => sum + cfg.creationTotalGas, 0);
-  report.totalWorkloadGas = report.configurations.reduce((sum, cfg) => sum + (cfg.receipts.filter((row) => row.phase === 'workload').reduce((sub, row) => sub + Number(row.gasUsed || 0), 0)), 0);
-  writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
+  report.totalWorkloadGas = report.configurations.reduce((sum, cfg) => sum + sumGas(cfg.receipts.filter((row) => row.phase === 'workload'), `${cfg.label} workload gas`), 0);
+  writeFileSync(output, JSON.stringify(jsonSafe(report), null, 2) + '\n');
 }
-console.log(JSON.stringify({ output, configurations: report.configurations.map((cfg) => ({ label: cfg.label, creationTotalGas: cfg.creationTotalGas, setupTotalGas: cfg.setupTotalGas, scenarios: cfg.scenarios })), totalDeploymentGas: report.totalDeploymentGas, totalWorkloadGas: report.totalWorkloadGas }, null, 2));
+console.log(JSON.stringify(jsonSafe({ output, configurations: report.configurations.map((cfg) => ({ label: cfg.label, creationTotalGas: cfg.creationTotalGas, setupTotalGas: cfg.setupTotalGas, scenarios: cfg.scenarios })), totalDeploymentGas: report.totalDeploymentGas, totalWorkloadGas: report.totalWorkloadGas }), null, 2));

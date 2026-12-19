@@ -1,0 +1,5 @@
+export function recordTransaction(publicClient: any, hash: `0x${string}`, label: string, options?: { kind?: string; expectedStatus?: string }): Promise<any>;
+export function verifyRecordedTransaction(publicClient: any, row: any, label?: string): Promise<boolean>;
+export function deployDirect(args: { wallet: any; publicClient: any; label: string; abi: any; initcode: string; gasCap: bigint; expectedAddress?: string; kind?: string; submit?: (request: any, meta: any) => Promise<string> }): Promise<any>;
+export function callFactory(args: { wallet: any; publicClient: any; label: string; factory: string; initcode: string; gasCap: bigint; expectedAddress: string; expectedRuntime?: string; kind?: string; submit?: (request: any, meta: any) => Promise<string> }): Promise<any>;
+export function deployProductionPlan(args: { plan: any; publicClient: any; wallet: any; tokenArtifact: any; factoryArtifact: any; gasCap: bigint; submit?: (request: any, meta: any) => Promise<string>; tokenReceipt?: any | null; records?: any[] }): Promise<{ tokenReceipt: any | null; records: any[] }>;

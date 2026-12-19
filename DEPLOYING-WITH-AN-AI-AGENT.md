@@ -1,5 +1,7 @@
 # Deploying TandaPay with an AI Agent
 
+> **Historical deployment instructions.** Use the [modular prototype guide](contracts/DEPLOYMENT.md) for the current build. Do not broadcast transactions from this guide.
+
 **Audience:** a deployment agent working for a self-selecting YouTube creator community.  
 **Read first:** [Complete Specification](docs/TANDAPAY-COMPLETE-SPECIFICATION.md), [Deployment Guide](docs/DEPLOYMENT.md), [Build Inputs](docs/BUILD-INPUTS.md), [Governing Principles](docs/Updates/TandaPay-Governing-Principles.md) and the owner [Reply](../../Reply-to-StepFun-Build-Inputs.md).
 
