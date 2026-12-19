@@ -4,9 +4,11 @@ The [modular prototype](../contracts/DEPLOYMENT.md) changes how the code is link
 
 ## Prototype checks
 
-The modular build compiled with Forge 1.10.1 and Solidity 0.8.24. The 119 application tests and 10 offline deployment-record tests passed, as did TypeScript and the web and simulator builds. The plan-only command produced zero receipts.
+The [initial modular prototype](https://github.com/joshuad31/TandaPay-YouTube-Deploy/commit/620618ee427776680257a8bc96c57d8ae2773c5c) compiled with Forge 1.10.1 and Solidity 0.8.24. Its 119 application tests and 10 offline deployment-record tests passed. Out of 135 Solidity tests outside the invariant campaigns, 128 passed and seven failed. One additional test failed compared with the [prior build](https://github.com/joshuad31/TandaPay-YouTube-Deploy/commit/caddf52cc229dcdf21b49e0f2467a66a600ca0ec), when recovery tried to process too many refunds in a single call.
 
-Of 135 Solidity tests outside the invariant campaigns, 128 passed and seven failed. The [previous main commit](https://github.com/joshuad31/TandaPay-YouTube-Deploy/commit/caddf52cc229dcdf21b49e0f2467a66a600ca0ec) passed 129 and failed six with the same test files and seed. **One additional failure** appeared in the repeated fracture and recovery test under the public suite's 3,000,000 gas limit. The separate review suite runs that case with a 4,000,000 gas limit, where it passed both plain and isolated runs. The lower-limit failure remains visible here.
+The scheduler now processes at most one 24-ID refund sweep page per maintenance call. The historical repeated-fracture test passed at 3 million and 4 million gas in plain and isolated runs. The focused public suites had 22 passes and one pre-existing failure in each mode. The chained-return assertion remains open. The full suite needs a fresh run.
+
+In the 44-member scenario, all 152 refunds matched the previous successful run in amount, recipient and order. Peak measured gas per recovery call fell from 3,832,450 to 2,374,806. Recovery took 22 calls instead of 12, excluding a final check for duplicate payments. Allow the maintenance process to keep calling `advance` or `syncTime` while `pendingTime` remains true. The gas measurements are from a simulated workload. Actual fees and confirmation times still need verification.
 
 The [previous CI run](https://github.com/joshuad31/TandaPay-YouTube-Deploy/actions/runs/48447604454) stopped at the specification trace check. That checker still requires Git revision `93fc108`. A new traceability review and the full two-mode contract comparison are pending. The counts above do not estimate the probability of a community failing.
 

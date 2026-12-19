@@ -1084,7 +1084,8 @@ library TandaPayMaintenanceLib {
             bool heavyJob = TandaPayCureLib._isHeavyMaintenanceStep(ds);
             _processTransitionImpl(ds, kind, at);
             through = at; due[n++] = kind; ++steps;
-            if (heavyJob || (!jobBefore && ds._maintenanceJob.active)) break;
+            bool refundSweep = ds._maintenanceJob.active && ds._maintenanceJob.kind == TandaPay.JobKind.MEMBER_RELEASE && ds._maintenanceJob.phase == 4;
+            if (heavyJob || (!jobBefore && ds._maintenanceJob.active) || refundSweep) break;
         }
         // Maturity/role views are cheap only when no materialization job remains.
         if (!ds._maintenanceJob.active && ds.baseState != TandaPay.BaseState.TERMINATED) {
@@ -2623,6 +2624,7 @@ library TandaPayCureLib {
         TandaPay.JobKind kind = ds._maintenanceJob.kind; uint8 phase = ds._maintenanceJob.phase;
         return ds._maintenanceJob.active && (
             kind == TandaPay.JobKind.TERMINATION || kind == TandaPay.JobKind.NO_CLAIM_RETURN ||
+            (kind == TandaPay.JobKind.MEMBER_RELEASE && phase == 4) ||
             (kind == TandaPay.JobKind.ALLOCATION && phase != 0) ||
             (kind == TandaPay.JobKind.STAGE3_CLOSE && (phase == 1 || (phase == 2 && ds._maintenanceJob.residue != 0)))
         );

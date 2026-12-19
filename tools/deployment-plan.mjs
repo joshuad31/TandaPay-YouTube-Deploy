@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { encodeAbiParameters, encodeFunctionData, getCreateAddress, keccak256, stringToHex } from 'viem';
 
 export const LIMITS = Object.freeze({ runtimeBytes: 17_000, initcodeBytes: 49_152, transactionGas: 4_000_000, blockGasLimit: 4_000_000 });
-export const GRAPH_SHA256 = '0a1acfbefb3fe44db241ba680f9ee71d411fa0704ae3ee00e0de1e4be6edd73a';
-export const TANDAPAY_SOURCE_SHA256 = 'edb2e20f4875d1444da3ab59ac0637cb94d241a5d770522b3a4bcc273fe6795e';
+export const GRAPH_SHA256 = 'b163fec944c2985e87ab3b5cfefdd444662179fab4e9d4ce26b302cafc57d5a0';
+export const TANDAPAY_SOURCE_SHA256 = 'e96165284b09e12e8ef1f74990dd1e245f7b742e71c297e29f5a26da900a3a1a';
 export const PRODUCTION_LIBRARIES = Object.freeze([
   'TandaPayCalendarLib', 'TandaPayLedgerLib', 'TandaPayMaintenanceLib', 'TandaPayPremiumLib',
   'TandaPayRosterLib', 'TandaPayRefundLib', 'TandaPayClaimLib', 'TandaPayCoverageLib',

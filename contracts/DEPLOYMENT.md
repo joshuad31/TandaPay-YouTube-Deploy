@@ -15,14 +15,14 @@ The [graph](../tools/deployment-graph-v2.json) records the links and sizes. The 
 | — | `DeployerFactory` | 526 | 573 |
 | 1 | `TandaPayCalendarLib` | 7,921 | 7,955 |
 | 2 | `TandaPayLedgerLib` | 7,636 | 7,670 |
-| 3 | `TandaPayMaintenanceLib` | 11,604 | 11,638 |
+| 3 | `TandaPayMaintenanceLib` | 11,712 | 11,746 |
 | 4 | `TandaPayPremiumLib` | 5,075 | 5,109 |
 | 5 | `TandaPayRosterLib` | 14,436 | 14,470 |
 | 6 | `TandaPayRefundLib` | 6,586 | 6,620 |
 | 7 | `TandaPayClaimLib` | 11,881 | 11,915 |
 | 8 | `TandaPayCoverageLib` | 6,803 | 6,837 |
 | 9 | `TandaPayShortfallLib` | 7,325 | 7,359 |
-| 10 | `TandaPayCureLib` | 13,223 | 13,257 |
+| 10 | `TandaPayCureLib` | 13,262 | 13,296 |
 | 11 | `TandaPayStage3Lib` | 10,179 | 10,213 |
 | 12 | `TandaPayTerminalLib` | 5,757 | 5,791 |
 | 13 | `TandaPayReadCodecLib` | 11,195 | 11,227 |
